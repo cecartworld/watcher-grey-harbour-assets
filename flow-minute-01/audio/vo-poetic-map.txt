@@ -1,0 +1,119 @@
+# vo-poetic-map.txt — Group A CLEAN Watcher VO collage for Flow Minute 01
+# Authentic speech only (no TTS). Imperfect poetic-line matches labeled honestly.
+# Output: vo-poetic-60s.wav — exactly 60.000s, mono 48kHz, loudnorm ~-16 LUFS
+# Timeline aligns with mix-preview-silent-guide.txt (VO soft start ~3s, denser mid, soft close 48–58s)
+
+SOURCE POOL: /workspace/watcher-grey-harbour/voice-catalogue/group-A-ebb-and-flow-CLEAN/cleaned/
+WORD TIMINGS: flow-minute-01/audio/_vo-work/word-timings.json (faster-whisper base)
+
+## Timeline 03.00s – 08.55s  (slice 5.55s)
+source: ep439-Ii0GPplYMSE.wav
+source_in–out: 0.15s – 5.70s
+slice_file: _vo-work/slices/01-tide-boats.wav
+spoken (ASR): "Boats come and go, same tide, different day, can't help but watch them float past"
+poetic beat target: The tide sells tickets. Nobody asks for the ending.
+match: IMPERFECT — mood/cadence match (tide of comings-and-goings / watching); not literal tickets/ending
+
+## Timeline 09.55s – 12.75s  (slice 3.20s)
+source: ep331-OhcY0FAtncA.wav
+source_in–out: 0.00s – 3.20s
+slice_file: _vo-work/slices/02-tide-ledger.wav
+spoken (ASR): "But the tide keeps the ledger, scribbling in salt and wind."
+poetic beat target: The tide sells tickets. (ledger metaphor extension)
+match: CLOSE — tide-as-ledger ≈ tide sells tickets / keeps score
+
+## Timeline 14.25s – 18.75s  (slice 4.50s)
+source: ep336-DvqxabPn-nM.wav
+source_in–out: 2.35s – 6.85s
+slice_file: _vo-work/slices/03-ghosted-boat.wav
+spoken (ASR): "but this one rides ghosted. No hands on the wheel, only the tide keeping a company."
+poetic beat target: A man rows toward me with his mouth full of weather. / When the oar finds sand, the boat is empty —
+match: CLOSE — empty/ghosted approaching craft; imperfect for 'mouth full of weather'
+
+## Timeline 19.55s – 26.20s  (slice 6.65s)
+source: ep374-3zp-0EQLkUc.wav
+source_in–out: 0.00s – 6.65s
+slice_file: _vo-work/slices/04-trouble-watch.wav
+spoken (ASR): "Some bring trouble with them, that one won't leave the harbour hole, see takes what it wants, all I can do is watch."
+poetic beat target: Something chases him that the fog will not name.
+match: CLOSE — unnamed trouble in harbour; Watcher only watches; fog not named explicitly
+
+## Timeline 27.10s – 30.20s  (slice 3.10s)
+source: ep257-qGF388eHF-E.wav
+source_in–out: 0.00s – 3.10s
+slice_file: _vo-work/slices/05-bench-anchor.wav
+spoken (ASR): "As for me, I anchor on the splintered bench counting the knots in the wind"
+poetic beat target: I keep my seat. The gulls keep theirs.
+match: CLOSE — Watcher stays seated on bench; gulls not in this slice
+
+## Timeline 30.70s – 32.55s  (slice 1.85s)
+source: ep349-tzIMVo_nnyk.wav
+source_in–out: 0.00s – 1.85s
+slice_file: _vo-work/slices/06-benches-secrets.wav
+spoken (ASR): "Benches. They hold the tide secrets."
+poetic beat target: I keep my seat. The gulls keep theirs. (jury / keep theirs)
+match: IMPERFECT — benches-as-keepers instead of gulls; same keep-their-place energy
+
+## Timeline 33.15s – 35.35s  (slice 2.20s)
+source: ep161-JMV6oDegdDw.wav
+source_in–out: 0.00s – 2.20s
+slice_file: _vo-work/slices/07-popcorn-nerve.wav
+spoken (ASR): "The popcorn's the only thing that keeps its nerve in this damp."
+poetic beat target: Popcorn tastes like borrowed time.
+match: CLOSE — authentic popcorn line; 'borrowed time' covered by next slice
+
+## Timeline 35.75s – 38.30s  (slice 2.55s)
+source: ep225-Joi3VDNmoUc.wav
+source_in–out: 0.00s – 2.55s
+slice_file: _vo-work/slices/08-borrowed-gold.wav
+spoken (ASR): "morning paints the water with borrowed gold,"
+poetic beat target: Popcorn tastes like borrowed time. (borrowed)
+match: CLOSE — 'borrowed' metaphor; gold not time, same contemplative register
+
+## Timeline 39.10s – 44.40s  (slice 5.30s)
+source: ep357-GtNNv1s6Ckc.wav
+source_in–out: 0.00s – 5.30s
+slice_file: _vo-work/slices/09-catalogued.wav
+spoken (ASR): "Tide keeps the ledger, every harbor hides a vault. Sometimes it's bound in shadows cataloged in silence."
+poetic beat target: and the harbour files the chase under watched.
+match: CLOSE — harbour filing/cataloguing in silence ≈ files the chase under watched
+
+## Timeline 44.90s – 46.10s  (slice 1.20s)
+source: ep190-bb2LzfATIyo.wav
+source_in–out: 8.05s – 9.25s
+slice_file: _vo-work/slices/10-receipts.wav
+spoken (ASR): "Tide keeps the receipts."
+poetic beat target: and the harbour files the chase under watched. (receipts)
+match: CLOSE — receipts ≈ filed under watched
+
+## Timeline 47.30s – 50.80s  (slice 3.50s)
+source: ep423-UOO8a_VEcnM.wav
+source_in–out: 5.90s – 9.40s
+slice_file: _vo-work/slices/11-quiet-between.wav
+spoken (ASR): "some watch for storms some for ships i watch for the quiet between them"
+poetic beat target: I am not the news tonight. / I am the quiet that buys the matinee.
+match: CLOSE — 'I watch for the quiet' ≈ I am the quiet; 'not the news' unmatched literally
+
+## Timeline 51.40s – 52.85s  (slice 1.45s)
+source: ep261-wz-m1Bxoy-Q.wav
+source_in–out: 15.95s – 17.40s
+slice_file: _vo-work/slices/12-harbor-quiet.wav
+spoken (ASR): "This keeps the harbor quiet."
+poetic beat target: I am the quiet that buys the matinee. (harbor quiet)
+match: CLOSE — harbor quiet / Watcher identity
+
+## Timeline 53.30s – 56.60s  (slice 3.30s)
+source: ep261-wz-m1Bxoy-Q.wav
+source_in–out: 22.80s – 26.10s
+slice_file: _vo-work/slices/13-call-me-watcher.wav
+spoken (ASR): "They call me the watcher of Grey Harbor."
+poetic beat target: I am not the news tonight. (identity close)
+match: CLOSE — identity close; not literal 'not the news' / matinee
+
+# Approx spoken material (pre-pad): 44.35s across 13 slices
+# Gaps: intentional contemplative pauses (incl. shout window ~12–14s and hush ~46–47s)
+# Exact target lines were NOT found verbatim; collage is closest authentic Group A meditation.
+# Gaps vs script:
+#   - No literal 'tide sells tickets' / 'matinee' / 'news tonight' / 'gulls keep theirs' / 'mouth full of weather'
+#   - Covered by ledger/receipts/quiet/bench/popcorn/ghosted-boat metaphors from real Watcher VO
+# Do NOT overwrite harbour-bed / drone / shout files.

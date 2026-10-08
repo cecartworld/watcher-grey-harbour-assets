@@ -1,0 +1,181 @@
+{
+    "id": "admiralty-anchor-bd6882",
+    "title": "Admiralty Anchor",
+    "class": "prop",
+    "triangles": 560,
+    "kit": "coral-reef-a7128a",
+    "free": true,
+    "plan": "free",
+    "price_usd": 0,
+    "price_note": "free: the /cdn links need no account and no key (an account adds the ready-to-serve zip)",
+    "owned": true,
+    "page": "https://polyfork.dev/asset/admiralty-anchor-bd6882",
+    "thumbnail": "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/hero.png",
+    "preview_glb": "https://polyfork.dev/cdn/admiralty-anchor-bd6882-preview.glb",
+    "preview_triangles": 560,
+    "preview_fidelity": 1,
+    "has_rig": true,
+    "remixable": true,
+    "has_night": true,
+    "has_decals": false,
+    "has_ik": false,
+    "ik_type": null,
+    "has_skeleton": false,
+    "size_m": {
+        "x": 2.04,
+        "y": 2.36,
+        "z": 0.71
+    },
+    "origin_y": 0,
+    "download": {
+        "glb": "https://polyfork.dev/cdn/admiralty-anchor-bd6882.glb",
+        "mjs": "https://polyfork.dev/cdn/admiralty-anchor-bd6882.mjs",
+        "auth": "none"
+    },
+    "export_formats": {
+        "fbx": {
+            "url": "https://polyfork.dev/dl/admiralty-anchor-bd6882.fbx",
+            "for": "Unity, Unreal, Maya, 3ds Max",
+            "available": true
+        },
+        "usdz": {
+            "url": "https://polyfork.dev/dl/admiralty-anchor-bd6882.usdz",
+            "for": "iOS AR Quick Look, Omniverse",
+            "available": true
+        },
+        "obj": {
+            "url": "https://polyfork.dev/dl/admiralty-anchor-bd6882.obj",
+            "for": "universal, geometry only, no pivots",
+            "available": true
+        }
+    },
+    "export_note": "vertex colours become NAMED MATERIALS on export, named after this asset's own colour knobs; a plain format conversion would arrive white, because only three.js reads our COLOR_0. Built on first request (about a second), cached after. These are yours: send your key as Authorization: Bearer <key>.",
+    "night": {
+        "coral": {
+            "color": "#c079b0",
+            "intensity": 0.6,
+            "albedo": null,
+            "findable": false,
+            "describe": "coralline polyps firing magenta after dark; goes dark as health falls"
+        },
+        "weed": {
+            "color": "#7fd4c1",
+            "intensity": 0.4,
+            "albedo": null,
+            "findable": false,
+            "describe": "faint green-cyan bioluminescence in the weed fringe"
+        }
+    },
+    "night_note": "each zone is found by its ALBEDO in COLOR_0: match those vertices exactly, make them emissive at the zone colour and intensity, and drop your scene lights. That is the whole night look. NOT coral, weed: that colour is no longer in this asset's geometry, so there is nothing to match and the zone cannot be lit this way. Skip it rather than guessing at a nearby colour.",
+    "params_url": "https://polyfork.dev/cdn/admiralty-anchor-bd6882-params.json",
+    "materials": 1,
+    "draw_calls": 11,
+    "palette": [
+        {
+            "hex": "#8a3a26",
+            "share": 0.461
+        },
+        {
+            "hex": "#889984",
+            "share": 0.193
+        },
+        {
+            "hex": "#b8452f",
+            "share": 0.186
+        },
+        {
+            "hex": "#fea888",
+            "share": 0.161
+        }
+    ],
+    "style": "low-poly, flat-shaded vertex colors, no textures, single shared material, so any set of these merges to one draw call; shares palette and scale with its kit",
+    "origin": "ground level (minY = 0): the model sits on y=0 as-is",
+    "rigged_parts": {
+        "weed-arm-l": {
+            "axis": "z",
+            "range": [
+                0,
+                42
+            ]
+        },
+        "weed-arm-r": {
+            "axis": "z",
+            "range": [
+                0,
+                42
+            ]
+        },
+        "weed-shank-l": {
+            "axis": "z",
+            "range": [
+                0,
+                42
+            ]
+        },
+        "weed-shank-r": {
+            "axis": "z",
+            "range": [
+                0,
+                42
+            ]
+        }
+    },
+    "detachable_parts": [],
+    "animation": "rigged parts are named groups with the pivot at the hinge/axle: obj.getObjectByName(part) then rotation[axis] (rotate, degrees) or position[axis] (slide, meters)",
+    "published_at": "2026-08-09 17:54:41",
+    "renders": [
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/back.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/compare.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/detail.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/front.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/hero-crop.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/hero.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/left.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/low-back.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/low.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/pose-weed-arm-l.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/pose-weed-arm-r.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/pose-weed-shank-l.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/pose-weed-shank-r.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/proofs.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/right.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/top.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/variant-armSpan-0.76.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/variant-armSpan-1.08.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/variant-colorway-blackened-wreck.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/variant-colorway-deep-verdigris.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/variant-colorway-sun-bleached.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/variant-facets-0.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/variant-facets-2.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/variant-health-0.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/variant-health-1.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/variant-stock-false.png",
+        "https://polyfork.dev/files/admiralty-anchor-bd6882/renders/views.png"
+    ],
+    "license": "Use in commercial projects, no attribution. No redistribution of the files themselves. https://polyfork.dev/licensing",
+    "access": {
+        "as": "anonymous",
+        "remix_bakes_per_hour": 40,
+        "remix_bakes_left_this_hour": 40,
+        "remix_note": "The budget is on generating NEW geometry. Variations anyone has already baked are served to everybody and never counted, so re-fetching a variant you or anyone else has made costs nothing.",
+        "remix_bakes_per_month": 100,
+        "remix_bakes_left_this_month": 100,
+        "remix_allowance_resets": "2026-11-01",
+        "remix_allowance_note": "A free account raises this to 300 a WEEK, and costs an email address.",
+        "a_free_account_adds": {
+            "how": "Authorization: Bearer <key>, created at https://polyfork.dev/account. Costs an email address.",
+            "remix_bakes_per_hour": 100,
+            "remix_bakes_per_week": 300,
+            "downloads": "every FREE asset as .glb, .mjs and a ready-to-serve zip"
+        },
+        "pro_adds": {
+            "url": "https://polyfork.dev/pricing",
+            "usd_per_year": 149,
+            "module_mjs": "the createAsset() program itself \u2014 knobs evaluated in YOUR engine at runtime, no bake, no round trip, no per-variant file",
+            "structured_glb": "the authored GLB: named parts, detachables, real material names, real normals. Worth most where the public preview is one joined anonymous mesh \u2014 every static asset and 186 of the 499 rigged ones. The other 313 rigged assets keep their hierarchy in the preview and can demo themselves without this; get_asset's preview_rig says which you have",
+            "cdn": "a per-account /c/<token>/ path you can hotlink from a shipped build; it keeps up when an asset is rebuilt, and the token is not the API key",
+            "remix_bakes_per_hour": 900,
+            "remix_bakes_per_week": "uncapped \u2014 a free account gets a weekly allowance, Pro does not"
+        }
+    }
+}

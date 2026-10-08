@@ -1,0 +1,145 @@
+{
+    "id": "dive-marker-buoy-21beb7",
+    "title": "Dive Marker Buoy",
+    "class": "prop",
+    "triangles": 514,
+    "kit": "coral-reef-a7128a",
+    "free": true,
+    "plan": "free",
+    "price_usd": 0,
+    "price_note": "free: the /cdn links need no account and no key (an account adds the ready-to-serve zip)",
+    "owned": true,
+    "page": "https://polyfork.dev/asset/dive-marker-buoy-21beb7",
+    "thumbnail": "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/hero.png",
+    "preview_glb": "https://polyfork.dev/cdn/dive-marker-buoy-21beb7-preview.glb",
+    "preview_triangles": 514,
+    "preview_fidelity": 1,
+    "has_rig": true,
+    "remixable": true,
+    "has_night": true,
+    "has_decals": false,
+    "has_ik": false,
+    "ik_type": null,
+    "has_skeleton": false,
+    "size_m": {
+        "x": 0.34,
+        "y": 3,
+        "z": 0.38
+    },
+    "origin_y": 0,
+    "download": {
+        "glb": "https://polyfork.dev/cdn/dive-marker-buoy-21beb7.glb",
+        "mjs": "https://polyfork.dev/cdn/dive-marker-buoy-21beb7.mjs",
+        "auth": "none"
+    },
+    "export_formats": {
+        "fbx": {
+            "url": "https://polyfork.dev/dl/dive-marker-buoy-21beb7.fbx",
+            "for": "Unity, Unreal, Maya, 3ds Max",
+            "available": true
+        },
+        "usdz": {
+            "url": "https://polyfork.dev/dl/dive-marker-buoy-21beb7.usdz",
+            "for": "iOS AR Quick Look, Omniverse",
+            "available": true
+        },
+        "obj": {
+            "url": "https://polyfork.dev/dl/dive-marker-buoy-21beb7.obj",
+            "for": "universal, geometry only, no pivots",
+            "available": true
+        }
+    },
+    "export_note": "vertex colours become NAMED MATERIALS on export, named after this asset's own colour knobs; a plain format conversion would arrive white, because only three.js reads our COLOR_0. Built on first request (about a second), cached after. These are yours: send your key as Authorization: Bearer <key>.",
+    "night": {
+        "algae": {
+            "color": "#4fb8a8",
+            "intensity": 0.55,
+            "albedo": null,
+            "findable": false,
+            "describe": "algae crust at the tether's foot fluorescing faintly; goes out as reef health falls"
+        }
+    },
+    "night_note": "each zone is found by its ALBEDO in COLOR_0: match those vertices exactly, make them emissive at the zone colour and intensity, and drop your scene lights. That is the whole night look. NOT algae: that colour is no longer in this asset's geometry, so there is nothing to match and the zone cannot be lit this way. Skip it rather than guessing at a nearby colour.",
+    "params_url": "https://polyfork.dev/cdn/dive-marker-buoy-21beb7-params.json",
+    "materials": 1,
+    "draw_calls": 5,
+    "palette": [
+        {
+            "hex": "#4fb8a8",
+            "share": 0.595
+        },
+        {
+            "hex": "#70866d",
+            "share": 0.28
+        },
+        {
+            "hex": "#f2765c",
+            "share": 0.125
+        }
+    ],
+    "style": "low-poly, flat-shaded vertex colors, no textures, single shared material, so any set of these merges to one draw call; shares palette and scale with its kit",
+    "origin": "ground level (minY = 0): the model sits on y=0 as-is",
+    "rigged_parts": {
+        "tether": {
+            "axis": "z",
+            "range": [
+                0,
+                14
+            ]
+        }
+    },
+    "detachable_parts": [],
+    "animation": "rigged parts are named groups with the pivot at the hinge/axle: obj.getObjectByName(part) then rotation[axis] (rotate, degrees) or position[axis] (slide, meters)",
+    "published_at": "2026-08-10 08:16:21",
+    "renders": [
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/back.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/compare.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/detail.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/front.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/hero-crop.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/hero.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/left.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/low-back.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/low.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/pose-tether.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/proofs.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/right.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/top.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/variant-colorway-bleached-station.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/variant-colorway-deep-violet.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/variant-colorway-hazard-sand.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/variant-floatShape-pillow.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/variant-floatShape-spar.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/variant-health-0.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/variant-health-1.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/variant-lineLength-0.95.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/variant-lineLength-2.45.png",
+        "https://polyfork.dev/files/dive-marker-buoy-21beb7/renders/views.png"
+    ],
+    "license": "Use in commercial projects, no attribution. No redistribution of the files themselves. https://polyfork.dev/licensing",
+    "access": {
+        "as": "anonymous",
+        "remix_bakes_per_hour": 40,
+        "remix_bakes_left_this_hour": 40,
+        "remix_note": "The budget is on generating NEW geometry. Variations anyone has already baked are served to everybody and never counted, so re-fetching a variant you or anyone else has made costs nothing.",
+        "remix_bakes_per_month": 100,
+        "remix_bakes_left_this_month": 100,
+        "remix_allowance_resets": "2026-11-01",
+        "remix_allowance_note": "A free account raises this to 300 a WEEK, and costs an email address.",
+        "a_free_account_adds": {
+            "how": "Authorization: Bearer <key>, created at https://polyfork.dev/account. Costs an email address.",
+            "remix_bakes_per_hour": 100,
+            "remix_bakes_per_week": 300,
+            "downloads": "every FREE asset as .glb, .mjs and a ready-to-serve zip"
+        },
+        "pro_adds": {
+            "url": "https://polyfork.dev/pricing",
+            "usd_per_year": 149,
+            "module_mjs": "the createAsset() program itself \u2014 knobs evaluated in YOUR engine at runtime, no bake, no round trip, no per-variant file",
+            "structured_glb": "the authored GLB: named parts, detachables, real material names, real normals. Worth most where the public preview is one joined anonymous mesh \u2014 every static asset and 186 of the 499 rigged ones. The other 313 rigged assets keep their hierarchy in the preview and can demo themselves without this; get_asset's preview_rig says which you have",
+            "cdn": "a per-account /c/<token>/ path you can hotlink from a shipped build; it keeps up when an asset is rebuilt, and the token is not the API key",
+            "remix_bakes_per_hour": 900,
+            "remix_bakes_per_week": "uncapped \u2014 a free account gets a weekly allowance, Pro does not"
+        }
+    }
+}

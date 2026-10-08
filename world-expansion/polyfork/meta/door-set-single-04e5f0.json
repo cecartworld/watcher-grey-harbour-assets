@@ -1,0 +1,159 @@
+{
+    "id": "door-set-single-04e5f0",
+    "title": "Door Set",
+    "class": "building",
+    "triangles": 398,
+    "kit": "university-959b66",
+    "free": true,
+    "plan": "free",
+    "price_usd": 0,
+    "price_note": "free: the /cdn links need no account and no key (an account adds the ready-to-serve zip)",
+    "owned": true,
+    "page": "https://polyfork.dev/asset/door-set-single-04e5f0",
+    "thumbnail": "https://polyfork.dev/files/door-set-single-04e5f0/renders/hero.png",
+    "preview_glb": "https://polyfork.dev/cdn/door-set-single-04e5f0-preview.glb",
+    "preview_triangles": 398,
+    "preview_fidelity": 1,
+    "has_rig": true,
+    "remixable": true,
+    "has_night": true,
+    "has_decals": false,
+    "has_ik": false,
+    "ik_type": null,
+    "has_skeleton": false,
+    "size_m": {
+        "x": 1,
+        "y": 2.1,
+        "z": 0.18
+    },
+    "origin_y": 0,
+    "download": {
+        "glb": "https://polyfork.dev/cdn/door-set-single-04e5f0.glb",
+        "mjs": "https://polyfork.dev/cdn/door-set-single-04e5f0.mjs",
+        "auth": "none"
+    },
+    "export_formats": {
+        "fbx": {
+            "url": "https://polyfork.dev/dl/door-set-single-04e5f0.fbx",
+            "for": "Unity, Unreal, Maya, 3ds Max",
+            "available": true
+        },
+        "usdz": {
+            "url": "https://polyfork.dev/dl/door-set-single-04e5f0.usdz",
+            "for": "iOS AR Quick Look, Omniverse",
+            "available": true
+        },
+        "obj": {
+            "url": "https://polyfork.dev/dl/door-set-single-04e5f0.obj",
+            "for": "universal, geometry only, no pivots",
+            "available": true
+        }
+    },
+    "export_note": "vertex colours become NAMED MATERIALS on export, named after this asset's own colour knobs; a plain format conversion would arrive white, because only three.js reads our COLOR_0. Built on first request (about a second), cached after. These are yours: send your key as Authorization: Bearer <key>.",
+    "night": {
+        "glass": {
+            "color": "#ffd9a0",
+            "intensity": 0.55,
+            "describe": "the lit room behind the door, leaking warm through every pane"
+        }
+    },
+    "night_note": "each zone is found by its ALBEDO in COLOR_0: match those vertices exactly, make them emissive at the zone colour and intensity, and drop your scene lights. That is the whole night look.",
+    "params_url": "https://polyfork.dev/cdn/door-set-single-04e5f0-params.json",
+    "materials": 2,
+    "draw_calls": 7,
+    "palette": [
+        {
+            "hex": "#b4a9a3",
+            "share": 0.533
+        },
+        {
+            "hex": "#404349",
+            "share": 0.332
+        },
+        {
+            "hex": "#a37d5b",
+            "share": 0.101
+        },
+        {
+            "hex": "#e0d5c8",
+            "share": 0.025
+        },
+        {
+            "hex": "#758992",
+            "share": 0.01
+        }
+    ],
+    "style": "low-poly, flat-shaded vertex colors, no textures, 2 materials: the shared opaque one plus a distinct surface (glass, water or chrome), which stays its own mesh through mergeAssets rather than merging into the rest; shares palette and scale with its kit",
+    "origin": "ground level (minY = 0): the model sits on y=0 as-is",
+    "rigged_parts": {
+        "door-leaf": {
+            "axis": "y",
+            "range": [
+                0,
+                -90
+            ]
+        }
+    },
+    "detachable_parts": [],
+    "animation": "rigged parts are named groups with the pivot at the hinge/axle: obj.getObjectByName(part) then rotation[axis] (rotate, degrees) or position[axis] (slide, meters)",
+    "published_at": "2026-09-14 15:36:44",
+    "renders": [
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/back.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/compare.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/detail.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/front.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/hero-crop.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/hero.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/left.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/low-back.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/low.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/pose-door-leaf.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/proofs.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/right.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/top.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/variant-colorway-corridor-green.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/variant-colorway-sandstone.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/variant-colorway-weathered-grey.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/variant-colorway-zinc-timber.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/variant-founded-1890+kind-double.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/variant-founded-1890+kind-glazed.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/variant-founded-1890+term-1.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/variant-founded-1890-views.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/variant-founded-1890.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/variant-founded-2010+kind-double.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/variant-founded-2010+kind-glazed.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/variant-founded-2010.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/variant-kind-double+term-1.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/variant-kind-double.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/variant-kind-glazed.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/variant-term-0.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/variant-term-1.png",
+        "https://polyfork.dev/files/door-set-single-04e5f0/renders/views.png"
+    ],
+    "license": "Use in commercial projects, no attribution. No redistribution of the files themselves. https://polyfork.dev/licensing",
+    "access": {
+        "as": "anonymous",
+        "remix_bakes_per_hour": 40,
+        "remix_bakes_left_this_hour": 40,
+        "remix_note": "The budget is on generating NEW geometry. Variations anyone has already baked are served to everybody and never counted, so re-fetching a variant you or anyone else has made costs nothing.",
+        "remix_bakes_per_month": 100,
+        "remix_bakes_left_this_month": 100,
+        "remix_allowance_resets": "2026-11-01",
+        "remix_allowance_note": "A free account raises this to 300 a WEEK, and costs an email address.",
+        "a_free_account_adds": {
+            "how": "Authorization: Bearer <key>, created at https://polyfork.dev/account. Costs an email address.",
+            "remix_bakes_per_hour": 100,
+            "remix_bakes_per_week": 300,
+            "downloads": "every FREE asset as .glb, .mjs and a ready-to-serve zip"
+        },
+        "pro_adds": {
+            "url": "https://polyfork.dev/pricing",
+            "usd_per_year": 149,
+            "module_mjs": "the createAsset() program itself \u2014 knobs evaluated in YOUR engine at runtime, no bake, no round trip, no per-variant file",
+            "structured_glb": "the authored GLB: named parts, detachables, real material names, real normals. Worth most where the public preview is one joined anonymous mesh \u2014 every static asset and 186 of the 499 rigged ones. The other 313 rigged assets keep their hierarchy in the preview and can demo themselves without this; get_asset's preview_rig says which you have",
+            "cdn": "a per-account /c/<token>/ path you can hotlink from a shipped build; it keeps up when an asset is rebuilt, and the token is not the API key",
+            "remix_bakes_per_hour": 900,
+            "remix_bakes_per_week": "uncapped \u2014 a free account gets a weekly allowance, Pro does not"
+        }
+    }
+}

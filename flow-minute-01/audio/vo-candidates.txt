@@ -1,0 +1,26 @@
+# Group A CLEAN candidate shortlist for Watcher of Grey Harbour VO
+# Authentic Group A files only; no TTS generated (espeak/festival unavailable).
+# Ranking basis: available filename/episode ID and clip duration metadata; no transcript/caption metadata was present, so semantic fit remains unverified. Audition before use.
+# Use these to assemble about 50-55s of spoken material, with crossfades and pauses to preserve a contemplative cadence.
+
+1. /workspace/watcher-grey-harbour/voice-catalogue/group-A-ebb-and-flow-CLEAN/cleaned/ep261-wz-m1Bxoy-Q.wav  (30.0135s; longest clip; primary audition)
+2. /workspace/watcher-grey-harbour/voice-catalogue/group-A-ebb-and-flow-CLEAN/cleaned/ep234-jX0gPcvq9Qw.wav  (14.6135s; long-form alternate)
+3. /workspace/watcher-grey-harbour/voice-catalogue/group-A-ebb-and-flow-CLEAN/cleaned/ep315-x57NSIr7obA.wav  (14.2135s; long-form alternate)
+4. /workspace/watcher-grey-harbour/voice-catalogue/group-A-ebb-and-flow-CLEAN/cleaned/ep309-ys0A5WZ05zs.wav  (13.8335s; long-form alternate)
+5. /workspace/watcher-grey-harbour/voice-catalogue/group-A-ebb-and-flow-CLEAN/cleaned/ep322-WLL4stdbazU.wav  (12.9535s; long-form alternate)
+6. /workspace/watcher-grey-harbour/voice-catalogue/group-A-ebb-and-flow-CLEAN/cleaned/ep439-Ii0GPplYMSE.wav  (9.9135s; shorter phrase candidate)
+7. /workspace/watcher-grey-harbour/voice-catalogue/group-A-ebb-and-flow-CLEAN/cleaned/ep207-1b2XN6o404I.wav  (9.8135s; shorter phrase candidate)
+8. /workspace/watcher-grey-harbour/voice-catalogue/group-A-ebb-and-flow-CLEAN/cleaned/ep068-AWpgOtFISUM.wav  (9.8135s; shorter phrase candidate)
+9. /workspace/watcher-grey-harbour/voice-catalogue/group-A-ebb-and-flow-CLEAN/cleaned/ep027-IZqIfNjwgDA.wav  (9.8135s; shorter phrase candidate)
+10. /workspace/watcher-grey-harbour/voice-catalogue/group-A-ebb-and-flow-CLEAN/cleaned/ep273-pwcsJo26iiA.wav  (9.7535s; shorter phrase candidate)
+11. /workspace/watcher-grey-harbour/voice-catalogue/group-A-ebb-and-flow-CLEAN/cleaned/ep082-klM5uWp3fW8.wav  (9.7135s; shorter phrase candidate)
+
+# Script text to match during audition:
+# The tide sells tickets. Nobody asks for the ending.
+# A man rows toward me with his mouth full of weather.
+# Something chases him that the fog will not name.
+# I keep my seat. The gulls keep theirs.
+# Popcorn tastes like borrowed time.
+# When the oar finds sand, the boat is empty — and the harbour files the chase under watched.
+# I am not the news tonight.
+# I am the quiet that buys the matinee.

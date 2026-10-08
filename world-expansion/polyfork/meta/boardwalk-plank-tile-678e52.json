@@ -1,0 +1,143 @@
+{
+    "id": "boardwalk-plank-tile-678e52",
+    "title": "Boardwalk Plank Tile",
+    "class": "prop",
+    "triangles": 380,
+    "kit": "frontier-town-a0085b",
+    "free": true,
+    "plan": "free",
+    "price_usd": 0,
+    "price_note": "free: the /cdn links need no account and no key (an account adds the ready-to-serve zip)",
+    "owned": true,
+    "page": "https://polyfork.dev/asset/boardwalk-plank-tile-678e52",
+    "thumbnail": "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/hero.png",
+    "preview_glb": "https://polyfork.dev/cdn/boardwalk-plank-tile-678e52-preview.glb",
+    "preview_triangles": 380,
+    "preview_fidelity": 1,
+    "has_rig": false,
+    "remixable": true,
+    "has_night": false,
+    "has_decals": false,
+    "has_ik": false,
+    "ik_type": null,
+    "has_skeleton": false,
+    "size_m": {
+        "x": 2,
+        "y": 0.05,
+        "z": 2
+    },
+    "origin_y": 0,
+    "download": {
+        "glb": "https://polyfork.dev/cdn/boardwalk-plank-tile-678e52.glb",
+        "mjs": "https://polyfork.dev/cdn/boardwalk-plank-tile-678e52.mjs",
+        "auth": "none"
+    },
+    "export_formats": {
+        "fbx": {
+            "url": "https://polyfork.dev/dl/boardwalk-plank-tile-678e52.fbx",
+            "for": "Unity, Unreal, Maya, 3ds Max",
+            "available": true
+        },
+        "usdz": {
+            "url": "https://polyfork.dev/dl/boardwalk-plank-tile-678e52.usdz",
+            "for": "iOS AR Quick Look, Omniverse",
+            "available": true
+        },
+        "obj": {
+            "url": "https://polyfork.dev/dl/boardwalk-plank-tile-678e52.obj",
+            "for": "universal, geometry only, no pivots",
+            "available": true
+        }
+    },
+    "export_note": "vertex colours become NAMED MATERIALS on export, named after this asset's own colour knobs; a plain format conversion would arrive white, because only three.js reads our COLOR_0. Built on first request (about a second), cached after. These are yours: send your key as Authorization: Bearer <key>.",
+    "params_url": "https://polyfork.dev/cdn/boardwalk-plank-tile-678e52-params.json",
+    "materials": 1,
+    "draw_calls": 3,
+    "palette": [
+        {
+            "hex": "#2b2320",
+            "share": 0.405
+        },
+        {
+            "hex": "#7c6b4f",
+            "share": 0.253
+        },
+        {
+            "hex": "#33312f",
+            "share": 0.147
+        },
+        {
+            "hex": "#786547",
+            "share": 0.116
+        },
+        {
+            "hex": "#81735c",
+            "share": 0.053
+        },
+        {
+            "hex": "#5a4a37",
+            "share": 0.026
+        }
+    ],
+    "style": "low-poly, flat-shaded vertex colors, no textures, single shared material, so any set of these merges to one draw call; shares palette and scale with its kit",
+    "origin": "ground level (minY = 0): the model sits on y=0 as-is",
+    "rigged_parts": [],
+    "detachable_parts": [],
+    "animation": "rigged parts are named groups with the pivot at the hinge/axle: obj.getObjectByName(part) then rotation[axis] (rotate, degrees) or position[axis] (slide, meters)",
+    "published_at": "2026-09-18 18:42:48",
+    "renders": [
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/back.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/compare.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/connect.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/detail.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/front.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/hero-crop.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/hero.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/left.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/low-back.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/low.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/proofs.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/right.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/top.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/variant-boards-14.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/variant-boards-8.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/variant-boomtown-0.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/variant-boomtown-1.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/variant-colorway-fresh-pine.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/variant-colorway-silver-grey.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/variant-colorway-tarred-dock.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/variant-nails-0.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/variant-nails-1.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/variant-wear-0.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/variant-wear-1.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/variant-weather-0.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/variant-weather-1.png",
+        "https://polyfork.dev/files/boardwalk-plank-tile-678e52/renders/views.png"
+    ],
+    "license": "Use in commercial projects, no attribution. No redistribution of the files themselves. https://polyfork.dev/licensing",
+    "access": {
+        "as": "anonymous",
+        "remix_bakes_per_hour": 40,
+        "remix_bakes_left_this_hour": 40,
+        "remix_note": "The budget is on generating NEW geometry. Variations anyone has already baked are served to everybody and never counted, so re-fetching a variant you or anyone else has made costs nothing.",
+        "remix_bakes_per_month": 100,
+        "remix_bakes_left_this_month": 100,
+        "remix_allowance_resets": "2026-11-01",
+        "remix_allowance_note": "A free account raises this to 300 a WEEK, and costs an email address.",
+        "a_free_account_adds": {
+            "how": "Authorization: Bearer <key>, created at https://polyfork.dev/account. Costs an email address.",
+            "remix_bakes_per_hour": 100,
+            "remix_bakes_per_week": 300,
+            "downloads": "every FREE asset as .glb, .mjs and a ready-to-serve zip"
+        },
+        "pro_adds": {
+            "url": "https://polyfork.dev/pricing",
+            "usd_per_year": 149,
+            "module_mjs": "the createAsset() program itself \u2014 knobs evaluated in YOUR engine at runtime, no bake, no round trip, no per-variant file",
+            "structured_glb": "the authored GLB: named parts, detachables, real material names, real normals. Worth most where the public preview is one joined anonymous mesh \u2014 every static asset and 186 of the 499 rigged ones. The other 313 rigged assets keep their hierarchy in the preview and can demo themselves without this; get_asset's preview_rig says which you have",
+            "cdn": "a per-account /c/<token>/ path you can hotlink from a shipped build; it keeps up when an asset is rebuilt, and the token is not the API key",
+            "remix_bakes_per_hour": 900,
+            "remix_bakes_per_week": "uncapped \u2014 a free account gets a weekly allowance, Pro does not"
+        }
+    }
+}

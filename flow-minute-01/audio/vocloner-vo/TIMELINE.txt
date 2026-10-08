@@ -1,0 +1,6 @@
+Empty Oar Vocloner VO timeline (60s)
+chunk-01 @ 00:03  tide sells tickets / mouth full of weather
+chunk-02 @ 00:14  fog refuses to name / popcorn borrowed time
+chunk-03 @ 00:30  empty boat / filed under watched
+chunk-04 @ 00:46  quiet that buys the matinee / harbour keeps the receipt
+Assembled: ../vo-vocloner-60s.wav

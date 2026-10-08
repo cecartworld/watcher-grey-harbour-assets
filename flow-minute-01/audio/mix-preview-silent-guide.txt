@@ -1,0 +1,10 @@
+# Flow Minute 01 — silent audio assembly guide
+# Durations are relative to the 60.000s film timeline. This is a cue sheet, not a final mix.
+
+00:00–00:12  harbour-bed-60s.wav full bed; mysterious-drone-60s.wav fade in over first 2s at normalized -22 LUFS; VO should begin softly around 00:03 using an auditioned Group A CLEAN clip.
+00:12–00:24  harbour bed continues; drone rises slightly by automation; place boatman-shout-01.wav around 00:13.5, with distant echo tail ending before 00:19; VO continues between shout and wave peaks.
+00:24–00:36  cut to Watcher close; keep harbour and low drone; no shout; VO line/phrase about the gulls and borrowed time, leaving small pauses for the stare.
+00:36–00:48  boat reaches shallows; use a short, abruptly cut excerpt of boatman-shout-01.wav at 00:36–00:37.2 if desired, then hush; keep only low harbour and restrained drone under VO.
+00:48–01:00  final Watcher hold; VO closes; harbour remains present; drone and harbour both fade during the final 4s, reaching silence at 01:00.
+
+# Current VO status: vo-placeholder-silent-60s.wav is provided as a timing marker only. Use vo-candidates.txt to audition authentic Group A CLEAN speech; no final spoken-word splice was made because clip semantics/cadence could not be verified from filenames and duration metadata alone.

@@ -1,0 +1,857 @@
+{
+    "kits": [
+        {
+            "id": "medieval-village-kit-ca0b43",
+            "title": "Medieval Village Kit",
+            "status": "published",
+            "parts_published": 56,
+            "parts_planned": 60,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/medieval-village-kit-ca0b43",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is finished. It is not sold on its own: every part in it comes with a Polyfork plan, and the ones under the free triangle limit need no account at all.",
+            "composition": {
+                "placements": 559,
+                "distinct_parts": 34,
+                "units": "metres, Y up, right-handed; rotations in degrees",
+                "owned": false,
+                "note": "the placements come with the kit. Every part is still usable on its own without them; what this adds is the arrangement they were composed, photographed and filmed in."
+            },
+            "terrain": {
+                "in_download": true,
+                "note": "the kit generates its own ground. The knobs above are the ones this kit is composed and photographed at; createAsset(knobs) rebuilds it. The module itself comes with the kit."
+            }
+        },
+        {
+            "id": "nyc-city-kit-fbca88",
+            "title": "New York City Kit",
+            "status": "published",
+            "parts_published": 56,
+            "parts_planned": 56,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/nyc-city-kit-fbca88",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is finished. It is not sold on its own: every part in it comes with a Polyfork plan, and the ones under the free triangle limit need no account at all.",
+            "composition": {
+                "placements": 207,
+                "distinct_parts": 56,
+                "units": "metres, Y up, right-handed; rotations in degrees",
+                "owned": false,
+                "note": "the placements come with the kit. Every part is still usable on its own without them; what this adds is the arrangement they were composed, photographed and filmed in."
+            }
+        },
+        {
+            "id": "space-base-kit-cf65de",
+            "title": "Space Base Kit",
+            "status": "published",
+            "parts_published": 60,
+            "parts_planned": 60,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/space-base-kit-cf65de",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is finished. It is not sold on its own: every part in it comes with a Polyfork plan, and the ones under the free triangle limit need no account at all.",
+            "composition": {
+                "placements": 157,
+                "distinct_parts": 60,
+                "units": "metres, Y up, right-handed; rotations in degrees",
+                "owned": false,
+                "note": "the placements come with the kit. Every part is still usable on its own without them; what this adds is the arrangement they were composed, photographed and filmed in."
+            },
+            "terrain": {
+                "in_download": true,
+                "knobs": {
+                    "colorway": "mars-ochre",
+                    "edges": "island",
+                    "res": 1,
+                    "span": 2,
+                    "relief": 1,
+                    "craters": 1,
+                    "rilles": 1,
+                    "ejecta": 1,
+                    "drifts": 1,
+                    "terrace": 0,
+                    "flatten": 0,
+                    "erosion": 0,
+                    "regolith": "#c1a078",
+                    "dust": "#ac7c64",
+                    "basalt": "#73594d",
+                    "rim": "#dcc4a0",
+                    "shadow": "#3e2f2b"
+                },
+                "note": "the kit generates its own ground. The knobs above are the ones this kit is composed and photographed at; createAsset(knobs) rebuilds it. The module itself comes with the kit."
+            }
+        },
+        {
+            "id": "racing-cars-kit-660d53",
+            "title": "Retro Cars Kit",
+            "status": "published",
+            "parts_published": 29,
+            "parts_planned": 29,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/racing-cars-kit-660d53",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is finished. It is not sold on its own: every part in it comes with a Polyfork plan, and the ones under the free triangle limit need no account at all.",
+            "composition": {
+                "placements": 93,
+                "distinct_parts": 27,
+                "units": "metres, Y up, right-handed; rotations in degrees",
+                "owned": false,
+                "note": "the placements come with the kit. Every part is still usable on its own without them; what this adds is the arrangement they were composed, photographed and filmed in."
+            }
+        },
+        {
+            "id": "spaceship-wars-kit-234642",
+            "title": "Spaceship Wars Kit",
+            "status": "published",
+            "parts_published": 29,
+            "parts_planned": 29,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/spaceship-wars-kit-234642",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is finished. It is not sold on its own: every part in it comes with a Polyfork plan, and the ones under the free triangle limit need no account at all.",
+            "composition": {
+                "placements": 53,
+                "distinct_parts": 29,
+                "units": "metres, Y up, right-handed; rotations in degrees",
+                "owned": false,
+                "note": "the placements come with the kit. Every part is still usable on its own without them; what this adds is the arrangement they were composed, photographed and filmed in."
+            }
+        },
+        {
+            "id": "pirate-cove-2ebea4",
+            "title": "Pirate Cove kit",
+            "status": "published",
+            "parts_published": 61,
+            "parts_planned": 61,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/pirate-cove-2ebea4",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is finished. It is not sold on its own: every part in it comes with a Polyfork plan, and the ones under the free triangle limit need no account at all.",
+            "composition": {
+                "placements": 186,
+                "distinct_parts": 49,
+                "units": "metres, Y up, right-handed; rotations in degrees",
+                "owned": false,
+                "note": "the placements come with the kit. Every part is still usable on its own without them; what this adds is the arrangement they were composed, photographed and filmed in."
+            },
+            "terrain": {
+                "in_download": true,
+                "note": "the kit generates its own ground. The knobs above are the ones this kit is composed and photographed at; createAsset(knobs) rebuilds it. The module itself comes with the kit."
+            }
+        },
+        {
+            "id": "nature-forest-kit-f29d6a",
+            "title": "Nature & Forest Kit",
+            "status": "published",
+            "parts_published": 58,
+            "parts_planned": 58,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/nature-forest-kit-f29d6a",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is finished. It is not sold on its own: every part in it comes with a Polyfork plan, and the ones under the free triangle limit need no account at all.",
+            "composition": {
+                "placements": 291,
+                "distinct_parts": 57,
+                "units": "metres, Y up, right-handed; rotations in degrees",
+                "owned": false,
+                "note": "the placements come with the kit. Every part is still usable on its own without them; what this adds is the arrangement they were composed, photographed and filmed in."
+            },
+            "terrain": {
+                "in_download": true,
+                "knobs": {
+                    "colorway": "summer-wood",
+                    "edges": "island",
+                    "res": 1,
+                    "span": 1,
+                    "erosion": 0,
+                    "flatten": 0,
+                    "relief": 1,
+                    "hillocks": 1,
+                    "river": 1,
+                    "boulders": 1,
+                    "grass": "#4c8140",
+                    "meadow": "#77b258",
+                    "soil": "#a5855e",
+                    "rock": "#87847c",
+                    "water": "#3f8fa8",
+                    "cx": -4,
+                    "cz": 2,
+                    "seed": 1,
+                    "pads": [
+                        {
+                            "x": -236,
+                            "z": 162,
+                            "w": 11,
+                            "d": 11,
+                            "y": 6.25
+                        },
+                        {
+                            "x": -213,
+                            "z": 166,
+                            "w": 13,
+                            "d": 11,
+                            "y": 5
+                        },
+                        {
+                            "x": -224,
+                            "z": 176,
+                            "w": 12,
+                            "d": 11,
+                            "y": 5.25
+                        },
+                        {
+                            "x": -212,
+                            "z": 151,
+                            "w": 9,
+                            "d": 9,
+                            "y": 4.25
+                        },
+                        {
+                            "x": -231,
+                            "z": 153.5,
+                            "w": 8,
+                            "d": 7,
+                            "y": 5.5
+                        }
+                    ],
+                    "_tuned": true
+                },
+                "note": "the kit generates its own ground. The knobs above are the ones this kit is composed and photographed at; createAsset(knobs) rebuilds it. The module itself comes with the kit."
+            }
+        },
+        {
+            "id": "japanese-suburban-city-street-baa482",
+            "title": "Little Tokyo kit",
+            "status": "published",
+            "parts_published": 50,
+            "parts_planned": 54,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/japanese-suburban-city-street-baa482",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is finished. It is not sold on its own: every part in it comes with a Polyfork plan, and the ones under the free triangle limit need no account at all.",
+            "composition": {
+                "placements": 524,
+                "distinct_parts": 41,
+                "units": "metres, Y up, right-handed; rotations in degrees",
+                "owned": false,
+                "note": "the placements come with the kit. Every part is still usable on its own without them; what this adds is the arrangement they were composed, photographed and filmed in."
+            }
+        },
+        {
+            "id": "cozy-farm-cc979f",
+            "title": "Cozy Farm",
+            "status": "published",
+            "parts_published": 60,
+            "parts_planned": 60,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/cozy-farm-cc979f",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is finished. It is not sold on its own: every part in it comes with a Polyfork plan, and the ones under the free triangle limit need no account at all.",
+            "composition": {
+                "placements": 617,
+                "distinct_parts": 60,
+                "units": "metres, Y up, right-handed; rotations in degrees",
+                "owned": false,
+                "note": "the placements come with the kit. Every part is still usable on its own without them; what this adds is the arrangement they were composed, photographed and filmed in."
+            }
+        },
+        {
+            "id": "salvage-commons-d0be9f",
+            "title": "Sky Town",
+            "status": "published",
+            "parts_published": 60,
+            "parts_planned": 62,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/salvage-commons-d0be9f",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is finished. It is not sold on its own: every part in it comes with a Polyfork plan, and the ones under the free triangle limit need no account at all.",
+            "composition": {
+                "placements": 215,
+                "distinct_parts": 47,
+                "units": "metres, Y up, right-handed; rotations in degrees",
+                "owned": false,
+                "note": "the placements come with the kit. Every part is still usable on its own without them; what this adds is the arrangement they were composed, photographed and filmed in."
+            },
+            "terrain": {
+                "in_download": true,
+                "knobs": {
+                    "edges": "island",
+                    "span": 1,
+                    "flatten": 1,
+                    "relief": 0,
+                    "swells": 0,
+                    "causeway": 0,
+                    "mounds": 1.6,
+                    "ditches": 0,
+                    "colorway": "high-summer",
+                    "meadow": "#5ea83a",
+                    "crop": "#3b7a2e",
+                    "soil": "#5c4028",
+                    "rust": "#c2531f",
+                    "terrace": 0,
+                    "res": "0.5",
+                    "erosion": 0
+                },
+                "note": "the kit generates its own ground. The knobs above are the ones this kit is composed and photographed at; createAsset(knobs) rebuilds it. The module itself comes with the kit."
+            }
+        },
+        {
+            "id": "coral-reef-a7128a",
+            "title": "Coral Reef",
+            "status": "published",
+            "parts_published": 54,
+            "parts_planned": 54,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/coral-reef-a7128a",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is finished. It is not sold on its own: every part in it comes with a Polyfork plan, and the ones under the free triangle limit need no account at all.",
+            "look": {
+                "families": {
+                    "water": {
+                        "preset": "shallow",
+                        "label": "Shallow",
+                        "note": "2.5m of water over it"
+                    }
+                },
+                "module": "https://polyfork.dev/looks.mjs",
+                "in_download": true,
+                "how": "// after your assets are in the scene \u2014 mountLook walks the group once\nimport { mountLook } from './looks.mjs';\nconst look = mountLook(scene);\nlook.set({\"water\":\"shallow\"});\n// once per frame, for the caustics:\nlook.tick(clock.getElapsedTime());",
+                "when": "mount it AFTER your assets have loaded and been added: mountLook reads the meshes under the group you give it at mount time, so mounting an empty scene styles nothing and says nothing. Load first, then mount, then set().",
+                "note": "this is how the kit is shown on its page, in its thumbnail and in its film. It is a shader over the models rather than something baked into them, so it costs the geometry nothing and can be switched off."
+            },
+            "composition": {
+                "placements": 195,
+                "distinct_parts": 52,
+                "units": "metres, Y up, right-handed; rotations in degrees",
+                "owned": false,
+                "note": "the placements come with the kit. Every part is still usable on its own without them; what this adds is the arrangement they were composed, photographed and filmed in."
+            },
+            "terrain": {
+                "in_download": true,
+                "knobs": {
+                    "colorway": "reef-shallow",
+                    "edges": "island",
+                    "res": 0.5,
+                    "span": 1,
+                    "relief": 0.54,
+                    "outcrops": 0.95,
+                    "cracks": 0.35,
+                    "channels": 1.16,
+                    "terrace": 0.08,
+                    "sea": false,
+                    "erosion": 0.4,
+                    "flatten": 0.32,
+                    "sand": "#e8d9b5",
+                    "deepSand": "#c4a874",
+                    "rock": "#8d7a5c",
+                    "crust": "#4fb8a8",
+                    "abyss": "#0d3347"
+                },
+                "note": "the kit generates its own ground. The knobs above are the ones this kit is composed and photographed at; createAsset(knobs) rebuilds it. The module itself comes with the kit."
+            }
+        },
+        {
+            "id": "open-plan-b2ebd3",
+            "title": "Open Plan",
+            "status": "published",
+            "parts_published": 63,
+            "parts_planned": 63,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/open-plan-b2ebd3",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is finished. It is not sold on its own: every part in it comes with a Polyfork plan, and the ones under the free triangle limit need no account at all.",
+            "composition": {
+                "placements": 312,
+                "distinct_parts": 58,
+                "units": "metres, Y up, right-handed; rotations in degrees",
+                "owned": false,
+                "note": "the placements come with the kit. Every part is still usable on its own without them; what this adds is the arrangement they were composed, photographed and filmed in."
+            }
+        },
+        {
+            "id": "world-war-ii-ba2289",
+            "title": "World War II kit",
+            "status": "published",
+            "parts_published": 60,
+            "parts_planned": 60,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/world-war-ii-ba2289",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is finished. It is not sold on its own: every part in it comes with a Polyfork plan, and the ones under the free triangle limit need no account at all.",
+            "composition": {
+                "placements": 402,
+                "distinct_parts": 59,
+                "units": "metres, Y up, right-handed; rotations in degrees",
+                "owned": false,
+                "note": "the placements come with the kit. Every part is still usable on its own without them; what this adds is the arrangement they were composed, photographed and filmed in."
+            },
+            "terrain": {
+                "in_download": true,
+                "knobs": {
+                    "colorway": "flanders-mud",
+                    "edges": "island",
+                    "res": 1,
+                    "span": 3,
+                    "relief": 0.9,
+                    "craters": 1.6,
+                    "trenches": 1,
+                    "ruts": 1,
+                    "ridges": 0.3,
+                    "flood": 1,
+                    "terrace": 0,
+                    "pad": 0,
+                    "flatten": 0.46,
+                    "erosion": 0,
+                    "sod": "#5E6B48",
+                    "spoil": "#8C7C55",
+                    "mud": "#5A4632",
+                    "rock": "#565E63",
+                    "water": "#4C6070",
+                    "cx": 5,
+                    "cz": -3,
+                    "seed": 1
+                },
+                "note": "the kit generates its own ground. The knobs above are the ones this kit is composed and photographed at; createAsset(knobs) rebuilds it. The module itself comes with the kit."
+            }
+        },
+        {
+            "id": "hospital-kit-2ebfcb",
+            "title": "Hospital kit",
+            "status": "published",
+            "parts_published": 57,
+            "parts_planned": 57,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/hospital-kit-2ebfcb",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is finished. It is not sold on its own: every part in it comes with a Polyfork plan, and the ones under the free triangle limit need no account at all.",
+            "composition": {
+                "placements": 319,
+                "distinct_parts": 56,
+                "units": "metres, Y up, right-handed; rotations in degrees",
+                "owned": false,
+                "note": "the placements come with the kit. Every part is still usable on its own without them; what this adds is the arrangement they were composed, photographed and filmed in."
+            }
+        },
+        {
+            "id": "modern-restaurant-cafe-01ea4c",
+            "title": "Modern Restaurant Cafe kit",
+            "status": "published",
+            "parts_published": 60,
+            "parts_planned": 60,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/modern-restaurant-cafe-01ea4c",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is finished. It is not sold on its own: every part in it comes with a Polyfork plan, and the ones under the free triangle limit need no account at all.",
+            "composition": {
+                "placements": 556,
+                "distinct_parts": 59,
+                "units": "metres, Y up, right-handed; rotations in degrees",
+                "owned": false,
+                "note": "the placements come with the kit. Every part is still usable on its own without them; what this adds is the arrangement they were composed, photographed and filmed in."
+            }
+        },
+        {
+            "id": "chrome-arcology-transit-kit-87a0e1",
+            "title": "Chrome Arcology Transit kit",
+            "status": "published",
+            "parts_published": 61,
+            "parts_planned": 61,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/chrome-arcology-transit-kit-87a0e1",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is finished. It is not sold on its own: every part in it comes with a Polyfork plan, and the ones under the free triangle limit need no account at all.",
+            "composition": {
+                "placements": 544,
+                "distinct_parts": 48,
+                "units": "metres, Y up, right-handed; rotations in degrees",
+                "owned": false,
+                "note": "the placements come with the kit. Every part is still usable on its own without them; what this adds is the arrangement they were composed, photographed and filmed in."
+            },
+            "terrain": {
+                "in_download": true,
+                "knobs": {
+                    "colorway": "chrome-day",
+                    "edges": "island",
+                    "res": 4,
+                    "span": 3,
+                    "relief": 1,
+                    "benches": 1,
+                    "bedrock": 0.55,
+                    "corridor": 1,
+                    "swales": 0,
+                    "terrace": 1,
+                    "pad": 0,
+                    "flatten": 0.72,
+                    "erosion": 0,
+                    "plain": "#B9C5D2",
+                    "gravel": "#8E9EAE",
+                    "stone": "#5D6B7C",
+                    "moss": "#8FD97A",
+                    "crest": "#F4F7FA",
+                    "shade": "#2A323D",
+                    "_tuned": true
+                },
+                "note": "the kit generates its own ground. The knobs above are the ones this kit is composed and photographed at; createAsset(knobs) rebuilds it. The module itself comes with the kit."
+            }
+        },
+        {
+            "id": "office-794453",
+            "title": "Office",
+            "status": "published",
+            "parts_published": 60,
+            "parts_planned": 60,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/office-794453",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is finished. It is not sold on its own: every part in it comes with a Polyfork plan, and the ones under the free triangle limit need no account at all.",
+            "composition": {
+                "placements": 1030,
+                "distinct_parts": 59,
+                "units": "metres, Y up, right-handed; rotations in degrees",
+                "owned": false,
+                "note": "the placements come with the kit. Every part is still usable on its own without them; what this adds is the arrangement they were composed, photographed and filmed in."
+            }
+        },
+        {
+            "id": "dungeon-crypt-c27d93",
+            "title": "Dungeon & Crypt",
+            "status": "filling-up",
+            "parts_published": 66,
+            "parts_planned": 68,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/dungeon-crypt-c27d93",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is still filling up, so it is not sold as a bundle yet. Its 66 published parts are usable right now: the free ones need no account, the rest come with Pro."
+        },
+        {
+            "id": "school-456eda",
+            "title": "School",
+            "status": "filling-up",
+            "parts_published": 58,
+            "parts_planned": 60,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/school-456eda",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is still filling up, so it is not sold as a bundle yet. Its 58 published parts are usable right now: the free ones need no account, the rest come with Pro."
+        },
+        {
+            "id": "office-reefscape-kit-1afd7c",
+            "title": "Office Reefscape kit",
+            "status": "published",
+            "parts_published": 60,
+            "parts_planned": 60,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/office-reefscape-kit-1afd7c",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is finished. It is not sold on its own: every part in it comes with a Polyfork plan, and the ones under the free triangle limit need no account at all.",
+            "composition": {
+                "placements": 145,
+                "distinct_parts": 50,
+                "units": "metres, Y up, right-handed; rotations in degrees",
+                "owned": false,
+                "note": "the placements come with the kit. Every part is still usable on its own without them; what this adds is the arrangement they were composed, photographed and filmed in."
+            }
+        },
+        {
+            "id": "medieval-japan-cb01ad",
+            "title": "Medieval Japan",
+            "status": "filling-up",
+            "parts_published": 56,
+            "parts_planned": 61,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/medieval-japan-cb01ad",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is still filling up, so it is not sold as a bundle yet. Its 56 published parts are usable right now: the free ones need no account, the rest come with Pro. Its terrain program IS published: buildKit({ base, kit, setting: true }) builds that ground, with whatever of its vegetation and rock is out, for a scene of your own.",
+            "terrain": {
+                "in_download": true,
+                "note": "the kit generates its own ground. The knobs above are the ones this kit is composed and photographed at; createAsset(knobs) rebuilds it. The module itself comes with the kit."
+            }
+        },
+        {
+            "id": "neighborhood-pathways-kit-a992cf",
+            "title": "Neighborhood Pathways kit",
+            "status": "published",
+            "parts_published": 61,
+            "parts_planned": 61,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/neighborhood-pathways-kit-a992cf",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is finished. It is not sold on its own: every part in it comes with a Polyfork plan, and the ones under the free triangle limit need no account at all.",
+            "composition": {
+                "placements": 292,
+                "distinct_parts": 61,
+                "units": "metres, Y up, right-handed; rotations in degrees",
+                "owned": false,
+                "note": "the placements come with the kit. Every part is still usable on its own without them; what this adds is the arrangement they were composed, photographed and filmed in."
+            },
+            "terrain": {
+                "in_download": true,
+                "knobs": {
+                    "colorway": "summer-block",
+                    "edges": "island",
+                    "res": 1,
+                    "span": 2,
+                    "relief": 1,
+                    "rises": 1,
+                    "grading": 0.05,
+                    "berm": 1,
+                    "basins": 0.15,
+                    "greenway": 0.15,
+                    "terrace": 0,
+                    "pad": 0,
+                    "flatten": 0.8,
+                    "erosion": 0,
+                    "lawn": "#6FA45C",
+                    "rough": "#9CC46E",
+                    "soil": "#9C7A4F",
+                    "gravel": "#A9B4B9",
+                    "shade": "#4A3927",
+                    "cx": 6,
+                    "cz": 1,
+                    "seed": 1
+                },
+                "note": "the kit generates its own ground. The knobs above are the ones this kit is composed and photographed at; createAsset(knobs) rebuilds it. The module itself comes with the kit."
+            }
+        },
+        {
+            "id": "clockwork-hand-adornments-kit-3aeccc",
+            "title": "Clockwork Hand Adornments kit",
+            "status": "published",
+            "parts_published": 50,
+            "parts_planned": 50,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/clockwork-hand-adornments-kit-3aeccc",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is finished. It is not sold on its own: every part in it comes with a Polyfork plan, and the ones under the free triangle limit need no account at all.",
+            "composition": {
+                "placements": 18,
+                "distinct_parts": 6,
+                "units": "metres, Y up, right-handed; rotations in degrees",
+                "owned": false,
+                "note": "the placements come with the kit. Every part is still usable on its own without them; what this adds is the arrangement they were composed, photographed and filmed in."
+            }
+        },
+        {
+            "id": "dia-de-muertos-f2f8f8",
+            "title": "D\u00eda de Muertos kit",
+            "status": "filling-up",
+            "parts_published": 55,
+            "parts_planned": 61,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/dia-de-muertos-f2f8f8",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is still filling up, so it is not sold as a bundle yet. Its 55 published parts are usable right now: the free ones need no account, the rest come with Pro. Its terrain program IS published: buildKit({ base, kit, setting: true }) builds that ground, with whatever of its vegetation and rock is out, for a scene of your own.",
+            "terrain": {
+                "in_download": true,
+                "note": "the kit generates its own ground. The knobs above are the ones this kit is composed and photographed at; createAsset(knobs) rebuilds it. The module itself comes with the kit."
+            }
+        },
+        {
+            "id": "university-959b66",
+            "title": "University",
+            "status": "filling-up",
+            "parts_published": 47,
+            "parts_planned": 60,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/university-959b66",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is still filling up, so it is not sold as a bundle yet. Its 47 published parts are usable right now: the free ones need no account, the rest come with Pro."
+        },
+        {
+            "id": "research-lab-9b9b5d",
+            "title": "Research Lab",
+            "status": "filling-up",
+            "parts_published": 59,
+            "parts_planned": 60,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/research-lab-9b9b5d",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is still filling up, so it is not sold as a bundle yet. Its 59 published parts are usable right now: the free ones need no account, the rest come with Pro."
+        },
+        {
+            "id": "stadium-5db167",
+            "title": "Stadium",
+            "status": "filling-up",
+            "parts_published": 54,
+            "parts_planned": 71,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/stadium-5db167",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is still filling up, so it is not sold as a bundle yet. Its 54 published parts are usable right now: the free ones need no account, the rest come with Pro. Its terrain program IS published: buildKit({ base, kit, setting: true }) builds that ground, with whatever of its vegetation and rock is out, for a scene of your own.",
+            "terrain": {
+                "in_download": true,
+                "note": "the kit generates its own ground. The knobs above are the ones this kit is composed and photographed at; createAsset(knobs) rebuilds it. The module itself comes with the kit."
+            }
+        },
+        {
+            "id": "frontier-town-a0085b",
+            "title": "Frontier Town",
+            "status": "filling-up",
+            "parts_published": 47,
+            "parts_planned": 61,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/frontier-town-a0085b",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is still filling up, so it is not sold as a bundle yet. Its 47 published parts are usable right now: the free ones need no account, the rest come with Pro. Its terrain program IS published: buildKit({ base, kit, setting: true }) builds that ground, with whatever of its vegetation and rock is out, for a scene of your own.",
+            "terrain": {
+                "in_download": true,
+                "note": "the kit generates its own ground. The knobs above are the ones this kit is composed and photographed at; createAsset(knobs) rebuilds it. The module itself comes with the kit."
+            }
+        },
+        {
+            "id": "alpine-and-snow-092f66",
+            "title": "Alpine and Snow",
+            "status": "filling-up",
+            "parts_published": 17,
+            "parts_planned": 59,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/alpine-and-snow-092f66",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is still filling up, so it is not sold as a bundle yet. Its 17 published parts are usable right now: the free ones need no account, the rest come with Pro. Its terrain program IS published: buildKit({ base, kit, setting: true }) builds that ground, with whatever of its vegetation and rock is out, for a scene of your own.",
+            "terrain": {
+                "in_download": true,
+                "note": "the kit generates its own ground. The knobs above are the ones this kit is composed and photographed at; createAsset(knobs) rebuilds it. The module itself comes with the kit."
+            }
+        },
+        {
+            "id": "construction-site-9e40b0",
+            "title": "Construction Site",
+            "status": "filling-up",
+            "parts_published": 32,
+            "parts_planned": 62,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/construction-site-9e40b0",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is still filling up, so it is not sold as a bundle yet. Its 32 published parts are usable right now: the free ones need no account, the rest come with Pro. Its terrain program IS published: buildKit({ base, kit, setting: true }) builds that ground, with whatever of its vegetation and rock is out, for a scene of your own.",
+            "terrain": {
+                "in_download": true,
+                "note": "the kit generates its own ground. The knobs above are the ones this kit is composed and photographed at; createAsset(knobs) rebuilds it. The module itself comes with the kit."
+            }
+        },
+        {
+            "id": "coast-and-boardwalk-d883fd",
+            "title": "Coast and Boardwalk",
+            "status": "filling-up",
+            "parts_published": 19,
+            "parts_planned": 60,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/coast-and-boardwalk-d883fd",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is still filling up, so it is not sold as a bundle yet. Its 19 published parts are usable right now: the free ones need no account, the rest come with Pro. Its terrain program IS published: buildKit({ base, kit, setting: true }) builds that ground, with whatever of its vegetation and rock is out, for a scene of your own.",
+            "terrain": {
+                "in_download": true,
+                "note": "the kit generates its own ground. The knobs above are the ones this kit is composed and photographed at; createAsset(knobs) rebuilds it. The module itself comes with the kit."
+            }
+        },
+        {
+            "id": "skatepark-0922a9",
+            "title": "Skatepark kit",
+            "status": "filling-up",
+            "parts_published": 29,
+            "parts_planned": 60,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/skatepark-0922a9",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is still filling up, so it is not sold as a bundle yet. Its 29 published parts are usable right now: the free ones need no account, the rest come with Pro. Its terrain program IS published: buildKit({ base, kit, setting: true }) builds that ground, with whatever of its vegetation and rock is out, for a scene of your own.",
+            "terrain": {
+                "in_download": true,
+                "note": "the kit generates its own ground. The knobs above are the ones this kit is composed and photographed at; createAsset(knobs) rebuilds it. The module itself comes with the kit."
+            }
+        },
+        {
+            "id": "casino-3dd029",
+            "title": "Hotel Casino kit",
+            "status": "filling-up",
+            "parts_published": 64,
+            "parts_planned": 122,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/casino-3dd029",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is still filling up, so it is not sold as a bundle yet. Its 64 published parts are usable right now: the free ones need no account, the rest come with Pro."
+        },
+        {
+            "id": "prehistoric-valley-8638dc",
+            "title": "Prehistoric Valley",
+            "status": "filling-up",
+            "parts_published": 1,
+            "parts_planned": 60,
+            "owned": false,
+            "page": "https://polyfork.dev/kit/prehistoric-valley-8638dc",
+            "price_usd": null,
+            "for_sale": false,
+            "price_note": "kits are not sold as bundles: price_usd is null and for_sale is false on EVERY kit, whatever its status, and no checkout accepts one. Read `status` (or parts_published vs parts_planned) to tell a finished kit from one still filling up. The parts are what you buy and they come with a plan \u2014 under the free triangle limit they need no account at all.",
+            "note": "this kit is still filling up, so it is not sold as a bundle yet. Its 1 published part is usable right now: the free ones need no account, the rest come with Pro. Its terrain program IS published: buildKit({ base, kit, setting: true }) builds that ground, with whatever of its vegetation and rock is out, for a scene of your own.",
+            "terrain": {
+                "in_download": true,
+                "note": "the kit generates its own ground. The knobs above are the ones this kit is composed and photographed at; createAsset(knobs) rebuilds it. The module itself comes with the kit."
+            }
+        }
+    ],
+    "note": "a kit with status \"filling-up\" is still being built, and its published parts are usable today even though the bundle is not on sale yet. GET /api/kits/{id} returns them either way."
+}

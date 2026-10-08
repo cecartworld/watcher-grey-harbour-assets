@@ -1,0 +1,138 @@
+{
+    "id": "corner-restaurant-unit-d85304",
+    "title": "Corner Restaurant Unit",
+    "class": "building",
+    "triangles": 562,
+    "kit": "modern-restaurant-cafe-01ea4c",
+    "free": true,
+    "plan": "free",
+    "price_usd": 0,
+    "price_note": "free: the /cdn links need no account and no key (an account adds the ready-to-serve zip)",
+    "owned": true,
+    "page": "https://polyfork.dev/asset/corner-restaurant-unit-d85304",
+    "thumbnail": "https://polyfork.dev/files/corner-restaurant-unit-d85304/renders/hero.png",
+    "preview_glb": "https://polyfork.dev/cdn/corner-restaurant-unit-d85304-preview.glb",
+    "preview_triangles": 562,
+    "preview_fidelity": 1,
+    "has_rig": false,
+    "remixable": true,
+    "has_night": true,
+    "has_decals": false,
+    "has_ik": false,
+    "ik_type": null,
+    "has_skeleton": false,
+    "size_m": {
+        "x": 8,
+        "y": 6.7,
+        "z": 8
+    },
+    "origin_y": 0,
+    "download": {
+        "glb": "https://polyfork.dev/cdn/corner-restaurant-unit-d85304.glb",
+        "mjs": "https://polyfork.dev/cdn/corner-restaurant-unit-d85304.mjs",
+        "auth": "none"
+    },
+    "export_formats": {
+        "fbx": {
+            "url": "https://polyfork.dev/dl/corner-restaurant-unit-d85304.fbx",
+            "for": "Unity, Unreal, Maya, 3ds Max",
+            "available": true
+        },
+        "usdz": {
+            "url": "https://polyfork.dev/dl/corner-restaurant-unit-d85304.usdz",
+            "for": "iOS AR Quick Look, Omniverse",
+            "available": true
+        },
+        "obj": {
+            "url": "https://polyfork.dev/dl/corner-restaurant-unit-d85304.obj",
+            "for": "universal, geometry only, no pivots",
+            "available": true
+        }
+    },
+    "export_note": "vertex colours become NAMED MATERIALS on export, named after this asset's own colour knobs; a plain format conversion would arrive white, because only three.js reads our COLOR_0. Built on first request (about a second), cached after. These are yours: send your key as Authorization: Bearer <key>.",
+    "night": {
+        "glass": {
+            "color": "#e4c98a",
+            "intensity": 0.6,
+            "albedo": "#4a4f52",
+            "findable": true,
+            "describe": "warm interior light behind the upper-floor window bands"
+        }
+    },
+    "night_note": "each zone is found by its ALBEDO in COLOR_0: match those vertices exactly, make them emissive at the zone colour and intensity, and drop your scene lights. That is the whole night look.",
+    "params_url": "https://polyfork.dev/cdn/corner-restaurant-unit-d85304-params.json",
+    "materials": 1,
+    "draw_calls": 3,
+    "palette": [
+        {
+            "hex": "#d9cbb6",
+            "share": 0.285
+        },
+        {
+            "hex": "#e8dfd1",
+            "share": 0.256
+        },
+        {
+            "hex": "#f5f0e8",
+            "share": 0.149
+        },
+        {
+            "hex": "#6b5137",
+            "share": 0.096
+        },
+        {
+            "hex": "#8a6e4e",
+            "share": 0.085
+        },
+        {
+            "hex": "#7a8285",
+            "share": 0.053
+        }
+    ],
+    "style": "low-poly, flat-shaded vertex colors, no textures, single shared material, so any set of these merges to one draw call; shares palette and scale with its kit",
+    "origin": "ground level (minY = 0): the model sits on y=0 as-is",
+    "rigged_parts": [],
+    "detachable_parts": [],
+    "animation": "rigged parts are named groups with the pivot at the hinge/axle: obj.getObjectByName(part) then rotation[axis] (rotate, degrees) or position[axis] (slide, meters)",
+    "published_at": "2026-08-23 09:08:09",
+    "renders": [
+        "https://polyfork.dev/files/corner-restaurant-unit-d85304/renders/back.png",
+        "https://polyfork.dev/files/corner-restaurant-unit-d85304/renders/compare.png",
+        "https://polyfork.dev/files/corner-restaurant-unit-d85304/renders/detail.png",
+        "https://polyfork.dev/files/corner-restaurant-unit-d85304/renders/front.png",
+        "https://polyfork.dev/files/corner-restaurant-unit-d85304/renders/hero-crop.png",
+        "https://polyfork.dev/files/corner-restaurant-unit-d85304/renders/hero.png",
+        "https://polyfork.dev/files/corner-restaurant-unit-d85304/renders/left.png",
+        "https://polyfork.dev/files/corner-restaurant-unit-d85304/renders/low-back.png",
+        "https://polyfork.dev/files/corner-restaurant-unit-d85304/renders/low.png",
+        "https://polyfork.dev/files/corner-restaurant-unit-d85304/renders/right.png",
+        "https://polyfork.dev/files/corner-restaurant-unit-d85304/renders/top.png",
+        "https://polyfork.dev/files/corner-restaurant-unit-d85304/renders/views.png"
+    ],
+    "license": "Use in commercial projects, no attribution. No redistribution of the files themselves. https://polyfork.dev/licensing",
+    "access": {
+        "as": "anonymous",
+        "remix_bakes_per_hour": 40,
+        "remix_bakes_left_this_hour": 40,
+        "remix_note": "The budget is on generating NEW geometry. Variations anyone has already baked are served to everybody and never counted, so re-fetching a variant you or anyone else has made costs nothing.",
+        "remix_bakes_per_month": 100,
+        "remix_bakes_left_this_month": 100,
+        "remix_allowance_resets": "2026-11-01",
+        "remix_allowance_note": "A free account raises this to 300 a WEEK, and costs an email address.",
+        "a_free_account_adds": {
+            "how": "Authorization: Bearer <key>, created at https://polyfork.dev/account. Costs an email address.",
+            "remix_bakes_per_hour": 100,
+            "remix_bakes_per_week": 300,
+            "downloads": "every FREE asset as .glb, .mjs and a ready-to-serve zip"
+        },
+        "pro_adds": {
+            "url": "https://polyfork.dev/pricing",
+            "usd_per_year": 149,
+            "module_mjs": "the createAsset() program itself \u2014 knobs evaluated in YOUR engine at runtime, no bake, no round trip, no per-variant file",
+            "structured_glb": "the authored GLB: named parts, detachables, real material names, real normals. Worth most where the public preview is one joined anonymous mesh \u2014 every static asset and 186 of the 499 rigged ones. The other 313 rigged assets keep their hierarchy in the preview and can demo themselves without this; get_asset's preview_rig says which you have",
+            "cdn": "a per-account /c/<token>/ path you can hotlink from a shipped build; it keeps up when an asset is rebuilt, and the token is not the API key",
+            "remix_bakes_per_hour": 900,
+            "remix_bakes_per_week": "uncapped \u2014 a free account gets a weekly allowance, Pro does not"
+        }
+    }
+}
