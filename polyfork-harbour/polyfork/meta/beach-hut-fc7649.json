@@ -1,0 +1,241 @@
+{
+    "id": "beach-hut-fc7649",
+    "title": "Beach Hut",
+    "class": "building",
+    "triangles": 652,
+    "kit": "coast-and-boardwalk-d883fd",
+    "free": true,
+    "plan": "free",
+    "price_usd": 0,
+    "price_note": "free: the /cdn links need no account and no key (an account adds the ready-to-serve zip)",
+    "owned": true,
+    "page": "https://polyfork.dev/asset/beach-hut-fc7649",
+    "thumbnail": "https://polyfork.dev/files/beach-hut-fc7649/renders/hero.png",
+    "preview_glb": "https://polyfork.dev/cdn/beach-hut-fc7649-preview.glb",
+    "preview_triangles": 652,
+    "preview_fidelity": 1,
+    "has_rig": true,
+    "remixable": true,
+    "has_night": true,
+    "has_decals": true,
+    "has_ik": false,
+    "ik_type": null,
+    "has_skeleton": false,
+    "size_m": {
+        "x": 4,
+        "y": 4.93,
+        "z": 4.91
+    },
+    "origin_y": 0,
+    "download": {
+        "glb": "https://polyfork.dev/cdn/beach-hut-fc7649.glb",
+        "mjs": "https://polyfork.dev/cdn/beach-hut-fc7649.mjs",
+        "auth": "none"
+    },
+    "export_formats": {
+        "fbx": {
+            "url": "https://polyfork.dev/dl/beach-hut-fc7649.fbx",
+            "for": "Unity, Unreal, Maya, 3ds Max",
+            "available": true
+        },
+        "usdz": {
+            "url": "https://polyfork.dev/dl/beach-hut-fc7649.usdz",
+            "for": "iOS AR Quick Look, Omniverse",
+            "available": true
+        },
+        "obj": {
+            "url": "https://polyfork.dev/dl/beach-hut-fc7649.obj",
+            "for": "universal, geometry only, no pivots",
+            "available": true
+        }
+    },
+    "export_note": "vertex colours become NAMED MATERIALS on export, named after this asset's own colour knobs; a plain format conversion would arrive white, because only three.js reads our COLOR_0. Built on first request (about a second), cached after. These are yours: send your key as Authorization: Bearer <key>.",
+    "night": {
+        "pane": {
+            "color": "#FFD9A0",
+            "intensity": 0.6,
+            "describe": "the warm promenade amber of a hut window lit from inside after dark"
+        }
+    },
+    "night_note": "each zone is found by its ALBEDO in COLOR_0: match those vertices exactly, make them emissive at the zone colour and intensity, and drop your scene lights. That is the whole night look.",
+    "decals": [
+        {
+            "name": "fascia",
+            "size": [
+                2.6,
+                0.24
+            ],
+            "at": [
+                0,
+                3.3825000000000003,
+                1.9100000000000001
+            ],
+            "normal": [
+                0,
+                0,
+                1
+            ],
+            "up": [
+                0,
+                1,
+                0
+            ],
+            "describe": "the painted fascia board over the door and window heads, edge to edge across the front of the hut \u2014 the hut's name or number"
+        }
+    ],
+    "decals_note": "flat areas you can print your own logo, sign, number or stencil on. `at` is the centre in model space (metres), `normal` points out of the surface, `up` is which way is up in the artwork, `size` is [width, height]. In three.js: bake art with https://polyfork.dev/cdn/sdf.mjs and place it with https://polyfork.dev/cdn/decal.mjs. In any other engine, a `plate` area takes a quad at `at` + `normal` * 0.002; a `projected` area is on a curved face `relief_mm` deep and the mark has to be projected onto the geometry. `albedo` is the colour of the surface underneath, so you can pick art that contrasts.",
+    "params_url": "https://polyfork.dev/cdn/beach-hut-fc7649-params.json",
+    "materials": 1,
+    "draw_calls": 9,
+    "palette": [
+        {
+            "hex": "#ede8dc",
+            "share": 0.163
+        },
+        {
+            "hex": "#a5cbc7",
+            "share": 0.141
+        },
+        {
+            "hex": "#99c0bc",
+            "share": 0.124
+        },
+        {
+            "hex": "#9a8968",
+            "share": 0.11
+        },
+        {
+            "hex": "#5c4f42",
+            "share": 0.098
+        },
+        {
+            "hex": "#9ec6c2",
+            "share": 0.081
+        }
+    ],
+    "style": "low-poly, flat-shaded vertex colors, no textures, single shared material, so any set of these merges to one draw call; shares palette and scale with its kit",
+    "origin": "ground level (minY = 0): the model sits on y=0 as-is",
+    "rigged_parts": {
+        "door-upper": {
+            "axis": "y",
+            "range": [
+                0,
+                -95
+            ]
+        },
+        "door-upper-2": {
+            "axis": "y",
+            "range": [
+                0,
+                -95
+            ]
+        },
+        "door-upper-3": {
+            "axis": "y",
+            "range": [
+                0,
+                -95
+            ]
+        },
+        "door-upper-4": {
+            "axis": "y",
+            "range": [
+                0,
+                -95
+            ]
+        },
+        "door-lower": {
+            "axis": "y",
+            "range": [
+                0,
+                95
+            ]
+        },
+        "door-lower-2": {
+            "axis": "y",
+            "range": [
+                0,
+                95
+            ]
+        },
+        "door-lower-3": {
+            "axis": "y",
+            "range": [
+                0,
+                95
+            ]
+        },
+        "door-lower-4": {
+            "axis": "y",
+            "range": [
+                0,
+                95
+            ]
+        }
+    },
+    "detachable_parts": [
+        "towel",
+        "towel-2",
+        "towel-3",
+        "towel-4"
+    ],
+    "animation": "rigged parts are named groups with the pivot at the hinge/axle: obj.getObjectByName(part) then rotation[axis] (rotate, degrees) or position[axis] (slide, meters)",
+    "published_at": "2026-09-23 11:16:38",
+    "renders": [
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/back.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/compare.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/detail.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/front.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/hero-crop.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/hero.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/left.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/low-back.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/low.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/owner-pass2.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/pose-door-lower.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/pose-door-upper.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/proofs.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/removed-towel.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/right.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/top.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/variant-colorway-buttermilk.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/variant-colorway-coral.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/variant-colorway-sky.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/variant-pitch-18.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/variant-pitch-38.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/variant-stairs-true.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/variant-tide-0.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/variant-tide-1.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/variant-weather-0.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/variant-weather-1.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/variant-width-1.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/variant-width-4.png",
+        "https://polyfork.dev/files/beach-hut-fc7649/renders/views.png"
+    ],
+    "license": "Use in commercial projects, no attribution. No redistribution of the files themselves. https://polyfork.dev/licensing",
+    "access": {
+        "as": "anonymous",
+        "remix_bakes_per_hour": 40,
+        "remix_bakes_left_this_hour": 40,
+        "remix_note": "The budget is on generating NEW geometry. Variations anyone has already baked are served to everybody and never counted, so re-fetching a variant you or anyone else has made costs nothing.",
+        "remix_bakes_per_month": 100,
+        "remix_bakes_left_this_month": 100,
+        "remix_allowance_resets": "2026-10-01",
+        "remix_allowance_note": "A free account raises this to 300 a WEEK, and costs an email address.",
+        "a_free_account_adds": {
+            "how": "Authorization: Bearer <key>, created at https://polyfork.dev/account. Costs an email address.",
+            "remix_bakes_per_hour": 100,
+            "remix_bakes_per_week": 300,
+            "downloads": "every FREE asset as .glb, .mjs and a ready-to-serve zip"
+        },
+        "pro_adds": {
+            "url": "https://polyfork.dev/pricing",
+            "usd_per_year": 149,
+            "module_mjs": "the createAsset() program itself \u2014 knobs evaluated in YOUR engine at runtime, no bake, no round trip, no per-variant file",
+            "structured_glb": "the authored GLB: named parts, detachables, real material names, real normals. Worth most where the public preview is one joined anonymous mesh \u2014 every static asset and 186 of the 499 rigged ones. The other 313 rigged assets keep their hierarchy in the preview and can demo themselves without this; get_asset's preview_rig says which you have",
+            "cdn": "a per-account /c/<token>/ path you can hotlink from a shipped build; it keeps up when an asset is rebuilt, and the token is not the API key",
+            "remix_bakes_per_hour": 900,
+            "remix_bakes_per_week": "uncapped \u2014 a free account gets a weekly allowance, Pro does not"
+        }
+    }
+}

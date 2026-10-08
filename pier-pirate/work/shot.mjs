@@ -1,0 +1,11 @@
+import pw from '/workspace/node_modules/playwright-core/index.js';
+const [,, url, out] = process.argv;
+const b = await pw.chromium.connectOverCDP('http://127.0.0.1:9224');
+const ctx = b.contexts()[0];
+let p = ctx.pages().find(x=>!x.url().startsWith('chrome')) ;
+if (!p) p = await ctx.newPage();
+if (url && url !== '-') await p.goto(url, {waitUntil:'domcontentloaded', timeout:60000});
+await p.waitForTimeout(6000);
+await p.screenshot({path: out});
+console.log(p.url());
+process.exit(0);
