@@ -1,882 +1,1418 @@
 {
- "interior": "INT_TAVERN",
- "place": "Grey Harbour Tavern (plaza building, ex-Chandlery)",
- "version": "v3 - bright ink bake (2 Oct 2026 PT, Ops): readable at bake_gain 1.0. v2 backed up in work/tavern_v2/, v1 in work/tavern_v1/",
- "files": {
-  "glb": "glb/INT_TAVERN.glb",
-  "atlas": "glb/INT_TAVERN_signs_atlas.png (2048x1024, embedded in the GLB too)",
-  "blend": "blend/INT_TAVERN.blend",
-  "build_script": "scripts/build_int_tavern.py (+ int_tavern_atlas.py; previews: render_interior_v6.py + ink_v6_comp.py)",
-  "previews": [
-   "glb/INT_TAVERN_preview.png (960x540, v6 ink compositor; from the door toward the bar)",
-   "glb/INT_TAVERN_preview_b.png (hearth, framed ship, ship's wheel, stairs)",
-   "glb/INT_TAVERN_preview_c.png (front wall: door, NO HARPOONS sign + rack, shop windows, piano + menu chalkboard)"
-  ],
-  "before_after": "glb/compare/INT_TAVERN_before_after.jpg (v1 left, v2 right); v1 previews in glb/compare/*_before.png"
- },
- "coordinates": "Godot world (x, y up, z), metres. World-aligned: identity transform = the room sits inside its exterior shell; the game adds its POCKET offset. Facing = the empty's Godot -Z (Blender +Y).",
- "room": {
-  "inner_x": [
-   -4.9,
-   4.9
-  ],
-  "inner_z": [
-   34.5,
-   41.9
-  ],
-  "floor_y": 0.0,
-  "ceiling_y": 3.3,
-  "beams_bottom_y": 3.0,
-  "front_wall_z": [
-   34.1,
-   34.5
-  ]
- },
- "door_check": {
-  "measured_from": "ray probe of V4F_Chandlery_Front in harbour-world-v6.blend (the PF_ChandleryWindow_* props in the blend are not exported, so they were skipped)",
-  "exterior_door_leaf_x": [
-   -0.64,
-   0.51
-  ],
-  "door_centre_x": -0.065,
-  "door_height": 2.35,
-  "top_light_y": [
-   2.42,
-   2.85
-  ],
-  "outer_step": "stone step y 0..0.13 at z 33.67..34.1",
-  "brief_said": "x -0.58..0.58 (centre 0.0)",
-  "result": "brief within 6.5 cm; the interior opening and the door empties use the measured centre x -0.065",
-  "shop_windows_x": [
-   [
-    -4.12,
-    -1.82
-   ],
-   [
-    1.68,
-    3.99
-   ]
-  ],
-  "window_sill_y": 0.96,
-  "window_head_y": 2.88,
-  "windows_note": "brief said +/-2.9 (2.3 x 1.85, sill 0.95); measured centres -2.97 / +2.835, 2.3 wide, sill 0.96, head 2.88. Interior openings match the measured exterior."
- },
- "tris": {
-  "per_node": {
-   "INT_TAVERN_Shell": 10128,
-   "INT_TAVERN_Bar": 6064,
-   "INT_TAVERN_Furniture": 3900,
-   "INT_TAVERN_Hearth": 988,
-   "INT_TAVERN_Hearth_Glow": 60,
-   "INT_TAVERN_Stairs": 2976,
-   "INT_TAVERN_Decor": 1156,
-   "INT_TAVERN_Signs": 160,
-   "INT_TAVERN_ShipsWheel": 600,
-   "INT_TAVERN_KitchenDoor": 276,
-   "INT_TAVERN_Lantern_0": 124,
-   "INT_TAVERN_Lantern_0_Glow": 12,
-   "INT_TAVERN_Lantern_1": 124,
-   "INT_TAVERN_Lantern_1_Glow": 12,
-   "INT_TAVERN_Lantern_2": 124,
-   "INT_TAVERN_Lantern_2_Glow": 12,
-   "INT_TAVERN_Lantern_3": 124,
-   "INT_TAVERN_Lantern_3_Glow": 12,
-   "INT_TAVERN_Lantern_4": 124,
-   "INT_TAVERN_Lantern_4_Glow": 12,
-   "INT_TAVERN_WindowCards": 6
-  },
-  "total_visual": 26994,
-  "budget": 50000,
-  "note": "v3 densifies wide faces (edges > 0.45 m) so the baked light pools show; was 12,758"
- },
- "draw_calls": {
-  "count": 21,
-  "budget": 60
- },
- "materials": {
-  "INT_TAVERN_VC": "vertex colour (COLOR_0) with the lighting baked in: almost every surface",
-  "INT_TAVERN_Signs": "atlas texture x vertex colour (all lettering / painted faces)",
-  "INT_TAVERN_Lantern_Glow": "emissive, 5 lanterns",
-  "INT_TAVERN_Hearth_Glow": "emissive fire + embers",
-  "INT_TAVERN_WindowCard": "unlit card behind the two shop windows and the door top light; drive its colour from the day/night clock"
- },
- "godot_setup": [
-  "glTF has no flag for vertex colour: on INT_TAVERN_VC and INT_TAVERN_Signs set vertex_color_use_as_albedo = true and vertex_color_is_srgb = false (as main.gd does for the harbour).",
-  "The light is already baked into COLOR_0. Either set those two materials to SHADING_MODE_UNSHADED, or keep them lit with the room's ambient at about 1.0 white and the omni lights low (0.3-0.6), or the room gets lit twice.",
-  "v3 bright bake: set interior_tavern.gd bake_gain = 1.0 (no boost; v2 needed 1.6). The new VC is ~4.5x v2 at the median (linear, scripts/vc_gain_compare.py), i.e. about 2.8x what bake_gain 1.6 showed; highlights are compressed (mean x2.4), so lanterns and windows do not clip. If it is now too bright, 0.8-0.9 is the range to try, not above 1.0.",
-  "INT_TAVERN_WindowCard: unshaded, disable_fog; set its albedo from the plaza colour (cold grey-blue by day, dark blue at night).",
-  "No lights are in the GLB. Suggested omni lights (max 4) are at the INT_TAVERN_Light_* empties: Hearth (flicker, warm orange 1.0/0.45/0.15, range 4), Bar (2400 K, range 5), Room (2400 K, range 6).",
-  "Animated nodes have their own pivots: INT_TAVERN_ShipsWheel (hub, spin about local X = Godot X), INT_TAVERN_KitchenDoor (hinge at x -4.45, swings about Y), INT_TAVERN_Lantern_0..4 (ceiling hook; each _Glow is a child, so a sway moves both).",
-  "Colliders import automatically from the -convcolonly suffix (StaticBody3D + convex shape). Names are kept exactly as in the brief, with no GH_ prefix.",
-  "DoorOut sits on the wall face; the capsule stops at z 34.81, so make the exit trigger at least 0.6 m deep (e.g. a 1.2 x 2 x 0.8 box)."
- ],
- "empties": {
-  "INT_TAVERN_DoorIn": {
-   "godot": [
-    -0.065,
-    0.13,
-    33.9
-   ],
-   "yaw_deg_godot": 180.0,
-   "forward_godot": [
-    -0.0,
-    0.0,
-    1.0
-   ]
-  },
-  "INT_TAVERN_DoorOut": {
-   "godot": [
-    -0.065,
-    0.0,
-    34.5
-   ],
-   "yaw_deg_godot": 0.0,
-   "forward_godot": [
-    -0.0,
-    0.0,
-    -1.0
-   ]
-  },
-  "INT_TAVERN_SpawnIn": {
-   "godot": [
-    -0.065,
-    0.0,
-    35.7
-   ],
-   "yaw_deg_godot": 180.0,
-   "forward_godot": [
-    -0.0,
-    0.0,
-    1.0
-   ]
-  },
-  "INT_TAVERN_SpawnOut": {
-   "godot": [
-    -0.065,
-    0.0,
-    32.7
-   ],
-   "yaw_deg_godot": 0.0,
-   "forward_godot": [
-    -0.0,
-    0.0,
-    -1.0
-   ]
-  },
-  "INT_TAVERN_Bounds": {
-   "godot": [
-    0.0,
-    1.65,
-    38.2
-   ],
-   "yaw_deg_godot": 0.0,
-   "forward_godot": [
-    -0.0,
-    0.0,
-    -1.0
-   ],
-   "half_extents_godot": [
-    4.9,
-    1.65,
-    3.7
-   ]
-  },
-  "INT_TAVERN_NPC_Barkeep": {
-   "godot": [
-    0.3,
-    0,
-    40.85
-   ],
-   "yaw_deg_godot": 0.0,
-   "forward_godot": [
-    -0.0,
-    0.0,
-    -1.0
-   ]
-  },
-  "INT_TAVERN_NPC_Storyteller": {
-   "godot": [
-    -2.17,
-    0,
-    37.474
-   ],
-   "yaw_deg_godot": -90.0,
-   "forward_godot": [
-    1.0,
-    0.0,
-    -0.0
-   ]
-  },
-  "INT_TAVERN_NPC_CameraWoman": {
-   "godot": [
-    0.902,
-    0,
-    37.729
-   ],
-   "yaw_deg_godot": -65.0,
-   "forward_godot": [
-    0.906,
-    0.0,
-    -0.423
-   ]
-  },
-  "INT_TAVERN_NPC_Fisherman": {
-   "godot": [
-    0.85,
-    0,
-    35.95
-   ],
-   "yaw_deg_godot": -90.0,
-   "forward_godot": [
-    1.0,
-    0.0,
-    -0.0
-   ]
-  },
-  "INT_TAVERN_NPC_RaincoatMan": {
-   "godot": [
-    1.85,
-    0,
-    35.95
-   ],
-   "yaw_deg_godot": 90.0,
-   "forward_godot": [
-    -1.0,
-    0.0,
-    -0.0
-   ]
-  },
-  "INT_TAVERN_NPC_Bouncer": {
-   "godot": [
-    -3.15,
-    0,
-    41.3
-   ],
-   "yaw_deg_godot": 0.0,
-   "forward_godot": [
-    -0.0,
-    0.0,
-    -1.0
-   ]
-  },
-  "INT_TAVERN_NPC_MeatClown": {
-   "godot": [
-    -1.55,
-    0,
-    35.0
-   ],
-   "yaw_deg_godot": -36.9,
-   "forward_godot": [
-    0.6,
-    0.0,
-    -0.8
-   ]
-  },
-  "INT_TAVERN_NPC_Musician": {
-   "godot": [
-    -3.92,
-    0,
-    37.95
-   ],
-   "yaw_deg_godot": 90.0,
-   "forward_godot": [
-    -1.0,
-    0.0,
-    -0.0
-   ]
-  },
-  "INT_TAVERN_IA_Bar": {
-   "godot": [
-    0.3,
-    0,
-    39.0
-   ],
-   "yaw_deg_godot": 180.0,
-   "forward_godot": [
-    -0.0,
-    0.0,
-    1.0
-   ]
-  },
-  "INT_TAVERN_IA_Hearth": {
-   "godot": [
-    3.45,
-    0,
-    35.62
-   ],
-   "yaw_deg_godot": -171.5,
-   "forward_godot": [
-    0.148,
-    0.0,
-    0.989
-   ]
-  },
-  "INT_TAVERN_IA_Hearth_Seat": {
-   "godot": [
-    3.52,
-    0.45,
-    37.0
-   ],
-   "yaw_deg_godot": -90.0,
-   "forward_godot": [
-    1.0,
-    0.0,
-    -0.0
-   ]
-  },
-  "INT_TAVERN_IA_NoticeBoard": {
-   "godot": [
-    -4.2,
-    0,
-    39.8
-   ],
-   "yaw_deg_godot": 90.0,
-   "forward_godot": [
-    -1.0,
-    0.0,
-    -0.0
-   ]
-  },
-  "INT_TAVERN_IA_ShipsWheel": {
-   "godot": [
-    4.0,
-    0,
-    35.3
-   ],
-   "yaw_deg_godot": -90.0,
-   "forward_godot": [
-    1.0,
-    0.0,
-    -0.0
-   ]
-  },
-  "INT_TAVERN_IA_ShoveHapenny": {
-   "godot": [
-    -4.0,
-    0,
-    35.35
-   ],
-   "yaw_deg_godot": 90.0,
-   "forward_godot": [
-    -1.0,
-    0.0,
-    -0.0
-   ]
-  },
-  "INT_TAVERN_IA_Musician": {
-   "godot": [
-    -3.3,
-    0,
-    38.35
-   ],
-   "yaw_deg_godot": 53.1,
-   "forward_godot": [
-    -0.8,
-    0.0,
-    -0.6
-   ]
-  },
-  "INT_TAVERN_IA_Menu": {
-   "godot": [
-    -3.55,
-    0,
-    38.95
-   ],
-   "yaw_deg_godot": 114.0,
-   "forward_godot": [
-    -0.914,
-    0.0,
-    0.406
-   ]
-  },
-  "INT_TAVERN_Cam_Entrance": {
-   "godot": [
-    0.135,
-    1.6,
-    35.0
-   ],
-   "yaw_deg_godot": 177.1,
-   "forward_godot": [
-    -0.05,
-    0.0,
-    0.999
-   ]
-  },
-  "INT_TAVERN_Cam_Hearth": {
-   "godot": [
-    -2.6,
-    1.7,
-    39.2
-   ],
-   "yaw_deg_godot": -59.5,
-   "forward_godot": [
-    0.862,
-    0.0,
-    -0.507
-   ]
-  },
-  "INT_TAVERN_Light_Hearth": {
-   "godot": [
-    4.2,
-    0.6,
-    37.0
-   ],
-   "yaw_deg_godot": 0.0,
-   "forward_godot": [
-    -0.0,
-    0.0,
-    -1.0
-   ]
-  },
-  "INT_TAVERN_Light_Bar": {
-   "godot": [
-    0.3,
-    2.3,
-    39.4
-   ],
-   "yaw_deg_godot": 0.0,
-   "forward_godot": [
-    -0.0,
-    0.0,
-    -1.0
-   ]
-  },
-  "INT_TAVERN_Light_Room": {
-   "godot": [
-    -0.8,
-    2.4,
-    37.0
-   ],
-   "yaw_deg_godot": 0.0,
-   "forward_godot": [
-    -0.0,
-    0.0,
-    -1.0
-   ]
-  }
- },
- "npc_roles": {
-  "Barkeep": "behind the bar",
-  "Storyteller": "round table T1 (Ep201 long-haired sailor)",
-  "CameraWoman": "round table T2 (Ep201)",
-  "Fisherman": "barrel table B2 (Ep64 bearded fisherman, mug)",
-  "RaincoatMan": "barrel table B2 (Ep64 yellow raincoat)",
-  "Bouncer": "by the kitchen door (Ep154)",
-  "MeatClown": "by his sandwich board near the door",
-  "Musician": "piano stool"
- },
- "interactions": {
-  "IA_Bar": "order (menu in Groten)",
-  "IA_Hearth": "stand spot at the settle's south end; IA_Hearth_Seat = where to sit (on the settle, facing the fire) to pass time",
-  "IA_NoticeBoard": "lore pages",
-  "IA_ShipsWheel": "spin (creak, the lanterns sway)",
-  "IA_ShoveHapenny": "mini-game (optional)",
-  "IA_Musician": "request a tune",
-  "IA_Menu": "read the chalkboard"
- },
- "colliders": [
-  "COL_INT_TAVERN_Floor-convcolonly",
-  "COL_INT_TAVERN_WallFront-convcolonly",
-  "COL_INT_TAVERN_WallBack-convcolonly",
-  "COL_INT_TAVERN_WallW-convcolonly",
-  "COL_INT_TAVERN_WallE-convcolonly",
-  "COL_INT_TAVERN_Ceiling-convcolonly",
-  "COL_INT_TAVERN_Bar-convcolonly",
-  "COL_INT_TAVERN_BackBar-convcolonly",
-  "COL_INT_TAVERN_Hearth-convcolonly",
-  "COL_INT_TAVERN_Settle-convcolonly",
-  "COL_INT_TAVERN_Piano-convcolonly",
-  "COL_INT_TAVERN_Stairs-convcolonly",
-  "COL_INT_TAVERN_GamesTable-convcolonly",
-  "COL_INT_TAVERN_WindowSeat_0-convcolonly",
-  "COL_INT_TAVERN_WindowSeat_1-convcolonly",
-  "COL_INT_TAVERN_Table_T1-convcolonly",
-  "COL_INT_TAVERN_Table_T2-convcolonly",
-  "COL_INT_TAVERN_Table_T3-convcolonly",
-  "COL_INT_TAVERN_Barrel_B1-convcolonly",
-  "COL_INT_TAVERN_Barrel_B2-convcolonly",
-  "COL_INT_TAVERN_HarpoonRack-convcolonly"
- ],
- "music_zone": {
-  "int_tavern": [
-   0.0,
-   1.65,
-   38.2,
-   9.8,
-   3.3,
-   7.4,
-   3
-  ],
-  "note": "centre (0, 1.65, 38.2), size 9.8 x 3.3 x 7.4, priority 3 (room coordinates; the game adds POCKET). INT_TAVERN_Bounds has the same box."
- },
- "must_haves": {
-  "bar + 6 stools": "INT_TAVERN_Bar (5.6 x 0.6 x 1.1 at z 39.6..40.2, panelled, brass foot rail, 3 beer engines, 6 stools)",
-  "back bar + casks": "INT_TAVERN_Bar (shelves, 39 bottles, mirror, cornice, 3 casks on a stillage) + 'Grey Harbour Tavern' sign (Signs)",
-  "3 round + 2 barrel tables, 12 chairs": "INT_TAVERN_Furniture: T1 (-1.55, 37.7), T2 (1.5, 37.45), T3 (-3.25, 36.1) with 4 chairs each; B1 (-1.45, 36.1), B2 (1.35, 35.95) with 2 stools each; tankards",
-  "ship's wheel + framed ship": "INT_TAVERN_ShipsWheel (east wall, z 35.3, 1.2 m) + framed ship painting over the mantel",
-  "5 lantern Glows": "INT_TAVERN_Lantern_0..4 + _Glow",
-  "NO HARPOONS ALLOWED INSIDE sign + harpoon rack": "front wall just east of the door (x 0.75..1.6): rack with 3 harpoons; the sign above it",
-  "MEAT Clown Convention banner": "cloth banner 3.0 x 0.7 under the beam at z 38.5, in front of the bar",
-  "MEAT Clown sandwich board": "A-frame at (-1.1, 35.1): 'MEAT Clown presents Angel Wings - 10 Groten' on both faces",
-  "menu chalkboard": "west wall over the piano: 'Ocean-Sourced fish-like meat food cutlets - 2 Groten', Special Meat Pie - 7 Groten, Bottomless Stew, 'The Watcher' - it watches you drink it, 'MEAT-like PRODUCTS 20% OFF'",
-  "hearth": "INT_TAVERN_Hearth (brick chimney breast, east wall z 36.1..37.9, grate, logs, mantel, fender, irons) + INT_TAVERN_Hearth_Glow; high-backed settle facing it",
-  "kitchen door": "INT_TAVERN_KitchenDoor (back-left, x -4.45..-3.55, 0.9 x 2.1, ledged and braced, shut, dark passage behind)",
-  "curtains + window seats": "both shop windows: 5 x 2 glazing bars, brass rails, red cafe curtains and side drapes, cushioned window seats"
- },
- "nice_to_haves": {
-  "piano": "upright piano + stool, west wall",
-  "shove-ha'penny": "games table by the west window",
-  "dartboard": "front wall, west end",
-  "notice board": "west wall (Grey Harbour Times 'WHALE SEEN OFF THE PIER', MEAT Clown flyer, ROOMS TO LET, 'LOST: one harpoon')",
-  "stairs": "back-right, roped off with a PRIVATE - ROOMS sign (decor; stairwell goes dark above the ceiling)",
-  "extras": "glass floats in nets, fishing net on the east wall, beams + wall posts, panelled wainscot, plank floor"
- },
- "text_spelling": "Grey Harbour Tavern; Groten; font Crimson Text (Bold / Italic)",
- "lighting_bake": "v3 per-corner bake in Blender (v6 look, bright pass): wide faces densified; 5 lanterns (muted warm 1.0/0.70/0.42, k 1.6), hearth (2 points), 2 x 2 window points + top light (cool grey-blue), neutral-cool ambient (0.25,0.245,0.27) x AO x amb_gain 4.2, lights x light_gain 15 with falloff 1/(1+(d/0.85)^2) so lanterns, hearth and windows pool, ray-cast shadows, luminance-only tone L*(1-exp(-l*3.6))/l (hue kept), saturation x0.6. Vertex alpha 1. Target: v6 street render mid-tones (median 0.255 / p75 0.344); previews now median 0.17-0.24, p75 0.31-0.40.",
- "walker_test": {
-  "run": "work/godot_int_test/test_tavern_walker.gd (Godot 4 headless, Jolt, capsule r 0.3 h 1.75, 1.4 m/s, colliders from the GLB)",
-  "collision_shapes_imported": 21,
-  "legs": {
-   "back_to_spawn": {
-    "dist_to_target": 0.053,
-    "end": [
-     -0.059,
-     0.001,
-     35.753
+  "interior": "INT_TAVERN",
+  "place": "Grey Harbour Tavern (plaza building, ex-Chandlery)",
+  "version": "v4 - chairs as nodes, seated patrons, EVENT_MeatClown group, amber lanterns, MEAT Clown spelling (8 Oct 2026 PT)",
+  "files": {
+    "glb": "glb/INT_TAVERN.glb",
+    "atlas": "glb/INT_TAVERN_signs_atlas.png",
+    "blend": "blend/INT_TAVERN.blend",
+    "build_script": "scripts/build_int_tavern.py (+ int_tavern_atlas.py; previews: render_interior_v6.py + ink_v6_comp.py)",
+    "previews": [
+      "glb/INT_TAVERN_preview_default_patrons.png",
+      "glb/INT_TAVERN_preview_default_patrons_b.png",
+      "glb/INT_TAVERN_preview_event.png",
+      "glb/INT_TAVERN_preview_event_b.png",
+      "glb/INT_TAVERN_topdown_chairs.png",
+      "glb/MeatClown_Flyer_Beach_preview.png"
     ],
-    "expect": "reach",
-    "pass": true,
-    "time_s": 2.33,
-    "y_max": 0.001,
-    "y_min": 0.001
-   },
-   "bar_push": {
-    "dist_to_target": 1.59,
-    "end": [
-     0.3,
-     0.001,
-     39.21
-    ],
-    "expect": "blocked",
-    "pass": true,
-    "time_s": 1.67,
-    "y_max": 0.001,
-    "y_min": 0.001
-   },
-   "front_wall_push": {
-    "dist_to_target": 1.413,
-    "end": [
-     -0.065,
-     0.001,
-     34.813
-    ],
-    "expect": "blocked",
-    "pass": true,
-    "time_s": 2.15,
-    "y_max": 0.001,
-    "y_min": 0.001
-   },
-   "hearth_to_wheel_ia": {
-    "dist_to_target": 0.053,
-    "end": [
-     3.954,
-     0.001,
-     35.327
-    ],
-    "expect": "reach",
-    "pass": true,
-    "time_s": 0.42,
-    "y_max": 0.001,
-    "y_min": 0.001
-   },
-   "kitchen_door_push": {
-    "dist_to_target": 1.017,
-    "end": [
-     -4.0,
-     0.001,
-     41.583
-    ],
-    "expect": "blocked",
-    "pass": true,
-    "time_s": 1.93,
-    "y_max": 0.001,
-    "y_min": 0.001
-   },
-   "notice_to_musician_ia": {
-    "dist_to_target": 0.042,
-    "end": [
-     -3.315,
-     0.001,
-     38.389
-    ],
-    "expect": "reach",
-    "pass": true,
-    "time_s": 1.22,
-    "y_max": 0.001,
-    "y_min": 0.001
-   },
-   "spawn_to_bar": {
-    "dist_to_target": 0.053,
-    "end": [
-     0.294,
-     0.001,
-     38.947
-    ],
-    "expect": "reach",
-    "pass": true,
-    "time_s": 2.33,
-    "y_max": 0.047,
-    "y_min": 0.001
-   },
-   "spawn_to_hearth_ia": {
-    "dist_to_target": 0.046,
-    "end": [
-     3.405,
-     0.0,
-     35.615
-    ],
-    "expect": "reach",
-    "pass": true,
-    "time_s": 2.73,
-    "y_max": 0.01,
-    "y_min": 0.0
-   },
-   "spawn_to_menu_ia": {
-    "dist_to_target": 0.052,
-    "end": [
-     -3.499,
-     0.001,
-     38.946
-    ],
-    "expect": "reach",
-    "pass": true,
-    "time_s": 4.75,
-    "y_max": 0.001,
-    "y_min": 0.001
-   },
-   "spawn_to_notice_ia": {
-    "dist_to_target": 0.054,
-    "end": [
-     -4.161,
-     0.001,
-     39.763
-    ],
-    "expect": "reach",
-    "pass": true,
-    "time_s": 5.43,
-    "y_max": 0.001,
-    "y_min": 0.001
-   },
-   "spawn_to_shove_ia": {
-    "dist_to_target": 0.041,
-    "end": [
-     -3.959,
-     0.0,
-     35.35
-    ],
-    "expect": "reach",
-    "pass": true,
-    "time_s": 4.43,
-    "y_max": 0.01,
-    "y_min": 0.0
-   },
-   "stairs_push": {
-    "dist_to_target": 0.973,
-    "end": [
-     3.56,
-     0.01,
-     39.349
-    ],
-    "expect": "blocked",
-    "pass": true,
-    "time_s": 2.57,
-    "y_max": 0.01,
-    "y_min": 0.001
-   },
-   "window_seat_push": {
-    "dist_to_target": 1.279,
-    "end": [
-     -2.95,
-     0.001,
-     35.278
-    ],
-    "expect": "blocked",
-    "pass": true,
-    "time_s": 1.65,
-    "y_max": 0.001,
-    "y_min": 0.001
-   }
+    "before_after": "glb/compare/INT_TAVERN_before_after.jpg (v1 left, v2 right); v1 previews in glb/compare/*_before.png",
+    "patrons": "glb/patrons.json",
+    "chars": "glb/chars/",
+    "flyer": "glb/MeatClown_Flyer_Beach.glb"
   },
-  "all_pass": true,
-  "rerun": "re-run 2 Oct 2026 PT on the v3 GLB: 13/13 legs pass (colliders unchanged)"
- },
- "not_done": [
-  "NPC models / animations (roles and spots only)",
-  "ink pass is the game's shader, not baked",
-  "no ambient sound or particle smoke (WorldEnvironment fog suggested: warm, about 0.03)",
-  "v3 brightness checked in Blender previews only, not in the running game"
- ],
- "look": {
-  "target": "world-expansion-v6/AESTHETIC_REFERENCE.md: graphic-novel cel look - bold ink outlines, hatching in darks, cross-hatching in deepest darks, paper grain, muted palette; warm colour only from lanterns, hearth and windows; dark mauve-brown timber.",
-  "palette_linear": {
-   "oak": [
-    0.2,
-    0.155,
-    0.165
-   ],
-   "oak_dark": [
-    0.115,
-    0.09,
-    0.1
-   ],
-   "oak_light": [
-    0.285,
-    0.23,
-    0.235
-   ],
-   "beam": [
-    0.085,
-    0.068,
-    0.076
-   ],
-   "floor": [
-    0.165,
-    0.128,
-    0.138
-   ],
-   "plaster": [
-    0.37,
-    0.355,
-    0.35
-   ],
-   "brick": [
-    0.27,
-    0.17,
-    0.16
-   ],
-   "stone": [
-    0.36,
-    0.36,
-    0.37
-   ],
-   "brass": [
-    0.44,
-    0.37,
-    0.22
-   ],
-   "cloth_red": [
-    0.25,
-    0.115,
-    0.11
-   ],
-   "cushion": [
-    0.25,
-    0.11,
-    0.1
-   ]
-  },
-  "palette_v1_for_comparison": {
-   "oak": [
-    0.3,
-    0.18,
-    0.1
-   ],
-   "plaster": [
-    0.62,
-    0.52,
-    0.38
-   ],
-   "floor": [
-    0.26,
-    0.17,
-    0.1
-   ],
-   "brick": [
-    0.4,
-    0.17,
-    0.11
-   ]
-  },
-  "bake": {
-   "lantern_colour": [
-    1.0,
-    0.7,
-    0.42
-   ],
-   "lantern_k": 1.6,
-   "hearth": [
-    1.0,
-    0.48,
-    0.2
-   ],
-   "window": [
-    0.52,
-    0.58,
-    0.68
-   ],
-   "ambient": [
-    0.25,
-    0.245,
-    0.27
-   ],
-   "tone": "luminance only: L*(1-exp(-l*3.6))/l",
-   "saturation_after_bake": 0.6,
-   "note": "v1 used warm ambient (0.20,0.16,0.13) and 2400 K lanterns, which tinted every surface orange",
-   "amb_gain": 4.2,
-   "light_gain": 15.0,
-   "pool_r": 0.85,
-   "densify_maxlen": 0.45,
-   "v2_values": "gains 1.0, pool_r 1.5, per-channel tone 1-exp(-alb*L*3.6), saturation 0.8"
-  },
-  "atlas": "INT_TAVERN_signs_atlas.png colours muted (saturation x0.55, mauve multiply 0.95/0.90/0.94); every word and the layout unchanged",
-  "materials": "INT_TAVERN_VC / _Signs matte (roughness 0.9, specular 0.25 = v6 x0.5); Lantern_Glow (1.0,0.66,0.34) x2.5; WindowCard default (0.44,0.46,0.52)",
-  "outlines": "No outline geometry: the v6 exterior GLBs have no inverted hull / outline meshes baked in either (checked the v6 export scripts and GLB node names). The ink in v6 is post-process only: the Blender compositor for previews and godot-pier shaders/ink_v6.gdshader (depth Sobel + crease, hatching, cross-hatch, grain) + ink_post.gdshader in game. The interior relies on that same post shader.",
-  "ink_v6_indoor_suggestion": "Interiors are ~10 m deep, so the default depth fade (near_full 8, far_fade 120, far_ink 0.35) already gives full ink almost everywhere. Optional for interiors: near_full 12, far_ink 1.0 (no fade), hatch_lum 0.16 (rooms are darker than the street, so hatching covers less of the frame). These are suggestions; godot-pier was not edited.",
-  "preview_compositor": "scripts/ink_v6_comp.py - the v6 compositor rebuilt node for node from harbour-world-v6.blend (dump in scripts/v6_compositor.json): fog-glow glare + vignette; ink = max(Sobel(normal) 0.7..1.8, Sobel(1/depth) 0.009..0.03) x depth-fade ramp (0..40 m), 1 px dilate, x0.92; depth fog toward (0.30,0.31,0.36) with GH_FogK 0.015 /m indoors (exterior 0.0065, but 400 m sight lines); hatch mask lum 0.075..0.02 -> 0.55, cross-hatch 0.026..0.006 -> 0.5, grain overlay 0.35 (textures/gh_*_960x540.png); RGB curves; AgX High Contrast, exposure 0.3. Previews 960x540 to match the textures.",
-  "godot": "Unchanged setup (vertex_color_use_as_albedo, unshaded or full-ambient). With ink_v6 on, the darks below hatch_lum get hatched exactly as in the previews."
- },
- "brightness_v3": {
-  "before_after": "glb/compare/INT_TAVERN_before_after_v3.jpg",
-  "stats": {
-   "preview": {
-    "before": [
-     0.064,
-     0.109
+  "coordinates": "Godot world (x, y up, z), metres. World-aligned: identity transform = the room sits inside its exterior shell; the game adds its POCKET offset. Facing = the empty's Godot -Z (Blender +Y).",
+  "room": {
+    "inner_x": [
+      -4.9,
+      4.9
     ],
-    "after": [
-     0.17,
-     0.313
+    "inner_z": [
+      34.5,
+      41.9
+    ],
+    "floor_y": 0.0,
+    "ceiling_y": 3.3,
+    "beams_bottom_y": 3.0,
+    "front_wall_z": [
+      34.1,
+      34.5
     ]
-   },
-   "preview_b": {
-    "before": [
-     0.059,
-     0.097
-    ],
-    "after": [
-     0.185,
-     0.315
-    ]
-   },
-   "preview_c": {
-    "before": [
-     0.069,
-     0.134
-    ],
-    "after": [
-     0.244,
-     0.401
-    ]
-   }
   },
-  "vc_gain": {
-   "old_median": 0.0154,
-   "new_median": 0.0689,
-   "ratio_median": 4.49,
-   "old_p75": 0.0456,
-   "new_p75": 0.1939,
-   "ratio_mean": 2.39
+  "door_check": {
+    "measured_from": "ray probe of V4F_Chandlery_Front in harbour-world-v6.blend (the PF_ChandleryWindow_* props in the blend are not exported, so they were skipped)",
+    "exterior_door_leaf_x": [
+      -0.64,
+      0.51
+    ],
+    "door_centre_x": -0.065,
+    "door_height": 2.35,
+    "top_light_y": [
+      2.42,
+      2.85
+    ],
+    "outer_step": "stone step y 0..0.13 at z 33.67..34.1",
+    "brief_said": "x -0.58..0.58 (centre 0.0)",
+    "result": "brief within 6.5 cm; the interior opening and the door empties use the measured centre x -0.065",
+    "shop_windows_x": [
+      [
+        -4.12,
+        -1.82
+      ],
+      [
+        1.68,
+        3.99
+      ]
+    ],
+    "window_sill_y": 0.96,
+    "window_head_y": 2.88,
+    "windows_note": "brief said +/-2.9 (2.3 x 1.85, sill 0.95); measured centres -2.97 / +2.835, 2.3 wide, sill 0.96, head 2.88. Interior openings match the measured exterior."
   },
-  "bake_gain": 1.0
- }
+  "tris": {
+    "per_node": {
+      "INT_TAVERN_Shell": 10128,
+      "INT_TAVERN_Bar": 5464,
+      "INT_TAVERN_Stool_01": 100,
+      "INT_TAVERN_Stool_02": 100,
+      "INT_TAVERN_Stool_03": 100,
+      "INT_TAVERN_Stool_04": 100,
+      "INT_TAVERN_Stool_05": 100,
+      "INT_TAVERN_Stool_06": 100,
+      "INT_TAVERN_Chair_01": 96,
+      "INT_TAVERN_Chair_02": 96,
+      "INT_TAVERN_Chair_03": 96,
+      "INT_TAVERN_Chair_04": 96,
+      "INT_TAVERN_Chair_05": 96,
+      "INT_TAVERN_Chair_06": 96,
+      "INT_TAVERN_Chair_07": 96,
+      "INT_TAVERN_Chair_08": 96,
+      "INT_TAVERN_Chair_09": 96,
+      "INT_TAVERN_Chair_10": 96,
+      "INT_TAVERN_Chair_11": 96,
+      "INT_TAVERN_Chair_12": 96,
+      "INT_TAVERN_Stool_07": 72,
+      "INT_TAVERN_Stool_08": 72,
+      "INT_TAVERN_Stool_09": 72,
+      "INT_TAVERN_Stool_10": 72,
+      "INT_TAVERN_Stool_11": 56,
+      "INT_TAVERN_Furniture": 2404,
+      "INT_TAVERN_Hearth": 988,
+      "INT_TAVERN_Hearth_Glow": 60,
+      "INT_TAVERN_Stairs": 2976,
+      "INT_TAVERN_Decor": 1156,
+      "INT_TAVERN_Sign_Default": 64,
+      "INT_TAVERN_Signs": 96,
+      "INT_TAVERN_ShipsWheel": 600,
+      "INT_TAVERN_KitchenDoor": 276,
+      "INT_TAVERN_Lantern_0": 124,
+      "INT_TAVERN_Lantern_0_Glow": 12,
+      "INT_TAVERN_Lantern_1": 124,
+      "INT_TAVERN_Lantern_1_Glow": 12,
+      "INT_TAVERN_Lantern_2": 124,
+      "INT_TAVERN_Lantern_2_Glow": 12,
+      "INT_TAVERN_Lantern_3": 124,
+      "INT_TAVERN_Lantern_3_Glow": 12,
+      "INT_TAVERN_Lantern_4": 124,
+      "INT_TAVERN_Lantern_4_Glow": 12,
+      "INT_TAVERN_WindowCards": 6,
+      "EVENT_MeatClown_Banner": 18,
+      "EVENT_MeatClown_Bunting": 18,
+      "EVENT_MeatClown_MeatProps": 584,
+      "EVENT_MeatClown_SignInTable": 340,
+      "EVENT_MeatClown_SignInSigns": 14
+    },
+    "total_visual": 27968,
+    "budget": 50000,
+    "note": "v4: chairs/stools own nodes; EVENT meshes baked into the room GLB; patron/attendee characters are separate GLBs (see patrons.json)",
+    "character_glb_tris": {
+      "Hook": 2487,
+      "OldJory": 2207,
+      "Silas": 2127,
+      "Ned": 2261,
+      "DozyDan": 2159,
+      "Barnaby": 2177,
+      "Peg": 2039,
+      "Brisket": 2483,
+      "Saveloy": 3431,
+      "Chuckles": 2539,
+      "Gristle": 2519,
+      "Mortadella": 3363
+    }
+  },
+  "draw_calls": 50,
+  "materials": {
+    "INT_TAVERN_VC": "vertex colour (COLOR_0) with the lighting baked in: almost every surface",
+    "INT_TAVERN_Signs": "atlas texture x vertex colour (all lettering / painted faces)",
+    "INT_TAVERN_Lantern_Glow": "emissive, 5 lanterns",
+    "INT_TAVERN_Hearth_Glow": "emissive fire + embers",
+    "INT_TAVERN_WindowCard": "unlit card behind the two shop windows and the door top light; drive its colour from the day/night clock"
+  },
+  "godot_setup": [
+    "glTF has no flag for vertex colour: on INT_TAVERN_VC and INT_TAVERN_Signs set vertex_color_use_as_albedo = true and vertex_color_is_srgb = false (as main.gd does for the harbour).",
+    "The light is already baked into COLOR_0. Either set those two materials to SHADING_MODE_UNSHADED, or keep them lit with the room's ambient at about 1.0 white and the omni lights low (0.3-0.6), or the room gets lit twice.",
+    "v3 bright bake: set interior_tavern.gd bake_gain = 1.0 (no boost; v2 needed 1.6). The new VC is ~4.5x v2 at the median (linear, scripts/vc_gain_compare.py), i.e. about 2.8x what bake_gain 1.6 showed; highlights are compressed (mean x2.4), so lanterns and windows do not clip. If it is now too bright, 0.8-0.9 is the range to try, not above 1.0.",
+    "INT_TAVERN_WindowCard: unshaded, disable_fog; set its albedo from the plaza colour (cold grey-blue by day, dark blue at night).",
+    "No lights are in the GLB. Suggested omni lights (max 4) are at the INT_TAVERN_Light_* empties: Hearth (flicker, warm orange 1.0/0.45/0.15, range 4), Bar (2400 K, range 5), Room (2400 K, range 6).",
+    "Animated nodes have their own pivots: INT_TAVERN_ShipsWheel (hub, spin about local X = Godot X), INT_TAVERN_KitchenDoor (hinge at x -4.45, swings about Y), INT_TAVERN_Lantern_0..4 (ceiling hook; each _Glow is a child, so a sway moves both).",
+    "Colliders import automatically from the -convcolonly suffix (StaticBody3D + convex shape). Names are kept exactly as in the brief, with no GH_ prefix.",
+    "DoorOut sits on the wall face; the capsule stops at z 34.81, so make the exit trigger at least 0.6 m deep (e.g. a 1.2 x 2 x 0.8 box)."
+  ],
+  "empties": {
+    "INT_TAVERN_DoorIn": {
+      "godot": [
+        -0.065,
+        0.13,
+        33.9
+      ],
+      "yaw_deg_godot": 180.0,
+      "forward_godot": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "INT_TAVERN_DoorOut": {
+      "godot": [
+        -0.065,
+        0.0,
+        34.5
+      ],
+      "yaw_deg_godot": 0.0,
+      "forward_godot": [
+        -0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "INT_TAVERN_SpawnIn": {
+      "godot": [
+        -0.065,
+        0.0,
+        35.7
+      ],
+      "yaw_deg_godot": 180.0,
+      "forward_godot": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "INT_TAVERN_SpawnOut": {
+      "godot": [
+        -0.065,
+        0.0,
+        32.7
+      ],
+      "yaw_deg_godot": 0.0,
+      "forward_godot": [
+        -0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "INT_TAVERN_Bounds": {
+      "godot": [
+        0.0,
+        1.65,
+        38.2
+      ],
+      "yaw_deg_godot": 0.0,
+      "forward_godot": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "half_extents_godot": [
+        4.9,
+        1.65,
+        3.7
+      ]
+    },
+    "INT_TAVERN_NPC_Barkeep": {
+      "godot": [
+        0.3,
+        0,
+        40.85
+      ],
+      "yaw_deg_godot": 0.0,
+      "forward_godot": [
+        -0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "INT_TAVERN_NPC_Storyteller": {
+      "godot": [
+        -2.17,
+        0,
+        37.474
+      ],
+      "yaw_deg_godot": -90.0,
+      "forward_godot": [
+        1.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "INT_TAVERN_NPC_CameraWoman": {
+      "godot": [
+        0.902,
+        0,
+        37.729
+      ],
+      "yaw_deg_godot": -65.0,
+      "forward_godot": [
+        0.906,
+        0.0,
+        -0.423
+      ]
+    },
+    "INT_TAVERN_NPC_Fisherman": {
+      "godot": [
+        0.85,
+        0,
+        35.95
+      ],
+      "yaw_deg_godot": -90.0,
+      "forward_godot": [
+        1.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "INT_TAVERN_NPC_RaincoatMan": {
+      "godot": [
+        1.85,
+        0,
+        35.95
+      ],
+      "yaw_deg_godot": 90.0,
+      "forward_godot": [
+        -1.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "INT_TAVERN_NPC_Bouncer": {
+      "godot": [
+        -3.15,
+        0,
+        41.3
+      ],
+      "yaw_deg_godot": 0.0,
+      "forward_godot": [
+        -0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "INT_TAVERN_NPC_MeatClown": {
+      "godot": [
+        -1.55,
+        0,
+        35.0
+      ],
+      "yaw_deg_godot": -36.9,
+      "forward_godot": [
+        0.6,
+        0.0,
+        -0.8
+      ]
+    },
+    "INT_TAVERN_NPC_Musician": {
+      "godot": [
+        -3.92,
+        0,
+        37.95
+      ],
+      "yaw_deg_godot": 90.0,
+      "forward_godot": [
+        -1.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "INT_TAVERN_IA_Bar": {
+      "godot": [
+        0.3,
+        0,
+        39.0
+      ],
+      "yaw_deg_godot": 180.0,
+      "forward_godot": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "INT_TAVERN_IA_Hearth": {
+      "godot": [
+        3.45,
+        0,
+        35.62
+      ],
+      "yaw_deg_godot": -171.5,
+      "forward_godot": [
+        0.148,
+        0.0,
+        0.989
+      ]
+    },
+    "INT_TAVERN_IA_Hearth_Seat": {
+      "godot": [
+        3.52,
+        0.45,
+        37.0
+      ],
+      "yaw_deg_godot": -90.0,
+      "forward_godot": [
+        1.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "INT_TAVERN_IA_NoticeBoard": {
+      "godot": [
+        -4.2,
+        0,
+        39.8
+      ],
+      "yaw_deg_godot": 90.0,
+      "forward_godot": [
+        -1.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "INT_TAVERN_IA_ShipsWheel": {
+      "godot": [
+        4.0,
+        0,
+        35.3
+      ],
+      "yaw_deg_godot": -90.0,
+      "forward_godot": [
+        1.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "INT_TAVERN_IA_ShoveHapenny": {
+      "godot": [
+        -4.0,
+        0,
+        35.35
+      ],
+      "yaw_deg_godot": 90.0,
+      "forward_godot": [
+        -1.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "INT_TAVERN_IA_Musician": {
+      "godot": [
+        -3.3,
+        0,
+        38.35
+      ],
+      "yaw_deg_godot": 53.1,
+      "forward_godot": [
+        -0.8,
+        0.0,
+        -0.6
+      ]
+    },
+    "INT_TAVERN_IA_Menu": {
+      "godot": [
+        -3.55,
+        0,
+        38.95
+      ],
+      "yaw_deg_godot": 114.0,
+      "forward_godot": [
+        -0.914,
+        0.0,
+        0.406
+      ]
+    },
+    "INT_TAVERN_Cam_Entrance": {
+      "godot": [
+        0.135,
+        1.6,
+        35.0
+      ],
+      "yaw_deg_godot": 177.1,
+      "forward_godot": [
+        -0.05,
+        0.0,
+        0.999
+      ]
+    },
+    "INT_TAVERN_Cam_Hearth": {
+      "godot": [
+        -2.6,
+        1.7,
+        39.2
+      ],
+      "yaw_deg_godot": -59.5,
+      "forward_godot": [
+        0.862,
+        0.0,
+        -0.507
+      ]
+    },
+    "INT_TAVERN_Light_Hearth": {
+      "godot": [
+        4.2,
+        0.6,
+        37.0
+      ],
+      "yaw_deg_godot": 0.0,
+      "forward_godot": [
+        -0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "INT_TAVERN_Light_Bar": {
+      "godot": [
+        0.3,
+        2.3,
+        39.4
+      ],
+      "yaw_deg_godot": 0.0,
+      "forward_godot": [
+        -0.0,
+        0.0,
+        -1.0
+      ]
+    },
+    "INT_TAVERN_Light_Room": {
+      "godot": [
+        -0.8,
+        2.4,
+        37.0
+      ],
+      "yaw_deg_godot": 0.0,
+      "forward_godot": [
+        -0.0,
+        0.0,
+        -1.0
+      ]
+    }
+  },
+  "npc_roles": {
+    "Barkeep": "behind the bar",
+    "Storyteller": "round table T1 (Ep201 long-haired sailor)",
+    "CameraWoman": "round table T2 (Ep201)",
+    "Fisherman": "barrel table B2 (Ep64 bearded fisherman, mug)",
+    "RaincoatMan": "barrel table B2 (Ep64 yellow raincoat)",
+    "Bouncer": "by the kitchen door (Ep154)",
+    "MeatClown": "by his sandwich board near the door",
+    "Musician": "piano stool"
+  },
+  "interactions": {
+    "IA_Bar": "order (menu in Groten)",
+    "IA_Hearth": "stand spot at the settle's south end; IA_Hearth_Seat = where to sit (on the settle, facing the fire) to pass time",
+    "IA_NoticeBoard": "lore pages",
+    "IA_ShipsWheel": "spin (creak, the lanterns sway)",
+    "IA_ShoveHapenny": "mini-game (optional)",
+    "IA_Musician": "request a tune",
+    "IA_Menu": "read the chalkboard"
+  },
+  "colliders": [
+    "COL_INT_TAVERN_Floor-convcolonly",
+    "COL_INT_TAVERN_WallFront-convcolonly",
+    "COL_INT_TAVERN_WallBack-convcolonly",
+    "COL_INT_TAVERN_WallW-convcolonly",
+    "COL_INT_TAVERN_WallE-convcolonly",
+    "COL_INT_TAVERN_Ceiling-convcolonly",
+    "COL_INT_TAVERN_Bar-convcolonly",
+    "COL_INT_TAVERN_BackBar-convcolonly",
+    "COL_INT_TAVERN_Hearth-convcolonly",
+    "COL_INT_TAVERN_Settle-convcolonly",
+    "COL_INT_TAVERN_Piano-convcolonly",
+    "COL_INT_TAVERN_Stairs-convcolonly",
+    "COL_INT_TAVERN_GamesTable-convcolonly",
+    "COL_INT_TAVERN_WindowSeat_0-convcolonly",
+    "COL_INT_TAVERN_WindowSeat_1-convcolonly",
+    "COL_INT_TAVERN_Table_T1-convcolonly",
+    "COL_INT_TAVERN_Table_T2-convcolonly",
+    "COL_INT_TAVERN_Table_T3-convcolonly",
+    "COL_INT_TAVERN_Barrel_B1-convcolonly",
+    "COL_INT_TAVERN_Barrel_B2-convcolonly",
+    "COL_INT_TAVERN_HarpoonRack-convcolonly"
+  ],
+  "music_zone": {
+    "int_tavern": [
+      0.0,
+      1.65,
+      38.2,
+      9.8,
+      3.3,
+      7.4,
+      3
+    ],
+    "note": "centre (0, 1.65, 38.2), size 9.8 x 3.3 x 7.4, priority 3 (room coordinates; the game adds POCKET). INT_TAVERN_Bounds has the same box."
+  },
+  "must_haves": {
+    "bar + 6 stools": "INT_TAVERN_Bar (5.6 x 0.6 x 1.1 at z 39.6..40.2, panelled, brass foot rail, 3 beer engines, 6 stools)",
+    "back bar + casks": "INT_TAVERN_Bar (shelves, 39 bottles, mirror, cornice, 3 casks on a stillage) + 'Grey Harbour Tavern' sign (Signs)",
+    "3 round + 2 barrel tables, 12 chairs": "INT_TAVERN_Furniture: T1 (-1.55, 37.7), T2 (1.5, 37.45), T3 (-3.25, 36.1) with 4 chairs each; B1 (-1.45, 36.1), B2 (1.35, 35.95) with 2 stools each; tankards",
+    "ship's wheel + framed ship": "INT_TAVERN_ShipsWheel (east wall, z 35.3, 1.2 m) + framed ship painting over the mantel",
+    "5 lantern Glows": "INT_TAVERN_Lantern_0..4 + _Glow",
+    "NO HARPOONS ALLOWED INSIDE sign + harpoon rack": "front wall just east of the door (x 0.75..1.6): rack with 3 harpoons; the sign above it",
+    "MEAT Clown Convention banner": "cloth banner 3.0 x 0.7 under the beam at z 38.5, in front of the bar",
+    "MEAT Clown sandwich board": "A-frame at (-1.1, 35.1): 'MEAT Clown presents Angel Wings - 10 Groten' on both faces",
+    "menu chalkboard": "west wall over the piano: 'Ocean-Sourced fish-like meat food cutlets - 2 Groten', Special Meat Pie - 7 Groten, Bottomless Stew, 'The Watcher' - it watches you drink it, 'MEAT-like PRODUCTS 20% OFF'",
+    "hearth": "INT_TAVERN_Hearth (brick chimney breast, east wall z 36.1..37.9, grate, logs, mantel, fender, irons) + INT_TAVERN_Hearth_Glow; high-backed settle facing it",
+    "kitchen door": "INT_TAVERN_KitchenDoor (back-left, x -4.45..-3.55, 0.9 x 2.1, ledged and braced, shut, dark passage behind)",
+    "curtains + window seats": "both shop windows: 5 x 2 glazing bars, brass rails, red cafe curtains and side drapes, cushioned window seats"
+  },
+  "nice_to_haves": {
+    "piano": "upright piano + stool, west wall",
+    "shove-ha'penny": "games table by the west window",
+    "dartboard": "front wall, west end",
+    "notice board": "west wall (Grey Harbour Times 'WHALE SEEN OFF THE PIER', MEAT Clown flyer, ROOMS TO LET, 'LOST: one harpoon')",
+    "stairs": "back-right, roped off with a PRIVATE - ROOMS sign (decor; stairwell goes dark above the ceiling)",
+    "extras": "glass floats in nets, fishing net on the east wall, beams + wall posts, panelled wainscot, plank floor"
+  },
+  "text_spelling": "MEAT Clown (MEAT capitals, Clown title case); Grey Harbour Tavern; Groten; font Crimson Text (Bold / Italic)",
+  "lighting_bake": "v3 per-corner bake in Blender (v6 look, bright pass): wide faces densified; 5 lanterns (muted warm 1.0/0.70/0.42, k 1.6), hearth (2 points), 2 x 2 window points + top light (cool grey-blue), neutral-cool ambient (0.25,0.245,0.27) x AO x amb_gain 4.2, lights x light_gain 15 with falloff 1/(1+(d/0.85)^2) so lanterns, hearth and windows pool, ray-cast shadows, luminance-only tone L*(1-exp(-l*3.6))/l (hue kept), saturation x0.6. Vertex alpha 1. Target: v6 street render mid-tones (median 0.255 / p75 0.344); previews now median 0.17-0.24, p75 0.31-0.40.",
+  "walker_test": {
+    "run": "work/godot_int_test/test_tavern_walker_v4.gd (two-state: default + event, patrons instanced)",
+    "report": {
+      "back_to_spawn": {
+        "dist_to_target": 0.053,
+        "end": [
+          -0.059,
+          0.001,
+          35.753
+        ],
+        "expect": "reach",
+        "pass": true,
+        "time_s": 2.33,
+        "y_max": 0.001,
+        "y_min": 0.001
+      },
+      "bar_push": {
+        "dist_to_target": 1.59,
+        "end": [
+          0.3,
+          0.001,
+          39.21
+        ],
+        "expect": "blocked",
+        "pass": true,
+        "time_s": 1.67,
+        "y_max": 0.001,
+        "y_min": 0.001
+      },
+      "collision_shapes": 21,
+      "front_wall_push": {
+        "dist_to_target": 1.413,
+        "end": [
+          -0.065,
+          0.001,
+          34.813
+        ],
+        "expect": "blocked",
+        "pass": true,
+        "time_s": 2.15,
+        "y_max": 0.001,
+        "y_min": 0.001
+      },
+      "hearth_to_wheel_ia": {
+        "dist_to_target": 0.053,
+        "end": [
+          3.954,
+          0.001,
+          35.327
+        ],
+        "expect": "reach",
+        "pass": true,
+        "time_s": 0.42,
+        "y_max": 0.001,
+        "y_min": 0.001
+      },
+      "kitchen_door_push": {
+        "dist_to_target": 1.017,
+        "end": [
+          -4.0,
+          0.001,
+          41.583
+        ],
+        "expect": "blocked",
+        "pass": true,
+        "time_s": 1.93,
+        "y_max": 0.001,
+        "y_min": 0.001
+      },
+      "notice_to_musician_ia": {
+        "dist_to_target": 0.042,
+        "end": [
+          -3.315,
+          0.001,
+          38.389
+        ],
+        "expect": "reach",
+        "pass": true,
+        "time_s": 1.22,
+        "y_max": 0.001,
+        "y_min": 0.001
+      },
+      "spawn_to_bar": {
+        "dist_to_target": 0.053,
+        "end": [
+          0.294,
+          0.001,
+          38.947
+        ],
+        "expect": "reach",
+        "pass": true,
+        "time_s": 2.33,
+        "y_max": 0.047,
+        "y_min": 0.001
+      },
+      "spawn_to_hearth_ia": {
+        "dist_to_target": 0.046,
+        "end": [
+          3.405,
+          0.0,
+          35.615
+        ],
+        "expect": "reach",
+        "pass": true,
+        "time_s": 2.73,
+        "y_max": 0.01,
+        "y_min": 0.0
+      },
+      "spawn_to_menu_ia": {
+        "dist_to_target": 0.052,
+        "end": [
+          -3.499,
+          0.001,
+          38.946
+        ],
+        "expect": "reach",
+        "pass": true,
+        "time_s": 4.75,
+        "y_max": 0.001,
+        "y_min": 0.001
+      },
+      "spawn_to_notice_ia": {
+        "dist_to_target": 0.054,
+        "end": [
+          -4.161,
+          0.001,
+          39.763
+        ],
+        "expect": "reach",
+        "pass": true,
+        "time_s": 5.43,
+        "y_max": 0.001,
+        "y_min": 0.001
+      },
+      "spawn_to_shove_ia": {
+        "dist_to_target": 0.041,
+        "end": [
+          -3.959,
+          0.0,
+          35.35
+        ],
+        "expect": "reach",
+        "pass": true,
+        "time_s": 4.43,
+        "y_max": 0.01,
+        "y_min": 0.0
+      },
+      "stairs_push": {
+        "dist_to_target": 0.973,
+        "end": [
+          3.56,
+          0.01,
+          39.349
+        ],
+        "expect": "blocked",
+        "pass": true,
+        "time_s": 2.57,
+        "y_max": 0.01,
+        "y_min": 0.001
+      },
+      "window_seat_push": {
+        "dist_to_target": 1.279,
+        "end": [
+          -2.95,
+          0.001,
+          35.278
+        ],
+        "expect": "blocked",
+        "pass": true,
+        "time_s": 1.65,
+        "y_max": 0.001,
+        "y_min": 0.001
+      }
+    },
+    "all_pass": null
+  },
+  "not_done": [
+    "in-Godot clip playback of character NLA tracks not verified in the running game",
+    "INT_TAVERN_NPC_MeatClown empty left at room root on purpose (stable path; name rule hides it)",
+    "ink pass is the game's shader, not baked",
+    "no ambient sound or particle smoke"
+  ],
+  "look": {
+    "target": "world-expansion-v6/AESTHETIC_REFERENCE.md: graphic-novel cel look - bold ink outlines, hatching in darks, cross-hatching in deepest darks, paper grain, muted palette; warm colour only from lanterns, hearth and windows; dark mauve-brown timber.",
+    "palette_linear": {
+      "oak": [
+        0.2,
+        0.155,
+        0.165
+      ],
+      "oak_dark": [
+        0.115,
+        0.09,
+        0.1
+      ],
+      "oak_light": [
+        0.285,
+        0.23,
+        0.235
+      ],
+      "beam": [
+        0.085,
+        0.068,
+        0.076
+      ],
+      "floor": [
+        0.165,
+        0.128,
+        0.138
+      ],
+      "plaster": [
+        0.37,
+        0.355,
+        0.35
+      ],
+      "brick": [
+        0.27,
+        0.17,
+        0.16
+      ],
+      "stone": [
+        0.36,
+        0.36,
+        0.37
+      ],
+      "brass": [
+        0.44,
+        0.37,
+        0.22
+      ],
+      "cloth_red": [
+        0.25,
+        0.115,
+        0.11
+      ],
+      "cushion": [
+        0.25,
+        0.11,
+        0.1
+      ]
+    },
+    "palette_v1_for_comparison": {
+      "oak": [
+        0.3,
+        0.18,
+        0.1
+      ],
+      "plaster": [
+        0.62,
+        0.52,
+        0.38
+      ],
+      "floor": [
+        0.26,
+        0.17,
+        0.1
+      ],
+      "brick": [
+        0.4,
+        0.17,
+        0.11
+      ]
+    },
+    "bake": {
+      "lantern_colour": [
+        1.0,
+        0.7,
+        0.42
+      ],
+      "lantern_k": 1.6,
+      "hearth": [
+        1.0,
+        0.48,
+        0.2
+      ],
+      "window": [
+        0.52,
+        0.58,
+        0.68
+      ],
+      "ambient": [
+        0.25,
+        0.245,
+        0.27
+      ],
+      "tone": "luminance only: L*(1-exp(-l*3.6))/l",
+      "saturation_after_bake": 0.6,
+      "note": "v1 used warm ambient (0.20,0.16,0.13) and 2400 K lanterns, which tinted every surface orange",
+      "amb_gain": 4.2,
+      "light_gain": 15.0,
+      "pool_r": 0.85,
+      "densify_maxlen": 0.45,
+      "v2_values": "gains 1.0, pool_r 1.5, per-channel tone 1-exp(-alb*L*3.6), saturation 0.8"
+    },
+    "atlas": "INT_TAVERN_signs_atlas.png colours muted (saturation x0.55, mauve multiply 0.95/0.90/0.94); every word and the layout unchanged",
+    "materials": "INT_TAVERN_VC / _Signs matte (roughness 0.9, specular 0.25 = v6 x0.5); Lantern_Glow (1.0,0.66,0.34) x2.5; WindowCard default (0.44,0.46,0.52)",
+    "outlines": "No outline geometry: the v6 exterior GLBs have no inverted hull / outline meshes baked in either (checked the v6 export scripts and GLB node names). The ink in v6 is post-process only: the Blender compositor for previews and godot-pier shaders/ink_v6.gdshader (depth Sobel + crease, hatching, cross-hatch, grain) + ink_post.gdshader in game. The interior relies on that same post shader.",
+    "ink_v6_indoor_suggestion": "Interiors are ~10 m deep, so the default depth fade (near_full 8, far_fade 120, far_ink 0.35) already gives full ink almost everywhere. Optional for interiors: near_full 12, far_ink 1.0 (no fade), hatch_lum 0.16 (rooms are darker than the street, so hatching covers less of the frame). These are suggestions; godot-pier was not edited.",
+    "preview_compositor": "scripts/ink_v6_comp.py - the v6 compositor rebuilt node for node from harbour-world-v6.blend (dump in scripts/v6_compositor.json): fog-glow glare + vignette; ink = max(Sobel(normal) 0.7..1.8, Sobel(1/depth) 0.009..0.03) x depth-fade ramp (0..40 m), 1 px dilate, x0.92; depth fog toward (0.30,0.31,0.36) with GH_FogK 0.015 /m indoors (exterior 0.0065, but 400 m sight lines); hatch mask lum 0.075..0.02 -> 0.55, cross-hatch 0.026..0.006 -> 0.5, grain overlay 0.35 (textures/gh_*_960x540.png); RGB curves; AgX High Contrast, exposure 0.3. Previews 960x540 to match the textures.",
+    "godot": "Unchanged setup (vertex_color_use_as_albedo, unshaded or full-ambient). With ink_v6 on, the darks below hatch_lum get hatched exactly as in the previews."
+  },
+  "brightness_v3": {
+    "before_after": "glb/compare/INT_TAVERN_before_after_v3.jpg",
+    "stats": {
+      "preview": {
+        "before": [
+          0.064,
+          0.109
+        ],
+        "after": [
+          0.17,
+          0.313
+        ]
+      },
+      "preview_b": {
+        "before": [
+          0.059,
+          0.097
+        ],
+        "after": [
+          0.185,
+          0.315
+        ]
+      },
+      "preview_c": {
+        "before": [
+          0.069,
+          0.134
+        ],
+        "after": [
+          0.244,
+          0.401
+        ]
+      }
+    },
+    "vc_gain": {
+      "old_median": 0.0154,
+      "new_median": 0.0689,
+      "ratio_median": 4.49,
+      "old_p75": 0.0456,
+      "new_p75": 0.1939,
+      "ratio_mean": 2.39
+    },
+    "bake_gain": 1.0
+  },
+  "chairs": [
+    {
+      "table": "bar",
+      "faces_godot": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "note": "round bar stool (no facing); faces the bar",
+      "name": "INT_TAVERN_Stool_01",
+      "kind": "Stool",
+      "godot": [
+        -2.0,
+        0.0,
+        39.12
+      ]
+    },
+    {
+      "table": "bar",
+      "faces_godot": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "note": "round bar stool (no facing); faces the bar",
+      "name": "INT_TAVERN_Stool_02",
+      "kind": "Stool",
+      "godot": [
+        -1.08,
+        0.0,
+        39.12
+      ]
+    },
+    {
+      "table": "bar",
+      "faces_godot": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "note": "round bar stool (no facing); faces the bar",
+      "name": "INT_TAVERN_Stool_03",
+      "kind": "Stool",
+      "godot": [
+        -0.16,
+        0.0,
+        39.12
+      ]
+    },
+    {
+      "table": "bar",
+      "faces_godot": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "note": "round bar stool (no facing); faces the bar",
+      "name": "INT_TAVERN_Stool_04",
+      "kind": "Stool",
+      "godot": [
+        0.76,
+        0.0,
+        39.12
+      ]
+    },
+    {
+      "table": "bar",
+      "faces_godot": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "note": "round bar stool (no facing); faces the bar",
+      "name": "INT_TAVERN_Stool_05",
+      "kind": "Stool",
+      "godot": [
+        1.68,
+        0.0,
+        39.12
+      ]
+    },
+    {
+      "table": "bar",
+      "faces_godot": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "note": "round bar stool (no facing); faces the bar",
+      "name": "INT_TAVERN_Stool_06",
+      "kind": "Stool",
+      "godot": [
+        2.6,
+        0.0,
+        39.12
+      ]
+    },
+    {
+      "table": "T1",
+      "angle_deg": 20.0,
+      "faces_godot": [
+        -0.94,
+        0.0,
+        -0.342
+      ],
+      "back_yaw_blender_deg": 70.0,
+      "name": "INT_TAVERN_Chair_01",
+      "kind": "Chair",
+      "godot": [
+        -0.789,
+        0.0,
+        37.977
+      ]
+    },
+    {
+      "table": "T1",
+      "angle_deg": 110.0,
+      "faces_godot": [
+        0.342,
+        0.0,
+        -0.94
+      ],
+      "back_yaw_blender_deg": -20.0,
+      "name": "INT_TAVERN_Chair_02",
+      "kind": "Chair",
+      "godot": [
+        -1.827,
+        0.0,
+        38.461
+      ]
+    },
+    {
+      "table": "T1",
+      "angle_deg": 200.0,
+      "faces_godot": [
+        0.94,
+        0.0,
+        0.342
+      ],
+      "back_yaw_blender_deg": -110.0,
+      "name": "INT_TAVERN_Chair_03",
+      "kind": "Chair",
+      "godot": [
+        -2.311,
+        0.0,
+        37.423
+      ]
+    },
+    {
+      "table": "T1",
+      "angle_deg": 290.0,
+      "faces_godot": [
+        -0.342,
+        0.0,
+        0.94
+      ],
+      "back_yaw_blender_deg": -200.0,
+      "name": "INT_TAVERN_Chair_04",
+      "kind": "Chair",
+      "godot": [
+        -1.273,
+        0.0,
+        36.939
+      ]
+    },
+    {
+      "table": "T2",
+      "angle_deg": 65.0,
+      "faces_godot": [
+        -0.423,
+        0.0,
+        -0.906
+      ],
+      "back_yaw_blender_deg": 25.0,
+      "name": "INT_TAVERN_Chair_05",
+      "kind": "Chair",
+      "godot": [
+        1.842,
+        0.0,
+        38.184
+      ]
+    },
+    {
+      "table": "T2",
+      "angle_deg": 155.0,
+      "faces_godot": [
+        0.906,
+        0.0,
+        -0.423
+      ],
+      "back_yaw_blender_deg": -65.0,
+      "name": "INT_TAVERN_Chair_06",
+      "kind": "Chair",
+      "godot": [
+        0.766,
+        0.0,
+        37.792
+      ]
+    },
+    {
+      "table": "T2",
+      "angle_deg": 245.0,
+      "faces_godot": [
+        0.423,
+        0.0,
+        0.906
+      ],
+      "back_yaw_blender_deg": -155.0,
+      "name": "INT_TAVERN_Chair_07",
+      "kind": "Chair",
+      "godot": [
+        1.158,
+        0.0,
+        36.716
+      ]
+    },
+    {
+      "table": "T2",
+      "angle_deg": 335.0,
+      "faces_godot": [
+        -0.906,
+        0.0,
+        0.423
+      ],
+      "back_yaw_blender_deg": -245.0,
+      "name": "INT_TAVERN_Chair_08",
+      "kind": "Chair",
+      "godot": [
+        2.234,
+        0.0,
+        37.108
+      ]
+    },
+    {
+      "table": "T3",
+      "angle_deg": 0.0,
+      "faces_godot": [
+        -1.0,
+        0.0,
+        -0.0
+      ],
+      "back_yaw_blender_deg": 90.0,
+      "name": "INT_TAVERN_Chair_09",
+      "kind": "Chair",
+      "godot": [
+        -2.44,
+        0.0,
+        36.1
+      ]
+    },
+    {
+      "table": "T3",
+      "angle_deg": 90.0,
+      "faces_godot": [
+        -0.0,
+        0.0,
+        -1.0
+      ],
+      "back_yaw_blender_deg": 0.0,
+      "name": "INT_TAVERN_Chair_10",
+      "kind": "Chair",
+      "godot": [
+        -3.25,
+        0.0,
+        36.91
+      ]
+    },
+    {
+      "table": "T3",
+      "angle_deg": 180.0,
+      "faces_godot": [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      "back_yaw_blender_deg": -90.0,
+      "name": "INT_TAVERN_Chair_11",
+      "kind": "Chair",
+      "godot": [
+        -4.06,
+        0.0,
+        36.1
+      ]
+    },
+    {
+      "table": "T3",
+      "angle_deg": 270.0,
+      "faces_godot": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "back_yaw_blender_deg": -180.0,
+      "name": "INT_TAVERN_Chair_12",
+      "kind": "Chair",
+      "godot": [
+        -3.25,
+        0.0,
+        35.29
+      ]
+    },
+    {
+      "table": "B1",
+      "faces_godot": [
+        1,
+        0.0,
+        0.0
+      ],
+      "name": "INT_TAVERN_Stool_07",
+      "kind": "Stool",
+      "godot": [
+        -1.95,
+        0.0,
+        36.1
+      ]
+    },
+    {
+      "table": "B1",
+      "faces_godot": [
+        -1,
+        0.0,
+        0.0
+      ],
+      "name": "INT_TAVERN_Stool_08",
+      "kind": "Stool",
+      "godot": [
+        -0.95,
+        0.0,
+        36.1
+      ]
+    },
+    {
+      "table": "B2",
+      "faces_godot": [
+        1,
+        0.0,
+        0.0
+      ],
+      "name": "INT_TAVERN_Stool_09",
+      "kind": "Stool",
+      "godot": [
+        0.85,
+        0.0,
+        35.95
+      ]
+    },
+    {
+      "table": "B2",
+      "faces_godot": [
+        -1,
+        0.0,
+        0.0
+      ],
+      "name": "INT_TAVERN_Stool_10",
+      "kind": "Stool",
+      "godot": [
+        1.85,
+        0.0,
+        35.95
+      ]
+    },
+    {
+      "table": "piano",
+      "faces_godot": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "note": "piano stool, faces the keys (+X)",
+      "name": "INT_TAVERN_Stool_11",
+      "kind": "Stool",
+      "godot": [
+        -3.92,
+        0.0,
+        37.95
+      ]
+    }
+  ],
+  "seats": {
+    "Hook": {
+      "empty": "INT_TAVERN_Seat_Hook",
+      "table": "T3",
+      "chair_angle_deg": 90,
+      "godot": [
+        -3.25,
+        0.0,
+        36.91
+      ]
+    },
+    "OldJory": {
+      "empty": "INT_TAVERN_Seat_OldJory",
+      "table": "T3",
+      "chair_angle_deg": 180,
+      "godot": [
+        -4.06,
+        0.0,
+        36.1
+      ]
+    },
+    "Silas": {
+      "empty": "INT_TAVERN_Seat_Silas",
+      "table": "T2",
+      "chair_angle_deg": 65,
+      "godot": [
+        1.842,
+        0.0,
+        38.184
+      ]
+    },
+    "Ned": {
+      "empty": "INT_TAVERN_Seat_Ned",
+      "table": "T2",
+      "chair_angle_deg": 335,
+      "godot": [
+        2.234,
+        0.0,
+        37.108
+      ]
+    },
+    "DozyDan": {
+      "empty": "INT_TAVERN_Seat_DozyDan",
+      "table": "T1",
+      "chair_angle_deg": 20,
+      "godot": [
+        -0.789,
+        0.0,
+        37.977
+      ]
+    },
+    "Barnaby": {
+      "empty": "INT_TAVERN_Seat_Barnaby",
+      "table": "B1 (stool east)",
+      "godot": [
+        -0.95,
+        0.0,
+        36.1
+      ]
+    },
+    "Peg": {
+      "empty": "INT_TAVERN_Seat_Peg",
+      "table": "behind the bar (standing, faces the room)",
+      "godot": [
+        0.3,
+        0.0,
+        40.95
+      ]
+    }
+  },
+  "patrons_file": "glb/patrons.json",
+  "event_meat_clown": {
+    "group": "EVENT_MeatClown",
+    "nodes": [
+      "EVENT_MeatClown_Banner",
+      "EVENT_MeatClown_Bunting",
+      "EVENT_MeatClown_MeatProps",
+      "EVENT_MeatClown_SignInTable",
+      "EVENT_MeatClown_SignInSigns"
+    ],
+    "hide_rule": "Watcher default tavern hides names containing MeatClown / Convention / Banner (tavern-scoped)",
+    "default_sign": "INT_TAVERN_Sign_Default (hide while event active)",
+    "keep_visible_by_default": [
+      "menu chalkboard",
+      "A-frame sandwich board (MEAT Clown presents Angel Wings)"
+    ],
+    "hide_regulars_during_event": [
+      "OldJory",
+      "Silas",
+      "Ned",
+      "Barnaby",
+      "DozyDan"
+    ],
+    "keep_during_event": [
+      "Hook",
+      "Peg"
+    ],
+    "attendees": [
+      "Brisket",
+      "Saveloy",
+      "Chuckles",
+      "Gristle",
+      "Mortadella"
+    ],
+    "collider_note": "Hidden EVENT nodes still collide unless process_mode DISABLED / CollisionShape disabled; disable each hidden patron COL_* box too",
+    "flags": {
+      "flyer_found": "meat_clown_flyer_found",
+      "event_active": "meat_clown_event_active",
+      "event_seen": "meat_clown_event_seen"
+    }
+  },
+  "seat_convention": "Seat empty +Z = model front; instance patron GLB with identity under the seat so +Z faces the table (~15 cm off edge). Older NPC/IA empties still use -Z as forward.",
+  "lantern_glow": "Warm amber: M_LGLOW (1.0, 0.45, 0.12) strength 1.3; glow mesh VC (1.0, 0.55, 0.2)"
 }

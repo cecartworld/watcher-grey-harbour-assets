@@ -95,3 +95,8 @@ logs/
 /world-expansion-v4/polyfork/meta/free_page_5.json
 /world-expansion-v4/polyfork/meta/free_page_7.json
 /world-expansion-v4/polyfork/meta/free_page_11.json
+
+# Live sim caches (physics bake scratch)
+**/blendcache_*/
+**/*.bphys
+kimodo-test/**/sim/

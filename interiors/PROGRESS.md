@@ -14,3 +14,13 @@
 - 17:43 PT 5h DONE: interiors/NOTES.md + world-expansion-v6/NOTES.md updated (brightness, PSY v6.2, Nipper, sky fog, INT_ARCADE). ALL ITEMS DONE.
 - 19:47 PT B1-B4 Times v3 built: floor boards cut into <=0.4 m segments + luminance-only jitter + under-floor quad removed (stripes); dado/counter lighter albedo + 5 low office fills (dado mean lin 0.073->0.19, counter 0.096->0.29); paper rolls/reams kraft-wrapped (the white shape behind the counter = bare 0.66-albedo paper rolls x16.2-17.0 z33.5-34.4 seen through the hatch); Cam_Hall moved to (16.9,2.2,30.7) facing (-5.9,0,2.5). 27,360 tris. Previews rendering.
 - 23:00 PT CH-T DONE: Times chairs: typist swivel was back-to-desk (yaw 180) -> now faces the desk, seat edge 15 cm off; swivel back post now turns with the back; stray stool inside the linotype footprint removed; editor chair moved to 15 cm off the roll-top. Each chair its own node INT_TIMES_Chair_01..03 (origin = seat centre). Facing measured from geometry: 01 -Z (desk), 02 -X (linotype), 03 +X (roll-top). glb/INT_TIMES_topdown_chairs.png. Arcade: no chairs/stools/benches exist (checked) - nothing to turn.
+
+## 12:59 PT — Oct 8 finish pass (tavern EVENT/patrons, flyer, arcade playfields, Salvoltar hair, spelling)
+- Times atlas + GLB regenerated (headline spelling → "MEAT Clown Convention Comes to Town").
+- Salvoltar figure v3: hair back-shell keep p.z < -0.35 (no side ring). ?
+- Arcade rebuilt (playfield winding faces up). TRIS 21674 DRAWCALLS 25 CAB 1726 FIG 3519 COLS 25 EMPTIES 40. Walker 26/28.
+- Tavern rebuilt (Peg seat +Z faces room). TRIS 27968 DRAWCALLS 50 COLS 22 EMPTIES 38. Patrons re-seated: SEATED 12.
+- Two-state walker: default None event None all=None.
+- Flyer beach preview: glb/MeatClown_Flyer_Beach_preview.png; JSON glb/MeatClown_Flyer_Beach.json; NOTES trigger flags documented.
+- Spelling sweep outside work/ and godot-pier: MEAT Clown. EVENT_MeatClown node names kept (hide rule).
+- Previews: INT_TAVERN_preview_default_patrons{,_b}, _event{,_b}, INT_TAVERN_topdown_chairs (earlier), arcade d/playfields/f/salvoltar_face/f_fortune, MeatClown_Flyer_Beach_preview.
