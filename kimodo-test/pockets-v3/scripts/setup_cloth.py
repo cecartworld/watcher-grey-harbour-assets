@@ -52,7 +52,7 @@ print('PIN verts', len(pins), 'pinned', sum(p > 0.999 for p in pins), 'free-ish(
 cl = sim.modifiers.new('ClothSim', 'CLOTH')
 S = cl.settings
 P = dict(quality=8, mass=0.08, air_damping=1.0, tension_stiffness=40.0, compression_stiffness=40.0, shear_stiffness=15.0,
-         bending_stiffness=6.0, tension_damping=5.0, compression_damping=5.0, shear_damping=5.0, bending_damping=0.5,
+         bending_stiffness=float(os.environ.get('BEND', 12.0)), tension_damping=5.0, compression_damping=5.0, shear_damping=5.0, bending_damping=0.5,
          pin_stiffness=1.0, use_dynamic_mesh=False)
 for k, v in P.items(): setattr(S, k, v)
 S.vertex_group_mass = 'ClothPin'
@@ -91,7 +91,7 @@ if os.environ.get('HAND_COLLIDER') == '1':
 else:      # hands pass through the cloth (they end up hidden inside the bag); only the sleeve/cuff parts the slit
     bpy.data.objects.remove(hand, do_unlink=True)
 suit = bpy.data.objects['Human.male_casualsuit01']
-st = collider(suit, 0.005); st.use_culling = False; st.use_normal = False     # closed-ish legs: plain two-sided
+st = collider(suit, 0.005); st.cloth_friction = 0.2   # single-sided: cloth is always pushed back outside the legs (never trapped between them)
 # ---------- surface-deform the render meshes onto CoatSim (bound in the rest pose, cloth off)
 rig.data.pose_position = 'REST'; cl.show_viewport = False
 sc.frame_set(1); bpy.context.view_layer.update()
@@ -113,7 +113,7 @@ for name in ('Coat', 'CoatPocketBags', 'CoatButtonsFlaps'):
                 u = max(-0.08, min(0.08, (v.co - c).dot(t)))
                 dmin = min(dmin, (v.co - (c + t * u)).length)
             x = max(0.0, min(1.0, (0.07 - dmin) / 0.045)); vg.add([v.index], x * x * (3 - 2 * x), 'REPLACE')
-        sd.vertex_group = 'BagMouth'
+        if os.environ.get('BAG_MOUTH_ONLY') == '1': sd.vertex_group = 'BagMouth'
     bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob
     r = bpy.ops.object.surfacedeform_bind(modifier='FollowCloth')
     bpy.context.view_layer.update()

@@ -292,8 +292,8 @@
    "INT_ARCADE_Salvoltar_Backlight_Glow": 2,
    "INT_ARCADE_Salvoltar_Orb_Glow": 288
   },
-  "figure": 3519,
-  "total_with_cabinet_and_figure": 26919,
+  "figure": 3507,
+  "total_with_cabinet_and_figure": 26907,
   "budget": "<= 60k incl. cabinet <= 4k and figure <= 6k: OK"
  },
  "draw_calls": {
@@ -369,7 +369,7 @@
  },
  "figure": {
   "file": "glb/Salvoltar_Figure_PLACEHOLDER.glb",
-  "tris": 3519,
+  "tris": 3507,
   "bones": [
    "root",
    "spine",
@@ -1153,7 +1153,7 @@
    "p75": 0.651
   },
   "INT_ARCADE_preview_d.png": {
-   "median": 0.341,
+   "median": 0.345,
    "p75": 0.659
   },
   "INT_ARCADE_preview_e.png": {
