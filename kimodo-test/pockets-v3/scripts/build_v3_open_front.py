@@ -7,6 +7,8 @@ Run: blender -b pockets-v2/model/watcher_pockets.blend -P build_v3_open_front.py
    hang free and the knit / suit underneath shows. Solidify gives the cut edge real fabric thickness.
  * Buttons: the wearer's right column is removed; the wearer's left column stays as decoration, moved 3.5 cm in
    from the new panel edge and re-seated on the coat surface (rotated to the local surface normal).
+ * Hem: lengthened 14 cm from the knee (z 0.50) to mid-calf (z 0.36) with a slight flare (3 rows, weights copied
+   from the old hem row), as in the reference video.
  * Pockets, bags, welts, rig and weights are untouched."""
 import bpy, bmesh, sys, math
 from mathutils import Vector, Matrix
@@ -36,6 +38,20 @@ bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VE
 print('OPEN deleted faces', len(dele), 'faces', n0, '->', len(bm.faces))
 bnd = [e for e in bm.edges if e.is_boundary]
 print('OPEN boundary edges now', len(bnd))
+# ---- lengthen the hem from knee (z 0.50) to mid-calf (z 0.36) like the reference video: 3 extruded rows, slight flare
+HEM_Z, HEM_DROP, ROWS, FLARE = 0.53, 0.14, 3, 0.07
+hem_edges = [e for e in bm.edges if e.is_boundary and all(v.co.z < HEM_Z for v in e.verts)]
+ring = hem_edges
+for r in range(ROWS):
+    res = bmesh.ops.extrude_edge_only(bm, edges=ring)
+    nv = [g for g in res['geom'] if isinstance(g, bmesh.types.BMVert)]
+    ring = [g for g in res['geom'] if isinstance(g, bmesh.types.BMEdge) and all(v in nv for v in g.verts)]
+    for v in nv:
+        rad = Vector((v.co.x, v.co.y + 0.02, 0.0))
+        k = (FLARE / ROWS) * (1.0 + 0.0 * r)
+        v.co += rad * k + Vector((0, 0, -HEM_DROP / ROWS))
+bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+print('HEM extended', len(hem_edges), 'edges x', ROWS, 'rows; new hem z', round(min(v.co.z for v in bm.verts), 3))
 bm.to_mesh(coat.data); coat.data.update(); bm.free()
 coat['open_front'] = dict(z_top=Z_TOP, h_top=H_TOP, z_hem=Z_HEM, h_hem=H_HEM)
 
