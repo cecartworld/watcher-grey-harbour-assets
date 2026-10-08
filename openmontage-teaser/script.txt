@@ -1,0 +1,14 @@
+THE WATCHER OF GREY HARBOUR — OpenMontage test teaser (narration script)
+Voice: CEC's cloned Watcher voice (OmniVoice, local server 127.0.0.1:8765), speed 0.88
+Words: 63
+
+Timecode (s)   Line
+  1.6–  4.5   Every night, I hang the lantern at the end of the pier.
+  6.9– 11.3   Boats come and go. The fog takes their names. I keep count.
+ 12.6– 16.0   Ships that never dock. Footsteps with no one in them.
+ 18.2– 20.2   Something in the grey has learned my light.
+ 24.0– 26.8   I watch the tide, and the tide watches back.
+ 29.0– 31.6   Who am I watching for? Ask the fog.
+ 33.2– 34.7   The fog forgives nothing.
+
+36.0–41.0   [Title card] The Watcher of Grey Harbour
