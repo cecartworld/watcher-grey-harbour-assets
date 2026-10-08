@@ -1,0 +1,8 @@
+# ep322 | The Watcher of Grey Harbour- “Red Booth”
+# id: WLL4stdbazU
+# url: https://www.youtube.com/watch?v=WLL4stdbazU
+# similarity_to_ep1: 0.8330
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+But some things the tide can't carry off. That red booth? Not on any map. It floats like a lantern of mist calls, and when it rings its brother on the beach answers in kind two tongues on one bell.

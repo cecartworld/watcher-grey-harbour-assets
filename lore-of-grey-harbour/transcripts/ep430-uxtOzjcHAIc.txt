@@ -1,0 +1,8 @@
+# ep430 | “Shaking Like A Leaf”.
+# id: uxtOzjcHAIc
+# url: https://www.youtube.com/watch?v=uxtOzjcHAIc
+# similarity_to_ep1: 0.8343
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+But the air feels heavier tonight. Someone's in that booth shaking like a leaf. Better keep watch.

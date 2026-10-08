@@ -1,0 +1,8 @@
+# ep261 | Series Promo 1
+# id: wz-m1Bxoy-Q
+# url: https://www.youtube.com/watch?v=wz-m1Bxoy-Q
+# similarity_to_ep1: 0.8923
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Wonderful wooden's got a different curve tonight. She waves like she knows me. The tides carry everyone somewhere. This keeps the harbor quiet. Sometimes it gives something back, like a wooden heart. They call me the watcher of Grey Harbor.

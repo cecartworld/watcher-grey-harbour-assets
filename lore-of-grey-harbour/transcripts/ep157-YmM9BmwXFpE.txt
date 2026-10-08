@@ -1,0 +1,8 @@
+# ep157 | The Splashman 500
+# id: YmM9BmwXFpE
+# url: https://www.youtube.com/watch?v=YmM9BmwXFpE
+# similarity_to_ep1: 0.7438
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Have you seen Selky, the swimaway bride? I don't know about that, but the Splashband 500 underwater radio is for sale for only three Grogan Fascinating Tech.

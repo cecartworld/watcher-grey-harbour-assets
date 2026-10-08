@@ -1,0 +1,8 @@
+# ep344 | The Watcher of Grey Harbour- “Sky Umbrellas”
+# id: DhoEow0WVjM
+# url: https://www.youtube.com/watch?v=DhoEow0WVjM
+# similarity_to_ep1: 0.8163
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The sky never leaves a harbour empty handed. Look at them, falling out of the clouds. Mercy, there are umbrellas! Catch it! The rain brings its own roofs tonight.

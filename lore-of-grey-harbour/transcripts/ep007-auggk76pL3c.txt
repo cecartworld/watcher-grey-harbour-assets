@@ -1,0 +1,8 @@
+# ep007 | Sirena's Songtime
+# id: auggk76pL3c
+# url: https://www.youtube.com/watch?v=auggk76pL3c
+# similarity_to_ep1: 0.6783
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I'll scratch my back and I'll scratch yours Tide straight favors on the shore I'll scratch my back and I'll scratch yours You brush the rust from iron skin We'll comb the kelp out

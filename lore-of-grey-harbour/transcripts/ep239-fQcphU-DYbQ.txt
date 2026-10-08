@@ -1,0 +1,8 @@
+# ep239 | The Watcher of Grey Harbour- “Lungs For The Lift”
+# id: fQcphU-DYbQ
+# url: https://www.youtube.com/watch?v=fQcphU-DYbQ
+# similarity_to_ep1: 0.7006
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Bright up friends and strangers witness a flight of fancy fashion from Meron Brett bones for the breeze longs for the lift My brush is summon

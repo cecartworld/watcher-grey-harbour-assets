@@ -1,0 +1,8 @@
+# ep062 | “Family Crest”
+# id: _Tu7xl90-gE
+# url: https://www.youtube.com/watch?v=_Tu7xl90-gE
+# similarity_to_ep1: 0.8325
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+That one looks like Selkie's family crest. Hey! Whoa!

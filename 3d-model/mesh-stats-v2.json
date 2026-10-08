@@ -1,0 +1,40 @@
+{
+  "file": "/workspace/watcher-grey-harbour/3d-model/watcher-grey-harbour-v2.glb",
+  "bytes": 1906868,
+  "vertices": 14973,
+  "faces": 27728,
+  "visual": "TextureVisuals",
+  "has_uv": true,
+  "uv_shape": [
+    14973,
+    2
+  ],
+  "material": "PBRMaterial",
+  "texture_size": [
+    1024,
+    1024
+  ],
+  "metallic": 0.0,
+  "roughness": 0.88,
+  "bounds": [
+    [
+      -0.9188089966773987,
+      -1.001570701599121,
+      -0.2681828737258911
+    ],
+    [
+      0.8718352317810059,
+      0.9549295902252197,
+      0.28033706545829773
+    ]
+  ],
+  "extents": [
+    1.7906442284584045,
+    1.9565002918243408,
+    0.5485199391841888
+  ],
+  "obj_bytes": 2606306,
+  "mtl_bytes": 91,
+  "atlas_bytes": 1273258,
+  "preview_bytes": 149270
+}

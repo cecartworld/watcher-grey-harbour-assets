@@ -1,0 +1,8 @@
+# ep374 | The Watcher of Grey Harbour- “Some Bring Trouble”.
+# id: 3zp-0EQLkUc
+# url: https://www.youtube.com/watch?v=3zp-0EQLkUc
+# similarity_to_ep1: 0.8525
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+some brim trouble with them, that one won't leave the harbour hole, see takes what it wants. All I can do is watch.

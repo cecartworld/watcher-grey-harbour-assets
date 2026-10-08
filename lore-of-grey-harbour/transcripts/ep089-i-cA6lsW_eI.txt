@@ -1,0 +1,8 @@
+# ep089 | “I’ll Never Return”
+# id: i-cA6lsW_eI
+# url: https://www.youtube.com/watch?v=i-cA6lsW_eI
+# similarity_to_ep1: 0.8173
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Thank you for hiding me from the Atlantians. I'll never return.

@@ -1,0 +1,8 @@
+# ep401 | The Watcher of Grey Harbour- “Like She Knows Me”.
+# id: djYnQ8yZFH0
+# url: https://www.youtube.com/watch?v=djYnQ8yZFH0
+# similarity_to_ep1: 0.8655
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Sun's got a different current tonight. A frog on the rail waves like she knows me. Tides carry everyone somewhere.

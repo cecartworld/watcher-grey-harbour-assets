@@ -1,0 +1,8 @@
+# ep288 | The Watcher of Grey Harbour- “South Pole Barbecue”
+# id: U9I-iOOxDSs
+# url: https://www.youtube.com/watch?v=U9I-iOOxDSs
+# similarity_to_ep1: 0.7758
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Everybody ready for a good old South Pole barbecue? Ready is rocket reindeer! And hungry is the cosmic cruel! Ha ha ha ha ha! Birds know where the secrets drift.

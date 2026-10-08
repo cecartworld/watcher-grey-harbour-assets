@@ -1,0 +1,8 @@
+# ep160 | Turning To Jerky
+# id: QPZ1128jP3I
+# url: https://www.youtube.com/watch?v=QPZ1128jP3I
+# similarity_to_ep1: 0.8494
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+And there's the kind of tide you don't charge. I've been here since sunrise. My catch is turning to jerky. If that fuzzball doesn't hang up soon, I'm staging a mutiny. Pretty sure it's talking to a dial tone.

@@ -1,0 +1,8 @@
+# ep380 | The Watcher of Grey Harbour- “Cut The Mast”.
+# id: Qs3pkDukpOM
+# url: https://www.youtube.com/watch?v=Qs3pkDukpOM
+# similarity_to_ep1: 0.7369
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Storms brewing watchmen, Westwind stacking clouds like crates. I can feel it. When? Before the moon climbs halfway, rain with teeth, wind that'll cut the mast.

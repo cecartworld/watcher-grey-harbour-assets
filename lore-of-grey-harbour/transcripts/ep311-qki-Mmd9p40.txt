@@ -1,0 +1,8 @@
+# ep311 | The Watcher of Grey Harbour- “Driftwood Remembers”
+# id: qki-Mmd9p40
+# url: https://www.youtube.com/watch?v=qki-Mmd9p40
+# similarity_to_ep1: 0.7118
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+on a tide these brave little critters built a raft to ride the moonlit waves. Hey crew, eyes on the adventure! Not the man in the coat! What's got you so fascinated? Driftwood remembers the tide that shaped it. Well you've stolen my audience!

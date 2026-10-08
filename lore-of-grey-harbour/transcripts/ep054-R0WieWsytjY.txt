@@ -1,0 +1,8 @@
+# ep054 | “Orion Is Sirius ”
+# id: R0WieWsytjY
+# url: https://www.youtube.com/watch?v=R0WieWsytjY
+# similarity_to_ep1: 0.6695
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Now, little ones, follow the Hunter's belt. See how these three stars point the way? They lead straight to Sirius, brightest in the winter sky. Ryan is serious stuff.

@@ -1,0 +1,8 @@
+# ep002 | MEAT Food Cutlets
+# id: 1nKMq_uNaCY
+# url: https://www.youtube.com/watch?v=1nKMq_uNaCY
+# similarity_to_ep1: 0.6652
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Chef Ride Up, folks. Try the new Meat Clown Ocean Sauce Fish-like Meat Food Cutlets. Now, serving hot at the Grey Harbor Tavern. Tinder as a tide at sunrise and today only Tuesday.

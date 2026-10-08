@@ -1,0 +1,8 @@
+# ep059 | “Sea Scorpions ”
+# id: nqvloYyYKI8
+# url: https://www.youtube.com/watch?v=nqvloYyYKI8
+# similarity_to_ep1: 0.8217
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Quietly an army of sea scorpions! So for this trip. Ice is mate. Cheers!

@@ -1,0 +1,8 @@
+# ep273 | “Ketchup Refills”
+# id: pwcsJo26iiA
+# url: https://www.youtube.com/watch?v=pwcsJo26iiA
+# similarity_to_ep1: 0.8458
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Everybody gets a gift! I can always use a refill.

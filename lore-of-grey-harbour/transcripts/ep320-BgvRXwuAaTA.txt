@@ -1,0 +1,8 @@
+# ep320 | The Watcher of Grey Harbour- “The Green Flash”
+# id: BgvRXwuAaTA
+# url: https://www.youtube.com/watch?v=BgvRXwuAaTA
+# similarity_to_ep1: 0.7910
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Fade like chalk on wet slate, yet the tide keeps tally, the sun's sinking dragging its stories like nets of fire over the shoals. For a breath the deep bears an emerald secret.

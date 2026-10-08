@@ -1,0 +1,8 @@
+# ep196 | “Cure That Scurvy”
+# id: IGIJ4j5oyqg
+# url: https://www.youtube.com/watch?v=IGIJ4j5oyqg
+# similarity_to_ep1: 0.8554
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+To that scurvy in the jiffy! Let me try! Starless shame.

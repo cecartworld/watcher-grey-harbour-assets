@@ -1,0 +1,8 @@
+# ep044 | “Soft Whiskers”
+# id: vtztj-nQ0GA
+# url: https://www.youtube.com/watch?v=vtztj-nQ0GA
+# similarity_to_ep1: 0.8596
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+out their blinks like a tired eye, keeping vigil and even the tide forgets. Soft whiskers in the fog more faithful than most men. Stay a while friend, the pier holds fast no matter how many go-

@@ -1,0 +1,8 @@
+# ep030 | “Flirting Seahorse”
+# id: nEPntt9fXjg
+# url: https://www.youtube.com/watch?v=nEPntt9fXjg
+# similarity_to_ep1: 0.8227
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+remembers every boot print but the tide is a forgetful archivist. Then I saw it. A seahorse stitch from Moonlit Pearls, standing like a lighthouse for lost curiosities, message received.

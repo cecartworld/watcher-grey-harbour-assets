@@ -1,0 +1,8 @@
+# ep296 | The Watcher of Grey Harbour- “I Won’t Argue”
+# id: FJTDlqJj3Qo
+# url: https://www.youtube.com/watch?v=FJTDlqJj3Qo
+# similarity_to_ep1: 0.8832
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Bukar lauang jagat. A door in the sky and not a hinge in sight. Whatever it opens the bird seems sure it's home. I won't argue.

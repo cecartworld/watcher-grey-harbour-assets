@@ -1,0 +1,8 @@
+# ep004 | Bigfoot Calling
+# id: sn054-54MyY
+# url: https://www.youtube.com/watch?v=sn054-54MyY
+# similarity_to_ep1: 0.8395
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Out past the jetty across the sheet of Moonlit Brian, a brutal fur trudges the tide line, taller than a mast quieter than a rumor. He slips into the old phone box the one tree is trying to recline.

@@ -1,0 +1,8 @@
+# ep345 | The Watcher of Grey Harbour- “What Year Is It?”
+# id: JbfEC_qf2TA
+# url: https://www.youtube.com/watch?v=JbfEC_qf2TA
+# similarity_to_ep1: 0.7631
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Excuse me, what year is it? Someone please! What year is it, sir? What year is it? 1894 by the Almanac's reckoning. Same year the goals are counting, same win pushing the tight-

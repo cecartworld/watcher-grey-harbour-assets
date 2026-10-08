@@ -1,0 +1,8 @@
+# ep291 | “Grey Poupon”
+# id: PiS0fzlQUeQ
+# url: https://www.youtube.com/watch?v=PiS0fzlQUeQ
+# similarity_to_ep1: 0.8270
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Do you have any grape upon? We need to talk to catch up to you about that.

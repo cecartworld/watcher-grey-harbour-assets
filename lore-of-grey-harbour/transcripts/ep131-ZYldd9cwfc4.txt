@@ -1,0 +1,8 @@
+# ep131 | “Ink Dries Fast”
+# id: ZYldd9cwfc4
+# url: https://www.youtube.com/watch?v=ZYldd9cwfc4
+# similarity_to_ep1: 0.8646
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+But the tide always brings something stranger. Like a rumor with too many legs. Inc. dries fast out here in the stories rarely do.

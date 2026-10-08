@@ -1,0 +1,8 @@
+# ep272 | “Christmas Miracle”
+# id: U62ae2vAgXg
+# url: https://www.youtube.com/watch?v=U62ae2vAgXg
+# similarity_to_ep1: 0.8330
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I've always wanted a Sonic screwdriver. Nice is melting! Another Christmas miracle.

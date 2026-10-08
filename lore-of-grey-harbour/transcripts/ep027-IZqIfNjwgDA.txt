@@ -1,0 +1,8 @@
+# ep027 | “Marvelous Marlin”
+# id: IZqIfNjwgDA
+# url: https://www.youtube.com/watch?v=IZqIfNjwgDA
+# similarity_to_ep1: 0.7962
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I love that book. The Marlin is inspired by my friend. Your friend is an inspiration to us all.

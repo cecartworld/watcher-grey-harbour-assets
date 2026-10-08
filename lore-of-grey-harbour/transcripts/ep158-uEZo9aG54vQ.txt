@@ -1,0 +1,8 @@
+# ep158 | Are They Electric?
+# id: uEZo9aG54vQ
+# url: https://www.youtube.com/watch?v=uEZo9aG54vQ
+# similarity_to_ep1: 0.8549
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Are they electric? Only if you touch them with your beak. That's shocking.

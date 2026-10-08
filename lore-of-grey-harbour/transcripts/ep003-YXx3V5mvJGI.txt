@@ -1,0 +1,8 @@
+# ep003 | Coming To Life
+# id: YXx3V5mvJGI
+# url: https://www.youtube.com/watch?v=YXx3V5mvJGI
+# similarity_to_ep1: 0.8443
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I've seldom hold still little one. God, look, see you coming to life. Hmm, see paints me older than I am. Beard like winter kelp eyes like driftwood.

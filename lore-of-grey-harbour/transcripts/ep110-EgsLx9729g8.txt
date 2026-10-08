@@ -1,0 +1,8 @@
+# ep110 | “Bilge Rats”
+# id: EgsLx9729g8
+# url: https://www.youtube.com/watch?v=EgsLx9729g8
+# similarity_to_ep1: 0.8572
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I know you have my map! That lighthouse is empty.

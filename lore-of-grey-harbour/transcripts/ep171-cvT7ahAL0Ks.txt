@@ -1,0 +1,8 @@
+# ep171 | “Snake Paprika”
+# id: cvT7ahAL0Ks
+# url: https://www.youtube.com/watch?v=cvT7ahAL0Ks
+# similarity_to_ep1: 0.7795
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Smoke paprika fresh off the caravan a pinch for warm even the coldest you

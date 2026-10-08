@@ -1,0 +1,8 @@
+# ep411 | “Creak Of The Boards”.
+# id: e-Q0kk-6W_0
+# url: https://www.youtube.com/watch?v=e-Q0kk-6W_0
+# similarity_to_ep1: 0.8024
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The wind carries the creek of the boards. Barnacles nod the legs slow and faithful. Sometimes I think they'll eat this pure down-to-memory.

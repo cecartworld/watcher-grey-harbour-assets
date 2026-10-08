@@ -1,0 +1,8 @@
+# ep437 | “Belong To The Sea”.
+# id: nA8V1ytLEas
+# url: https://www.youtube.com/watch?v=nA8V1ytLEas
+# similarity_to_ep1: 0.8414
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+But that one carries the past on its hull, and some of its crew were never meant for land. Let it be, the tide keeps their secrets.

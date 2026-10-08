@@ -1,0 +1,8 @@
+# ep039 | “Salt Crystals ”
+# id: dShbjpFCsr4
+# url: https://www.youtube.com/watch?v=dShbjpFCsr4
+# similarity_to_ep1: 0.8209
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The dollings are really talking today. Savvletar's prophecy was right, after all.

@@ -1,0 +1,8 @@
+# ep109 | “Crustacean Calculates”
+# id: oJBZMMIDARg
+# url: https://www.youtube.com/watch?v=oJBZMMIDARg
+# similarity_to_ep1: 0.8269
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Yet some shows prefer appear to a stage. Case in point. The crustacean calculating odds against a feathered hustler. Never wager against a gull they've seen too many salesfold. Tide turns quick.

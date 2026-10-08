@@ -1,0 +1,8 @@
+# ep087 | “Claws R Us”
+# id: Cn5B9bP0Sjg
+# url: https://www.youtube.com/watch?v=Cn5B9bP0Sjg
+# similarity_to_ep1: 0.8323
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+stage, my spotlight, bright sign, cloud promise, like a goal screaming over a quiet tide. Watch and learn old lighthouse, this is delicate art.

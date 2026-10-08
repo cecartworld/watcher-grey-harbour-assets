@@ -1,0 +1,8 @@
+# ep074 | “Pin Their Ghosts”
+# id: ZXthkQ2cJCs
+# url: https://www.youtube.com/watch?v=ZXthkQ2cJCs
+# similarity_to_ep1: 0.8814
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The darks creak like old knuckles. Yet on canvas they hold still letting me pin their ghosts. Each strokes a tide of its own. The brusher gulps.

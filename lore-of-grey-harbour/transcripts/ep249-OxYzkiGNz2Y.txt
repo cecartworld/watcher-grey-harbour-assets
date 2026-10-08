@@ -1,0 +1,8 @@
+# ep249 | “Remember Folks”
+# id: OxYzkiGNz2Y
+# url: https://www.youtube.com/watch?v=OxYzkiGNz2Y
+# similarity_to_ep1: 0.7172
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Number folks, imagination knows no bounds.

@@ -1,0 +1,8 @@
+# ep170 | Only Grazed It
+# id: FELNzKxoKqw
+# url: https://www.youtube.com/watch?v=FELNzKxoKqw
+# similarity_to_ep1: 0.8255
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Right to the ropes edge! Told ya. Ha! You only grazed it. Watch this spin. Keep it straight, lad. Circles the law. Even the girls find a pastime in the long-great law. Bottle caps for treasure.

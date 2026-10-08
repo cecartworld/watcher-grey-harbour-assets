@@ -1,0 +1,8 @@
+# ep310 | The Watcher of Grey Harbour- “Something Rarer”
+# id: ktptiwkGMCE
+# url: https://www.youtube.com/watch?v=ktptiwkGMCE
+# similarity_to_ep1: 0.7724
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+But tonight, the tide brings something rarer.

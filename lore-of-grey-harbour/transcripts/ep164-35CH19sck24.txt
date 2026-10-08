@@ -1,0 +1,8 @@
+# ep164 | Seahorse of Pearl
+# id: 35CH19sck24
+# url: https://www.youtube.com/watch?v=35CH19sck24
+# similarity_to_ep1: 0.8528
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+that he planted a seahorse a pearl out here. Moonlight turned into vertebrae. It stands counting the tides like a patient accountant. And here come the Bureau crabs jacket's pressed claws full of forms clicking over to...

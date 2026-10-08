@@ -1,0 +1,8 @@
+# ep376 | The Watcher of Grey Harbour- “You, Only Earlier”.
+# id: PVL99RNPqDA
+# url: https://www.youtube.com/watch?v=PVL99RNPqDA
+# similarity_to_ep1: 0.8667
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Great Harbor station took you long enough who's this you only earlier some kind of joke no joke the tide turns it midnight I'm gonna catch you where I did

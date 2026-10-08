@@ -1,0 +1,8 @@
+# ep232 | Hold Still
+# id: iH7QkD2xDEc
+# url: https://www.youtube.com/watch?v=iH7QkD2xDEc
+# similarity_to_ep1: 0.8189
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The sand is freezing! Hold still, man! It will lead to your car to the plane. That brutal! Some men chase waves, the shortchaces them back.

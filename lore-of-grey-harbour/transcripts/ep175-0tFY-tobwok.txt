@@ -1,0 +1,8 @@
+# ep175 | “Bad Juju”
+# id: 0tFY-tobwok
+# url: https://www.youtube.com/watch?v=0tFY-tobwok
+# similarity_to_ep1: 0.8859
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+A real pirate ship! Listen on the dock, sis Badd, dude.

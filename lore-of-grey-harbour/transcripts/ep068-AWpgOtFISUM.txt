@@ -1,0 +1,8 @@
+# ep068 | “Enough Shelter”
+# id: AWpgOtFISUM
+# url: https://www.youtube.com/watch?v=AWpgOtFISUM
+# similarity_to_ep1: 0.8500
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+How is the cave doing? Enough shelter? It's perfect.

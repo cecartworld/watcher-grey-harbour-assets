@@ -1,0 +1,8 @@
+# ep084 | “Fishing For Ideas”
+# id: hdu6ig4Wj8Y
+# url: https://www.youtube.com/watch?v=hdu6ig4Wj8Y
+# similarity_to_ep1: 0.8632
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+extraordinary fishing for ideas. This one is nutritious. Agileous.

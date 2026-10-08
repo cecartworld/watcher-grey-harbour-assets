@@ -1,0 +1,8 @@
+# ep387 | The Watcher of Grey Harbour- “Strange Gifts”.
+# id: LagtFhbwGBE
+# url: https://www.youtube.com/watch?v=LagtFhbwGBE
+# similarity_to_ep1: 0.8539
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+But the tide leaves strange gifts. Never saw a hatch like this. It hums like a tired engine. Feels alive.

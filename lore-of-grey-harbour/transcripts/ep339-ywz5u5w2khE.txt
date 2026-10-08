@@ -1,0 +1,8 @@
+# ep339 | Barnacle Monk
+# id: ywz5u5w2khE
+# url: https://www.youtube.com/watch?v=ywz5u5w2khE
+# similarity_to_ep1: 0.7928
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Your pocket holds the wrong decade.

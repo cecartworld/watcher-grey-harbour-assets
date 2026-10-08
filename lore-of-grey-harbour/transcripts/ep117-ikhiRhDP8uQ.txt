@@ -1,0 +1,8 @@
+# ep117 | “In Iron Suits”
+# id: ikhiRhDP8uQ
+# url: https://www.youtube.com/watch?v=ikhiRhDP8uQ
+# similarity_to_ep1: 0.8706
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Get out there where the tide gnaws at the stone. Men and I on soups thrash like beached fish. They flog the waves with swords that once rang for kings, salt gets in the joints every step.

@@ -1,0 +1,8 @@
+# ep079 | “Muscle And Ink”
+# id: o-nGWgWyuNo
+# url: https://www.youtube.com/watch?v=o-nGWgWyuNo
+# similarity_to_ep1: 0.8498
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+drapes the harbor like a tarred sail. The tide humps its rumors, one of them's climbing out. All muscle and ink, riding the air as if the sea grew tired of keeping it. It runs like a secret.

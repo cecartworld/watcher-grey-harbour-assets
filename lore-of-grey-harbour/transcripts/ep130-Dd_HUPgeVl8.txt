@@ -1,0 +1,8 @@
+# ep130 | “Harbour Pops”
+# id: Dd_HUPgeVl8
+# url: https://www.youtube.com/watch?v=Dd_HUPgeVl8
+# similarity_to_ep1: 0.7435
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Biology Engineer at Cycorp Labs. We are required to document if your taste buds can tell the difference between farm grown popcorn and new harbor pops.

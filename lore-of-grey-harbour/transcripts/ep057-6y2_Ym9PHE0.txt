@@ -1,0 +1,8 @@
+# ep057 | “Sand Witch”
+# id: 6y2_Ym9PHE0
+# url: https://www.youtube.com/watch?v=6y2_Ym9PHE0
+# similarity_to_ep1: 0.8191
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Sandstorm in a bottle! Make your enemies cry! Only three, Groten! Is that a real sandwich?

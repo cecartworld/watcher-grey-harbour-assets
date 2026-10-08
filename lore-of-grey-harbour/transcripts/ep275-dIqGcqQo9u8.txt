@@ -1,0 +1,8 @@
+# ep275 | “Games And Toys”
+# id: dIqGcqQo9u8
+# url: https://www.youtube.com/watch?v=dIqGcqQo9u8
+# similarity_to_ep1: 0.8321
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+teams and toys for girls and boys. Even Grey Harbor gets a Christmas.

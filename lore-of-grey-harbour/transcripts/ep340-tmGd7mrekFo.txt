@@ -1,0 +1,8 @@
+# ep340 | The Watcher of Grey Harbour- “Facing It”
+# id: tmGd7mrekFo
+# url: https://www.youtube.com/watch?v=tmGd7mrekFo
+# similarity_to_ep1: 0.8073
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Tonight they go the way their wakes would rather. See that Mariner, who's treating from tomorrow yet still facing it? Each step he takes erases a footprint he hasn't left.

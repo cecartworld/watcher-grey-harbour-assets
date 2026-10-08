@@ -1,0 +1,8 @@
+# ep208 | Radio Keeps Time
+# id: YAIjkyaPW7o
+# url: https://www.youtube.com/watch?v=YAIjkyaPW7o
+# similarity_to_ep1: 0.8678
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+homes like a high assault sweet chart in the birds hold court on a scrap of box board seagulls throw wind mills pigeons answer with coo step in a little radio keeps time like a harbor bell even the tide pauses to listen

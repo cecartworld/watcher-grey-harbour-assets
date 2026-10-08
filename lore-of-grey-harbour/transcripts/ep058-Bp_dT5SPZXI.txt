@@ -1,0 +1,8 @@
+# ep058 | “Cracks Like Bark”
+# id: Bp_dT5SPZXI
+# url: https://www.youtube.com/watch?v=Bp_dT5SPZXI
+# similarity_to_ep1: 0.8341
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+It comes like static, the booth still remembers. Another night, another secret drifting in with the bride. Something waits just about the light. Paper cracks like bark and the hush inside it breathes.

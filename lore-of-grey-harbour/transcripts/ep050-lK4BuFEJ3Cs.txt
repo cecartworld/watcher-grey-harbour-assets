@@ -1,0 +1,8 @@
+# ep050 | “Giddy Up Tumbleweed”
+# id: lK4BuFEJ3Cs
+# url: https://www.youtube.com/watch?v=lK4BuFEJ3Cs
+# similarity_to_ep1: 0.7871
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+tumbleweed is on the giddy up in this direction I reckon

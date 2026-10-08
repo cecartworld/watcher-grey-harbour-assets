@@ -1,0 +1,8 @@
+# ep304 | The Watcher of Grey Harbour- “Linger Like Debts”
+# id: w1Jzi1c91a4
+# url: https://www.youtube.com/watch?v=w1Jzi1c91a4
+# similarity_to_ep1: 0.8515
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+But the clouds linger like debts. Of course I dare I need you. Council.

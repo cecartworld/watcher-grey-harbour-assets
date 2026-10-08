@@ -1,0 +1,8 @@
+# ep037 | “Bench Buddy”
+# id: D6uHS4aw51Q
+# url: https://www.youtube.com/watch?v=D6uHS4aw51Q
+# similarity_to_ep1: 0.8344
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+smell of salt and sunburned leather like they've been rolled in the tide. Hemingway pins a man's hunger to the paper and it still squirms. He writes of a fish but I hear the sea refusing to let go. Reads easier when a-

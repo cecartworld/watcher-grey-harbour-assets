@@ -1,0 +1,8 @@
+# ep086 | “All The Ribs”
+# id: _JY3cgDBQA4
+# url: https://www.youtube.com/watch?v=_JY3cgDBQA4
+# similarity_to_ep1: 0.8245
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+but the tide leaves stories behind. Hold a steady bank just a little more. Alright, got it. Raise them online. Nice, you can see all the rims in there. Yeah, give it a shake, the colours will pop. Some folks men what's broken others just...

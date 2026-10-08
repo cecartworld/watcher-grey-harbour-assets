@@ -1,0 +1,8 @@
+# ep014 | Treasure Awaits
+# id: I9jpnGiT0iU
+# url: https://www.youtube.com/watch?v=I9jpnGiT0iU
+# similarity_to_ep1: 0.6308
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+like gusty night when captain brine steered her bring through the reef the octopus red. Voice bright as lantern light. She grinned at the waves and cried. Full sail crew the treasure waits. She turned a damp page with a hurl of light.

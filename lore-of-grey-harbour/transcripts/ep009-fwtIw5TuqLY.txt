@@ -1,0 +1,8 @@
+# ep009 | Pigeon Procession
+# id: fwtIw5TuqLY
+# url: https://www.youtube.com/watch?v=fwtIw5TuqLY
+# similarity_to_ep1: 0.8473
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+the shoreline bends like a question mark no one wants to finish. My boots leave the lips as in the damp sand. I had a procession of pigeons outside a sand fortress the bureaus.

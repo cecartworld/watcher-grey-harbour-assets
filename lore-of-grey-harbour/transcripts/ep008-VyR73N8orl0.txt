@@ -1,0 +1,8 @@
+# ep008 | Anenome Merchant
+# id: VyR73N8orl0
+# url: https://www.youtube.com/watch?v=VyR73N8orl0
+# similarity_to_ep1: 0.8454
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+little lanterns of the deep clinging to stone and tide, even this pier cradles a piece of the rey. Hold them from the shallows at dawn, give them a good rock and a quiet pool, they'll outlive any of us.

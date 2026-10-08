@@ -1,0 +1,8 @@
+# ep220 | Shouting Its Wares
+# id: Is3qY12GtYQ
+# url: https://www.youtube.com/watch?v=Is3qY12GtYQ
+# similarity_to_ep1: 0.8244
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The pier today is a carnival of smoke and salt every stall a little lighthouse shouting its wares. I watch the tide and the tide watches back. Ready? Tiny key but strong lock click!

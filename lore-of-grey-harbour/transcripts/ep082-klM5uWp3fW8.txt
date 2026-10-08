@@ -1,0 +1,8 @@
+# ep082 | “Mystery Path”
+# id: klM5uWp3fW8
+# url: https://www.youtube.com/watch?v=klM5uWp3fW8
+# similarity_to_ep1: 0.8763
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Salvo, Tha, shall now read your future. An insightful and mystery path for you. Salvo.

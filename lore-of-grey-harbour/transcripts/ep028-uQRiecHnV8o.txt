@@ -1,0 +1,8 @@
+# ep028 | “Take A Sample”
+# id: uQRiecHnV8o
+# url: https://www.youtube.com/watch?v=uQRiecHnV8o
+# similarity_to_ep1: 0.8280
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+the sky doesn't usually lower a ladder to the tide. Come on friend, fresh herring still cold from the net. One more round you go. Steady as a harbor ride. Steady as a steady. Just a little higher and we can take a sample.

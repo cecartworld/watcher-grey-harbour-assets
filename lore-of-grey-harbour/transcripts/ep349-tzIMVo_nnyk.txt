@@ -1,0 +1,8 @@
+# ep349 | Stitched By Salt
+# id: tzIMVo_nnyk
+# url: https://www.youtube.com/watch?v=tzIMVo_nnyk
+# similarity_to_ep1: 0.8311
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Benches, they hold the tide secrets. Each plank remembers more than any logbook. Here comes a ghost and borrowed clothes stitched by salt and regret. And just like that, the bench gets another story.

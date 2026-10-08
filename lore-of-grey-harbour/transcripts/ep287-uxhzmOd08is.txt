@@ -1,0 +1,8 @@
+# ep287 | The Watcher of Grey Harbour- “Santa’s Sandwiches”
+# id: uxhzmOd08is
+# url: https://www.youtube.com/watch?v=uxhzmOd08is
+# similarity_to_ep1: 0.7820
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+This is Floor's loves peanut butter cookies and this is a special recipe The eating flight with this delight, it's out of sight! Ha ha ha ha!

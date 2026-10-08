@@ -1,0 +1,8 @@
+# ep238 | The Watcher of Grey Harbour- “Escape To The Deep”
+# id: z6w8XvvbXho
+# url: https://www.youtube.com/watch?v=z6w8XvvbXho
+# similarity_to_ep1: 0.8464
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I hate television! Si ahoi! Si ahoi! Probe me back! I was playing pickleball! Let's get to the deep friend. That's it.

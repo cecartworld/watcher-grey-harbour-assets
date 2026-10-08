@@ -1,0 +1,8 @@
+# ep252 | “Tide Of Questions”
+# id: zZI12perF9A
+# url: https://www.youtube.com/watch?v=zZI12perF9A
+# similarity_to_ep1: 0.8576
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+paints the harbor with nickelite every mast and needle for the sky fish no attune when they hear one. Look at him jump! That's magic that is. And here comes a tide of questions.

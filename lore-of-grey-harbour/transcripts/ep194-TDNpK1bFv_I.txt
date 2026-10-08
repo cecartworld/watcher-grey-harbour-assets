@@ -1,0 +1,8 @@
+# ep194 | “Last Year’s Print”
+# id: TDNpK1bFv_I
+# url: https://www.youtube.com/watch?v=TDNpK1bFv_I
+# similarity_to_ep1: 0.7629
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The girls keep the score high water 622 clears the moon look right here last year's print cow The correction puts it a quarter to seven with a five foot serve. Hey, but doesn't lie see does then we'll see which one

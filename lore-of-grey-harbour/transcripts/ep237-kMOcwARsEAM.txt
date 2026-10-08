@@ -1,0 +1,8 @@
+# ep237 | “Fish Is Ready”
+# id: kMOcwARsEAM
+# url: https://www.youtube.com/watch?v=kMOcwARsEAM
+# similarity_to_ep1: 0.7213
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Fish is ready friend. Black pepper and tamarind fresh from this morning. Oak you're hungry. Fish is warm. Some balls waiting for company. Smells better than the market saw.

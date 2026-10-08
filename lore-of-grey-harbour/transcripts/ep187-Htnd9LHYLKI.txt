@@ -1,0 +1,8 @@
+# ep187 | “Docks Applaud”
+# id: Htnd9LHYLKI
+# url: https://www.youtube.com/watch?v=Htnd9LHYLKI
+# similarity_to_ep1: 0.8374
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Today the Docs applause belongs to Black Feathered Acrobat, skipping the tide's heartbeat on a length of old mooring line. Can I play too? If your wings can keep the beat, hop in! And the humblest feather learns the dance when the tide's...

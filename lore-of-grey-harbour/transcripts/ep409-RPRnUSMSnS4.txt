@@ -1,0 +1,8 @@
+# ep409 | The Watcher of Grey Harbour- “Wind Bites Harder”.
+# id: RPRnUSMSnS4
+# url: https://www.youtube.com/watch?v=RPRnUSMSnS4
+# similarity_to_ep1: 0.8473
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+When bites harder when it carries salt, this keeps the chill from settling in. Another tide, another chance.

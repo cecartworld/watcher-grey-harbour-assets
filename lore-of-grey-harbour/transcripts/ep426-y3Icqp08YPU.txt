@@ -1,0 +1,8 @@
+# ep426 | “Pier Holds Steady”.
+# id: y3Icqp08YPU
+# url: https://www.youtube.com/watch?v=y3Icqp08YPU
+# similarity_to_ep1: 0.8645
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Zon Picky. The sky's scribbled in charcoal tonight. Peer hold steady, least it tries. That's all a man can ask.

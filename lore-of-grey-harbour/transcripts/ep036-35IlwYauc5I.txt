@@ -1,0 +1,8 @@
+# ep036 | “Which Witch Curse”
+# id: 35IlwYauc5I
+# url: https://www.youtube.com/watch?v=35IlwYauc5I
+# similarity_to_ep1: 0.7666
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Versus to you, Grey Harbor! A plot twist.

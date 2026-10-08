@@ -1,0 +1,97 @@
+# ---- Grey Harbour asset backup: ignore rules ----
+# The game is owned by Watcher and is NOT backed up here
+/godot-pier/
+/godot-pier-dist/
+/godot-pier-retired/dist-round3/
+
+# Downloaded tools and raw downloads
+/yt-dlp
+/videos/**/*.mp4
+
+# Temp / derived archives (the source files are backed up directly)
+*.zip
+*.zip.part*
+*.part[0-9]
+*.tar.gz
+*.tgz
+*.7z
+
+# Render scratch: only scripts and notes are kept from work dirs
+**/work/**
+**/_work/**
+**/_vo-work/**
+!**/work/**/
+!**/_work/**/
+!**/_vo-work/**/
+!**/work/**/*.py
+!**/work/**/*.sh
+!**/work/**/*.gd
+!**/work/**/*.gdshader
+!**/work/**/*.md
+!**/work/**/*.mjs
+!**/work/**/*.js
+!**/_work/**/*.py
+!**/_work/**/*.sh
+!**/_work/**/*.md
+!**/_vo-work/**/*.py
+!**/_vo-work/**/*.sh
+!**/_vo-work/**/*.md
+
+# Blender backups
+*.blend1
+*.blend2
+*.blend@
+
+# Caches
+__pycache__/
+*.pyc
+.godot/
+*.import
+.DS_Store
+
+# Python venvs / node
+.venv/
+venv/
+env/
+node_modules/
+
+# Model weights, checkpoints and training caches
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.gguf
+*.bin
+lightning_logs/
+/voice-commercial/piper/cache/
+/voice-commercial/piper/train/
+
+# Logs
+*.log
+logs/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*credentials*
+
+# UniMate result FBX files are duplicates of the GLB files next to them (GLBs are kept)
+/unimate-plan/results*/**/*.fbx
+
+# Files that matched the secret scan (sk-/token-like strings): kept out on purpose
+/batches/batch-02-meta.jsonl
+/world-expansion/polyfork/meta/fa3.json
+/world-expansion/polyfork/meta/fa4.json
+/world-expansion/polyfork/meta/fa5.json
+/world-expansion/polyfork/meta/fa7.json
+/world-expansion/polyfork/meta/fa11.json
+/world-expansion/polyfork/meta/free_assets.json
+/world-expansion-v4/polyfork/meta/free_all.json
+/world-expansion-v4/polyfork/meta/free_page_3.json
+/world-expansion-v4/polyfork/meta/free_page_4.json
+/world-expansion-v4/polyfork/meta/free_page_5.json
+/world-expansion-v4/polyfork/meta/free_page_7.json
+/world-expansion-v4/polyfork/meta/free_page_11.json

@@ -1,0 +1,8 @@
+# ep204 | “Eye In The Sky”
+# id: mmbworpdW1Q
+# url: https://www.youtube.com/watch?v=mmbworpdW1Q
+# similarity_to_ep1: 0.7567
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+the eye in the sky.

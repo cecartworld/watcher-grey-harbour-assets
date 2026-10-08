@@ -1,0 +1,8 @@
+# ep173 | “Paints The Air”
+# id: Bgc13ww_udg
+# url: https://www.youtube.com/watch?v=Bgc13ww_udg
+# similarity_to_ep1: 0.8025
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+day paints the air with salt and silver noise.

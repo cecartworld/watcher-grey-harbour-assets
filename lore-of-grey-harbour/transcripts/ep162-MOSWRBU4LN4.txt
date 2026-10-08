@@ -1,0 +1,8 @@
+# ep162 | Flipping Nickels
+# id: MOSWRBU4LN4
+# url: https://www.youtube.com/watch?v=MOSWRBU4LN4
+# similarity_to_ep1: 0.8317
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+One, two, wait, that one looped back three, two quick from it. Flipping nickels in the wind showing both sides before they bash. Wow, fearless little acrobats. Mind if I grab a picture?

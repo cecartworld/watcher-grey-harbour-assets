@@ -1,0 +1,8 @@
+# ep348 | Observation 74
+# id: uXf5fsoXCZA
+# url: https://www.youtube.com/watch?v=uXf5fsoXCZA
+# similarity_to_ep1: 0.8013
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Now the sky sends its own tide. Observation 74, subject remains still, hands and pockets, gaze follows balloon, wind shifting northeast. Funny thing being watched while watching.

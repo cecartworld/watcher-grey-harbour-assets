@@ -1,0 +1,8 @@
+# ep142 | “Forgot Its Own Song”
+# id: k0MjMw4QELg
+# url: https://www.youtube.com/watch?v=k0MjMw4QELg
+# similarity_to_ep1: 0.8669
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+the tide keeps count. Sans got claws when it wants to. A ship's bell, rusted shut like a throat that forgot its own song. Wonder what story it rang for.

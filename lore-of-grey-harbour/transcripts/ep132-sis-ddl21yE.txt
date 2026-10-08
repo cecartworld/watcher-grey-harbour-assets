@@ -1,0 +1,8 @@
+# ep132 | “Folding The Fog” -
+# id: sis-ddl21yE
+# url: https://www.youtube.com/watch?v=sis-ddl21yE
+# similarity_to_ep1: 0.7882
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The stamp inside this soggy book says it belongs to the pier library. You know where it is? Yes, I'll take it there.

@@ -1,0 +1,8 @@
+# ep190 | “Catching Fever”
+# id: bb2LzfATIyo
+# url: https://www.youtube.com/watch?v=bb2LzfATIyo
+# similarity_to_ep1: 0.8723
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+and these planks isn't from the tide. It's the harbor catching fever from what they bleed into her veins. It's just builds, watch when tidal rinse are clean. Better out the nanny. Tide keeps the receipts.

@@ -1,0 +1,8 @@
+# ep350 | Bureau Of Sand
+# id: TuIxzslgyuw
+# url: https://www.youtube.com/watch?v=TuIxzslgyuw
+# similarity_to_ep1: 0.8124
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The manhood lingers learns that tides handwriting in the loops of restless goals. Then the beach leaves me this, a Bureau of Sand issuing permits to the surf.

@@ -1,0 +1,8 @@
+# ep127 | “Observation Fee”
+# id: mmYRESlCKGU
+# url: https://www.youtube.com/watch?v=mmYRESlCKGU
+# similarity_to_ep1: 0.8218
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+many pages a day. Do they file, I wonder?

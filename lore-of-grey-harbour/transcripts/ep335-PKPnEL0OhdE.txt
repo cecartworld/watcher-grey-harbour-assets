@@ -1,0 +1,8 @@
+# ep335 | The Watcher of Grey Harbour- “Longer Sleeve”
+# id: PKPnEL0OhdE
+# url: https://www.youtube.com/watch?v=PKPnEL0OhdE
+# similarity_to_ep1: 0.8119
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Winds got teeth tonight. So in the pier, a longer sleeve, are we? Yeah, storm toward the last bit, clean off. Need to reach the boats again. Seal, just keep tugging.

@@ -1,0 +1,8 @@
+# ep300 | The Watcher of Grey Harbour- “Ring Ring”
+# id: 2xWnUWugyr4
+# url: https://www.youtube.com/watch?v=2xWnUWugyr4
+# similarity_to_ep1: 0.7266
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Have you seen him run? Yes, I know that very well.

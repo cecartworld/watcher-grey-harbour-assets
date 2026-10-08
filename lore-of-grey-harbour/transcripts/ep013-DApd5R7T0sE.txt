@@ -1,0 +1,8 @@
+# ep013 | Old Shipmates
+# id: DApd5R7T0sE
+# url: https://www.youtube.com/watch?v=DApd5R7T0sE
+# similarity_to_ep1: 0.8412
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The target day drapes the harbor and clamor and spice yet my eyes knit a stranger catch, a dolphin in the shark spinning like old shipmates who forgot the feud of their bloodlines. Sometimes bring cargo, some bring...

@@ -1,0 +1,8 @@
+# ep045 | “Wind’s Got Company”
+# id: dlwrCfeeWSA
+# url: https://www.youtube.com/watch?v=dlwrCfeeWSA
+# similarity_to_ep1: 0.8674
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The sun keeps its own schedule creeping up like a lantern from the deep. But this morning the lens got company, strange screwing the tide.

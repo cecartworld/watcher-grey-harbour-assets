@@ -1,0 +1,8 @@
+# ep271 | “Bye Santa”
+# id: eqaKTJXPaMk
+# url: https://www.youtube.com/watch?v=eqaKTJXPaMk
+# similarity_to_ep1: 0.8106
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+My boys and girls of Grey Harbor! Merry Christmas! Thank you Santa.

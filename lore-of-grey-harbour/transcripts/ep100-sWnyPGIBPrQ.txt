@@ -1,0 +1,8 @@
+# ep100 | “MEAT Clown Products”
+# id: sWnyPGIBPrQ
+# url: https://www.youtube.com/watch?v=sWnyPGIBPrQ
+# similarity_to_ep1: 0.7141
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Ride up, Doc dwellers and daytrippers. Taste the tides. Tender secret meat. Clown ocean beef-like natural flavored free samples while they last. That's wild. Can I grab one? You b-

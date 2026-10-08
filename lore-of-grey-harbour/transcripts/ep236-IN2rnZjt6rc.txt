@@ -1,0 +1,8 @@
+# ep236 | “Echoes of Them”
+# id: IN2rnZjt6rc
+# url: https://www.youtube.com/watch?v=IN2rnZjt6rc
+# similarity_to_ep1: 0.8348
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+By night the harbor pins them like moths behind glass. The lighthouse comes the dark with a brass brush of light, and its window two shadows waltz, lovers maybe, or just the echo of them.

@@ -1,0 +1,8 @@
+# ep192 | “Laboratory Issues”
+# id: sIXr4mXPxfE
+# url: https://www.youtube.com/watch?v=sIXr4mXPxfE
+# similarity_to_ep1: 0.8612
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The experimenters become the experimenties.

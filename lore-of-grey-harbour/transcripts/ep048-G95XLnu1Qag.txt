@@ -1,0 +1,8 @@
+# ep048 | “Silver Fugitives”
+# id: G95XLnu1Qag
+# url: https://www.youtube.com/watch?v=G95XLnu1Qag
+# similarity_to_ep1: 0.8588
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Got this find myself only three grown. Sometimes don't wait to be brought. Run, silver fugitive. The sea will hide you better than any pocket.

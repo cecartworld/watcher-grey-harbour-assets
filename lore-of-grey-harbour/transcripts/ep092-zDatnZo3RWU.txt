@@ -1,0 +1,8 @@
+# ep092 | “Squid Trampoline”
+# id: zDatnZo3RWU
+# url: https://www.youtube.com/watch?v=zDatnZo3RWU
+# similarity_to_ep1: 0.8533
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+to snote. How the keeps the beach, it crutches right the song. Another line in Grey Harbor's endless journal.

@@ -1,0 +1,8 @@
+# ep314 | The Watcher of Grey Harbour- “Tiny Deserters”
+# id: YJUgAwlCbY0
+# url: https://www.youtube.com/watch?v=YJUgAwlCbY0
+# similarity_to_ep1: 0.8734
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Evening Watchman, the sea's been whispering through the shells. When the moon drips silver, the hermit crabs will crawl out in companies. Tiny desert as trading home.

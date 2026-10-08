@@ -1,0 +1,8 @@
+# ep134 | “Saint Patrick’s Day Whisky”
+# id: cVHRYQgBIQ8
+# url: https://www.youtube.com/watch?v=cVHRYQgBIQ8
+# similarity_to_ep1: 0.8425
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Trapes the harbor and soot and silver the goals won't quiet. Even in Watchmen, Happy St. Paddy's, Care for Civil and Roadshare. I'll pass. The sea serves its own whiskey cold and unwatered.

@@ -1,0 +1,8 @@
+# ep306 | The Watcher of Grey Harbour- “The Wonderbell”
+# id: IWGQGuMkV5s
+# url: https://www.youtube.com/watch?v=IWGQGuMkV5s
+# similarity_to_ep1: 0.6848
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Close a good folk. Behold the Wonderbell one tintin' Abulus Tinkle and the Heaven's Heat at Call. With a single chime, I bid the sky to share its bounty. And so let it rain!

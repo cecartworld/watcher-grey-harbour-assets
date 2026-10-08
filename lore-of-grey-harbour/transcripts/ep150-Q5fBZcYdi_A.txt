@@ -1,0 +1,8 @@
+# ep150 | “Salt Baptizes”
+# id: Q5fBZcYdi_A
+# url: https://www.youtube.com/watch?v=Q5fBZcYdi_A
+# similarity_to_ep1: 0.8738
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Launch days allowed farewell, but the sea is the quietest thief. Salt baptizes the hopeful, whether they ask for it or not.

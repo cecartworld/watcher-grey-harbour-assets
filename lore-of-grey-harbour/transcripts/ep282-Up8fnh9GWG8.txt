@@ -1,0 +1,8 @@
+# ep282 | The Watcher of Grey Harbour- “Chester’s Lunch”
+# id: Up8fnh9GWG8
+# url: https://www.youtube.com/watch?v=Up8fnh9GWG8
+# similarity_to_ep1: 0.7762
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+These squares taste like December forgot the rules. Rules melt in the oven! And the oven giggles back. Just like us! Pink men is selling Christmas spirit! On the beat! Spirit on lay away again, huh? Only if you pay in sand dogs.

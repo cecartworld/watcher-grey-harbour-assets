@@ -1,0 +1,8 @@
+# ep093 | “Send It To Me”
+# id: Dv8bTxDbngo
+# url: https://www.youtube.com/watch?v=Dv8bTxDbngo
+# similarity_to_ep1: 0.8496
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+You left something in 1912. Send it to me. Buy a carrier pigeon.

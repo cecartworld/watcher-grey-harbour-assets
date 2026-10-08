@@ -1,0 +1,8 @@
+# ep407 | The Watcher of Grey Harbour-“Sky Trades Places”.
+# id: REUUPzzB0SM
+# url: https://www.youtube.com/watch?v=REUUPzzB0SM
+# similarity_to_ep1: 0.8127
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Every now and then the sky trades places with the deep. Makes you wonder which side we're standing on.

@@ -1,0 +1,8 @@
+# ep392 | The Watcher of Grey Harbour- “Leave At Once”.
+# id: q7Tt29azWE4
+# url: https://www.youtube.com/watch?v=q7Tt29azWE4
+# similarity_to_ep1: 0.8551
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Goals stay while the scraps last, they don't miss much. When they all leave it once you pay attention, mean something's coming. So I wait.

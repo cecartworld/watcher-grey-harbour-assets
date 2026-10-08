@@ -1,0 +1,8 @@
+# ep209 | Nasty Little Taxman
+# id: suNGbj8dgtQ
+# url: https://www.youtube.com/watch?v=suNGbj8dgtQ
+# similarity_to_ep1: 0.8690
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+some fights stay in can paper, others wash up with the tide, see the livers with a stowaway, nasty little tax man off you go. Nature handles the rest, harbor keeps its secret.

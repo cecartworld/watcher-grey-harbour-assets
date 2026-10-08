@@ -1,0 +1,8 @@
+# ep095 | “Sunglasses On Starfish”
+# id: RY9FRUMmsyY
+# url: https://www.youtube.com/watch?v=RY9FRUMmsyY
+# similarity_to_ep1: 0.8609
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Planks creep like old bones underfoot. And there, the twist of color on the gray boardwalk. Some glasses on a starfish. The ocean must-

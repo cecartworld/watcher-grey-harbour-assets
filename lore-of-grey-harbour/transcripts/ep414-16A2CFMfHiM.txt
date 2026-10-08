@@ -1,0 +1,8 @@
+# ep414 | The Watcher of Grey Harbour- “Tiny Engine”.
+# id: 16A2CFMfHiM
+# url: https://www.youtube.com/watch?v=16A2CFMfHiM
+# similarity_to_ep1: 0.8497
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+But that specs no boat, tiny engine, ducking low, goals rise to meet it then scatter as one. SmartFlock knows when a wheel has teeth. Sky keeps its secret-

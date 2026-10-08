@@ -1,0 +1,8 @@
+# ep168 | “File A Complaint”
+# id: bKqhJzcDiQY
+# url: https://www.youtube.com/watch?v=bKqhJzcDiQY
+# similarity_to_ep1: 0.8002
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I need to file a complaint about these seagulls stealing my sandwiches! This is the Bureau of Sand. This is above my pay grade. Oh.

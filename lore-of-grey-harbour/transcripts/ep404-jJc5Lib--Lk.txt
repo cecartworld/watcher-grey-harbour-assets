@@ -1,0 +1,8 @@
+# ep404 | The Watcher of Grey Harbour-“Turns To Sleet”.
+# id: jJc5Lib--Lk
+# url: https://www.youtube.com/watch?v=jJc5Lib--Lk
+# similarity_to_ep1: 0.6952
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+see in those clouds rolling. I see them, they're just clouds. North winds driving them. Snow will be here before we tie down. It's drizzle-bren. Quit spooking yourself. drizzle turns to swim. We want the riggy ice to be weathered well.

@@ -1,0 +1,8 @@
+# ep383 | The Watcher of Grey Harbour- “Runnin’ Big”.
+# id: nPvTUURbLYU
+# url: https://www.youtube.com/watch?v=nPvTUURbLYU
+# similarity_to_ep1: 0.7443
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I told ya, the lobsters are running thick this morning. Big ones, claws like bear traps. Get the truck here before noon or there'll be rust red mo-

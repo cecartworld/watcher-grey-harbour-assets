@@ -1,0 +1,8 @@
+# ep218 | I'll Pay The Fee
+# id: _lu7DkUVu-s
+# url: https://www.youtube.com/watch?v=_lu7DkUVu-s
+# similarity_to_ep1: 0.8463
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I need another week to help hide the faith.

@@ -1,0 +1,8 @@
+# ep230 | Sky Has Claws
+# id: t1PZnzVuwls
+# url: https://www.youtube.com/watch?v=t1PZnzVuwls
+# similarity_to_ep1: 0.8326
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+to go with a motor for a heartlimbs through the grey. The man look, the clock is moving. The sky is tied as clouds. It's like a gas the plane. It's holding the wing. It's throwing it, jow's calling into the...

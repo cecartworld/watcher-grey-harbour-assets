@@ -1,0 +1,8 @@
+# ep122 | “Where Wolf? There Wolf”
+# id: nXTcAH35beo
+# url: https://www.youtube.com/watch?v=nXTcAH35beo
+# similarity_to_ep1: 0.8321
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+What? Please? Stay back where will there will be?

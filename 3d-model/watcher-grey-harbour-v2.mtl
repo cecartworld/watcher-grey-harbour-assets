@@ -1,0 +1,6 @@
+newmtl WatcherPlanar
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.05 0.05 0.05
+Ns 20
+map_Kd watcher-v2-atlas.png

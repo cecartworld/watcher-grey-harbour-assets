@@ -1,0 +1,8 @@
+# ep408 | The Watcher of Grey Harbour- “Share The Timbre”.
+# id: Qfv6Smt0O24
+# url: https://www.youtube.com/watch?v=Qfv6Smt0O24
+# similarity_to_ep1: 0.8043
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+If I share the timber watcher, Harbors free to those who survive it. Ain't that the truth. Captain! Still breathing! Wait till he hears where we've been! Easy, kettle!

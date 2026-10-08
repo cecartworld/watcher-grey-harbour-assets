@@ -1,0 +1,8 @@
+# ep069 | “This Little Lagoon”
+# id: cXwNm1rHvlM
+# url: https://www.youtube.com/watch?v=cXwNm1rHvlM
+# similarity_to_ep1: 0.8731
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Don pours its hush into the harbor like tea into a tired cup. In this little lagoon of porcelain leaves spin their endless knots. I stare and the world falls inward chasing them.

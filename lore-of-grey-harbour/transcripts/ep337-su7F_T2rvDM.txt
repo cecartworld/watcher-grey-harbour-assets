@@ -1,0 +1,8 @@
+# ep337 | The Watcher of Grey Harbour- “That Wave Again”
+# id: su7F_T2rvDM
+# url: https://www.youtube.com/watch?v=su7F_T2rvDM
+# similarity_to_ep1: 0.7604
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Sandra remembers every boot print until the water edits it. 49. 50. Wait. That wave again? Some waves can't take a hint. I'll mark it twice then. The C-Laxon accountant.

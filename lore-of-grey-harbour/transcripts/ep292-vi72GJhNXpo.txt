@@ -1,0 +1,8 @@
+# ep292 | “There She Is”
+# id: vi72GJhNXpo
+# url: https://www.youtube.com/watch?v=vi72GJhNXpo
+# similarity_to_ep1: 0.8852
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+There she is. A mouth is coined by her and sealed like a confession.

@@ -1,0 +1,8 @@
+# ep019 | New Skin
+# id: vNs-NfYBj7I
+# url: https://www.youtube.com/watch?v=vNs-NfYBj7I
+# similarity_to_ep1: 0.8545
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+That booth, she stays, like a barnacle, that doesn't know when to let go. She stays, see. Nobody looks anymore. I give a new skin, eh? Something bright. Fresh paint on a weary hull.

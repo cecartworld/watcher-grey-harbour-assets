@@ -1,0 +1,8 @@
+# ep361 | Couriers of Gossip
+# id: c3FJ9DEsZog
+# url: https://www.youtube.com/watch?v=c3FJ9DEsZog
+# similarity_to_ep1: 0.8029
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The wind though, she keeps her birth. Choose on the pier the way an old dog knows a bone. Hear those gals, free couriers of gossip.

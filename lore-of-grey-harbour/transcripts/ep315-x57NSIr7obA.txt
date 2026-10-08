@@ -1,0 +1,8 @@
+# ep315 | The Watcher of Grey Harbour- “Something Glitters”
+# id: x57NSIr7obA
+# url: https://www.youtube.com/watch?v=x57NSIr7obA
+# similarity_to_ep1: 0.8255
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The goals redraw the sky each dawn, same canvas, fresh strokes, something glitters in the weedwork, an egg shell cracked yet breathing light. Inside a sun, husked earth turns drenched in molten gold, whole constellations.

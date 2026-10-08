@@ -1,0 +1,8 @@
+# ep124 | “Brine and Alley Dust”
+# id: o312adiNBHU
+# url: https://www.youtube.com/watch?v=o312adiNBHU
+# similarity_to_ep1: 0.8467
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+As I follow the tide's footprints the sand opens a story of mutiny and miniature. Crabbs and cock tats pigeons with patched eyes, crewborn of brine and alley dust, they'd cobbled a frigate from driftwooden.

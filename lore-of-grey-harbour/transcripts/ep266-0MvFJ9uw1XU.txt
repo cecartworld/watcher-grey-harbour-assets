@@ -1,0 +1,8 @@
+# ep266 | “Fish Frenzy”
+# id: 0MvFJ9uw1XU
+# url: https://www.youtube.com/watch?v=0MvFJ9uw1XU
+# similarity_to_ep1: 0.8214
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Who's friendsy? Even the tide shoes on junk when the lamp tosses at a snack.

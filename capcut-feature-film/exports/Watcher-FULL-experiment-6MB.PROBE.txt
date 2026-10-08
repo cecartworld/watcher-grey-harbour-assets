@@ -1,0 +1,29 @@
+PROBE — Watcher Of Grey Harbour FULL — extreme ≤6 MiB experiment
+========================================================================
+file:     Watcher-FULL-experiment-6MB.webm
+path:     /workspace/watcher-grey-harbour/capcut-feature-film/exports/Watcher-FULL-experiment-6MB.webm
+size:     6032657 bytes  (5.7532 MiB)  [OK ≤6 MiB]
+duration: 4646.000s  (01:17:26.000)
+format:   matroska,webm  bitrate=10387 bps
+
+VIDEO
+  codec:   vp9 Profile 0
+  size:    180x320
+  fps:     1/1 (avg 1/1)
+  pix_fmt: yuv420p
+  bitrate: n/a
+
+AUDIO
+  codec:   opus
+  rate:    48000 Hz  channels=1  layout=mono
+  bitrate: n/a
+
+ENCODE SETTINGS (final pass)
+  source:  439 chrono episodes → H.264 TS segs → VP9 pass1 → VP9 pass2
+  scale:   180×320
+  fps:     1
+  video:   VP9 ~6 kbps, CRF 63, cpu-used 5
+  audio:   Opus 2 kbps mono 16 kHz (voip)
+  note:    pass1 was 6.21 MiB @ 8k/3k; pass2 tightened to fit ≤6 MiB
+  fails:   2 source episodes used 1s black placeholders during seg pass
+

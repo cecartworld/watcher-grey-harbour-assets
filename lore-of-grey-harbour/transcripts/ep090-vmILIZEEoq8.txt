@@ -1,0 +1,8 @@
+# ep090 | “Favourable Fortune”
+# id: vmILIZEEoq8
+# url: https://www.youtube.com/watch?v=vmILIZEEoq8
+# similarity_to_ep1: 0.7896
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+clouds reveal a journey across quiet waters. Guard your heart, Traveler. I believe Saul Boltaar will give my flowers favourable fortunes. Want some? Peanut Butter.

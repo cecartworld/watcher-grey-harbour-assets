@@ -1,0 +1,8 @@
+# ep144 | “Root Beer Barrel?”
+# id: SNO-NeYR0sM
+# url: https://www.youtube.com/watch?v=SNO-NeYR0sM
+# similarity_to_ep1: 0.8127
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Should I open it? Keep it sealed.

@@ -1,0 +1,8 @@
+# ep129 | “Two Shells For Memories”
+# id: jrquiv4iEss
+# url: https://www.youtube.com/watch?v=jrquiv4iEss
+# similarity_to_ep1: 0.9034
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The harbour part is your memories if you let it. Two shells, and she's yours. Lass your friends!
