@@ -1,0 +1,134 @@
+{
+ "settings": {
+  "in_dir": "samples/qwen3tts-1.7b",
+  "lines": "lines.json",
+  "out_dir": "qwen-pacing/pace-B-0.87",
+  "tempo": 0.87,
+  "stretch": "atempo",
+  "rb": "transients=smooth:detector=soft:phase=laminar:window=standard:formant=preserved:pitchq=quality",
+  "stop_gap": 0.58,
+  "comma_gap": 0.45,
+  "lead": 0.12,
+  "tail": 0.3,
+  "lufs": -18.0,
+  "tp": -1.5,
+  "asr": "small.en",
+  "mp3": true,
+  "pitch_check": true
+ },
+ "lines": [
+  {
+   "id": "L1-watcher-receipts",
+   "dur_s": 4.68,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.73,
+   "gaps": [
+    {
+     "after": "receipts,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.24,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.84,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 169.1,
+   "f0_median_src_hz": 66.6,
+   "f0_median_out_hz": 68.5
+  },
+  {
+   "id": "L2-watcher-bureau",
+   "dur_s": 7.06,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.93,
+   "gaps": [
+    {
+     "after": "it.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.455,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 189.8,
+   "f0_median_src_hz": 66.9,
+   "f0_median_out_hz": 67.3
+  },
+  {
+   "id": "L3-pier-pirate",
+   "dur_s": 3.76,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.91,
+   "gaps": [],
+   "wpm_overall": 197.6,
+   "f0_median_src_hz": 67.3,
+   "f0_median_out_hz": 67.9
+  },
+  {
+   "id": "L4-long",
+   "dur_s": 17.43,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.77,
+   "gaps": [
+    {
+     "after": "asked.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.565,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "vessels.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.675,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "you,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "many.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.665,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "ready,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.2,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "one.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.745,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "so,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 162.3,
+   "f0_median_src_hz": 65.8,
+   "f0_median_out_hz": 66.5
+  }
+ ]
+}

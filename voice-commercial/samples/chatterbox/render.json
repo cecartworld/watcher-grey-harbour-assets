@@ -1,0 +1,29 @@
+{
+ "variant": "std",
+ "exaggeration": 0.5,
+ "cfg": 0.5,
+ "temperature": 0.8,
+ "sr": 24000,
+ "lines": [
+  {
+   "id": "L1-watcher-receipts",
+   "synth_s": 18.7,
+   "audio_s": 3.74
+  },
+  {
+   "id": "L2-watcher-bureau",
+   "synth_s": 20.6,
+   "audio_s": 4.14
+  },
+  {
+   "id": "L3-pier-pirate",
+   "synth_s": 20.5,
+   "audio_s": 3.5
+  },
+  {
+   "id": "L4-long",
+   "synth_s": 65.4,
+   "audio_s": 14.74
+  }
+ ]
+}

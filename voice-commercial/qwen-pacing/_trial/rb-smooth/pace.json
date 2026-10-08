@@ -1,0 +1,126 @@
+{
+ "settings": {
+  "in_dir": "samples/qwen3tts-1.7b",
+  "lines": "lines.json",
+  "out_dir": "qwen-pacing/_trial/rb-smooth",
+  "tempo": 0.87,
+  "stretch": "rubberband",
+  "rb": "transients=smooth:detector=soft:phase=laminar:window=standard:formant=preserved:pitchq=quality",
+  "stop_gap": 0.58,
+  "comma_gap": 0.45,
+  "lead": 0.12,
+  "tail": 0.3,
+  "lufs": -18.0,
+  "tp": -1.5,
+  "asr": "small.en",
+  "mp3": false,
+  "pitch_check": false
+ },
+ "lines": [
+  {
+   "id": "L1-watcher-receipts",
+   "dur_s": 5.22,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.87,
+   "gaps": [
+    {
+     "after": "receipts,",
+     "kind": "comma",
+     "applied": true,
+     "old_s": 0.02,
+     "new_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_s": 0.59,
+     "new_s": 0.58
+    }
+   ],
+   "wpm_overall": 150.0
+  },
+  {
+   "id": "L2-watcher-bureau",
+   "dur_s": 7.18,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.94,
+   "gaps": [
+    {
+     "after": "it.",
+     "kind": "stop",
+     "applied": true,
+     "old_s": 0.345,
+     "new_s": 0.58
+    }
+   ],
+   "wpm_overall": 186.3
+  },
+  {
+   "id": "L3-pier-pirate",
+   "dur_s": 3.81,
+   "lufs": -18.0,
+   "true_peak_dbtp": -2.0,
+   "gaps": [],
+   "wpm_overall": 194.7
+  },
+  {
+   "id": "L4-long",
+   "dur_s": 18.25,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.82,
+   "gaps": [
+    {
+     "after": "asked.",
+     "kind": "stop",
+     "applied": true,
+     "old_s": 0.46,
+     "new_s": 0.58
+    },
+    {
+     "after": "vessels.",
+     "kind": "stop",
+     "applied": true,
+     "old_s": 0.475,
+     "new_s": 0.58
+    },
+    {
+     "after": "you,",
+     "kind": "comma",
+     "applied": true,
+     "old_s": 0.04,
+     "new_s": 0.45
+    },
+    {
+     "after": "many.",
+     "kind": "stop",
+     "applied": true,
+     "old_s": 0.53,
+     "new_s": 0.58
+    },
+    {
+     "after": "ready,",
+     "kind": "comma",
+     "applied": true,
+     "old_s": 0.09,
+     "new_s": 0.45
+    },
+    {
+     "after": "one.",
+     "kind": "stop",
+     "applied": true,
+     "old_s": 0.585,
+     "new_s": 0.58
+    },
+    {
+     "after": "so,",
+     "kind": "comma",
+     "applied": true,
+     "old_s": 0.0,
+     "new_s": 0.45
+    }
+   ],
+   "wpm_overall": 154.8
+  }
+ ]
+}

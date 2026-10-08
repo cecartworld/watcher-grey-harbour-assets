@@ -1,0 +1,6 @@
+[
+ {"id": "L1-watcher-receipts", "kind": "Watcher dialogue (godot-pier scripts/llm_client.gd)", "text": "The tide keeps the receipts, little ghost. Yours is not due yet."},
+ {"id": "L2-watcher-bureau", "kind": "Watcher dialogue (godot-pier scripts/llm_client.gd)", "text": "Stand still too long and the Bureau of Sand will bill you for it. Even the drowned pay in Groten here."},
+ {"id": "L3-pier-pirate", "kind": "pier-pirate narration (watcher-pier-pirate.srt)", "text": "Sometimes the sea brings you answers to questions you never asked."},
+ {"id": "L4-long", "kind": "long line (pier-pirate narration + llm_client.gd lines)", "text": "Sometimes the sea brings you answers to questions you never asked. Sometimes the answers arrive through unexpected vessels. The key to life is the key inside you, and I have many. Return when ready, pale one. The crate says so, and the crate has never lied."}
+]

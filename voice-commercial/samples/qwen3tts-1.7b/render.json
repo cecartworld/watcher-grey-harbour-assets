@@ -1,0 +1,27 @@
+{
+ "model": "/home/box/.cache/huggingface/hub/models--Qwen--Qwen3-TTS-12Hz-1.7B-Base/snapshots/fd4b254389122332181a7c3db7f27e918eec64e3",
+ "dtype": "torch.bfloat16",
+ "sr": 24000,
+ "lines": [
+  {
+   "id": "L1-watcher-receipts",
+   "synth_s": 19.3,
+   "audio_s": 3.84
+  },
+  {
+   "id": "L2-watcher-bureau",
+   "synth_s": 26.5,
+   "audio_s": 5.68
+  },
+  {
+   "id": "L3-pier-pirate",
+   "synth_s": 32.1,
+   "audio_s": 2.96
+  },
+  {
+   "id": "L4-long",
+   "synth_s": 83.9,
+   "audio_s": 14.24
+  }
+ ]
+}

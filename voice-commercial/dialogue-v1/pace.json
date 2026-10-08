@@ -1,0 +1,6375 @@
+{
+ "settings": {
+  "in_dir": "/workspace/watcher-grey-harbour/voice-commercial/dialogue-v1/raw",
+  "lines": "/workspace/watcher-grey-harbour/godot-pier/dialogue/lines.json",
+  "out_dir": "/workspace/watcher-grey-harbour/voice-commercial/dialogue-v1",
+  "tempo": 0.87,
+  "stretch": "atempo",
+  "rb": "transients=smooth:detector=soft:phase=laminar:window=standard:formant=preserved:pitchq=quality",
+  "stop_gap": 0.58,
+  "comma_gap": 0.45,
+  "lead": 0.12,
+  "tail": 0.3,
+  "lufs": -18.0,
+  "tp": -1.5,
+  "asr": "small.en",
+  "mp3": true,
+  "pitch_check": false
+ },
+ "lines": [
+  {
+   "id": "w_intro_001",
+   "dur_s": 9.22,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.91,
+   "gaps": [
+    {
+     "after": "revenant,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.15,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "fog.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "lantern,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 129.6
+  },
+  {
+   "id": "w_intro_002",
+   "dur_s": 8.66,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.71,
+   "gaps": [
+    {
+     "after": "Harbour.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "Watchman.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "myth.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.76,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "three,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 167.5
+  },
+  {
+   "id": "w_intro_003",
+   "dur_s": 7.47,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.47,
+   "gaps": [
+    {
+     "after": "count.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.92,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Hulls,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.355,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "gulls,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.06,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghosts.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 1.16,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 178.7
+  },
+  {
+   "id": "w_intro_004",
+   "dur_s": 10.7,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.78,
+   "gaps": [
+    {
+     "after": "Mine?",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.595,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "No,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.06,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "one.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.48,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "sea.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.46,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "then.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.485,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "loan.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.52,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 157.6
+  },
+  {
+   "id": "w_intro_005",
+   "dur_s": 9.74,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.89,
+   "gaps": [
+    {
+     "after": "Harbour.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "pier.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.96,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "you,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.42,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "lamps.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.52,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "you,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.08,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "fog,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 167.4
+  },
+  {
+   "id": "w_intro_006",
+   "dur_s": 10.47,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.8,
+   "gaps": [
+    {
+     "after": "Thing.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.44,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "breathes,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.24,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "waits,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.48,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "speak.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.74,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "long,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.1,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.72,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "host,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 161.1
+  },
+  {
+   "id": "w_intro_007",
+   "dur_s": 10.71,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.67,
+   "gaps": [
+    {
+     "after": "water,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "them.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.14,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "receipts,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.04,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "revenant.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "only,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 128.3
+  },
+  {
+   "id": "w_intro_008",
+   "dur_s": 7.59,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.76,
+   "gaps": [
+    {
+     "after": "Silence.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.18,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Good.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.58,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "here.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.38,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 167.3
+  },
+  {
+   "id": "w_intro_011",
+   "dur_s": 9.19,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.85,
+   "gaps": [
+    {
+     "after": "whispers,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.58,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.46,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "to,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "why,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 143.7
+  },
+  {
+   "id": "w_intro_009",
+   "dur_s": 10.15,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.99,
+   "gaps": [
+    {
+     "after": "like.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.64,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "nothing.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.88,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "town,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "wish.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.88,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Sand.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.54,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 160.3
+  },
+  {
+   "id": "w_intro_012",
+   "dur_s": 10.67,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.92,
+   "gaps": [
+    {
+     "after": "on,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "then,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "one.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "you.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "it.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 128.8
+  },
+  {
+   "id": "w_greet_morn_001",
+   "dur_s": 6.26,
+   "lufs": -18.0,
+   "true_peak_dbtp": -2.08,
+   "gaps": [
+    {
+     "after": "Morning,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.06,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.92,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "left.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.6,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 164.4
+  },
+  {
+   "id": "w_greet_morn_002",
+   "dur_s": 6.86,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.82,
+   "gaps": [
+    {
+     "after": "early,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.42,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "revenant.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.545,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "down.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.66,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 158.4
+  },
+  {
+   "id": "w_greet_morn_003",
+   "dur_s": 6.92,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.87,
+   "gaps": [
+    {
+     "after": "Morning.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.745,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "schedule.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.66,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 184.6
+  },
+  {
+   "id": "w_greet_noon_001",
+   "dur_s": 7.81,
+   "lufs": -18.0,
+   "true_peak_dbtp": -2.02,
+   "gaps": [
+    {
+     "after": "Noon,",
+     "kind": "comma",
+     "applied": false
+    },
+    {
+     "after": "one.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.68,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "itself.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.78,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 154.3
+  },
+  {
+   "id": "w_greet_noon_002",
+   "dur_s": 7.81,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.86,
+   "gaps": [
+    {
+     "after": "noon.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.48,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "lunch.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.58,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "pier.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.58,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 178.5
+  },
+  {
+   "id": "w_greet_noon_003",
+   "dur_s": 7.63,
+   "lufs": -18.0,
+   "true_peak_dbtp": -2.53,
+   "gaps": [
+    {
+     "after": "Ah.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.68,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "revenant,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.345,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "daylight.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.62,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "noon.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.76,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 166.4
+  },
+  {
+   "id": "w_greet_twi_004",
+   "dur_s": 8.64,
+   "lufs": -18.0,
+   "true_peak_dbtp": -2.53,
+   "gaps": [
+    {
+     "after": "again,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.16,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 1.02,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "on.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.5,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "one,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 146.0
+  },
+  {
+   "id": "w_greet_twi_002",
+   "dur_s": 5.96,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.68,
+   "gaps": [
+    {
+     "after": "are.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.42,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "hour.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.3,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 162.5
+  },
+  {
+   "id": "w_greet_twi_003",
+   "dur_s": 6.62,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.55,
+   "gaps": [
+    {
+     "after": "lantern,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.52,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "revenant.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.555,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "turning.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.49,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "So,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.24,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "seems,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.2,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 135.6
+  },
+  {
+   "id": "w_greet_dark_001",
+   "dur_s": 9.06,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.78,
+   "gaps": [
+    {
+     "after": "Dark,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "anyway,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "one.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "tonight.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 118.1
+  },
+  {
+   "id": "w_greet_dark_002",
+   "dur_s": 10.07,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.83,
+   "gaps": [
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "light.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "dark,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 124.3
+  },
+  {
+   "id": "w_greet_dark_003",
+   "dur_s": 7.8,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.73,
+   "gaps": [
+    {
+     "after": "sleeps.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.05,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "not.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "you,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "revenant,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 105.7
+  },
+  {
+   "id": "w_greet_dark_004",
+   "dur_s": 12.98,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.9,
+   "gaps": [
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "roof.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "again.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "burning,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "long.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 129.0
+  },
+  {
+   "id": "w_greet_arcade",
+   "dur_s": 12.88,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.87,
+   "gaps": [
+    {
+     "after": "Arcade,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.26,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.68,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "hood.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "that.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.45,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "fortune.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.565,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "late,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 178.1
+  },
+  {
+   "id": "w_greet_charms",
+   "dur_s": 16.26,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.91,
+   "gaps": [
+    {
+     "after": "booth,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "one.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.56,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "down,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "candles,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "salt.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "them.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.365,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Arcade,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 128.8
+  },
+  {
+   "id": "w_greet_market_002",
+   "dur_s": 11.43,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.79,
+   "gaps": [
+    {
+     "after": "pier,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.18,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.78,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "fog.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.61,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "you,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.375,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "expect.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 168.9
+  },
+  {
+   "id": "w_greet_shed",
+   "dur_s": 11.11,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.75,
+   "gaps": [
+    {
+     "after": "door.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "knock,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "wise.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "answered.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 134.7
+  },
+  {
+   "id": "w_greet_phone",
+   "dur_s": 11.91,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.95,
+   "gaps": [
+    {
+     "after": "booth,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.045,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "tell.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "ring.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "come.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 120.1
+  },
+  {
+   "id": "w_greet_bureau_002",
+   "dur_s": 8.99,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.8,
+   "gaps": [
+    {
+     "after": "Sand,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.44,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "revenant?",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "you.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.46,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "instead.",
+     "kind": "stop",
+     "applied": false
+    }
+   ],
+   "wpm_overall": 147.0
+  },
+  {
+   "id": "w_greet_tavern",
+   "dur_s": 10.04,
+   "lufs": -18.0,
+   "true_peak_dbtp": -2.32,
+   "gaps": [
+    {
+     "after": "Tavern.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "air.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "Ocean-sourced,",
+     "kind": "comma",
+     "applied": false
+    },
+    {
+     "after": "say.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "Beef-like.",
+     "kind": "stop",
+     "applied": false
+    }
+   ],
+   "wpm_overall": 162.2
+  },
+  {
+   "id": "w_greet_times_002",
+   "dur_s": 10.92,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.98,
+   "gaps": [
+    {
+     "after": "you,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.44,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "expect.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.445,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "page.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.365,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "news,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.3,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.34,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 165.7
+  },
+  {
+   "id": "w_hub_001",
+   "dur_s": 2.22,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.94,
+   "gaps": [
+    {
+     "after": "else,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.16,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 133.4
+  },
+  {
+   "id": "w_hub_002",
+   "dur_s": 5.83,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.82,
+   "gaps": [
+    {
+     "after": "Ask.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "hurry,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 121.9
+  },
+  {
+   "id": "w_hub_003",
+   "dur_s": 5.17,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.96,
+   "gaps": [
+    {
+     "after": "on,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "one.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 113.6
+  },
+  {
+   "id": "w_hub_004",
+   "dur_s": 4.94,
+   "lufs": -18.0,
+   "true_peak_dbtp": -2.03,
+   "gaps": [
+    {
+     "after": "question.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.76,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "questions.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 1.05,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 132.8
+  },
+  {
+   "id": "w_hub_005",
+   "dur_s": 5.87,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.98,
+   "gaps": [
+    {
+     "after": "like,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.64,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "revenant.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.86,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "can,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 165.2
+  },
+  {
+   "id": "w_who_001",
+   "dur_s": 10.66,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.74,
+   "gaps": [
+    {
+     "after": "Harbour,",
+     "kind": "comma",
+     "applied": false
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.8,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "coat,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.6,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "beanie,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.445,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "particular.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.78,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 158.2
+  },
+  {
+   "id": "w_who_002",
+   "dur_s": 10.77,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.78,
+   "gaps": [
+    {
+     "after": "For?",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "do.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.62,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "tide,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "back.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.78,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "for,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.48,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 156.5
+  },
+  {
+   "id": "w_who_003",
+   "dur_s": 7.91,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.77,
+   "gaps": [
+    {
+     "after": "No.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.38,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "things,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.36,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "revenant.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "ajar,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.48,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 120.2
+  },
+  {
+   "id": "w_who_004",
+   "dur_s": 9.33,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.81,
+   "gaps": [
+    {
+     "after": "Employer.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.55,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "place.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.6,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "receipt.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.6,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "them,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.48,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 181.8
+  },
+  {
+   "id": "w_who_005",
+   "dur_s": 12.2,
+   "lufs": -18.0,
+   "true_peak_dbtp": -2.27,
+   "gaps": [
+    {
+     "after": "Oh,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.08,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "yes.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.86,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Seventy-Four.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "binoculars.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.475,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "enough,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.36,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "one,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.38,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 137.5
+  },
+  {
+   "id": "w_who_006",
+   "dur_s": 10.34,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.96,
+   "gaps": [
+    {
+     "after": "go.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.5,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "tide,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.26,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "day.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.72,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "watching.",
+     "kind": "stop",
+     "applied": false
+    }
+   ],
+   "wpm_overall": 187.6
+  },
+  {
+   "id": "w_who_007",
+   "dur_s": 12.98,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.9,
+   "gaps": [
+    {
+     "after": "leave.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "past.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "follow.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "tonight,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 119.5
+  },
+  {
+   "id": "w_what_001",
+   "dur_s": 10.78,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.84,
+   "gaps": [
+    {
+     "after": "revenant,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "one.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.64,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "once.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.1,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "back,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.58,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "everything.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.64,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Late,",
+     "kind": "comma",
+     "applied": false
+    },
+    {
+     "after": "salt-scuffed,",
+     "kind": "comma",
+     "applied": false
+    }
+   ],
+   "wpm_overall": 156.3
+  },
+  {
+   "id": "w_what_007",
+   "dur_s": 11.33,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.82,
+   "gaps": [
+    {
+     "after": "tidy.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.82,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "walk,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.34,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "listen,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.4,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "boards.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.68,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "you.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.28,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 181.5
+  },
+  {
+   "id": "w_what_003",
+   "dur_s": 11.24,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.76,
+   "gaps": [
+    {
+     "after": "stays,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.26,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.66,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "fog.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.655,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "once,",
+     "kind": "comma",
+     "applied": false
+    },
+    {
+     "after": "stencilled,",
+     "kind": "comma",
+     "applied": false
+    },
+    {
+     "after": "ready.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.46,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "often.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.72,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 155.2
+  },
+  {
+   "id": "w_what_004",
+   "dur_s": 10.38,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.8,
+   "gaps": [
+    {
+     "after": "forgotten.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.58,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "it,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.52,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "revenant.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.58,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "it.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.72,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "unfold.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.76,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 168.7
+  },
+  {
+   "id": "w_what_005",
+   "dur_s": 10.6,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.95,
+   "gaps": [
+    {
+     "after": "knew,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.22,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "say.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.55,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "itself.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.74,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "telephone,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "brave.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.74,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 159.2
+  },
+  {
+   "id": "w_what_006",
+   "dur_s": 11.39,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.86,
+   "gaps": [
+    {
+     "after": "then.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.46,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Echoes,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "mostly.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.82,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "left.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.94,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "you.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.73,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 158.6
+  },
+  {
+   "id": "w_what_008",
+   "dur_s": 9.04,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.92,
+   "gaps": [
+    {
+     "after": "you,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.765,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "alive.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.545,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "eye.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.555,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 180.9
+  },
+  {
+   "id": "w_what_009",
+   "dur_s": 13.32,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.56,
+   "gaps": [
+    {
+     "after": "Market,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.12,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "perhaps.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.96,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "living.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.605,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "met.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.755,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "you.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.535,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "day,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.62,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "one.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.42,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 167.4
+  },
+  {
+   "id": "w_fog_001",
+   "dur_s": 5.63,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.81,
+   "gaps": [
+    {
+     "after": "ledger,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.2,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.48,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "debts,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.05,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 138.2
+  },
+  {
+   "id": "w_fog_002",
+   "dur_s": 9.71,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.7,
+   "gaps": [
+    {
+     "after": "noon,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "politeness.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.485,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "lifts.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.68,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "nothing,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 148.6
+  },
+  {
+   "id": "w_fog_003",
+   "dur_s": 10.08,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.9,
+   "gaps": [
+    {
+     "after": "nothing.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.6,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "folds.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.975,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "it.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.545,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "once,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.505,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 167.7
+  },
+  {
+   "id": "w_fog_004",
+   "dur_s": 9.87,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.78,
+   "gaps": [
+    {
+     "after": "count.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.72,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "crews,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.5,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "revenant.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.32,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "hulls.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.18,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "time.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.36,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 146.0
+  },
+  {
+   "id": "w_fog_005",
+   "dur_s": 10.83,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.99,
+   "gaps": [
+    {
+     "after": "Fog,",
+     "kind": "comma",
+     "applied": false
+    },
+    {
+     "after": "Bottled.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.68,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Yes,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.1,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "booth.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.22,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "evening.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.66,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "sea,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 173.0
+  },
+  {
+   "id": "w_fog_006",
+   "dur_s": 7.72,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.99,
+   "gaps": [
+    {
+     "after": "dead,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.36,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "revenant.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.52,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "while.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.465,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 156.1
+  },
+  {
+   "id": "w_sea_001",
+   "dur_s": 9.82,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.78,
+   "gaps": [
+    {
+     "after": "receipts,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.24,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.48,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "dumps,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.64,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "later.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.42,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "shallows,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.36,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 153.1
+  },
+  {
+   "id": "w_sea_002",
+   "dur_s": 10.19,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.89,
+   "gaps": [
+    {
+     "after": "Thing.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.825,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "name.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.98,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "doors,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.51,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "rope.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.58,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "breathes.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.3,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 215.0
+  },
+  {
+   "id": "w_sea_003",
+   "dur_s": 9.2,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.91,
+   "gaps": [
+    {
+     "after": "dangerous,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.52,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "revenant.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.44,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "teeth.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.9,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "patience.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.68,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 157.1
+  },
+  {
+   "id": "w_sea_004",
+   "dur_s": 8.3,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.87,
+   "gaps": [
+    {
+     "after": "Want?",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.6,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "while.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.64,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "anything.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.5,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "me,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.52,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 167.5
+  },
+  {
+   "id": "w_sea_005",
+   "dur_s": 15.97,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.81,
+   "gaps": [
+    {
+     "after": "things.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.47,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "heartbeat.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.72,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "pier.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.6,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "tentacle,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "once,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "grey.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "sentence,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.695,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 162.1
+  },
+  {
+   "id": "w_sea_006",
+   "dur_s": 10.45,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.94,
+   "gaps": [
+    {
+     "after": "dramatists.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.62,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "tourists,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "papers.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.76,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "neither.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.45,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "nothing,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 161.5
+  },
+  {
+   "id": "w_sea_007",
+   "dur_s": 16.64,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.94,
+   "gaps": [
+    {
+     "after": "fish,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "one.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "rig,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "Arcade.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "lamps.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "it.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 144.3
+  },
+  {
+   "id": "w_town_001",
+   "dur_s": 12.72,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.75,
+   "gaps": [
+    {
+     "after": "Harbour.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "Lamps,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.57,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "nets,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.66,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "gossip.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.72,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "first.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.94,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "second,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "louder.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.72,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 131.7
+  },
+  {
+   "id": "w_town_012",
+   "dur_s": 13.42,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.92,
+   "gaps": [
+    {
+     "after": "posts.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 1.04,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "pier,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "cold.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.66,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "takes.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.5,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 175.4
+  },
+  {
+   "id": "w_town_003",
+   "dur_s": 12.71,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.85,
+   "gaps": [
+    {
+     "after": "money.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.94,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "land.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.74,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "sack,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.6,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "more,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.4,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 165.9
+  },
+  {
+   "id": "w_town_004",
+   "dur_s": 12.13,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.97,
+   "gaps": [
+    {
+     "after": "fish,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "early.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.84,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Elsie,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.16,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "girl,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.22,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "hum.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.46,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 148.5
+  },
+  {
+   "id": "w_town_009",
+   "dur_s": 11.08,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.93,
+   "gaps": [
+    {
+     "after": "No,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.12,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.535,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "you,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.28,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "on.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.78,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "small,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.37,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "them.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.79,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "now,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.41,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 174.5
+  },
+  {
+   "id": "w_town_008",
+   "dur_s": 13.21,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.83,
+   "gaps": [
+    {
+     "after": "confidence.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "news,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "up.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "mackerel,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 121.9
+  },
+  {
+   "id": "w_town_010",
+   "dur_s": 16.16,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.76,
+   "gaps": [
+    {
+     "after": "Tavern,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "plaza.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "supper.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.925,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "inside.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.865,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "why.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.82,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "quay,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "sea,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "Arcade.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.62,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 141.0
+  },
+  {
+   "id": "w_town_007",
+   "dur_s": 11.14,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.69,
+   "gaps": [
+    {
+     "after": "cutlets.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "Beef-like,",
+     "kind": "comma",
+     "applied": false
+    },
+    {
+     "after": "say.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.58,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Wings,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.5,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "Groten.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.52,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "fishy,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "one.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.54,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "again,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.38,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 134.4
+  },
+  {
+   "id": "w_arcade_001",
+   "dur_s": 12.79,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.91,
+   "gaps": [
+    {
+     "after": "Arcade.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Brick,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "queues.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "bottles.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "fortunes,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 106.7
+  },
+  {
+   "id": "w_arcade_009",
+   "dur_s": 15.25,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.86,
+   "gaps": [
+    {
+     "after": "Salvoltar.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.85,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "case,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.32,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "heavens.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.7,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "him,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.16,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "purple,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.52,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "night.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 1.24,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "so,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.24,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "shouts.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.5,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 141.6
+  },
+  {
+   "id": "w_arcade_003",
+   "dur_s": 8.77,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.96,
+   "gaps": [
+    {
+     "after": "time,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.46,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.72,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "watching.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.895,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 230.0
+  },
+  {
+   "id": "w_arcade_004",
+   "dur_s": 12.48,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.87,
+   "gaps": [
+    {
+     "after": "target,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.2,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "say.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.725,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "right,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.58,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "all.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.16,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "you,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.465,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "revenant.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.66,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 149.3
+  },
+  {
+   "id": "w_arcade_005",
+   "dur_s": 13.47,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.91,
+   "gaps": [
+    {
+     "after": "Once,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "Balthazar,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "one.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Groten.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "silver.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "yet.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 124.1
+  },
+  {
+   "id": "w_arcade_011",
+   "dur_s": 13.95,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.87,
+   "gaps": [
+    {
+     "after": "quay,",
+     "kind": "comma",
+     "applied": false
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.585,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "sea.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.735,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "shanties.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "nights.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.54,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "dusk,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.52,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "roof.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.755,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 172.9
+  },
+  {
+   "id": "w_arcade_010",
+   "dur_s": 16.52,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.94,
+   "gaps": [
+    {
+     "after": "case,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "then,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "not.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "particular.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "lantern.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "fog,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 130.4
+  },
+  {
+   "id": "w_market_001",
+   "dur_s": 17.28,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.28,
+   "gaps": [
+    {
+     "after": "pier,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "side,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.135,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "booths.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "jars,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "shells,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "lanterns.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.505,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "day.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "dark,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.07,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 113.9
+  },
+  {
+   "id": "w_market_008",
+   "dur_s": 13.41,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.72,
+   "gaps": [
+    {
+     "after": "already,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "you,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "pockets.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "it.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.46,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "see,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 134.0
+  },
+  {
+   "id": "w_market_009",
+   "dur_s": 11.86,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.8,
+   "gaps": [
+    {
+     "after": "Groten.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "coin.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 1.06,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "stubbornness.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.8,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "two.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.78,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Wings,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ten.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.92,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Sand,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 136.4
+  },
+  {
+   "id": "w_market_004",
+   "dur_s": 15.4,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.95,
+   "gaps": [
+    {
+     "after": "Exchange,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "pier.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Shells,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "mostly,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "story.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "return,",
+     "kind": "comma",
+     "applied": false
+    },
+    {
+     "after": "seen.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 120.2
+  },
+  {
+   "id": "w_market_005",
+   "dur_s": 13.63,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.66,
+   "gaps": [
+    {
+     "after": "Fog,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "Bottled,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "end,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "sea.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.52,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Curios,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "someone.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.81,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Jars,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 149.9
+  },
+  {
+   "id": "w_market_006",
+   "dur_s": 9.7,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.75,
+   "gaps": [
+    {
+     "after": "name.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.42,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "float,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.68,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "back,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.595,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "still.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.66,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "glass,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.22,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.54,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 161.7
+  },
+  {
+   "id": "w_market_007",
+   "dur_s": 14.2,
+   "lufs": -18.0,
+   "true_peak_dbtp": -2.0,
+   "gaps": [
+    {
+     "after": "Merchants.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "it.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "years.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "back.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "understanding.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 143.6
+  },
+  {
+   "id": "w_market_010",
+   "dur_s": 18.31,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.77,
+   "gaps": [
+    {
+     "after": "witches.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "herbs,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "candles,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "strings.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "fog,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "charms.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "sometimes,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 117.4
+  },
+  {
+   "id": "w_selkie_001",
+   "dur_s": 10.68,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.87,
+   "gaps": [
+    {
+     "after": "buoy,",
+     "kind": "comma",
+     "applied": false
+    },
+    {
+     "after": "chorus.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.58,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "moon.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.7,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Selkie,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.58,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 181.4
+  },
+  {
+   "id": "w_selkie_002",
+   "dur_s": 10.02,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.9,
+   "gaps": [
+    {
+     "after": "songs,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "both.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.76,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "once,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "can.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.535,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 156.2
+  },
+  {
+   "id": "w_selkie_003",
+   "dur_s": 8.48,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.93,
+   "gaps": [
+    {
+     "after": "under.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "under,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "revenant.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 134.0
+  },
+  {
+   "id": "w_selkie_004",
+   "dur_s": 10.92,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.92,
+   "gaps": [
+    {
+     "after": "dramatists.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.475,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "tourists,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.2,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "reporters,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.34,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "nets.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.5,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "those.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.55,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Still,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.3,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 165.7
+  },
+  {
+   "id": "w_selkie_005",
+   "dur_s": 10.32,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.77,
+   "gaps": [
+    {
+     "after": "hiding,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.68,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "her.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.525,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "her,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.43,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": false
+    }
+   ],
+   "wpm_overall": 181.7
+  },
+  {
+   "id": "w_selkie_006",
+   "dur_s": 14.09,
+   "lufs": -18.0,
+   "true_peak_dbtp": -2.27,
+   "gaps": [
+    {
+     "after": "deep,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.045,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "plans.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "once.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.44,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "left.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "you,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 149.2
+  },
+  {
+   "id": "w_selkie_007",
+   "dur_s": 15.16,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.92,
+   "gaps": [
+    {
+     "after": "Curios.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.67,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "comb,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.76,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "mirror,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.94,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "scales,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.44,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "skin.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.655,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "were,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.42,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "say,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.47,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ask.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.285,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "buy,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.62,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 150.6
+  },
+  {
+   "id": "w_selkie_008",
+   "dur_s": 12.8,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.9,
+   "gaps": [
+    {
+     "after": "woman,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "deep,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "boards.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Hypothetically,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "one.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 140.5
+  },
+  {
+   "id": "w_psy_001",
+   "dur_s": 14.84,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.83,
+   "gaps": [
+    {
+     "after": "PSY-CORP.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "glow,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "blimps,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.245,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "rain,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "report.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.59,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "calm,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.055,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 124.8
+  },
+  {
+   "id": "w_psy_007",
+   "dur_s": 13.24,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.89,
+   "gaps": [
+    {
+     "after": "eyes?",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.46,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "fog,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.28,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.52,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "pupils.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.715,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "so.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.54,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "sweet,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.485,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "pill,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.46,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "weather.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.55,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "off.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.56,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 159.2
+  },
+  {
+   "id": "w_psy_010",
+   "dur_s": 9.07,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.72,
+   "gaps": [
+    {
+     "after": "it.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.48,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "enough,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.44,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "one,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.52,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "does.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.64,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 201.1
+  },
+  {
+   "id": "w_psy_008",
+   "dur_s": 13.34,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.8,
+   "gaps": [
+    {
+     "after": "ashore,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.2,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.56,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "anchored.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.54,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Arcade,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.42,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "town.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.7,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "once.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.6,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 153.2
+  },
+  {
+   "id": "w_psy_005",
+   "dur_s": 14.5,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.7,
+   "gaps": [
+    {
+     "after": "moods,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "say.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.92,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Joy,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "jittery.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.31,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "offshore,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "pill.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.76,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "next.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.6,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 153.4
+  },
+  {
+   "id": "w_psy_006",
+   "dur_s": 7.39,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.69,
+   "gaps": [
+    {
+     "after": "curious,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "more.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 120.4
+  },
+  {
+   "id": "w_psy_011",
+   "dur_s": 13.3,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.89,
+   "gaps": [
+    {
+     "after": "Experiments.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "in.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.47,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "odd.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "missing.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "accent.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 149.1
+  },
+  {
+   "id": "w_psy_012",
+   "dur_s": 14.21,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.99,
+   "gaps": [
+    {
+     "after": "them.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.6,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "town,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.32,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "one.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.32,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "sea.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.76,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "in.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.415,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "one,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 156.6
+  },
+  {
+   "id": "w_bureau_001",
+   "dur_s": 12.35,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.62,
+   "gaps": [
+    {
+     "after": "Sand.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.57,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "shingle.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.88,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "clerks,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.32,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "pigeons,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "surf.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.74,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 155.9
+  },
+  {
+   "id": "w_bureau_002",
+   "dur_s": 10.69,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.92,
+   "gaps": [
+    {
+     "after": "yourself,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "then.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.805,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "evening.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.445,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "does.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.78,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 175.3
+  },
+  {
+   "id": "w_bureau_003",
+   "dur_s": 12.08,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.79,
+   "gaps": [
+    {
+     "after": "Carapace,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.26,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "clerk,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.595,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "triplicate.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.76,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "rest.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 1.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "telephone.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.7,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "archive,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.7,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 133.7
+  },
+  {
+   "id": "w_bureau_004",
+   "dur_s": 12.51,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.97,
+   "gaps": [
+    {
+     "after": "Lunch.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.9,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "first.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.8,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "follows,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.24,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "close.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.59,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "open.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.76,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "it.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.415,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 143.9
+  },
+  {
+   "id": "w_bureau_005",
+   "dur_s": 11.49,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.93,
+   "gaps": [
+    {
+     "after": "labour,",
+     "kind": "comma",
+     "applied": false
+    },
+    {
+     "after": "ghost,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "itemised.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "receipts.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.92,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Softer.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.94,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Slower.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.42,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 135.5
+  },
+  {
+   "id": "w_bureau_006",
+   "dur_s": 10.57,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.93,
+   "gaps": [
+    {
+     "after": "permit.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.78,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "one.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.585,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "form.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.42,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "box.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.54,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "empty.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.935,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 165.5
+  },
+  {
+   "id": "w_phone_001",
+   "dur_s": 12.97,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.92,
+   "gaps": [
+    {
+     "after": "pier,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "beach.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "town,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "then,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "think,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "further.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 157.8
+  },
+  {
+   "id": "w_phone_002",
+   "dur_s": 14.77,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.93,
+   "gaps": [
+    {
+     "after": "ocean,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "throat,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.46,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "line.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.66,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "ninety-three,",
+     "kind": "comma",
+     "applied": false
+    },
+    {
+     "after": "hurricane,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.18,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "mid-word.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "Once,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.3,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "voice.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.58,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "You,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.12,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "earlier,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.22,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 133.8
+  },
+  {
+   "id": "w_phone_003",
+   "dur_s": 9.79,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.86,
+   "gaps": [
+    {
+     "after": "listened.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.84,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "do.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.76,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "me.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.28,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "apologise.",
+     "kind": "stop",
+     "applied": false
+    }
+   ],
+   "wpm_overall": 185.7
+  },
+  {
+   "id": "w_phone_004",
+   "dur_s": 11.45,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.74,
+   "gaps": [
+    {
+     "after": "remembered.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "say,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ships.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.07,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "always,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 141.5
+  },
+  {
+   "id": "w_phone_005",
+   "dur_s": 8.9,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.8,
+   "gaps": [
+    {
+     "after": "twelve,",
+     "kind": "comma",
+     "applied": false
+    },
+    {
+     "after": "dare.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 1.02,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "there.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.685,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "reply,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 162.6
+  },
+  {
+   "id": "w_phone_006",
+   "dur_s": 11.35,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.88,
+   "gaps": [
+    {
+     "after": "say,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.12,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost?",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.94,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "No.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.28,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "it.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.685,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "time.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.59,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "memory.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.82,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 181.2
+  },
+  {
+   "id": "w_phone_007",
+   "dur_s": 13.5,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.98,
+   "gaps": [
+    {
+     "after": "in,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.54,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.54,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "council,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.5,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "Times.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.6,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "them.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.54,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "night,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.22,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ring.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.54,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 174.3
+  },
+  {
+   "id": "w_shed_001",
+   "dur_s": 10.94,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.58,
+   "gaps": [
+    {
+     "after": "pier.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "door,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "lantern.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "lit.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.065,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 136.9
+  },
+  {
+   "id": "w_shed_007",
+   "dur_s": 11.82,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.87,
+   "gaps": [
+    {
+     "after": "oil,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.36,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "says.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.94,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "liar.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.2,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "door.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.8,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "keys.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.82,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "someone,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.42,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 168.5
+  },
+  {
+   "id": "w_shed_003",
+   "dur_s": 9.5,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.73,
+   "gaps": [
+    {
+     "after": "in.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.44,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "out.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "time,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 191.6
+  },
+  {
+   "id": "w_shed_008",
+   "dur_s": 17.06,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.91,
+   "gaps": [
+    {
+     "after": "Locked,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "one.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "inside,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "nail.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "storm.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "it.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Who,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "you.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "lantern,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 137.1
+  },
+  {
+   "id": "w_shed_009",
+   "dur_s": 11.71,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.64,
+   "gaps": [
+    {
+     "after": "there.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.66,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "itself.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 1.02,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "secret,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.26,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "typed.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.53,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "key.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.705,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "whom.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.3,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 170.0
+  },
+  {
+   "id": "w_shed_006",
+   "dur_s": 10.19,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.98,
+   "gaps": [
+    {
+     "after": "door,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.52,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "open.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.74,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "refusal,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.26,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 1.24,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "decide.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.66,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 165.8
+  },
+  {
+   "id": "w_time_001",
+   "dur_s": 12.4,
+   "lufs": -18.0,
+   "true_peak_dbtp": -2.31,
+   "gaps": [
+    {
+     "after": "Morning,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.4,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "fog.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.88,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "milk.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.8,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "unpacking.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "beach.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.86,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "too,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.08,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 150.2
+  },
+  {
+   "id": "w_time_002",
+   "dur_s": 12.65,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.77,
+   "gaps": [
+    {
+     "after": "Noon.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "politeness,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.34,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "stare.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.7,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "lunch,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "be.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.5,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 156.9
+  },
+  {
+   "id": "w_time_003",
+   "dur_s": 9.87,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.62,
+   "gaps": [
+    {
+     "after": "Twilight.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.73,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "hour,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.3,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "one.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.82,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "on,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.34,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "away,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.28,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 158.8
+  },
+  {
+   "id": "w_time_004",
+   "dur_s": 10.7,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.89,
+   "gaps": [
+    {
+     "after": "Dark.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.7,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "now.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.78,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "bare.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.7,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "talkative.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.76,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 163.4
+  },
+  {
+   "id": "w_time_008",
+   "dur_s": 13.47,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.87,
+   "gaps": [
+    {
+     "after": "past,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "slow.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.68,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "me,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "in,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "out.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.48,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 170.2
+  },
+  {
+   "id": "w_time_006",
+   "dur_s": 11.56,
+   "lufs": -18.0,
+   "true_peak_dbtp": -2.02,
+   "gaps": [
+    {
+     "after": "chaser,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.18,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.58,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "living.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.78,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "You,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.14,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "follows,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "distance.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.62,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "shoulder.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.66,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 167.0
+  },
+  {
+   "id": "w_time_007",
+   "dur_s": 13.63,
+   "lufs": -18.0,
+   "true_peak_dbtp": -2.01,
+   "gaps": [
+    {
+     "after": "once.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.645,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "them.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.76,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "own,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.4,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "revenant.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.68,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "mine.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.875,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "older.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.605,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 159.0
+  },
+  {
+   "id": "w_bye_001",
+   "dur_s": 7.72,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.85,
+   "gaps": [
+    {
+     "after": "on,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.04,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "place.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 115.0
+  },
+  {
+   "id": "w_bye_002",
+   "dur_s": 7.92,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.87,
+   "gaps": [
+    {
+     "after": "go.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.4,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "tide,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "day.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 120.1
+  },
+  {
+   "id": "w_bye_003",
+   "dur_s": 8.13,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.91,
+   "gaps": [
+    {
+     "after": "dark,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.065,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "one.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "step,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 140.0
+  },
+  {
+   "id": "w_bye_004",
+   "dur_s": 9.19,
+   "lufs": -18.0,
+   "true_peak_dbtp": -2.03,
+   "gaps": [
+    {
+     "after": "thin,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.5,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "revenant.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.665,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "here.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.56,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "here.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.66,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 171.0
+  },
+  {
+   "id": "w_bye_005",
+   "dur_s": 8.05,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.93,
+   "gaps": [
+    {
+     "after": "lit.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.54,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "back,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.54,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "pass,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 165.2
+  },
+  {
+   "id": "w_bye_006",
+   "dur_s": 8.01,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.8,
+   "gaps": [
+    {
+     "after": "soft,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.56,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "revenant.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.34,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "notes.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.68,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "everything,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 142.3
+  },
+  {
+   "id": "w_bark_appr_001",
+   "dur_s": 1.64,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.93,
+   "gaps": [],
+   "wpm_overall": 98.4
+  },
+  {
+   "id": "w_bark_appr_002",
+   "dur_s": 2.37,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.75,
+   "gaps": [
+    {
+     "after": "again,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.56,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 123.2
+  },
+  {
+   "id": "w_bark_appr_003",
+   "dur_s": 2.39,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.79,
+   "gaps": [],
+   "wpm_overall": 152.5
+  },
+  {
+   "id": "w_bark_appr_004",
+   "dur_s": 3.98,
+   "lufs": -18.0,
+   "true_peak_dbtp": -2.87,
+   "gaps": [
+    {
+     "after": "edge,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.7,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "revenant.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.78,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 134.9
+  },
+  {
+   "id": "w_bark_appr_005",
+   "dur_s": 7.0,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.72,
+   "gaps": [
+    {
+     "after": "Closer,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "bite.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 91.2
+  },
+  {
+   "id": "w_bark_idle_001",
+   "dur_s": 4.07,
+   "lufs": -18.0,
+   "true_peak_dbtp": -2.29,
+   "gaps": [
+    {
+     "after": "receipts.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.92,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 164.5
+  },
+  {
+   "id": "w_bark_idle_002",
+   "dur_s": 2.85,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.18,
+   "gaps": [
+    {
+     "after": "hulls,",
+     "kind": "comma",
+     "applied": false
+    }
+   ],
+   "wpm_overall": 123.6
+  },
+  {
+   "id": "w_bark_idle_003",
+   "dur_s": 6.15,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.93,
+   "gaps": [
+    {
+     "after": "fish.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.575,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "right.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.625,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 167.4
+  },
+  {
+   "id": "w_bark_idle_004",
+   "dur_s": 4.2,
+   "lufs": -18.0,
+   "true_peak_dbtp": -2.06,
+   "gaps": [
+    {
+     "after": "four.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.58,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 174.5
+  },
+  {
+   "id": "w_bark_idle_005",
+   "dur_s": 4.67,
+   "lufs": -18.0,
+   "true_peak_dbtp": -2.16,
+   "gaps": [
+    {
+     "after": "enough,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 197.6
+  },
+  {
+   "id": "w_bark_idle_006",
+   "dur_s": 5.26,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.97,
+   "gaps": [
+    {
+     "after": "Hm.",
+     "kind": "stop",
+     "applied": false
+    },
+    {
+     "after": "moved.",
+     "kind": "stop",
+     "applied": false
+    }
+   ],
+   "wpm_overall": 124.0
+  },
+  {
+   "id": "w_bark_idle_007",
+   "dur_s": 3.58,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.85,
+   "gaps": [],
+   "wpm_overall": 151.8
+  },
+  {
+   "id": "w_bark_idle_008",
+   "dur_s": 7.91,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.75,
+   "gaps": [
+    {
+     "after": "today,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "one.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "looked.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.045,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 128.1
+  },
+  {
+   "id": "w_bark_amb_001",
+   "dur_s": 2.85,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.92,
+   "gaps": [
+    {
+     "after": "tide,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    }
+   ],
+   "wpm_overall": 99.0
+  },
+  {
+   "id": "w_bark_amb_002",
+   "dur_s": 2.58,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.85,
+   "gaps": [],
+   "wpm_overall": 166.6
+  },
+  {
+   "id": "w_bark_amb_003",
+   "dur_s": 4.07,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.85,
+   "gaps": [
+    {
+     "after": "go.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 115.1
+  },
+  {
+   "id": "w_bark_amb_004",
+   "dur_s": 4.8,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.75,
+   "gaps": [
+    {
+     "after": "fog.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 95.9
+  },
+  {
+   "id": "w_bark_amb_005",
+   "dur_s": 4.61,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.93,
+   "gaps": [
+    {
+     "after": "break.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.94,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 143.4
+  },
+  {
+   "id": "w_bark_amb_006",
+   "dur_s": 3.66,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.61,
+   "gaps": [
+    {
+     "after": "lit.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.6,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 166.5
+  },
+  {
+   "id": "w_bark_amb_007",
+   "dur_s": 5.29,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.17,
+   "gaps": [
+    {
+     "after": "tonight.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.7,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Slow.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.82,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "Steady.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.535,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 123.3
+  },
+  {
+   "id": "w_bark_amb_008",
+   "dur_s": 5.22,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.68,
+   "gaps": [
+    {
+     "after": "you,",
+     "kind": "comma",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.45
+    },
+    {
+     "after": "ghost.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.045,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 137.6
+  },
+  {
+   "id": "w_bark_amb_009",
+   "dur_s": 5.36,
+   "lufs": -18.0,
+   "true_peak_dbtp": -3.14,
+   "gaps": [
+    {
+     "after": "wares.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.45,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 145.6
+  },
+  {
+   "id": "w_bark_amb_010",
+   "dur_s": 4.57,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.89,
+   "gaps": [
+    {
+     "after": "water.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.88,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 187.7
+  },
+  {
+   "id": "w_bark_amb_011",
+   "dur_s": 7.68,
+   "lufs": -18.0,
+   "true_peak_dbtp": -1.83,
+   "gaps": [
+    {
+     "after": "lights.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    },
+    {
+     "after": "star.",
+     "kind": "stop",
+     "applied": true,
+     "old_pause_s": 0.0,
+     "total_pause_s": 0.58
+    }
+   ],
+   "wpm_overall": 132.2
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "model": "openbmb/VoxCPM1.5",
+ "cfg": 2.0,
+ "timesteps": 10,
+ "sr": 44100,
+ "lines": [
+  {
+   "id": "L4-long",
+   "synth_s": 92.6,
+   "audio_s": 16.96
+  }
+ ]
+}
