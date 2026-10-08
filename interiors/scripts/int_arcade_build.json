@@ -1,0 +1,693 @@
+{
+ "vis_tris": {
+  "INT_ARCADE_Shell": 13660,
+  "INT_ARCADE_SkeeBall_A": 780,
+  "INT_ARCADE_SkeeBall_B": 780,
+  "INT_ARCADE_Crane": 732,
+  "INT_ARCADE_Crane_Claw": 124,
+  "INT_ARCADE_ShellSlot": 156,
+  "INT_ARCADE_GrotenBooth": 336,
+  "INT_ARCADE_Pinball_A": 190,
+  "INT_ARCADE_Pinball_B": 190,
+  "INT_ARCADE_Bagatelle": 178,
+  "INT_ARCADE_EastMachines": 1216,
+  "INT_ARCADE_Mutoscope_Crank_0": 32,
+  "INT_ARCADE_Mutoscope_Crank_1": 32,
+  "INT_ARCADE_Mutoscope_Crank_2": 32,
+  "INT_ARCADE_PrizeCounter": 676,
+  "INT_ARCADE_Queue": 1104,
+  "INT_ARCADE_Marquee": 24,
+  "INT_ARCADE_StringWires": 384,
+  "INT_ARCADE_Alcove_Glow": 2,
+  "INT_ARCADE_Signs": 50,
+  "INT_ARCADE_Playfields": 6,
+  "INT_ARCADE_Screens_Glow": 20,
+  "INT_ARCADE_Bulbs_Glow": 944,
+  "INT_ARCADE_Glass": 18,
+  "INT_ARCADE_WindowCards": 8
+ },
+ "total": 21674,
+ "draw_calls": 25,
+ "cabinet_tris": {
+  "INT_ARCADE_Salvoltar_Cabinet_Body": 1202,
+  "INT_ARCADE_Salvoltar_Cabinet_Signs": 8,
+  "INT_ARCADE_Salvoltar_Cabinet_Glass": 226,
+  "INT_ARCADE_Salvoltar_Backlight_Glow": 2,
+  "INT_ARCADE_Salvoltar_Orb_Glow": 288
+ },
+ "cabinet_total": 1726,
+ "cabinet_draw_calls": 5,
+ "figure_tris": 3527,
+ "grand_total": 26927,
+ "colliders": [
+  "COL_INT_ARCADE_Floor-convcolonly",
+  "COL_INT_ARCADE_WallFront-convcolonly",
+  "COL_INT_ARCADE_WallBack-convcolonly",
+  "COL_INT_ARCADE_WallW-convcolonly",
+  "COL_INT_ARCADE_WallE-convcolonly",
+  "COL_INT_ARCADE_Ceiling-convcolonly",
+  "COL_INT_ARCADE_Alcove_PilasterW-convcolonly",
+  "COL_INT_ARCADE_Alcove_PilasterE-convcolonly",
+  "COL_INT_ARCADE_Salvoltar-convcolonly",
+  "COL_INT_ARCADE_SkeeBall_A-convcolonly",
+  "COL_INT_ARCADE_SkeeBall_B-convcolonly",
+  "COL_INT_ARCADE_Crane-convcolonly",
+  "COL_INT_ARCADE_ShellSlot-convcolonly",
+  "COL_INT_ARCADE_Booth_W-convcolonly",
+  "COL_INT_ARCADE_Booth_N-convcolonly",
+  "COL_INT_ARCADE_Booth_E-convcolonly",
+  "COL_INT_ARCADE_Pinball_A-convcolonly",
+  "COL_INT_ARCADE_Pinball_B-convcolonly",
+  "COL_INT_ARCADE_Bagatelle-convcolonly",
+  "COL_INT_ARCADE_Mutoscopes-convcolonly",
+  "COL_INT_ARCADE_Lanterns-convcolonly",
+  "COL_INT_ARCADE_GripTester-convcolonly",
+  "COL_INT_ARCADE_PrizeCounter-convcolonly",
+  "COL_INT_ARCADE_Queue_W-convcolonly",
+  "COL_INT_ARCADE_Queue_E-convcolonly"
+ ],
+ "empties": {
+  "INT_ARCADE_DoorIn": {
+   "godot": [
+    -15.215,
+    0.12,
+    26.4
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_ARCADE_DoorOut": {
+   "godot": [
+    -15.215,
+    0.0,
+    27.1
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_ARCADE_SpawnIn": {
+   "godot": [
+    -15.215,
+    0.0,
+    28.3
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_ARCADE_SpawnOut": {
+   "godot": [
+    -15.215,
+    0.0,
+    25.0
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_ARCADE_Bounds": {
+   "godot": [
+    -13.85,
+    2.0,
+    30.8
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "half_extents_godot": [
+    4.35,
+    2.0,
+    3.7
+   ]
+  },
+  "INT_ARCADE_Salvoltar_CabinetMount": {
+   "godot": [
+    -15.215,
+    0.0,
+    34.0
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ],
+   "note": "instance INT_ARCADE_Salvoltar_Cabinet.glb here with identity: its front (local +Z) then faces -Z, toward the door"
+  },
+  "INT_ARCADE_NPC_Cashier": {
+   "godot": [
+    -13.6,
+    0,
+    27.92
+   ],
+   "yaw_deg_godot": 90.0,
+   "forward_godot": [
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_ARCADE_NPC_Captain": {
+   "godot": [
+    -16.72,
+    0,
+    31.95
+   ],
+   "yaw_deg_godot": 116.6,
+   "forward_godot": [
+    -0.894,
+    0.0,
+    0.447
+   ]
+  },
+  "INT_ARCADE_NPC_Kid_A": {
+   "godot": [
+    -17.75,
+    0,
+    27.75
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_ARCADE_NPC_Kid_B": {
+   "godot": [
+    -17.3,
+    0,
+    27.45
+   ],
+   "yaw_deg_godot": -163.3,
+   "forward_godot": [
+    0.287,
+    0.0,
+    0.958
+   ]
+  },
+  "INT_ARCADE_NPC_Queue_0": {
+   "godot": [
+    -15.465,
+    0,
+    32.85
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_ARCADE_NPC_Queue_1": {
+   "godot": [
+    -14.965,
+    0,
+    32.25
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_ARCADE_NPC_Queue_2": {
+   "godot": [
+    -15.465,
+    0,
+    31.65
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_ARCADE_NPC_Queue_3": {
+   "godot": [
+    -14.965,
+    0,
+    31.05
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_ARCADE_NPC_Queue_4": {
+   "godot": [
+    -15.465,
+    0,
+    30.45
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_ARCADE_NPC_Queue_5": {
+   "godot": [
+    -14.965,
+    0,
+    29.85
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_ARCADE_IA_Salvoltar": {
+   "godot": [
+    -15.215,
+    0,
+    33.05
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_ARCADE_IA_GrotenExchange": {
+   "godot": [
+    -14.55,
+    0,
+    27.92
+   ],
+   "yaw_deg_godot": -90.0,
+   "forward_godot": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_ARCADE_IA_SkeeBall_A": {
+   "godot": [
+    -17.75,
+    0,
+    27.75
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_ARCADE_IA_SkeeBall_B": {
+   "godot": [
+    -16.9,
+    0,
+    27.75
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_ARCADE_IA_Crane": {
+   "godot": [
+    -16.72,
+    0,
+    32.7
+   ],
+   "yaw_deg_godot": 90.0,
+   "forward_godot": [
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_ARCADE_IA_ShellSlot": {
+   "godot": [
+    -17.25,
+    0,
+    33.825
+   ],
+   "yaw_deg_godot": 90.0,
+   "forward_godot": [
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_ARCADE_IA_Pinball_A": {
+   "godot": [
+    -13.45,
+    0,
+    29.3
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_ARCADE_IA_Pinball_B": {
+   "godot": [
+    -12.65,
+    0,
+    29.3
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_ARCADE_IA_Bagatelle": {
+   "godot": [
+    -11.7,
+    0,
+    29.2
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_ARCADE_IA_Mutoscope_0": {
+   "godot": [
+    -10.62,
+    0,
+    28.75
+   ],
+   "yaw_deg_godot": -90.0,
+   "forward_godot": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_ARCADE_IA_Mutoscope_1": {
+   "godot": [
+    -10.62,
+    0,
+    29.45
+   ],
+   "yaw_deg_godot": -90.0,
+   "forward_godot": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_ARCADE_IA_Mutoscope_2": {
+   "godot": [
+    -10.62,
+    0,
+    30.15
+   ],
+   "yaw_deg_godot": -90.0,
+   "forward_godot": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_ARCADE_IA_Lantern_0": {
+   "godot": [
+    -10.65,
+    0,
+    31.0
+   ],
+   "yaw_deg_godot": -90.0,
+   "forward_godot": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_ARCADE_IA_Lantern_1": {
+   "godot": [
+    -10.65,
+    0,
+    31.75
+   ],
+   "yaw_deg_godot": -90.0,
+   "forward_godot": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_ARCADE_IA_Lantern_2": {
+   "godot": [
+    -10.65,
+    0,
+    32.5
+   ],
+   "yaw_deg_godot": -90.0,
+   "forward_godot": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_ARCADE_IA_GripTester": {
+   "godot": [
+    -10.62,
+    0,
+    33.4
+   ],
+   "yaw_deg_godot": -90.0,
+   "forward_godot": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_ARCADE_IA_PrizeCounter": {
+   "godot": [
+    -12.4,
+    0,
+    33.4
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_ARCADE_Cam_Entrance": {
+   "godot": [
+    -14.915,
+    1.6,
+    27.5
+   ],
+   "yaw_deg_godot": 177.1,
+   "forward_godot": [
+    -0.05,
+    0.0,
+    0.999
+   ]
+  },
+  "INT_ARCADE_Cam_Salvoltar": {
+   "godot": [
+    -14.615,
+    1.55,
+    31.9
+   ],
+   "yaw_deg_godot": 166.0,
+   "forward_godot": [
+    -0.243,
+    0.0,
+    0.97
+   ]
+  },
+  "INT_ARCADE_Light_Bulbs_W": {
+   "godot": [
+    -16.0,
+    3.2,
+    30.8
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_ARCADE_Light_Bulbs_E": {
+   "godot": [
+    -11.7,
+    3.2,
+    30.8
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_ARCADE_Light_Orb": {
+   "godot": [
+    -15.215,
+    1.2,
+    33.76
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_ARCADE_Light_Window": {
+   "godot": [
+    -10.55,
+    1.6,
+    27.3
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_ARCADE_Light_Marquee": {
+   "godot": [
+    -15.215,
+    2.8,
+    27.5
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  }
+ },
+ "lights": 46,
+ "cabinet": {
+  "world_xf": {
+   "position": [
+    -15.215,
+    0,
+    34.0
+   ],
+   "yaw_deg": 180
+  },
+  "figure_mount_local": [
+   0.0,
+   1.18,
+   0.0
+  ],
+  "figure_mount_world": [
+   -15.215,
+   1.18,
+   34.0
+  ],
+  "orb_local": [
+   0.0,
+   1.2,
+   0.24
+  ],
+  "orb_world": [
+   -15.215,
+   1.2,
+   33.76
+  ],
+  "orb_radius": 0.11
+ },
+ "measured": {
+  "door_leaf_x": [
+   -15.74,
+   -14.69
+  ],
+  "door_centre_x": -15.215,
+  "door_opening_top": 2.12,
+  "transom_y": [
+   1.77,
+   2.08
+  ],
+  "glazed_window": {
+   "x": [
+    -11.04,
+    -10.06
+   ],
+   "sill": 0.95,
+   "head": 2.3
+  },
+  "boarded_east": {
+   "x": [
+    -13.17,
+    -12.2
+   ],
+   "sill": 0.95,
+   "head": 2.3
+  },
+  "boarded_west": {
+   "x": [
+    -17.59,
+    -16.52
+   ],
+   "sill": 0.9,
+   "head": 2.35
+  }
+ },
+ "room": {
+  "x": [
+   -18.2,
+   -9.5
+  ],
+  "z": [
+   27.1,
+   34.5
+  ],
+  "front_wall_outer_z": 26.9,
+  "ceiling": 4.0,
+  "beams": 3.7,
+  "aisle_x": [
+   -16.315,
+   -14.115
+  ],
+  "aisle_checker_end_z": 33.26,
+  "alcove": {
+   "x": [
+    -16.415,
+    -14.015
+   ],
+   "pilaster_front_z": 34.15,
+   "niche_back_z": 34.68,
+   "arch_inner_r": 0.9,
+   "spring_y": 2.25
+  }
+ }
+}

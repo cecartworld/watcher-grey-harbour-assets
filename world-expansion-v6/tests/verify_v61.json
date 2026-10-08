@@ -1,0 +1,412 @@
+{
+ "files": {
+  "world": {
+   "v5": {
+    "visible_tris": 448882,
+    "collider_tris": 5596,
+    "objects": 610,
+    "colliders": 161
+   },
+   "v6": {
+    "visible_tris": 454772,
+    "collider_tris": 5748,
+    "objects": 620,
+    "colliders": 173
+   },
+   "delta_visible": 5890,
+   "delta_colliders": 152,
+   "added": [
+    "GH_COL_V61_PierShack_Body-convcolonly",
+    "GH_COL_V61_PierShack_Deck-convcolonly",
+    "GH_COL_V61_PierShack_RailEdgeS-convcolonly",
+    "GH_COL_V61_PierShack_RailN-convcolonly",
+    "GH_COL_V61_PierShack_RailS-convcolonly",
+    "GH_COL_V61_PierShack_RailW-convcolonly",
+    "GH_COL_V61_PierShack_Step-convcolonly",
+    "GH_COL_V61_StairTopApron_W-convcolonly",
+    "GH_COL_V6_FlightRamp_0-convcolonly",
+    "GH_COL_V6_FlightRamp_1-convcolonly",
+    "GH_COL_V6_FlightRamp_2-convcolonly",
+    "GH_COL_V6_StairTopApron_E-convcolonly",
+    "GH_COL_V6_StairTopApron_S-convcolonly",
+    "GH_V61_ArcadeBulbs_Glow",
+    "GH_V61_ArcadeMarquee",
+    "GH_V61_ArcadeMarquee_Text",
+    "GH_V61_PierShack_Door",
+    "GH_V61_PierShack_Gangway",
+    "GH_V61_PierShack_Posts",
+    "GH_V61_PierShack_Rope",
+    "GH_V61_SalvoltarBoard",
+    "GH_V61_SalvoltarBoard_Text",
+    "GH_V6_StairTopSteps",
+    "GH_V6_TavernCanopy"
+   ],
+   "removed": [
+    "GH_COL_TelephonePole_2-convcolonly",
+    "GH_GullFlying",
+    "GH_GullFlyingBeak",
+    "GH_GullFlyingWing",
+    "GH_GullFlyingWing_001",
+    "GH_GullPerched",
+    "GH_GullPerchedBeak",
+    "GH_GullPerchedWing",
+    "GH_GullPerchedWing_001",
+    "GH_PF_TavernPorch_0",
+    "GH_PF_TavernPorch_1",
+    "GH_PF_TavernPorch_2",
+    "GH_PF_TavernPorch_3",
+    "GH_PF_TelephonePole_2"
+   ],
+   "moved": {
+    "GH_EXP_SignText_Tavern": [
+     [
+      -9.187,
+      -25.56,
+      1.161
+     ],
+     [
+      -9.386,
+      -25.562,
+      1.003
+     ]
+    ],
+    "GH_EXP_SignText_Tavern_b": [
+     [
+      -9.415,
+      -25.24,
+      1.161
+     ],
+     [
+      -9.365,
+      -25.238,
+      1.002
+     ]
+    ],
+    "GH_EXP_SignText_Times": [
+     [
+      13.021,
+      -26.11,
+      3.563
+     ],
+     [
+      13.032,
+      -26.11,
+      3.563
+     ]
+    ],
+    "GH_RopeRail": [
+     [
+      -0.001,
+      15.0,
+      0.836
+     ],
+     [
+      -0.001,
+      14.498,
+      0.837
+     ]
+    ]
+   }
+  },
+  "colliders": {
+   "v5": {
+    "visible_tris": 0,
+    "collider_tris": 5596,
+    "objects": 161,
+    "colliders": 161
+   },
+   "v6": {
+    "visible_tris": 0,
+    "collider_tris": 5748,
+    "objects": 173,
+    "colliders": 173
+   },
+   "delta_visible": 0,
+   "delta_colliders": 152,
+   "added": [
+    "GH_COL_V61_PierShack_Body-convcolonly",
+    "GH_COL_V61_PierShack_Deck-convcolonly",
+    "GH_COL_V61_PierShack_RailEdgeS-convcolonly",
+    "GH_COL_V61_PierShack_RailN-convcolonly",
+    "GH_COL_V61_PierShack_RailS-convcolonly",
+    "GH_COL_V61_PierShack_RailW-convcolonly",
+    "GH_COL_V61_PierShack_Step-convcolonly",
+    "GH_COL_V61_StairTopApron_W-convcolonly",
+    "GH_COL_V6_FlightRamp_0-convcolonly",
+    "GH_COL_V6_FlightRamp_1-convcolonly",
+    "GH_COL_V6_FlightRamp_2-convcolonly",
+    "GH_COL_V6_StairTopApron_E-convcolonly",
+    "GH_COL_V6_StairTopApron_S-convcolonly"
+   ],
+   "removed": [
+    "GH_COL_TelephonePole_2-convcolonly"
+   ],
+   "moved": {}
+  },
+  "expansion": {
+   "v5": {
+    "visible_tris": 274707,
+    "collider_tris": 0,
+    "objects": 377,
+    "colliders": 0
+   },
+   "v6": {
+    "visible_tris": 281501,
+    "collider_tris": 0,
+    "objects": 383,
+    "colliders": 0
+   },
+   "delta_visible": 6794,
+   "delta_colliders": 0,
+   "added": [
+    "GH_V61_ArcadeBulbs_Glow",
+    "GH_V61_ArcadeMarquee",
+    "GH_V61_ArcadeMarquee_Text",
+    "GH_V61_PierShack_Door",
+    "GH_V61_PierShack_Gangway",
+    "GH_V61_PierShack_Posts",
+    "GH_V61_PierShack_Rope",
+    "GH_V61_SalvoltarBoard",
+    "GH_V61_SalvoltarBoard_Text",
+    "GH_V6_StairTopSteps",
+    "GH_V6_TavernCanopy"
+   ],
+   "removed": [
+    "GH_PF_TavernPorch_0",
+    "GH_PF_TavernPorch_1",
+    "GH_PF_TavernPorch_2",
+    "GH_PF_TavernPorch_3",
+    "GH_PF_TelephonePole_2"
+   ],
+   "moved": {
+    "GH_EXP_SignText_Tavern": [
+     [
+      -9.187,
+      -25.56,
+      1.161
+     ],
+     [
+      -9.386,
+      -25.562,
+      1.003
+     ]
+    ],
+    "GH_EXP_SignText_Tavern_b": [
+     [
+      -9.415,
+      -25.24,
+      1.161
+     ],
+     [
+      -9.365,
+      -25.238,
+      1.002
+     ]
+    ],
+    "GH_EXP_SignText_Times": [
+     [
+      13.021,
+      -26.11,
+      3.563
+     ],
+     [
+      13.032,
+      -26.11,
+      3.563
+     ]
+    ]
+   }
+  },
+  "pier_kit": {
+   "v5": {
+    "visible_tris": 768,
+    "collider_tris": 0,
+    "objects": 6,
+    "colliders": 0
+   },
+   "v6": {
+    "visible_tris": 768,
+    "collider_tris": 0,
+    "objects": 6,
+    "colliders": 0
+   },
+   "delta_visible": 0,
+   "delta_colliders": 0,
+   "added": [],
+   "removed": [],
+   "moved": {}
+  },
+  "bureau": {
+   "v5": {
+    "visible_tris": 6393,
+    "collider_tris": 344,
+    "objects": 28,
+    "colliders": 14
+   },
+   "v6": {
+    "visible_tris": 6393,
+    "collider_tris": 0,
+    "objects": 14,
+    "colliders": 0
+   },
+   "delta_visible": 0,
+   "delta_colliders": -344,
+   "added": [],
+   "removed": [
+    "COL_V5_Bureau_FrontE-convcolonly",
+    "COL_V5_Bureau_FrontW-convcolonly",
+    "COL_V5_Bureau_Lintel-convcolonly",
+    "COL_V5_Bureau_Plinth-convcolonly",
+    "COL_V5_Bureau_Ramp-convcolonly",
+    "COL_V5_Bureau_Roof-convcolonly",
+    "COL_V5_Bureau_Tower-convcolonly",
+    "COL_V5_Bureau_Turret_0-convcolonly",
+    "COL_V5_Bureau_Turret_1-convcolonly",
+    "COL_V5_Bureau_Turret_2-convcolonly",
+    "COL_V5_Bureau_Turret_3-convcolonly",
+    "COL_V5_Bureau_WallBack-convcolonly",
+    "COL_V5_Bureau_WallE-convcolonly",
+    "COL_V5_Bureau_WallW-convcolonly"
+   ],
+   "moved": {}
+  }
+ },
+ "fauna_in_world": [],
+ "moved_v5_objects": {},
+ "townsfolk": {
+  "BoyCap.glb": {
+   "v5": 16576,
+   "v6": 16095,
+   "clips_v6": [
+    "BoyCap_Idle",
+    "BoyCap_Idle_Fidget",
+    "BoyCap_Listen",
+    "BoyCap_Talk",
+    "BoyCap_Walk"
+   ]
+  },
+  "DockWorker.glb": {
+   "v5": 16655,
+   "v6": 16226,
+   "clips_v6": [
+    "DockWorker_Idle",
+    "DockWorker_Idle_Shrug",
+    "DockWorker_Listen",
+    "DockWorker_Talk",
+    "DockWorker_Walk"
+   ]
+  },
+  "FishermanKnit.glb": {
+   "v5": 16575,
+   "v6": 16142,
+   "clips_v6": [
+    "FishermanKnit_Idle",
+    "FishermanKnit_Idle_Sea",
+    "FishermanKnit_Idle_Stamp",
+    "FishermanKnit_Listen",
+    "FishermanKnit_Talk",
+    "FishermanKnit_Walk"
+   ]
+  },
+  "FishermanOilskin.glb": {
+   "v5": 16622,
+   "v6": 16467,
+   "clips_v6": [
+    "FishermanOilskin_Idle",
+    "FishermanOilskin_Idle_Pipe",
+    "FishermanOilskin_Idle_Sea",
+    "FishermanOilskin_Listen",
+    "FishermanOilskin_Talk",
+    "FishermanOilskin_Walk"
+   ]
+  },
+  "GentlemanTopHat.glb": {
+   "v5": 16642,
+   "v6": 16202,
+   "clips_v6": [
+    "GentlemanTopHat_Idle",
+    "GentlemanTopHat_Idle_Survey",
+    "GentlemanTopHat_Idle_Watch",
+    "GentlemanTopHat_Listen",
+    "GentlemanTopHat_Talk",
+    "GentlemanTopHat_Walk"
+   ]
+  },
+  "GirlPinafore.glb": {
+   "v5": 16576,
+   "v6": 15513,
+   "clips_v6": [
+    "GirlPinafore_Idle",
+    "GirlPinafore_Idle_Fidget",
+    "GirlPinafore_Listen",
+    "GirlPinafore_Talk",
+    "GirlPinafore_Walk"
+   ]
+  },
+  "SailorStriped.glb": {
+   "v5": 16574,
+   "v6": 15594,
+   "clips_v6": [
+    "SailorStriped_Idle",
+    "SailorStriped_Idle_Hitch",
+    "SailorStriped_Idle_Sea",
+    "SailorStriped_Listen",
+    "SailorStriped_Talk",
+    "SailorStriped_Walk"
+   ]
+  },
+  "WomanBonnet.glb": {
+   "v5": 16577,
+   "v6": 15787,
+   "clips_v6": [
+    "WomanBonnet_Idle",
+    "WomanBonnet_Idle_Shawl",
+    "WomanBonnet_Listen",
+    "WomanBonnet_Talk",
+    "WomanBonnet_Walk"
+   ]
+  }
+ },
+ "townsfolk_delta": -4771,
+ "separate_glbs": {
+  "gulls/seagull_v6.glb": {
+   "tris": 404,
+   "meshes": [
+    "Icosphere",
+    "Seagull"
+   ],
+   "clips": [
+    "Flap",
+    "Glide",
+    "Hop",
+    "IdleLook",
+    "Land",
+    "PeckEat",
+    "TakeOff"
+   ]
+  },
+  "gulls/gull_food_v6.glb": {
+   "tris": 88,
+   "meshes": [
+    "Food_BreadCrust",
+    "Food_BreadCrustSmall",
+    "Food_FishBit",
+    "Food_FishHead"
+   ],
+   "clips": []
+  },
+  "whale/whale_v6.glb": {
+   "tris": 496,
+   "meshes": [
+    "Icosphere",
+    "Whale"
+   ],
+   "clips": [
+    "Blow",
+    "Breach",
+    "FlukeDive",
+    "Surface"
+   ]
+  }
+ }
+}

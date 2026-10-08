@@ -1,0 +1,1224 @@
+{
+ "version": "v6.1",
+ "units": "metres",
+ "coordinates": "Godot (x, y, z) = Blender (x, z, -y); y up; water surface y -1.7; deck/quay top y 0; forward = -Z at yaw 0",
+ "note": "Spare positions for future piers, berths and boat traffic. Nothing is built on PIER_SLOT_* yet; BERTH_* with status spare/future are empty water.",
+ "kit": {
+  "pieces": [
+   {
+    "name": "KIT_DeckSection_3m",
+    "piece": "deck_section",
+    "tris": 204,
+    "description": "3.0 m x 2.78 m deck, top z 0, origin at landward edge centre; chain along +Y every 3 m"
+   },
+   {
+    "name": "KIT_PostBent",
+    "piece": "post_bent",
+    "tris": 76,
+    "description": "2 posts 0.25 sq at x +-1.415 (top +1.03 = rail post, bottom -4.0: cut/sink into the seabed), headstock, X-brace, weed band at the -1.7 waterline; origin deck-top centre"
+   },
+   {
+    "name": "KIT_PostBent_Retrofit",
+    "piece": "post_bent_retrofit",
+    "tris": 52,
+    "description": "KIT_PostBent without the posts, fitted round the existing v2 posts"
+   },
+   {
+    "name": "KIT_EndCap",
+    "piece": "end_cap",
+    "tris": 160,
+    "description": "seaward end: fascia, kerb log, end rail between the last bent posts, 2 iron bollards; origin deck-top centre of the end line"
+   },
+   {
+    "name": "KIT_WallJoint",
+    "piece": "wall_joint",
+    "tris": 192,
+    "description": "fills a 4.3 m sea-wall opening: 4 stone courses z -2.2..-0.3 (1.55 m deep into the wall), coping top +0.012 flush with the quay, timber ledger under the deck end, parapet cheeks 0.88 high; origin = deck-end line at deck-top level"
+   },
+   {
+    "name": "KIT_Steps",
+    "piece": "steps",
+    "tris": 84,
+    "description": "1.2 m wide flight, 5 risers of 0.2 m, going 0.3 m, descending along +Y from z 0 (origin top nosing); use N flights or scale Z for other drops"
+   }
+  ],
+  "snapping": "pier axis = local +Y (Godot -Z), deck top at 0; KIT_WallJoint origin on the wall face; deck sections every 3.0 m; a KIT_PostBent at every section joint (posts 0.25 sq at x +-1.415); KIT_EndCap on the last joint; KIT_Steps where deck and quay differ",
+  "blend_collection": "V5_PierKit_Library (asset-marked, excluded from the view layer)",
+  "glb": "pier_kit_v5.glb"
+ },
+ "piers": [
+  {
+   "name": "PierMain (v2)",
+   "root_godot": [
+    0,
+    0.0,
+    16.0
+   ],
+   "end_godot": [
+    0,
+    0.0,
+    -46.0
+   ],
+   "width_m": 2.78,
+   "deck_top": 0.0,
+   "yaw_deg_godot": 0.0,
+   "v5_root_fix": {
+    "wall_joint_godot": [
+     -0.017,
+     0.0,
+     16.0
+    ],
+    "retrofit_bents": 21,
+    "seabed": "V5_PierSeabed_Bank + V5_PierSeabed_Strip",
+    "post_embedment_m": [
+     0.129,
+     1.234
+    ],
+    "quay_vs_deck_height_m": 0.004,
+    "steps_needed": false
+   }
+  }
+ ],
+ "pier_slots": [
+  {
+   "name": "PIER_SLOT_W1",
+   "root_blender": [
+    -18.0,
+    -15.97,
+    0.0
+   ],
+   "end_blender": [
+    -18.0,
+    8.03,
+    0.0
+   ],
+   "length_m": 24.0,
+   "width_m": 2.78,
+   "deck_top": 0.0,
+   "root_godot": [
+    -18.0,
+    0.0,
+    15.97
+   ],
+   "end_godot": [
+    -18.0,
+    0.0,
+    -8.03
+   ],
+   "forward_godot": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "yaw_deg_godot": -0.0,
+   "wall_opening_needed": [
+    -20.15,
+    -15.85
+   ],
+   "conflicts": [],
+   "build": "KIT_WallJoint at root, 8 x KIT_DeckSection_3m + KIT_PostBent every 3 m, KIT_EndCap"
+  },
+  {
+   "name": "PIER_SLOT_E1",
+   "root_blender": [
+    15.5,
+    -15.97,
+    0.0
+   ],
+   "end_blender": [
+    15.5,
+    4.029999999999999,
+    0.0
+   ],
+   "length_m": 20.0,
+   "width_m": 2.78,
+   "deck_top": 0.0,
+   "root_godot": [
+    15.5,
+    0.0,
+    15.97
+   ],
+   "end_godot": [
+    15.5,
+    0.0,
+    -4.03
+   ],
+   "forward_godot": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "yaw_deg_godot": -0.0,
+   "wall_opening_needed": [
+    13.35,
+    17.65
+   ],
+   "conflicts": [],
+   "build": "KIT_WallJoint at root, 6 x KIT_DeckSection_3m + KIT_PostBent every 3 m, KIT_EndCap"
+  },
+  {
+   "name": "PIER_SLOT_W2",
+   "root_blender": [
+    -33.5,
+    -15.97,
+    0.0
+   ],
+   "end_blender": [
+    -33.5,
+    -6.970000000000001,
+    0.0
+   ],
+   "length_m": 9.0,
+   "width_m": 2.78,
+   "deck_top": 0.0,
+   "root_godot": [
+    -33.5,
+    0.0,
+    15.97
+   ],
+   "end_godot": [
+    -33.5,
+    0.0,
+    6.97
+   ],
+   "forward_godot": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "yaw_deg_godot": -0.0,
+   "wall_opening_needed": [
+    -35.65,
+    -31.35
+   ],
+   "conflicts": [],
+   "build": "KIT_WallJoint at root, 3 x KIT_DeckSection_3m + KIT_PostBent every 3 m, KIT_EndCap"
+  }
+ ],
+ "berths": [
+  {
+   "name": "BERTH_Main_E1",
+   "centre_blender": [
+    3.3,
+    8.95,
+    -1.7
+   ],
+   "centre_godot": [
+    3.3,
+    -1.7,
+    -8.95
+   ],
+   "length_m": 7.2,
+   "beam_m": 3.2,
+   "heading_godot": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "yaw_deg_godot": -0.0,
+   "moor_to": "pier_main_east_face",
+   "status": "occupied",
+   "note": "PF_Sloop_A lies here",
+   "water_level": -1.7,
+   "seabed_min_depth_below_water": 0.73,
+   "corners_godot": [
+    [
+     1.7,
+     -1.7,
+     -5.35
+    ],
+    [
+     1.7,
+     -1.7,
+     -12.55
+    ],
+    [
+     4.9,
+     -1.7,
+     -12.55
+    ],
+    [
+     4.9,
+     -1.7,
+     -5.35
+    ]
+   ],
+   "conflicts": [
+    "PF_Sloop_A"
+   ],
+   "seabed_depth_at_centre": 1.49
+  },
+  {
+   "name": "BERTH_Main_W1",
+   "centre_blender": [
+    -3.5,
+    15.6,
+    -1.7
+   ],
+   "centre_godot": [
+    -3.5,
+    -1.7,
+    -15.6
+   ],
+   "length_m": 9.0,
+   "beam_m": 3.5,
+   "heading_godot": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "yaw_deg_godot": -0.0,
+   "moor_to": "pier_main_west_face",
+   "status": "occupied",
+   "note": "PF_Sloop_B lies here",
+   "water_level": -1.7,
+   "seabed_min_depth_below_water": 0.74,
+   "corners_godot": [
+    [
+     -5.25,
+     -1.7,
+     -11.1
+    ],
+    [
+     -5.25,
+     -1.7,
+     -20.1
+    ],
+    [
+     -1.75,
+     -1.7,
+     -20.1
+    ],
+    [
+     -1.75,
+     -1.7,
+     -11.1
+    ]
+   ],
+   "conflicts": [
+    "PF_Sloop_B"
+   ],
+   "seabed_depth_at_centre": 1.5
+  },
+  {
+   "name": "BERTH_Main_E2",
+   "centre_blender": [
+    3.65,
+    1.0,
+    -1.7
+   ],
+   "centre_godot": [
+    3.65,
+    -1.7,
+    -1.0
+   ],
+   "length_m": 6.0,
+   "beam_m": 3.2,
+   "heading_godot": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "yaw_deg_godot": -0.0,
+   "moor_to": "pier_main_east_face",
+   "status": "spare",
+   "note": "v6.1: moved 4.0 m seaward and shortened 10 -> 6 m (it lay under the Market pier); between the mooring buoy PF_Buoy (z -4.7) and the Market pier (z 2.7), small boats only",
+   "water_level": -1.7,
+   "seabed_min_depth_below_water": 0.74,
+   "corners_godot": [
+    [
+     2.05,
+     -1.7,
+     2.0
+    ],
+    [
+     2.05,
+     -1.7,
+     -4.0
+    ],
+    [
+     5.25,
+     -1.7,
+     -4.0
+    ],
+    [
+     5.25,
+     -1.7,
+     2.0
+    ]
+   ],
+   "conflicts": [],
+   "seabed_depth_at_centre": 1.5,
+   "v6_centre_godot": [
+    4.0,
+    -1.7,
+    3.0
+   ],
+   "v6_length_m": 10.0
+  },
+  {
+   "name": "BERTH_Main_W2",
+   "centre_blender": [
+    -4.0,
+    3.0,
+    -1.7
+   ],
+   "centre_godot": [
+    -4.0,
+    -1.7,
+    -3.0
+   ],
+   "length_m": 10.0,
+   "beam_m": 4.0,
+   "heading_godot": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "yaw_deg_godot": -0.0,
+   "moor_to": "pier_main_west_face",
+   "status": "spare",
+   "note": "south of PF_Sloop_B",
+   "water_level": -1.7,
+   "seabed_min_depth_below_water": 0.76,
+   "corners_godot": [
+    [
+     -6.0,
+     -1.7,
+     2.0
+    ],
+    [
+     -6.0,
+     -1.7,
+     -8.0
+    ],
+    [
+     -2.0,
+     -1.7,
+     -8.0
+    ],
+    [
+     -2.0,
+     -1.7,
+     2.0
+    ]
+   ],
+   "conflicts": [],
+   "seabed_depth_at_centre": 1.5
+  },
+  {
+   "name": "BERTH_Main_E3",
+   "centre_blender": [
+    4.0,
+    18.6,
+    -1.7
+   ],
+   "centre_godot": [
+    4.0,
+    -1.7,
+    -18.6
+   ],
+   "length_m": 9.0,
+   "beam_m": 4.0,
+   "heading_godot": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "yaw_deg_godot": -0.0,
+   "moor_to": "pier_main_east_face",
+   "status": "spare",
+   "note": "between PF_Sloop_A and the galleon bowsprit",
+   "water_level": -1.7,
+   "seabed_min_depth_below_water": 0.73,
+   "corners_godot": [
+    [
+     2.0,
+     -1.7,
+     -14.1
+    ],
+    [
+     2.0,
+     -1.7,
+     -23.1
+    ],
+    [
+     6.0,
+     -1.7,
+     -23.1
+    ],
+    [
+     6.0,
+     -1.7,
+     -14.1
+    ]
+   ],
+   "conflicts": [],
+   "seabed_depth_at_centre": 1.49
+  },
+  {
+   "name": "BERTH_Main_Head",
+   "centre_blender": [
+    -3.0,
+    48.1,
+    -1.7
+   ],
+   "centre_godot": [
+    -3.0,
+    -1.7,
+    -48.1
+   ],
+   "length_m": 8.0,
+   "beam_m": 3.4,
+   "heading_godot": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "yaw_deg_godot": -90.0,
+   "moor_to": "pier_main_head",
+   "status": "spare",
+   "note": "across the pier head, small boat only (headland 1 m west, galleon 1.5 m east)",
+   "water_level": -1.7,
+   "seabed_min_depth_below_water": 0.75,
+   "corners_godot": [
+    [
+     -7.0,
+     -1.7,
+     -49.8
+    ],
+    [
+     1.0,
+     -1.7,
+     -49.8
+    ],
+    [
+     1.0,
+     -1.7,
+     -46.4
+    ],
+    [
+     -7.0,
+     -1.7,
+     -46.4
+    ]
+   ],
+   "conflicts": [],
+   "seabed_depth_at_centre": "no v5 seabed here"
+  },
+  {
+   "name": "BERTH_SlotW1_E",
+   "centre_blender": [
+    -13.5,
+    -1.0,
+    -1.7
+   ],
+   "centre_godot": [
+    -13.5,
+    -1.7,
+    1.0
+   ],
+   "length_m": 14.0,
+   "beam_m": 4.0,
+   "heading_godot": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "yaw_deg_godot": -0.0,
+   "moor_to": "PIER_SLOT_W1_east_face",
+   "status": "future",
+   "note": "needs PIER_SLOT_W1 built",
+   "water_level": -1.7,
+   "seabed_min_depth_below_water": "no v5 seabed here",
+   "corners_godot": [
+    [
+     -15.5,
+     -1.7,
+     8.0
+    ],
+    [
+     -15.5,
+     -1.7,
+     -6.0
+    ],
+    [
+     -11.5,
+     -1.7,
+     -6.0
+    ],
+    [
+     -11.5,
+     -1.7,
+     8.0
+    ]
+   ],
+   "conflicts": [],
+   "seabed_depth_at_centre": "no v5 seabed here"
+  },
+  {
+   "name": "BERTH_SlotW1_W",
+   "centre_blender": [
+    -22.5,
+    -1.0,
+    -1.7
+   ],
+   "centre_godot": [
+    -22.5,
+    -1.7,
+    1.0
+   ],
+   "length_m": 14.0,
+   "beam_m": 4.0,
+   "heading_godot": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "yaw_deg_godot": -0.0,
+   "moor_to": "PIER_SLOT_W1_west_face",
+   "status": "future",
+   "note": "needs PIER_SLOT_W1 built",
+   "water_level": -1.7,
+   "seabed_min_depth_below_water": "no v5 seabed here",
+   "corners_godot": [
+    [
+     -24.5,
+     -1.7,
+     8.0
+    ],
+    [
+     -24.5,
+     -1.7,
+     -6.0
+    ],
+    [
+     -20.5,
+     -1.7,
+     -6.0
+    ],
+    [
+     -20.5,
+     -1.7,
+     8.0
+    ]
+   ],
+   "conflicts": [],
+   "seabed_depth_at_centre": "no v5 seabed here"
+  },
+  {
+   "name": "BERTH_SlotE1_W",
+   "centre_blender": [
+    11.95,
+    0.95,
+    -1.7
+   ],
+   "centre_godot": [
+    11.95,
+    -1.7,
+    -0.95
+   ],
+   "length_m": 6.0,
+   "beam_m": 3.3,
+   "heading_godot": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "yaw_deg_godot": -0.0,
+   "moor_to": "PIER_SLOT_E1_west_face",
+   "status": "future",
+   "note": "v6.1: moved 3.95 m seaward and shortened 12 -> 6 m (it lay under the Market pier); along PIER_SLOT_E1 west face, seaward of the Market pier, needs PIER_SLOT_E1 built",
+   "water_level": -1.7,
+   "seabed_min_depth_below_water": "no v5 seabed here",
+   "corners_godot": [
+    [
+     10.299999999999999,
+     -1.7,
+     2.05
+    ],
+    [
+     10.299999999999999,
+     -1.7,
+     -3.95
+    ],
+    [
+     13.6,
+     -1.7,
+     -3.95
+    ],
+    [
+     13.6,
+     -1.7,
+     2.05
+    ]
+   ],
+   "conflicts": [],
+   "seabed_depth_at_centre": "no v5 seabed here",
+   "v6_centre_godot": [
+    11.5,
+    -1.7,
+    3.0
+   ],
+   "v6_length_m": 12.0
+  },
+  {
+   "name": "BERTH_SlotE1_E",
+   "centre_blender": [
+    19.5,
+    -2.0,
+    -1.7
+   ],
+   "centre_godot": [
+    19.5,
+    -1.7,
+    2.0
+   ],
+   "length_m": 12.0,
+   "beam_m": 4.0,
+   "heading_godot": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "yaw_deg_godot": -0.0,
+   "moor_to": "PIER_SLOT_E1_east_face",
+   "status": "future",
+   "note": "needs PIER_SLOT_E1 built",
+   "water_level": -1.7,
+   "seabed_min_depth_below_water": "no v5 seabed here",
+   "corners_godot": [
+    [
+     17.5,
+     -1.7,
+     8.0
+    ],
+    [
+     17.5,
+     -1.7,
+     -4.0
+    ],
+    [
+     21.5,
+     -1.7,
+     -4.0
+    ],
+    [
+     21.5,
+     -1.7,
+     8.0
+    ]
+   ],
+   "conflicts": [],
+   "seabed_depth_at_centre": "no v5 seabed here"
+  },
+  {
+   "name": "BERTH_Anchorage_N",
+   "centre_blender": [
+    -32.0,
+    30.0,
+    -1.7
+   ],
+   "centre_godot": [
+    -32.0,
+    -1.7,
+    -30.0
+   ],
+   "length_m": 22.0,
+   "beam_m": 7.0,
+   "heading_godot": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "yaw_deg_godot": -0.0,
+   "moor_to": "swing_anchorage",
+   "status": "spare",
+   "note": "ship at anchor in the outer harbour (no pier), boats ferry in",
+   "water_level": -1.7,
+   "seabed_min_depth_below_water": "no v5 seabed here",
+   "corners_godot": [
+    [
+     -35.5,
+     -1.7,
+     -19.0
+    ],
+    [
+     -35.5,
+     -1.7,
+     -41.0
+    ],
+    [
+     -28.5,
+     -1.7,
+     -41.0
+    ],
+    [
+     -28.5,
+     -1.7,
+     -19.0
+    ]
+   ],
+   "conflicts": [],
+   "seabed_depth_at_centre": "no v5 seabed here"
+  }
+ ],
+ "lanes": [
+  {
+   "name": "LANE_Fairway",
+   "points_godot": [
+    [
+     -30.0,
+     -1.7,
+     -140.0
+    ],
+    [
+     -30.0,
+     -1.7,
+     -34.0
+    ]
+   ],
+   "width_m": 14.0,
+   "conflicts": []
+  },
+  {
+   "name": "LANE_West_Inner",
+   "points_godot": [
+    [
+     -30.0,
+     -1.7,
+     -34.0
+    ],
+    [
+     -22.0,
+     -1.7,
+     -18.0
+    ],
+    [
+     -10.0,
+     -1.7,
+     -8.0
+    ],
+    [
+     -7.5,
+     -1.7,
+     6.0
+    ]
+   ],
+   "width_m": 6.0,
+   "conflicts": []
+  },
+  {
+   "name": "LANE_West_Boathouse",
+   "points_godot": [
+    [
+     -22.0,
+     -1.7,
+     -18.0
+    ],
+    [
+     -34.0,
+     -1.7,
+     -6.0
+    ],
+    [
+     -42.0,
+     -1.7,
+     -1.0
+    ]
+   ],
+   "width_m": 6.0,
+   "conflicts": []
+  },
+  {
+   "name": "LANE_East",
+   "points_godot": [
+    [
+     30.0,
+     -1.7,
+     -140.0
+    ],
+    [
+     28.0,
+     -1.7,
+     -40.0
+    ],
+    [
+     22.0,
+     -1.7,
+     -16.0
+    ],
+    [
+     8.4,
+     -1.7,
+     -11.0
+    ]
+   ],
+   "width_m": 6.0,
+   "conflicts": [],
+   "v6_points_godot": [
+    [
+     30.0,
+     -1.7,
+     -140.0
+    ],
+    [
+     28.0,
+     -1.7,
+     -40.0
+    ],
+    [
+     22.0,
+     -1.7,
+     -14.0
+    ],
+    [
+     10.0,
+     -1.7,
+     -4.0
+    ],
+    [
+     7.0,
+     -1.7,
+     8.0
+    ]
+   ],
+   "note": "v6.1: the old inner end (7, 8) lay on the Market pier deck; the lane now ends off the Market pier / main pier east berths at (8.4, -11), 6 m wide (was 8): boats turn from here into BERTH_Main_E1/E2/E3 or BERTH_SlotE1_W"
+  }
+ ],
+ "obstacles_checked": [
+  "BoothLeaves",
+  "Coat",
+  "CoatButtonsFlaps",
+  "CrateStencil",
+  "CrateStrap",
+  "CrateStrap.001",
+  "CrateStrap.002",
+  "CrateStrap.003",
+  "CrateStrap.004",
+  "CrateStrap.005",
+  "CrateStrap.006",
+  "CrateStrap.007",
+  "EXP_BoathouseWalls",
+  "EXP_WaterStep_0",
+  "EXP_WaterStep_1",
+  "EXP_WaterStep_2",
+  "EXP_WaterStep_3",
+  "EXP_WaterStep_4",
+  "EXP_WaterStep_5",
+  "GalleonBowsprit",
+  "GalleonHull",
+  "GalleonMast",
+  "GalleonMast.001",
+  "GalleonMast.002",
+  "GalleonRail",
+  "GullPerched",
+  "GullPerchedBeak",
+  "GullPerchedWing",
+  "GullPerchedWing.001",
+  "Human",
+  "Human.male_casualsuit01",
+  "Human.shoes03",
+  "InnerKnitCollar",
+  "PF_Barrel_A",
+  "PF_Barrel_B",
+  "PF_Barrel_C",
+  "PF_BoathouseFrame",
+  "PF_BoathousePile_0_-38",
+  "PF_BoathousePile_0_-45",
+  "PF_BoathousePile_1_-38",
+  "PF_BoathousePile_1_-45",
+  "PF_BoathousePile_2_-38",
+  "PF_BoathousePile_2_-45",
+  "PF_BoathousePile_3_-38",
+  "PF_BoathousePile_3_-45",
+  "PF_BoathousePile_4_-38",
+  "PF_BoathousePile_4_-45",
+  "PF_BoathousePile_5_-38",
+  "PF_BoathousePile_5_-45",
+  "PF_BoathousePile_6_-38",
+  "PF_BoathousePile_6_-45",
+  "PF_BoathouseRail_-39",
+  "PF_BoathouseRail_-45",
+  "PF_BoathouseSlipway",
+  "PF_BoathouseWalk_-1_0",
+  "PF_BoathouseWalk_-1_1",
+  "PF_BoathouseWalk_-1_2",
+  "PF_BoathouseWalk_-1_3",
+  "PF_BoathouseWalk_-1_4",
+  "PF_BoathouseWalk_-1_5",
+  "PF_BoathouseWalk_1_0",
+  "PF_BoathouseWalk_1_1",
+  "PF_BoathouseWalk_1_2",
+  "PF_BoathouseWalk_1_3",
+  "PF_BoathouseWalk_1_4",
+  "PF_BoathouseWalk_1_5",
+  "PF_Boulder_0",
+  "PF_Boulder_1",
+  "PF_Boulder_3",
+  "PF_Boulder_4",
+  "PF_Boulder_5",
+  "PF_Boulder_6",
+  "PF_Buoy",
+  "PF_CoveStack_E1",
+  "PF_CoveStack_E2",
+  "PF_CoveStack_W1",
+  "PF_CoveStack_W2",
+  "PF_Crate_Hero",
+  "PF_Crate_Lean",
+  "PF_Crate_Stack",
+  "PF_HarbourBuoy_0",
+  "PF_HarbourBuoy_1",
+  "PF_HarbourBuoy_2",
+  "PF_Headland",
+  "PF_LanternPost",
+  "PF_LanternPost_Dead0",
+  "PF_LanternPost_Dead1",
+  "PF_LanternPost_Dead2",
+  "PF_MessageBottle",
+  "PF_MooringPost_FG",
+  "PF_MooringPost_MG",
+  "PF_Moss_6",
+  "PF_NetRack",
+  "PF_Rowboat_Boathouse",
+  "PF_Rowboat_Steps",
+  "PF_Sack_A",
+  "PF_Sack_B",
+  "PF_Sloop_A",
+  "PF_Sloop_B",
+  "PF_Sloop_Quay",
+  "PF_Storehouse",
+  "PF_WaterStepTread_0",
+  "PF_WaterStepTread_1",
+  "PF_WaterStepTread_2",
+  "PF_WaterStepTread_3",
+  "PF_WaterStepTread_4",
+  "PF_WaterStepTread_5",
+  "PierDeck",
+  "PierPosts",
+  "PierThing_Arm_L",
+  "PierThing_Arm_R",
+  "PierThing_Legs",
+  "TelephoneBooth"
+ ],
+ "v2_unchanged": true,
+ "retired_colliders": [
+  "COL_PierJoint-convcolonly",
+  "COL_BeachBoardwalk_0-convcolonly",
+  "COL_BeachBoardwalk_1-convcolonly",
+  "COL_BeachBoardwalk_2-convcolonly",
+  "COL_BeachBoardwalk_3-convcolonly",
+  "COL_BeachBoardwalk_4-convcolonly"
+ ],
+ "ramps": [
+  {
+   "n": 0,
+   "top": -0.041,
+   "land": [
+    -0.069,
+    -0.057,
+    -0.514,
+    -0.498
+   ],
+   "ledge_before": 0.473
+  },
+  {
+   "n": 1,
+   "top": -0.104,
+   "land": [
+    -0.163,
+    -0.236,
+    -0.65,
+    -0.616
+   ],
+   "ledge_before": 0.546
+  },
+  {
+   "n": 2,
+   "top": -0.225,
+   "land": [
+    -0.262,
+    -0.229,
+    -0.691,
+    -0.673
+   ],
+   "ledge_before": 0.466
+  },
+  {
+   "n": 3,
+   "top": -0.345,
+   "land": [
+    -0.381,
+    -0.375,
+    -0.791,
+    -0.819
+   ],
+   "ledge_before": 0.474
+  },
+  {
+   "n": 4,
+   "top": -0.458,
+   "land": [
+    -0.458,
+    -0.471,
+    -0.856,
+    -0.826
+   ],
+   "ledge_before": 0.399
+  }
+ ],
+ "market_pier": {
+  "name": "MarketPier (godot-pier scripts/market_pier.gd)",
+  "x": [
+   1.39,
+   13.7
+  ],
+  "z": [
+   2.7,
+   9.3
+  ]
+ },
+ "clearance_check_v61": {
+  "method": "2-D footprints (shapely): berths = length x beam rectangles, lanes = width buffers, structures = PierMain, godot-pier MarketPier, the sea wall/quay and the reserved PIER_SLOT_* corridors (a berth may touch its own slot).",
+  "results": {
+   "berths": {
+    "BERTH_Main_E1": {
+     "min_to_structure_m": 0.31,
+     "nearest_structure": "PierMain",
+     "min_to_other_berth_m": 1.35,
+     "nearest_berth": "BERTH_Main_E2",
+     "to_market_pier_m": 8.05,
+     "to_PF_Buoy_m": 0.05,
+     "overlaps": []
+    },
+    "BERTH_Main_W1": {
+     "min_to_structure_m": 0.36,
+     "nearest_structure": "PierMain",
+     "min_to_other_berth_m": 3.1,
+     "nearest_berth": "BERTH_Main_W2",
+     "to_market_pier_m": 14.15,
+     "to_PF_Buoy_m": 7.43,
+     "overlaps": []
+    },
+    "BERTH_Main_E2": {
+     "min_to_structure_m": 0.66,
+     "nearest_structure": "PierMain",
+     "min_to_other_berth_m": 1.35,
+     "nearest_berth": "BERTH_Main_E1",
+     "to_market_pier_m": 0.7,
+     "to_PF_Buoy_m": 0.7,
+     "overlaps": []
+    },
+    "BERTH_Main_W2": {
+     "min_to_structure_m": 0.61,
+     "nearest_structure": "PierMain",
+     "min_to_other_berth_m": 3.1,
+     "nearest_berth": "BERTH_Main_W1",
+     "to_market_pier_m": 3.46,
+     "to_PF_Buoy_m": 4.9,
+     "overlaps": []
+    },
+    "BERTH_Main_E3": {
+     "min_to_structure_m": 0.61,
+     "nearest_structure": "PierMain",
+     "min_to_other_berth_m": 1.55,
+     "nearest_berth": "BERTH_Main_E1",
+     "to_market_pier_m": 16.8,
+     "to_PF_Buoy_m": 8.8,
+     "overlaps": []
+    },
+    "BERTH_Main_Head": {
+     "min_to_structure_m": 0.4,
+     "nearest_structure": "PierMain",
+     "min_to_other_berth_m": 22.17,
+     "nearest_berth": "BERTH_Anchorage_N",
+     "to_market_pier_m": 49.1,
+     "to_PF_Buoy_m": 41.14,
+     "overlaps": []
+    },
+    "BERTH_SlotW1_E": {
+     "min_to_structure_m": 8.0,
+     "nearest_structure": "QuaySeaWall",
+     "min_to_other_berth_m": 5.0,
+     "nearest_berth": "BERTH_SlotW1_W",
+     "to_market_pier_m": 12.89,
+     "to_PF_Buoy_m": 14.4,
+     "overlaps": []
+    },
+    "BERTH_SlotW1_W": {
+     "min_to_structure_m": 7.61,
+     "nearest_structure": "PIER_SLOT_W2 (reserved)",
+     "min_to_other_berth_m": 5.0,
+     "nearest_berth": "BERTH_SlotW1_E",
+     "to_market_pier_m": 21.89,
+     "to_PF_Buoy_m": 23.4,
+     "overlaps": []
+    },
+    "BERTH_SlotE1_W": {
+     "min_to_structure_m": 0.65,
+     "nearest_structure": "MarketPier (godot-pier scripts/market_pier.gd)",
+     "min_to_other_berth_m": 3.9,
+     "nearest_berth": "BERTH_SlotE1_E",
+     "to_market_pier_m": 0.65,
+     "to_PF_Buoy_m": 6.64,
+     "overlaps": []
+    },
+    "BERTH_SlotE1_E": {
+     "min_to_structure_m": 3.8,
+     "nearest_structure": "MarketPier (godot-pier scripts/market_pier.gd)",
+     "min_to_other_berth_m": 3.9,
+     "nearest_berth": "BERTH_SlotE1_W",
+     "to_market_pier_m": 3.8,
+     "to_PF_Buoy_m": 13.82,
+     "overlaps": []
+    },
+    "BERTH_Anchorage_N": {
+     "min_to_structure_m": 14.26,
+     "nearest_structure": "PIER_SLOT_W1 (reserved)",
+     "min_to_other_berth_m": 13.6,
+     "nearest_berth": "BERTH_SlotW1_W",
+     "to_market_pier_m": 36.94,
+     "to_PF_Buoy_m": 34.26,
+     "overlaps": []
+    }
+   },
+   "lanes": {
+    "LANE_Fairway": {
+     "min_to_structure_m": 16.48,
+     "nearest_structure": "PierShack+Gangway (v6.1)",
+     "to_market_pier_m": 44.07,
+     "berths_touched": [
+      "BERTH_Anchorage_N"
+     ],
+     "min_to_untouched_berth_m": 16.0
+    },
+    "LANE_West_Inner": {
+     "min_to_structure_m": 1.21,
+     "nearest_structure": "PIER_SLOT_W1 (reserved)",
+     "to_market_pier_m": 5.94,
+     "berths_touched": [
+      "BERTH_Main_W2",
+      "BERTH_SlotW1_E",
+      "BERTH_Anchorage_N"
+     ],
+     "min_to_untouched_berth_m": 2.67
+    },
+    "LANE_West_Boathouse": {
+     "min_to_structure_m": 5.9,
+     "nearest_structure": "PIER_SLOT_W1 (reserved)",
+     "to_market_pier_m": 28.24,
+     "berths_touched": [],
+     "min_to_untouched_berth_m": 2.3
+    },
+    "LANE_East": {
+     "min_to_structure_m": 5.51,
+     "nearest_structure": "PIER_SLOT_E1 (reserved)",
+     "to_market_pier_m": 10.88,
+     "berths_touched": [],
+     "min_to_untouched_berth_m": 1.39
+    }
+   }
+  },
+  "overlaps": []
+ }
+}

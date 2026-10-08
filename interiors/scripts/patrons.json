@@ -1,0 +1,416 @@
+{
+ "Hook": {
+  "node": "INT_TAVERN_Patron_Hook",
+  "clip": "Laugh",
+  "tris": 2487,
+  "clips": {
+   "Laugh": {
+    "frames": 48,
+    "seconds": 2.0,
+    "loop": true
+   },
+   "Talk": {
+    "frames": 72,
+    "seconds": 3.0,
+    "loop": true
+   },
+   "Drink": {
+    "frames": 96,
+    "seconds": 4.0,
+    "loop": true
+   }
+  },
+  "title": "One-Hook Harker (pirate captain)",
+  "seat": {
+   "empty": "INT_TAVERN_Seat_Hook",
+   "table": "T3",
+   "chair_angle_deg": 90,
+   "godot": [
+    -3.25,
+    0.0,
+    36.91
+   ]
+  }
+ },
+ "OldJory": {
+  "node": "INT_TAVERN_Patron_OldJory",
+  "clip": "Drink",
+  "tris": 2207,
+  "clips": {
+   "Drink": {
+    "frames": 96,
+    "seconds": 4.0,
+    "loop": true
+   },
+   "Talk": {
+    "frames": 72,
+    "seconds": 3.0,
+    "loop": true
+   },
+   "Laugh": {
+    "frames": 48,
+    "seconds": 2.0,
+    "loop": true
+   }
+  },
+  "title": "Old Jory (one-eyed old salt, glass eye)",
+  "seat": {
+   "empty": "INT_TAVERN_Seat_OldJory",
+   "table": "T3",
+   "chair_angle_deg": 180,
+   "godot": [
+    -4.06,
+    0.0,
+    36.1
+   ]
+  }
+ },
+ "Silas": {
+  "node": "INT_TAVERN_Patron_Silas",
+  "clip": "Cards",
+  "tris": 2127,
+  "clips": {
+   "Cards": {
+    "frames": 72,
+    "seconds": 3.0,
+    "loop": true
+   },
+   "Talk": {
+    "frames": 72,
+    "seconds": 3.0,
+    "loop": true
+   },
+   "Laugh": {
+    "frames": 48,
+    "seconds": 2.0,
+    "loop": true
+   }
+  },
+  "title": "Silas Quill (card-sharp)",
+  "seat": {
+   "empty": "INT_TAVERN_Seat_Silas",
+   "table": "T2",
+   "chair_angle_deg": 65,
+   "godot": [
+    1.842,
+    0.0,
+    38.184
+   ]
+  }
+ },
+ "Ned": {
+  "node": "INT_TAVERN_Patron_Ned",
+  "clip": "Talk",
+  "tris": 2261,
+  "clips": {
+   "Talk": {
+    "frames": 72,
+    "seconds": 3.0,
+    "loop": true
+   },
+   "Laugh": {
+    "frames": 48,
+    "seconds": 2.0,
+    "loop": true
+   },
+   "Drink": {
+    "frames": 96,
+    "seconds": 4.0,
+    "loop": true
+   }
+  },
+  "title": "Ned Barrow (weathered sailor)",
+  "seat": {
+   "empty": "INT_TAVERN_Seat_Ned",
+   "table": "T2",
+   "chair_angle_deg": 335,
+   "godot": [
+    2.234,
+    0.0,
+    37.108
+   ]
+  }
+ },
+ "DozyDan": {
+  "node": "INT_TAVERN_Patron_DozyDan",
+  "clip": "Snore",
+  "tris": 2159,
+  "clips": {
+   "Snore": {
+    "frames": 96,
+    "seconds": 4.0,
+    "loop": true
+   },
+   "Talk": {
+    "frames": 72,
+    "seconds": 3.0,
+    "loop": true
+   },
+   "Laugh": {
+    "frames": 48,
+    "seconds": 2.0,
+    "loop": true
+   }
+  },
+  "title": "Dozy Dan (fisherman in oilskins, asleep)",
+  "seat": {
+   "empty": "INT_TAVERN_Seat_DozyDan",
+   "table": "T1",
+   "chair_angle_deg": 20,
+   "godot": [
+    -0.789,
+    0.0,
+    37.977
+   ]
+  }
+ },
+ "Barnaby": {
+  "node": "INT_TAVERN_Patron_Barnaby",
+  "clip": "Toast",
+  "tris": 2177,
+  "clips": {
+   "Toast": {
+    "frames": 96,
+    "seconds": 4.0,
+    "loop": true
+   },
+   "Drink": {
+    "frames": 96,
+    "seconds": 4.0,
+    "loop": true
+   },
+   "Laugh": {
+    "frames": 48,
+    "seconds": 2.0,
+    "loop": true
+   }
+  },
+  "title": "Barnaby (drunk singing sailor, on the barrel stool)",
+  "seat": {
+   "empty": "INT_TAVERN_Seat_Barnaby",
+   "table": "B1 (stool east)",
+   "godot": [
+    -0.95,
+    0.0,
+    36.1
+   ]
+  }
+ },
+ "Peg": {
+  "node": "INT_TAVERN_Patron_Peg",
+  "clip": "Wipe",
+  "tris": 2039,
+  "clips": {
+   "Wipe": {
+    "frames": 96,
+    "seconds": 4.0,
+    "loop": true
+   },
+   "Talk": {
+    "frames": 72,
+    "seconds": 3.0,
+    "loop": true
+   },
+   "Laugh": {
+    "frames": 48,
+    "seconds": 2.0,
+    "loop": true
+   }
+  },
+  "title": "Peg (barmaid, behind the bar)",
+  "seat": {
+   "empty": "INT_TAVERN_Seat_Peg",
+   "table": "behind the bar (standing, faces the room)",
+   "godot": [
+    0.3,
+    0.0,
+    40.95
+   ]
+  }
+ },
+ "Brisket": {
+  "node": "EVENT_MeatClown_Attendee_Brisket",
+  "clip": "Toast",
+  "tris": 2483,
+  "clips": {
+   "Toast": {
+    "frames": 96,
+    "seconds": 4.0,
+    "loop": true
+   },
+   "Laugh": {
+    "frames": 48,
+    "seconds": 2.0,
+    "loop": true
+   },
+   "Talk": {
+    "frames": 72,
+    "seconds": 3.0,
+    "loop": true
+   }
+  },
+  "title": "Brisket (MEAT Clown delegate)",
+  "seat": {
+   "godot": [
+    -0.789,
+    0,
+    37.977
+   ],
+   "yaw_deg_godot": -110.0,
+   "forward_godot": [
+    0.94,
+    0.0,
+    0.342
+   ]
+  },
+  "event": true
+ },
+ "Saveloy": {
+  "node": "EVENT_MeatClown_Attendee_Saveloy",
+  "clip": "Laugh",
+  "tris": 3431,
+  "clips": {
+   "Laugh": {
+    "frames": 48,
+    "seconds": 2.0,
+    "loop": true
+   },
+   "Talk": {
+    "frames": 72,
+    "seconds": 3.0,
+    "loop": true
+   },
+   "Toast": {
+    "frames": 96,
+    "seconds": 4.0,
+    "loop": true
+   }
+  },
+  "title": "Saveloy (MEAT Clown delegate)",
+  "seat": {
+   "godot": [
+    2.234,
+    0,
+    37.108
+   ],
+   "yaw_deg_godot": -65.0,
+   "forward_godot": [
+    0.906,
+    0.0,
+    -0.423
+   ]
+  },
+  "event": true
+ },
+ "Chuckles": {
+  "node": "EVENT_MeatClown_Attendee_Chuckles",
+  "clip": "Talk",
+  "tris": 2539,
+  "clips": {
+   "Talk": {
+    "frames": 72,
+    "seconds": 3.0,
+    "loop": true
+   },
+   "Laugh": {
+    "frames": 48,
+    "seconds": 2.0,
+    "loop": true
+   },
+   "Toast": {
+    "frames": 96,
+    "seconds": 4.0,
+    "loop": true
+   }
+  },
+  "title": "Chuckles (MEAT Clown delegate)",
+  "seat": {
+   "godot": [
+    1.158,
+    0,
+    36.716
+   ],
+   "yaw_deg_godot": 25.0,
+   "forward_godot": [
+    -0.423,
+    0.0,
+    -0.906
+   ]
+  },
+  "event": true
+ },
+ "Gristle": {
+  "node": "EVENT_MeatClown_Attendee_Gristle",
+  "clip": "Drink",
+  "tris": 2519,
+  "clips": {
+   "Drink": {
+    "frames": 96,
+    "seconds": 4.0,
+    "loop": true
+   },
+   "Talk": {
+    "frames": 72,
+    "seconds": 3.0,
+    "loop": true
+   },
+   "Laugh": {
+    "frames": 48,
+    "seconds": 2.0,
+    "loop": true
+   }
+  },
+  "title": "Gristle (sad MEAT Clown delegate)",
+  "seat": {
+   "godot": [
+    -4.06,
+    0,
+    36.1
+   ],
+   "yaw_deg_godot": 90.0,
+   "forward_godot": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "event": true
+ },
+ "Mortadella": {
+  "node": "EVENT_MeatClown_Attendee_Mortadella",
+  "clip": "Greet",
+  "tris": 3363,
+  "clips": {
+   "Greet": {
+    "frames": 72,
+    "seconds": 3.0,
+    "loop": true
+   },
+   "Talk": {
+    "frames": 72,
+    "seconds": 3.0,
+    "loop": true
+   },
+   "Laugh": {
+    "frames": 48,
+    "seconds": 2.0,
+    "loop": true
+   }
+  },
+  "title": "Mortadella (MEAT Clown greeter at the sign-in table)",
+  "seat": {
+   "godot": [
+    -3.075,
+    0,
+    40.98
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "event": true
+ }
+}

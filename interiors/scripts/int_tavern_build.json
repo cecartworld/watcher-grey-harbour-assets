@@ -1,0 +1,1037 @@
+{
+ "vis_tris": {
+  "INT_TAVERN_Shell": 10128,
+  "INT_TAVERN_Bar": 5464,
+  "INT_TAVERN_Stool_01": 100,
+  "INT_TAVERN_Stool_02": 100,
+  "INT_TAVERN_Stool_03": 100,
+  "INT_TAVERN_Stool_04": 100,
+  "INT_TAVERN_Stool_05": 100,
+  "INT_TAVERN_Stool_06": 100,
+  "INT_TAVERN_Chair_01": 96,
+  "INT_TAVERN_Chair_02": 96,
+  "INT_TAVERN_Chair_03": 96,
+  "INT_TAVERN_Chair_04": 96,
+  "INT_TAVERN_Chair_05": 96,
+  "INT_TAVERN_Chair_06": 96,
+  "INT_TAVERN_Chair_07": 96,
+  "INT_TAVERN_Chair_08": 96,
+  "INT_TAVERN_Chair_09": 96,
+  "INT_TAVERN_Chair_10": 96,
+  "INT_TAVERN_Chair_11": 96,
+  "INT_TAVERN_Chair_12": 96,
+  "INT_TAVERN_Stool_07": 72,
+  "INT_TAVERN_Stool_08": 72,
+  "INT_TAVERN_Stool_09": 72,
+  "INT_TAVERN_Stool_10": 72,
+  "INT_TAVERN_Stool_11": 56,
+  "INT_TAVERN_Furniture": 2404,
+  "INT_TAVERN_Hearth": 988,
+  "INT_TAVERN_Hearth_Glow": 60,
+  "INT_TAVERN_Stairs": 2976,
+  "INT_TAVERN_Decor": 1156,
+  "INT_TAVERN_Sign_Default": 64,
+  "INT_TAVERN_Signs": 96,
+  "INT_TAVERN_ShipsWheel": 600,
+  "INT_TAVERN_KitchenDoor": 276,
+  "INT_TAVERN_Lantern_0": 124,
+  "INT_TAVERN_Lantern_0_Glow": 12,
+  "INT_TAVERN_Lantern_1": 124,
+  "INT_TAVERN_Lantern_1_Glow": 12,
+  "INT_TAVERN_Lantern_2": 124,
+  "INT_TAVERN_Lantern_2_Glow": 12,
+  "INT_TAVERN_Lantern_3": 124,
+  "INT_TAVERN_Lantern_3_Glow": 12,
+  "INT_TAVERN_Lantern_4": 124,
+  "INT_TAVERN_Lantern_4_Glow": 12,
+  "INT_TAVERN_WindowCards": 6,
+  "EVENT_MeatClown_Banner": 18,
+  "EVENT_MeatClown_Bunting": 18,
+  "EVENT_MeatClown_MeatProps": 584,
+  "EVENT_MeatClown_SignInTable": 340,
+  "EVENT_MeatClown_SignInSigns": 14
+ },
+ "chairs": [
+  {
+   "table": "bar",
+   "faces_godot": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "note": "round bar stool (no facing); faces the bar",
+   "name": "INT_TAVERN_Stool_01",
+   "kind": "Stool",
+   "godot": [
+    -2.0,
+    0.0,
+    39.12
+   ]
+  },
+  {
+   "table": "bar",
+   "faces_godot": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "note": "round bar stool (no facing); faces the bar",
+   "name": "INT_TAVERN_Stool_02",
+   "kind": "Stool",
+   "godot": [
+    -1.08,
+    0.0,
+    39.12
+   ]
+  },
+  {
+   "table": "bar",
+   "faces_godot": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "note": "round bar stool (no facing); faces the bar",
+   "name": "INT_TAVERN_Stool_03",
+   "kind": "Stool",
+   "godot": [
+    -0.16,
+    0.0,
+    39.12
+   ]
+  },
+  {
+   "table": "bar",
+   "faces_godot": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "note": "round bar stool (no facing); faces the bar",
+   "name": "INT_TAVERN_Stool_04",
+   "kind": "Stool",
+   "godot": [
+    0.76,
+    0.0,
+    39.12
+   ]
+  },
+  {
+   "table": "bar",
+   "faces_godot": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "note": "round bar stool (no facing); faces the bar",
+   "name": "INT_TAVERN_Stool_05",
+   "kind": "Stool",
+   "godot": [
+    1.68,
+    0.0,
+    39.12
+   ]
+  },
+  {
+   "table": "bar",
+   "faces_godot": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "note": "round bar stool (no facing); faces the bar",
+   "name": "INT_TAVERN_Stool_06",
+   "kind": "Stool",
+   "godot": [
+    2.6,
+    0.0,
+    39.12
+   ]
+  },
+  {
+   "table": "T1",
+   "angle_deg": 20.0,
+   "faces_godot": [
+    -0.94,
+    0.0,
+    -0.342
+   ],
+   "back_yaw_blender_deg": 70.0,
+   "name": "INT_TAVERN_Chair_01",
+   "kind": "Chair",
+   "godot": [
+    -0.789,
+    0.0,
+    37.977
+   ]
+  },
+  {
+   "table": "T1",
+   "angle_deg": 110.0,
+   "faces_godot": [
+    0.342,
+    0.0,
+    -0.94
+   ],
+   "back_yaw_blender_deg": -20.0,
+   "name": "INT_TAVERN_Chair_02",
+   "kind": "Chair",
+   "godot": [
+    -1.827,
+    0.0,
+    38.461
+   ]
+  },
+  {
+   "table": "T1",
+   "angle_deg": 200.0,
+   "faces_godot": [
+    0.94,
+    0.0,
+    0.342
+   ],
+   "back_yaw_blender_deg": -110.0,
+   "name": "INT_TAVERN_Chair_03",
+   "kind": "Chair",
+   "godot": [
+    -2.311,
+    0.0,
+    37.423
+   ]
+  },
+  {
+   "table": "T1",
+   "angle_deg": 290.0,
+   "faces_godot": [
+    -0.342,
+    0.0,
+    0.94
+   ],
+   "back_yaw_blender_deg": -200.0,
+   "name": "INT_TAVERN_Chair_04",
+   "kind": "Chair",
+   "godot": [
+    -1.273,
+    0.0,
+    36.939
+   ]
+  },
+  {
+   "table": "T2",
+   "angle_deg": 65.0,
+   "faces_godot": [
+    -0.423,
+    0.0,
+    -0.906
+   ],
+   "back_yaw_blender_deg": 25.0,
+   "name": "INT_TAVERN_Chair_05",
+   "kind": "Chair",
+   "godot": [
+    1.842,
+    0.0,
+    38.184
+   ]
+  },
+  {
+   "table": "T2",
+   "angle_deg": 155.0,
+   "faces_godot": [
+    0.906,
+    0.0,
+    -0.423
+   ],
+   "back_yaw_blender_deg": -65.0,
+   "name": "INT_TAVERN_Chair_06",
+   "kind": "Chair",
+   "godot": [
+    0.766,
+    0.0,
+    37.792
+   ]
+  },
+  {
+   "table": "T2",
+   "angle_deg": 245.0,
+   "faces_godot": [
+    0.423,
+    0.0,
+    0.906
+   ],
+   "back_yaw_blender_deg": -155.0,
+   "name": "INT_TAVERN_Chair_07",
+   "kind": "Chair",
+   "godot": [
+    1.158,
+    0.0,
+    36.716
+   ]
+  },
+  {
+   "table": "T2",
+   "angle_deg": 335.0,
+   "faces_godot": [
+    -0.906,
+    0.0,
+    0.423
+   ],
+   "back_yaw_blender_deg": -245.0,
+   "name": "INT_TAVERN_Chair_08",
+   "kind": "Chair",
+   "godot": [
+    2.234,
+    0.0,
+    37.108
+   ]
+  },
+  {
+   "table": "T3",
+   "angle_deg": 0.0,
+   "faces_godot": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "back_yaw_blender_deg": 90.0,
+   "name": "INT_TAVERN_Chair_09",
+   "kind": "Chair",
+   "godot": [
+    -2.44,
+    0.0,
+    36.1
+   ]
+  },
+  {
+   "table": "T3",
+   "angle_deg": 90.0,
+   "faces_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "back_yaw_blender_deg": 0.0,
+   "name": "INT_TAVERN_Chair_10",
+   "kind": "Chair",
+   "godot": [
+    -3.25,
+    0.0,
+    36.91
+   ]
+  },
+  {
+   "table": "T3",
+   "angle_deg": 180.0,
+   "faces_godot": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "back_yaw_blender_deg": -90.0,
+   "name": "INT_TAVERN_Chair_11",
+   "kind": "Chair",
+   "godot": [
+    -4.06,
+    0.0,
+    36.1
+   ]
+  },
+  {
+   "table": "T3",
+   "angle_deg": 270.0,
+   "faces_godot": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "back_yaw_blender_deg": -180.0,
+   "name": "INT_TAVERN_Chair_12",
+   "kind": "Chair",
+   "godot": [
+    -3.25,
+    0.0,
+    35.29
+   ]
+  },
+  {
+   "table": "B1",
+   "faces_godot": [
+    1,
+    0.0,
+    0.0
+   ],
+   "name": "INT_TAVERN_Stool_07",
+   "kind": "Stool",
+   "godot": [
+    -1.95,
+    0.0,
+    36.1
+   ]
+  },
+  {
+   "table": "B1",
+   "faces_godot": [
+    -1,
+    0.0,
+    0.0
+   ],
+   "name": "INT_TAVERN_Stool_08",
+   "kind": "Stool",
+   "godot": [
+    -0.95,
+    0.0,
+    36.1
+   ]
+  },
+  {
+   "table": "B2",
+   "faces_godot": [
+    1,
+    0.0,
+    0.0
+   ],
+   "name": "INT_TAVERN_Stool_09",
+   "kind": "Stool",
+   "godot": [
+    0.85,
+    0.0,
+    35.95
+   ]
+  },
+  {
+   "table": "B2",
+   "faces_godot": [
+    -1,
+    0.0,
+    0.0
+   ],
+   "name": "INT_TAVERN_Stool_10",
+   "kind": "Stool",
+   "godot": [
+    1.85,
+    0.0,
+    35.95
+   ]
+  },
+  {
+   "table": "piano",
+   "faces_godot": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "note": "piano stool, faces the keys (+X)",
+   "name": "INT_TAVERN_Stool_11",
+   "kind": "Stool",
+   "godot": [
+    -3.92,
+    0.0,
+    37.95
+   ]
+  }
+ ],
+ "seats": {
+  "Hook": {
+   "empty": "INT_TAVERN_Seat_Hook",
+   "table": "T3",
+   "chair_angle_deg": 90,
+   "godot": [
+    -3.25,
+    0.0,
+    36.91
+   ]
+  },
+  "OldJory": {
+   "empty": "INT_TAVERN_Seat_OldJory",
+   "table": "T3",
+   "chair_angle_deg": 180,
+   "godot": [
+    -4.06,
+    0.0,
+    36.1
+   ]
+  },
+  "Silas": {
+   "empty": "INT_TAVERN_Seat_Silas",
+   "table": "T2",
+   "chair_angle_deg": 65,
+   "godot": [
+    1.842,
+    0.0,
+    38.184
+   ]
+  },
+  "Ned": {
+   "empty": "INT_TAVERN_Seat_Ned",
+   "table": "T2",
+   "chair_angle_deg": 335,
+   "godot": [
+    2.234,
+    0.0,
+    37.108
+   ]
+  },
+  "DozyDan": {
+   "empty": "INT_TAVERN_Seat_DozyDan",
+   "table": "T1",
+   "chair_angle_deg": 20,
+   "godot": [
+    -0.789,
+    0.0,
+    37.977
+   ]
+  },
+  "Barnaby": {
+   "empty": "INT_TAVERN_Seat_Barnaby",
+   "table": "B1 (stool east)",
+   "godot": [
+    -0.95,
+    0.0,
+    36.1
+   ]
+  },
+  "Peg": {
+   "empty": "INT_TAVERN_Seat_Peg",
+   "table": "behind the bar (standing, faces the room)",
+   "godot": [
+    0.3,
+    0.0,
+    40.95
+   ]
+  }
+ },
+ "event_group": "EVENT_MeatClown",
+ "event_nodes": [
+  "EVENT_MeatClown_Banner",
+  "EVENT_MeatClown_Bunting",
+  "EVENT_MeatClown_MeatProps",
+  "EVENT_MeatClown_SignInTable",
+  "EVENT_MeatClown_SignInSigns"
+ ],
+ "total": 27968,
+ "draw_calls": 50,
+ "colliders": [
+  "COL_INT_TAVERN_Floor-convcolonly",
+  "COL_INT_TAVERN_WallFront-convcolonly",
+  "COL_INT_TAVERN_WallBack-convcolonly",
+  "COL_INT_TAVERN_WallW-convcolonly",
+  "COL_INT_TAVERN_WallE-convcolonly",
+  "COL_INT_TAVERN_Ceiling-convcolonly",
+  "COL_INT_TAVERN_Bar-convcolonly",
+  "COL_INT_TAVERN_BackBar-convcolonly",
+  "COL_INT_TAVERN_Hearth-convcolonly",
+  "COL_INT_TAVERN_Settle-convcolonly",
+  "COL_INT_TAVERN_Piano-convcolonly",
+  "COL_INT_TAVERN_Stairs-convcolonly",
+  "COL_INT_TAVERN_GamesTable-convcolonly",
+  "COL_INT_TAVERN_WindowSeat_0-convcolonly",
+  "COL_INT_TAVERN_WindowSeat_1-convcolonly",
+  "COL_INT_TAVERN_Table_T1-convcolonly",
+  "COL_INT_TAVERN_Table_T2-convcolonly",
+  "COL_INT_TAVERN_Table_T3-convcolonly",
+  "COL_INT_TAVERN_Barrel_B1-convcolonly",
+  "COL_INT_TAVERN_Barrel_B2-convcolonly",
+  "COL_INT_TAVERN_HarpoonRack-convcolonly",
+  "COL_INT_TAVERN_EVENT_MeatClown_SignInTable-convcolonly"
+ ],
+ "empties": {
+  "INT_TAVERN_DoorIn": {
+   "godot": [
+    -0.065,
+    0.13,
+    33.9
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_TAVERN_DoorOut": {
+   "godot": [
+    -0.065,
+    0.0,
+    34.5
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_TAVERN_SpawnIn": {
+   "godot": [
+    -0.065,
+    0.0,
+    35.7
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_TAVERN_SpawnOut": {
+   "godot": [
+    -0.065,
+    0.0,
+    32.7
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_TAVERN_Bounds": {
+   "godot": [
+    0.0,
+    1.65,
+    38.2
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "half_extents_godot": [
+    4.9,
+    1.65,
+    3.7
+   ]
+  },
+  "INT_TAVERN_NPC_Barkeep": {
+   "godot": [
+    0.3,
+    0,
+    40.95
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_TAVERN_NPC_Storyteller": {
+   "godot": [
+    -2.311,
+    0,
+    37.423
+   ],
+   "yaw_deg_godot": -110.0,
+   "forward_godot": [
+    0.94,
+    0.0,
+    0.342
+   ]
+  },
+  "INT_TAVERN_NPC_CameraWoman": {
+   "godot": [
+    0.766,
+    0,
+    37.792
+   ],
+   "yaw_deg_godot": -65.0,
+   "forward_godot": [
+    0.906,
+    0.0,
+    -0.423
+   ]
+  },
+  "INT_TAVERN_NPC_Fisherman": {
+   "godot": [
+    0.85,
+    0,
+    35.95
+   ],
+   "yaw_deg_godot": -90.0,
+   "forward_godot": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TAVERN_NPC_RaincoatMan": {
+   "godot": [
+    1.85,
+    0,
+    35.95
+   ],
+   "yaw_deg_godot": 90.0,
+   "forward_godot": [
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TAVERN_NPC_Bouncer": {
+   "godot": [
+    -3.15,
+    0,
+    41.3
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_TAVERN_NPC_MeatClown": {
+   "godot": [
+    -1.55,
+    0,
+    35.0
+   ],
+   "yaw_deg_godot": -36.9,
+   "forward_godot": [
+    0.6,
+    0.0,
+    -0.8
+   ]
+  },
+  "INT_TAVERN_NPC_Musician": {
+   "godot": [
+    -3.92,
+    0,
+    37.95
+   ],
+   "yaw_deg_godot": 90.0,
+   "forward_godot": [
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TAVERN_IA_Bar": {
+   "godot": [
+    0.3,
+    0,
+    39.0
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_TAVERN_IA_Hearth": {
+   "godot": [
+    3.45,
+    0,
+    35.62
+   ],
+   "yaw_deg_godot": -171.5,
+   "forward_godot": [
+    0.148,
+    0.0,
+    0.989
+   ]
+  },
+  "INT_TAVERN_IA_Hearth_Seat": {
+   "godot": [
+    3.52,
+    0.45,
+    37.0
+   ],
+   "yaw_deg_godot": -90.0,
+   "forward_godot": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TAVERN_IA_NoticeBoard": {
+   "godot": [
+    -4.2,
+    0,
+    39.8
+   ],
+   "yaw_deg_godot": 90.0,
+   "forward_godot": [
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TAVERN_IA_ShipsWheel": {
+   "godot": [
+    4.0,
+    0,
+    35.3
+   ],
+   "yaw_deg_godot": -90.0,
+   "forward_godot": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TAVERN_IA_ShoveHapenny": {
+   "godot": [
+    -4.0,
+    0,
+    35.35
+   ],
+   "yaw_deg_godot": 90.0,
+   "forward_godot": [
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TAVERN_IA_Musician": {
+   "godot": [
+    -3.3,
+    0,
+    38.35
+   ],
+   "yaw_deg_godot": 53.1,
+   "forward_godot": [
+    -0.8,
+    0.0,
+    -0.6
+   ]
+  },
+  "INT_TAVERN_IA_Menu": {
+   "godot": [
+    -3.55,
+    0,
+    38.95
+   ],
+   "yaw_deg_godot": 114.0,
+   "forward_godot": [
+    -0.914,
+    0.0,
+    0.406
+   ]
+  },
+  "INT_TAVERN_Cam_Entrance": {
+   "godot": [
+    0.135,
+    1.6,
+    35.0
+   ],
+   "yaw_deg_godot": 177.1,
+   "forward_godot": [
+    -0.05,
+    0.0,
+    0.999
+   ]
+  },
+  "INT_TAVERN_Cam_Hearth": {
+   "godot": [
+    -2.6,
+    1.7,
+    39.2
+   ],
+   "yaw_deg_godot": -59.5,
+   "forward_godot": [
+    0.862,
+    0.0,
+    -0.507
+   ]
+  },
+  "INT_TAVERN_Light_Hearth": {
+   "godot": [
+    4.2,
+    0.6,
+    37.0
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_TAVERN_Light_Bar": {
+   "godot": [
+    0.3,
+    2.3,
+    39.4
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_TAVERN_Light_Room": {
+   "godot": [
+    -0.8,
+    2.4,
+    37.0
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_TAVERN_Seat_Hook": {
+   "godot": [
+    -3.25,
+    0,
+    36.91
+   ],
+   "yaw_deg_godot": -180.0,
+   "forward_godot": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_TAVERN_Seat_OldJory": {
+   "godot": [
+    -4.06,
+    0,
+    36.1
+   ],
+   "yaw_deg_godot": 90.0,
+   "forward_godot": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "INT_TAVERN_Seat_Silas": {
+   "godot": [
+    1.842,
+    0,
+    38.184
+   ],
+   "yaw_deg_godot": -155.0,
+   "forward_godot": [
+    0.423,
+    0.0,
+    0.906
+   ]
+  },
+  "INT_TAVERN_Seat_Ned": {
+   "godot": [
+    2.234,
+    0,
+    37.108
+   ],
+   "yaw_deg_godot": -65.0,
+   "forward_godot": [
+    0.906,
+    0.0,
+    -0.423
+   ]
+  },
+  "INT_TAVERN_Seat_DozyDan": {
+   "godot": [
+    -0.789,
+    0,
+    37.977
+   ],
+   "yaw_deg_godot": -110.0,
+   "forward_godot": [
+    0.94,
+    0.0,
+    0.342
+   ]
+  },
+  "INT_TAVERN_Seat_Barnaby": {
+   "godot": [
+    -0.95,
+    0,
+    36.1
+   ],
+   "yaw_deg_godot": -90.0,
+   "forward_godot": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TAVERN_Seat_Peg": {
+   "godot": [
+    0.3,
+    0,
+    40.95
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "EVENT_MeatClown_Seat_Brisket": {
+   "godot": [
+    -0.789,
+    0,
+    37.977
+   ],
+   "yaw_deg_godot": -110.0,
+   "forward_godot": [
+    0.94,
+    0.0,
+    0.342
+   ]
+  },
+  "EVENT_MeatClown_Seat_Saveloy": {
+   "godot": [
+    2.234,
+    0,
+    37.108
+   ],
+   "yaw_deg_godot": -65.0,
+   "forward_godot": [
+    0.906,
+    0.0,
+    -0.423
+   ]
+  },
+  "EVENT_MeatClown_Seat_Chuckles": {
+   "godot": [
+    1.158,
+    0,
+    36.716
+   ],
+   "yaw_deg_godot": 25.0,
+   "forward_godot": [
+    -0.423,
+    0.0,
+    -0.906
+   ]
+  },
+  "EVENT_MeatClown_Seat_Gristle": {
+   "godot": [
+    -4.06,
+    0,
+    36.1
+   ],
+   "yaw_deg_godot": 90.0,
+   "forward_godot": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "EVENT_MeatClown_Seat_Mortadella": {
+   "godot": [
+    -3.075,
+    0,
+    40.98
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  }
+ }
+}

@@ -1,0 +1,262 @@
+{
+ "air_collision_frames": 0,
+ "air_collisions": 0,
+ "air_hits": [],
+ "anim_starts": {
+  "Flap": 138,
+  "Glide": 127,
+  "Hop": 17,
+  "IdleLook": 46,
+  "Land": 30,
+  "PeckEat": 12,
+  "TakeOff": 29
+ },
+ "avoid_frames": 472,
+ "below_water_frames": 0,
+ "eaten_log": [
+  [
+   46.3,
+   "food_2",
+   "Lander0"
+  ],
+  [
+   106.5,
+   "food_3",
+   "Lander2"
+  ],
+  [
+   451.1,
+   "food_3",
+   "Lander5"
+  ],
+  [
+   608.4,
+   "food_3",
+   "Lander6"
+  ],
+  [
+   628.8,
+   "food_6",
+   "Lander7"
+  ],
+  [
+   693.0,
+   "food_5",
+   "Lander11"
+  ],
+  [
+   703.3,
+   "food_1",
+   "Lander11"
+  ],
+  [
+   704.5,
+   "food_0",
+   "Lander9"
+  ],
+  [
+   743.4,
+   "food_3",
+   "Lander11"
+  ],
+  [
+   772.0,
+   "food_7",
+   "Lander11"
+  ],
+  [
+   815.0,
+   "food_2",
+   "Lander11"
+  ],
+  [
+   844.0,
+   "food_6",
+   "Lander16"
+  ]
+ ],
+ "flee_dist_max": 3.0,
+ "flee_events": 6,
+ "flee_player_dist": [
+  2.98,
+  2.99,
+  3.0,
+  2.98,
+  2.99,
+  3.0
+ ],
+ "flock_passes": 26,
+ "food_eaten_by_id": {
+  "food_0": 1,
+  "food_1": 1,
+  "food_2": 2,
+  "food_3": 4,
+  "food_4": 0,
+  "food_5": 1,
+  "food_6": 2,
+  "food_7": 1
+ },
+ "food_eaten_total": 12,
+ "ground_contact_err_max_m": 0.26,
+ "ground_err_by_kind": {
+  "beach": 0.056,
+  "deck": 0.003,
+  "seawall": 0.26
+ },
+ "ground_samples": 17436,
+ "gulls_created": 19,
+ "landed_total": 30,
+ "min_player_ctx": [
+  572.4,
+  "Lander6",
+  "IDLE_LOOK"
+ ],
+ "min_player_to_grounded_gull_m": 2.98,
+ "missing_anims": [],
+ "missing_states": [],
+ "mode": "takeover",
+ "out_of_bounds_frames": 0,
+ "per_gull": {
+  "Lander0": {
+   "eaten": 1,
+   "fled": 0,
+   "landed": 1,
+   "transitions": 9
+  },
+  "Lander1": {
+   "eaten": 0,
+   "fled": 0,
+   "landed": 1,
+   "transitions": 6
+  },
+  "Lander10": {
+   "eaten": 0,
+   "fled": 1,
+   "landed": 1,
+   "transitions": 6
+  },
+  "Lander11": {
+   "eaten": 5,
+   "fled": 0,
+   "landed": 4,
+   "transitions": 39
+  },
+  "Lander12": {
+   "eaten": 0,
+   "fled": 0,
+   "landed": 1,
+   "transitions": 6
+  },
+  "Lander13": {
+   "eaten": 0,
+   "fled": 0,
+   "landed": 1,
+   "transitions": 6
+  },
+  "Lander14": {
+   "eaten": 0,
+   "fled": 0,
+   "landed": 2,
+   "transitions": 11
+  },
+  "Lander15": {
+   "eaten": 0,
+   "fled": 1,
+   "landed": 2,
+   "transitions": 11
+  },
+  "Lander16": {
+   "eaten": 1,
+   "fled": 0,
+   "landed": 2,
+   "transitions": 12
+  },
+  "Lander17": {
+   "eaten": 0,
+   "fled": 0,
+   "landed": 1,
+   "transitions": 6
+  },
+  "Lander18": {
+   "eaten": 0,
+   "fled": 1,
+   "landed": 1,
+   "transitions": 8
+  },
+  "Lander2": {
+   "eaten": 1,
+   "fled": 0,
+   "landed": 2,
+   "transitions": 18
+  },
+  "Lander3": {
+   "eaten": 0,
+   "fled": 0,
+   "landed": 1,
+   "transitions": 6
+  },
+  "Lander4": {
+   "eaten": 0,
+   "fled": 0,
+   "landed": 1,
+   "transitions": 6
+  },
+  "Lander5": {
+   "eaten": 1,
+   "fled": 0,
+   "landed": 1,
+   "transitions": 9
+  },
+  "Lander6": {
+   "eaten": 1,
+   "fled": 1,
+   "landed": 2,
+   "transitions": 16
+  },
+  "Lander7": {
+   "eaten": 1,
+   "fled": 0,
+   "landed": 1,
+   "transitions": 10
+  },
+  "Lander8": {
+   "eaten": 0,
+   "fled": 1,
+   "landed": 1,
+   "transitions": 6
+  },
+  "Lander9": {
+   "eaten": 1,
+   "fled": 1,
+   "landed": 4,
+   "transitions": 30
+  }
+ },
+ "sim_seconds": 900.0,
+ "state_entries": {
+  "APPROACH": 31,
+  "CIRCLE": 17,
+  "FLEE": 6,
+  "FLY_THROUGH": 20,
+  "GONE": 17,
+  "IDLE_LOOK": 47,
+  "LAND": 30,
+  "PECK": 12,
+  "TAKEOFF": 23,
+  "WALK": 6,
+  "WALK_TO_FOOD": 12
+ },
+ "taken_over": 19,
+ "time_in_state_s": {
+  "APPROACH": 267.6,
+  "CIRCLE": 260.0,
+  "FLEE": 4.5,
+  "FLY_THROUGH": 122.2,
+  "IDLE_LOOK": 291.8,
+  "LAND": 25.0,
+  "PECK": 46.7,
+  "TAKEOFF": 17.3,
+  "WALK": 10.2,
+  "WALK_TO_FOOD": 36.2
+ }
+}

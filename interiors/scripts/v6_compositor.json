@@ -1,0 +1,2067 @@
+{
+ "nodes": [
+  {
+   "name": "Render Layers",
+   "type": "CompositorNodeRLayers",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [],
+   "props": {
+    "color_tag": "INPUT",
+    "layer": "ViewLayer"
+   }
+  },
+  {
+   "name": "Composite",
+   "type": "CompositorNodeComposite",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Image",
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   ],
+   "props": {
+    "color_tag": "OUTPUT",
+    "use_alpha": true
+   }
+  },
+  {
+   "name": "Glare",
+   "type": "CompositorNodeGlare",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Image",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    [
+     1,
+     "Threshold",
+     1.0
+    ],
+    [
+     2,
+     "Smoothness",
+     0.10000000149011612
+    ],
+    [
+     3,
+     "Clamp",
+     false
+    ],
+    [
+     4,
+     "Maximum",
+     10.0
+    ],
+    [
+     5,
+     "Strength",
+     0.6000000238418579
+    ],
+    [
+     6,
+     "Saturation",
+     1.0
+    ],
+    [
+     7,
+     "Tint",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    [
+     8,
+     "Size",
+     0.5
+    ],
+    [
+     9,
+     "Streaks",
+     4
+    ],
+    [
+     10,
+     "Streaks Angle",
+     0.0
+    ],
+    [
+     11,
+     "Iterations",
+     3
+    ],
+    [
+     12,
+     "Fade",
+     0.8999999761581421
+    ],
+    [
+     13,
+     "Color Modulation",
+     0.25
+    ],
+    [
+     14,
+     "Diagonal",
+     true
+    ]
+   ],
+   "props": {
+    "color_tag": "FILTER",
+    "glare_type": "FOG_GLOW",
+    "quality": "MEDIUM",
+    "iterations": 3,
+    "color_modulation": 0.25,
+    "mix": -0.3999999761581421,
+    "threshold": 0.0,
+    "streaks": 4,
+    "angle_offset": 0.0,
+    "fade": 0.8999999761581421,
+    "use_rotate_45": true,
+    "size": 8
+   }
+  },
+  {
+   "name": "Ellipse Mask",
+   "type": "CompositorNodeEllipseMask",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Mask",
+     0.0
+    ],
+    [
+     1,
+     "Value",
+     1.0
+    ],
+    [
+     2,
+     "Position",
+     [
+      0.5,
+      0.5
+     ]
+    ],
+    [
+     3,
+     "Size",
+     [
+      0.20000000298023224,
+      0.10000000149011612
+     ]
+    ],
+    [
+     4,
+     "Rotation",
+     0.0
+    ]
+   ],
+   "props": {
+    "color_tag": "MATTE",
+    "mask_type": "ADD",
+    "x": 0.5,
+    "y": 0.5,
+    "mask_width": 0.20000000298023224,
+    "mask_height": 0.10000000149011612,
+    "rotation": 0.0
+   }
+  },
+  {
+   "name": "Blur",
+   "type": "CompositorNodeBlur",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Image",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    [
+     1,
+     "Size",
+     [
+      200.0,
+      200.0
+     ]
+    ],
+    [
+     2,
+     "Extend Bounds",
+     false
+    ],
+    [
+     3,
+     "Separable",
+     true
+    ]
+   ],
+   "props": {
+    "color_tag": "FILTER",
+    "use_variable_size": false,
+    "use_extended_bounds": false,
+    "size_x": 200,
+    "size_y": 200,
+    "use_relative": false,
+    "aspect_correction": "NONE",
+    "factor": 0.0,
+    "factor_x": 0.0,
+    "factor_y": 0.0,
+    "filter_type": "FAST_GAUSS",
+    "use_bokeh": false,
+    "use_gamma_correction": false
+   }
+  },
+  {
+   "name": "Mix",
+   "type": "CompositorNodeMixRGB",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Fac",
+     1.0
+    ],
+    [
+     1,
+     "Image",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    [
+     2,
+     "Image",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "props": {
+    "color_tag": "COLOR",
+    "blend_type": "MULTIPLY",
+    "use_alpha": false,
+    "use_clamp": false
+   }
+  },
+  {
+   "name": "Map Range",
+   "type": "CompositorNodeMapRange",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Value",
+     1.0
+    ],
+    [
+     1,
+     "From Min",
+     0.0
+    ],
+    [
+     2,
+     "From Max",
+     1.0
+    ],
+    [
+     3,
+     "To Min",
+     0.7200000286102295
+    ],
+    [
+     4,
+     "To Max",
+     1.0
+    ]
+   ],
+   "props": {
+    "color_tag": "VECTOR",
+    "use_clamp": false
+   }
+  },
+  {
+   "name": "Filter",
+   "type": "CompositorNodeFilter",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Fac",
+     1.0
+    ],
+    [
+     1,
+     "Image",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "props": {
+    "color_tag": "FILTER",
+    "filter_type": "SOBEL"
+   }
+  },
+  {
+   "name": "RGB to BW",
+   "type": "CompositorNodeRGBToBW",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Image",
+     [
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929,
+      1.0
+     ]
+    ]
+   ],
+   "props": {
+    "color_tag": "CONVERTER"
+   }
+  },
+  {
+   "name": "Map Range.001",
+   "type": "CompositorNodeMapRange",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Value",
+     1.0
+    ],
+    [
+     1,
+     "From Min",
+     0.699999988079071
+    ],
+    [
+     2,
+     "From Max",
+     1.7999999523162842
+    ],
+    [
+     3,
+     "To Min",
+     0.0
+    ],
+    [
+     4,
+     "To Max",
+     1.0
+    ]
+   ],
+   "props": {
+    "color_tag": "VECTOR",
+    "use_clamp": true
+   }
+  },
+  {
+   "name": "Math",
+   "type": "CompositorNodeMath",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Value",
+     1.0
+    ],
+    [
+     1,
+     "Value",
+     0.5
+    ],
+    [
+     2,
+     "Value",
+     0.5
+    ]
+   ],
+   "props": {
+    "color_tag": "CONVERTER",
+    "operation": "DIVIDE",
+    "use_clamp": false
+   }
+  },
+  {
+   "name": "Filter.001",
+   "type": "CompositorNodeFilter",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Fac",
+     1.0
+    ],
+    [
+     1,
+     "Image",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "props": {
+    "color_tag": "FILTER",
+    "filter_type": "SOBEL"
+   }
+  },
+  {
+   "name": "RGB to BW.001",
+   "type": "CompositorNodeRGBToBW",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Image",
+     [
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929,
+      1.0
+     ]
+    ]
+   ],
+   "props": {
+    "color_tag": "CONVERTER"
+   }
+  },
+  {
+   "name": "Map Range.002",
+   "type": "CompositorNodeMapRange",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Value",
+     1.0
+    ],
+    [
+     1,
+     "From Min",
+     0.008999999612569809
+    ],
+    [
+     2,
+     "From Max",
+     0.029999999329447746
+    ],
+    [
+     3,
+     "To Min",
+     0.0
+    ],
+    [
+     4,
+     "To Max",
+     1.0
+    ]
+   ],
+   "props": {
+    "color_tag": "VECTOR",
+    "use_clamp": true
+   }
+  },
+  {
+   "name": "Math.001",
+   "type": "CompositorNodeMath",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Value",
+     0.5
+    ],
+    [
+     1,
+     "Value",
+     0.5
+    ],
+    [
+     2,
+     "Value",
+     0.5
+    ]
+   ],
+   "props": {
+    "color_tag": "CONVERTER",
+    "operation": "MAXIMUM",
+    "use_clamp": false
+   }
+  },
+  {
+   "name": "Map Range.003",
+   "type": "CompositorNodeMapRange",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Value",
+     1.0
+    ],
+    [
+     1,
+     "From Min",
+     0.0
+    ],
+    [
+     2,
+     "From Max",
+     40.0
+    ],
+    [
+     3,
+     "To Min",
+     0.0
+    ],
+    [
+     4,
+     "To Max",
+     1.0
+    ]
+   ],
+   "props": {
+    "color_tag": "VECTOR",
+    "use_clamp": true
+   }
+  },
+  {
+   "name": "Color Ramp",
+   "type": "CompositorNodeValToRGB",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Fac",
+     0.5
+    ]
+   ],
+   "props": {
+    "color_tag": "CONVERTER",
+    "color_ramp": {
+     "interp": "LINEAR",
+     "el": [
+      [
+       0.0,
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ],
+      [
+       0.07999999821186066,
+       [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+       ]
+      ],
+      [
+       0.4000000059604645,
+       [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+       ]
+      ],
+      [
+       1.0,
+       [
+        0.3499999940395355,
+        0.3499999940395355,
+        0.3499999940395355,
+        1.0
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "name": "RGB to BW.002",
+   "type": "CompositorNodeRGBToBW",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Image",
+     [
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929,
+      1.0
+     ]
+    ]
+   ],
+   "props": {
+    "color_tag": "CONVERTER"
+   }
+  },
+  {
+   "name": "Math.002",
+   "type": "CompositorNodeMath",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Value",
+     0.5
+    ],
+    [
+     1,
+     "Value",
+     0.5
+    ],
+    [
+     2,
+     "Value",
+     0.5
+    ]
+   ],
+   "props": {
+    "color_tag": "CONVERTER",
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   }
+  },
+  {
+   "name": "Blur.001",
+   "type": "CompositorNodeBlur",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Image",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    [
+     1,
+     "Size",
+     [
+      1.0,
+      1.0
+     ]
+    ],
+    [
+     2,
+     "Extend Bounds",
+     false
+    ],
+    [
+     3,
+     "Separable",
+     true
+    ]
+   ],
+   "props": {
+    "color_tag": "FILTER",
+    "use_variable_size": false,
+    "use_extended_bounds": false,
+    "size_x": 1,
+    "size_y": 1,
+    "use_relative": false,
+    "aspect_correction": "NONE",
+    "factor": 0.0,
+    "factor_x": 0.0,
+    "factor_y": 0.0,
+    "filter_type": "GAUSS",
+    "use_bokeh": false,
+    "use_gamma_correction": false
+   }
+  },
+  {
+   "name": "Math.003",
+   "type": "CompositorNodeMath",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Value",
+     0.5
+    ],
+    [
+     1,
+     "Value",
+     0.9200000166893005
+    ],
+    [
+     2,
+     "Value",
+     0.5
+    ]
+   ],
+   "props": {
+    "color_tag": "CONVERTER",
+    "operation": "MULTIPLY",
+    "use_clamp": true
+   }
+  },
+  {
+   "name": "Math.004",
+   "type": "CompositorNodeMath",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Value",
+     1.0
+    ],
+    [
+     1,
+     "Value",
+     0.5
+    ],
+    [
+     2,
+     "Value",
+     0.5
+    ]
+   ],
+   "props": {
+    "color_tag": "CONVERTER",
+    "operation": "SUBTRACT",
+    "use_clamp": false
+   }
+  },
+  {
+   "name": "Mix.001",
+   "type": "CompositorNodeMixRGB",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Fac",
+     1.0
+    ],
+    [
+     1,
+     "Image",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    [
+     2,
+     "Image",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "props": {
+    "color_tag": "COLOR",
+    "blend_type": "MULTIPLY",
+    "use_alpha": false,
+    "use_clamp": false
+   }
+  },
+  {
+   "name": "RGB Curves",
+   "type": "CompositorNodeCurveRGB",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Fac",
+     1.0
+    ],
+    [
+     1,
+     "Image",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    [
+     2,
+     "Black Level",
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     3,
+     "White Level",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "props": {
+    "color_tag": "COLOR",
+    "mapping": {
+     "curves": [
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        1.0,
+        1.0
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        1.0,
+        1.0
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.5,
+        0.49000000953674316
+       ],
+       [
+        1.0,
+        1.0
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.25,
+        0.20000000298023224
+       ],
+       [
+        0.699999988079071,
+        0.7599999904632568
+       ],
+       [
+        1.0,
+        1.0
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "name": "Hue/Saturation/Value",
+   "type": "CompositorNodeHueSat",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Image",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    [
+     1,
+     "Hue",
+     0.5
+    ],
+    [
+     2,
+     "Saturation",
+     1.0
+    ],
+    [
+     3,
+     "Value",
+     1.0
+    ],
+    [
+     4,
+     "Fac",
+     1.0
+    ]
+   ],
+   "props": {
+    "color_tag": "COLOR"
+   }
+  },
+  {
+   "name": "Viewer",
+   "type": "CompositorNodeViewer",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Image",
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   ],
+   "props": {
+    "color_tag": "OUTPUT",
+    "use_alpha": true,
+    "ui_shortcut": 0
+   }
+  },
+  {
+   "name": "GH_InkDilate",
+   "type": "CompositorNodeDilateErode",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Mask",
+     0.0
+    ],
+    [
+     1,
+     "Size",
+     1
+    ],
+    [
+     2,
+     "Falloff Size",
+     0.0
+    ]
+   ],
+   "props": {
+    "color_tag": "FILTER",
+    "mode": "FEATHER",
+    "distance": 1,
+    "edge": 0.0,
+    "falloff": "SMOOTH"
+   }
+  },
+  {
+   "name": "GH_FogK",
+   "type": "CompositorNodeValue",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [],
+   "props": {
+    "color_tag": "INPUT"
+   }
+  },
+  {
+   "name": "Math.005",
+   "type": "CompositorNodeMath",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Value",
+     0.5
+    ],
+    [
+     1,
+     "Value",
+     0.5
+    ],
+    [
+     2,
+     "Value",
+     0.5
+    ]
+   ],
+   "props": {
+    "color_tag": "CONVERTER",
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   }
+  },
+  {
+   "name": "Math.006",
+   "type": "CompositorNodeMath",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Value",
+     0.5
+    ],
+    [
+     1,
+     "Value",
+     -1.0
+    ],
+    [
+     2,
+     "Value",
+     0.5
+    ]
+   ],
+   "props": {
+    "color_tag": "CONVERTER",
+    "operation": "MULTIPLY",
+    "use_clamp": false
+   }
+  },
+  {
+   "name": "Math.007",
+   "type": "CompositorNodeMath",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Value",
+     0.5
+    ],
+    [
+     1,
+     "Value",
+     0.5
+    ],
+    [
+     2,
+     "Value",
+     0.5
+    ]
+   ],
+   "props": {
+    "color_tag": "CONVERTER",
+    "operation": "EXPONENT",
+    "use_clamp": false
+   }
+  },
+  {
+   "name": "Math.008",
+   "type": "CompositorNodeMath",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Value",
+     1.0
+    ],
+    [
+     1,
+     "Value",
+     0.5
+    ],
+    [
+     2,
+     "Value",
+     0.5
+    ]
+   ],
+   "props": {
+    "color_tag": "CONVERTER",
+    "operation": "SUBTRACT",
+    "use_clamp": true
+   }
+  },
+  {
+   "name": "Math.009",
+   "type": "CompositorNodeMath",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Value",
+     0.5
+    ],
+    [
+     1,
+     "Value",
+     0.8999999761581421
+    ],
+    [
+     2,
+     "Value",
+     0.5
+    ]
+   ],
+   "props": {
+    "color_tag": "CONVERTER",
+    "operation": "MINIMUM",
+    "use_clamp": false
+   }
+  },
+  {
+   "name": "Math.010",
+   "type": "CompositorNodeMath",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Value",
+     0.5
+    ],
+    [
+     1,
+     "Value",
+     350.0
+    ],
+    [
+     2,
+     "Value",
+     0.5
+    ]
+   ],
+   "props": {
+    "color_tag": "CONVERTER",
+    "operation": "GREATER_THAN",
+    "use_clamp": false
+   }
+  },
+  {
+   "name": "GH_SkyFog",
+   "type": "CompositorNodeValue",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [],
+   "props": {
+    "color_tag": "INPUT"
+   }
+  },
+  {
+   "name": "Mix.002",
+   "type": "CompositorNodeMixRGB",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Fac",
+     1.0
+    ],
+    [
+     1,
+     "Image",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    [
+     2,
+     "Image",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "props": {
+    "color_tag": "COLOR",
+    "blend_type": "MIX",
+    "use_alpha": false,
+    "use_clamp": false
+   }
+  },
+  {
+   "name": "GH_DepthFog",
+   "type": "CompositorNodeMixRGB",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Fac",
+     1.0
+    ],
+    [
+     1,
+     "Image",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    [
+     2,
+     "Image",
+     [
+      0.30000001192092896,
+      0.3100000023841858,
+      0.36000001430511475,
+      1.0
+     ]
+    ]
+   ],
+   "props": {
+    "color_tag": "COLOR",
+    "blend_type": "MIX",
+    "use_alpha": false,
+    "use_clamp": false
+   }
+  },
+  {
+   "name": "GH_PreHatch",
+   "type": "NodeReroute",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Input",
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   ],
+   "props": {
+    "color_tag": "NONE",
+    "socket_idname": "NodeSocketColor"
+   }
+  },
+  {
+   "name": "RGB to BW.003",
+   "type": "CompositorNodeRGBToBW",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Image",
+     [
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929,
+      1.0
+     ]
+    ]
+   ],
+   "props": {
+    "color_tag": "CONVERTER"
+   }
+  },
+  {
+   "name": "GH_HatchMask",
+   "type": "CompositorNodeMapRange",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Value",
+     1.0
+    ],
+    [
+     1,
+     "From Min",
+     0.07500000298023224
+    ],
+    [
+     2,
+     "From Max",
+     0.019999999552965164
+    ],
+    [
+     3,
+     "To Min",
+     0.0
+    ],
+    [
+     4,
+     "To Max",
+     0.550000011920929
+    ]
+   ],
+   "props": {
+    "color_tag": "VECTOR",
+    "use_clamp": true
+   }
+  },
+  {
+   "name": "GH_CrossMask",
+   "type": "CompositorNodeMapRange",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Value",
+     1.0
+    ],
+    [
+     1,
+     "From Min",
+     0.026000000536441803
+    ],
+    [
+     2,
+     "From Max",
+     0.006000000052154064
+    ],
+    [
+     3,
+     "To Min",
+     0.0
+    ],
+    [
+     4,
+     "To Max",
+     0.5
+    ]
+   ],
+   "props": {
+    "color_tag": "VECTOR",
+    "use_clamp": true
+   }
+  },
+  {
+   "name": "Image",
+   "type": "CompositorNodeImage",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [],
+   "props": {
+    "color_tag": "INPUT",
+    "image": "IMG:/workspace/watcher-grey-harbour/world-expansion-v6/textures/gh_hatch_960x540.png",
+    "use_straight_alpha_output": false,
+    "frame_duration": 1,
+    "frame_start": 1,
+    "frame_offset": 0,
+    "use_cyclic": false,
+    "use_auto_refresh": true,
+    "layer": "",
+    "has_layers": false,
+    "view": "",
+    "has_views": false
+   }
+  },
+  {
+   "name": "Image.001",
+   "type": "CompositorNodeImage",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [],
+   "props": {
+    "color_tag": "INPUT",
+    "image": "IMG:/workspace/watcher-grey-harbour/world-expansion-v6/textures/gh_crosshatch_960x540.png",
+    "use_straight_alpha_output": false,
+    "frame_duration": 1,
+    "frame_start": 1,
+    "frame_offset": 0,
+    "use_cyclic": false,
+    "use_auto_refresh": true,
+    "layer": "",
+    "has_layers": false,
+    "view": "",
+    "has_views": false
+   }
+  },
+  {
+   "name": "Image.002",
+   "type": "CompositorNodeImage",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [],
+   "props": {
+    "color_tag": "INPUT",
+    "image": "IMG:/workspace/watcher-grey-harbour/world-expansion-v6/textures/gh_paper_grain_960x540.png",
+    "use_straight_alpha_output": false,
+    "frame_duration": 1,
+    "frame_start": 1,
+    "frame_offset": 0,
+    "use_cyclic": false,
+    "use_auto_refresh": true,
+    "layer": "",
+    "has_layers": false,
+    "view": "",
+    "has_views": false
+   }
+  },
+  {
+   "name": "GH_Hatch",
+   "type": "CompositorNodeMixRGB",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Fac",
+     1.0
+    ],
+    [
+     1,
+     "Image",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    [
+     2,
+     "Image",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "props": {
+    "color_tag": "COLOR",
+    "blend_type": "MULTIPLY",
+    "use_alpha": false,
+    "use_clamp": false
+   }
+  },
+  {
+   "name": "GH_CrossHatch",
+   "type": "CompositorNodeMixRGB",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Fac",
+     1.0
+    ],
+    [
+     1,
+     "Image",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    [
+     2,
+     "Image",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "props": {
+    "color_tag": "COLOR",
+    "blend_type": "MULTIPLY",
+    "use_alpha": false,
+    "use_clamp": false
+   }
+  },
+  {
+   "name": "GH_Grain",
+   "type": "CompositorNodeMixRGB",
+   "loc": [
+    0.0,
+    0.0
+   ],
+   "inputs": [
+    [
+     0,
+     "Fac",
+     0.3499999940395355
+    ],
+    [
+     1,
+     "Image",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    [
+     2,
+     "Image",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "props": {
+    "color_tag": "COLOR",
+    "blend_type": "OVERLAY",
+    "use_alpha": false,
+    "use_clamp": false
+   }
+  }
+ ],
+ "links": [
+  [
+   "Render Layers",
+   "Image",
+   0,
+   "Glare",
+   0
+  ],
+  [
+   "Ellipse Mask",
+   "Mask",
+   0,
+   "Blur",
+   0
+  ],
+  [
+   "Blur",
+   "Image",
+   0,
+   "Map Range",
+   0
+  ],
+  [
+   "Glare",
+   "Image",
+   0,
+   "Mix",
+   1
+  ],
+  [
+   "Map Range",
+   "Value",
+   0,
+   "Mix",
+   2
+  ],
+  [
+   "Render Layers",
+   "Normal",
+   3,
+   "Filter",
+   1
+  ],
+  [
+   "Filter",
+   "Image",
+   0,
+   "RGB to BW",
+   0
+  ],
+  [
+   "RGB to BW",
+   "Val",
+   0,
+   "Map Range.001",
+   0
+  ],
+  [
+   "Render Layers",
+   "Depth",
+   2,
+   "Math",
+   1
+  ],
+  [
+   "Math",
+   "Value",
+   0,
+   "Filter.001",
+   1
+  ],
+  [
+   "Filter.001",
+   "Image",
+   0,
+   "RGB to BW.001",
+   0
+  ],
+  [
+   "RGB to BW.001",
+   "Val",
+   0,
+   "Map Range.002",
+   0
+  ],
+  [
+   "Map Range.001",
+   "Value",
+   0,
+   "Math.001",
+   0
+  ],
+  [
+   "Map Range.002",
+   "Value",
+   0,
+   "Math.001",
+   1
+  ],
+  [
+   "Render Layers",
+   "Depth",
+   2,
+   "Map Range.003",
+   0
+  ],
+  [
+   "Map Range.003",
+   "Value",
+   0,
+   "Color Ramp",
+   0
+  ],
+  [
+   "Color Ramp",
+   "Image",
+   0,
+   "RGB to BW.002",
+   0
+  ],
+  [
+   "Math.001",
+   "Value",
+   0,
+   "Math.002",
+   0
+  ],
+  [
+   "RGB to BW.002",
+   "Val",
+   0,
+   "Math.002",
+   1
+  ],
+  [
+   "Blur.001",
+   "Image",
+   0,
+   "Math.003",
+   0
+  ],
+  [
+   "Math.003",
+   "Value",
+   0,
+   "Math.004",
+   1
+  ],
+  [
+   "Mix",
+   "Image",
+   0,
+   "Mix.001",
+   1
+  ],
+  [
+   "Math.004",
+   "Value",
+   0,
+   "Mix.001",
+   2
+  ],
+  [
+   "RGB Curves",
+   "Image",
+   0,
+   "Hue/Saturation/Value",
+   0
+  ],
+  [
+   "Hue/Saturation/Value",
+   "Image",
+   0,
+   "Composite",
+   0
+  ],
+  [
+   "Hue/Saturation/Value",
+   "Image",
+   0,
+   "Viewer",
+   0
+  ],
+  [
+   "Math.002",
+   "Value",
+   0,
+   "GH_InkDilate",
+   0
+  ],
+  [
+   "GH_InkDilate",
+   "Mask",
+   0,
+   "Blur.001",
+   0
+  ],
+  [
+   "Render Layers",
+   "Depth",
+   2,
+   "Math.005",
+   0
+  ],
+  [
+   "GH_FogK",
+   "Value",
+   0,
+   "Math.005",
+   1
+  ],
+  [
+   "Math.005",
+   "Value",
+   0,
+   "Math.006",
+   0
+  ],
+  [
+   "Math.006",
+   "Value",
+   0,
+   "Math.007",
+   0
+  ],
+  [
+   "Math.007",
+   "Value",
+   0,
+   "Math.008",
+   1
+  ],
+  [
+   "Math.008",
+   "Value",
+   0,
+   "Math.009",
+   0
+  ],
+  [
+   "Math.010",
+   "Value",
+   0,
+   "Mix.002",
+   0
+  ],
+  [
+   "Math.009",
+   "Value",
+   0,
+   "Mix.002",
+   1
+  ],
+  [
+   "GH_SkyFog",
+   "Value",
+   0,
+   "Mix.002",
+   2
+  ],
+  [
+   "Mix.002",
+   "Image",
+   0,
+   "GH_DepthFog",
+   0
+  ],
+  [
+   "Mix.001",
+   "Image",
+   0,
+   "GH_DepthFog",
+   1
+  ],
+  [
+   "GH_DepthFog",
+   "Image",
+   0,
+   "GH_PreHatch",
+   0
+  ],
+  [
+   "GH_PreHatch",
+   "Output",
+   0,
+   "RGB to BW.003",
+   0
+  ],
+  [
+   "RGB to BW.003",
+   "Val",
+   0,
+   "GH_HatchMask",
+   0
+  ],
+  [
+   "RGB to BW.003",
+   "Val",
+   0,
+   "GH_CrossMask",
+   0
+  ],
+  [
+   "GH_HatchMask",
+   "Value",
+   0,
+   "GH_Hatch",
+   0
+  ],
+  [
+   "GH_PreHatch",
+   "Output",
+   0,
+   "GH_Hatch",
+   1
+  ],
+  [
+   "Image",
+   "Image",
+   0,
+   "GH_Hatch",
+   2
+  ],
+  [
+   "GH_CrossMask",
+   "Value",
+   0,
+   "GH_CrossHatch",
+   0
+  ],
+  [
+   "GH_Hatch",
+   "Image",
+   0,
+   "GH_CrossHatch",
+   1
+  ],
+  [
+   "Image.001",
+   "Image",
+   0,
+   "GH_CrossHatch",
+   2
+  ],
+  [
+   "GH_CrossHatch",
+   "Image",
+   0,
+   "GH_Grain",
+   1
+  ],
+  [
+   "Image.002",
+   "Image",
+   0,
+   "GH_Grain",
+   2
+  ],
+  [
+   "GH_Grain",
+   "Image",
+   0,
+   "RGB Curves",
+   1
+  ]
+ ],
+ "view": {
+  "vt": "AgX",
+  "look": "AgX - High Contrast",
+  "exp": 0.30000001192092896,
+  "gamma": 1.0
+ },
+ "passes": {
+  "z": true,
+  "normal": true
+ },
+ "res": [
+  1080,
+  1920
+ ]
+}

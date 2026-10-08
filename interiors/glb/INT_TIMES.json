@@ -1,0 +1,1132 @@
+{
+ "interior": "INT_TIMES",
+ "place": "The Grey Harbour Times newspaper office (quay front, v5/v6 building GH_PF_GreyHarbourTimes_Body / V4F_GreyHarbourTimes_Front)",
+ "version": "v2 - bright ink bake (2 Oct 2026 PT, Ops): readable at Watcher bake_gain 1.0; desk-lamp glows split. v1 backed up in work/times_v1/",
+ "files": {
+  "glb": "glb/INT_TIMES.glb",
+  "atlas": "glb/INT_TIMES_atlas.png (2048x1024, embedded in the GLB too)",
+  "blend": "blend/INT_TIMES.blend",
+  "build_script": "scripts/build_int_times.py (+ int_times_atlas.py; door check door_check_times.py; previews render_interior_v6.py + ink_v6_comp.py; this file write_int_times_json.py)",
+  "previews": [
+   "glb/INT_TIMES_preview.png (960x540, v6 ink compositor; front office from inside the door toward the partition, opening and typist desk)",
+   "glb/INT_TIMES_preview_b.png (press hall from the opening: press flywheel and feed board close up on the right, drying lines with printed sheets, roll-top desk with candlestick phone and swivel chair)",
+   "glb/INT_TIMES_preview_c.png (press hall looking back at the partition: loft rail, stair, pendant, trusses)",
+   "glb/INT_TIMES_preview_d.png (west wall of the office: framed front pages, reading stand with today's issue, back-issue rack, ticker, PSY-CORP poster)",
+   "glb/INT_TIMES_preview_e.png (hall from the type cases: stair, loft, morgue cabinets, press)"
+  ],
+  "walker_report": "glb/INT_TIMES_walker_report.json"
+ },
+ "coordinates": "Godot world (x, y up, z), metres. World-aligned: identity transform = the room sits inside its exterior shell; the game adds its POCKET offset. Facing = the empty's Godot -Z (Blender +Y).",
+ "room": {
+  "inner_x": [
+   8.95,
+   17.35
+  ],
+  "inner_z": [
+   26.85,
+   34.45
+  ],
+  "floor_y": 0.0,
+  "front_wall_z": [
+   26.5,
+   26.85
+  ],
+  "front_office": {
+   "z": [
+    26.85,
+    30.2
+   ],
+   "ceiling_y": 3.0,
+   "beams_bottom_y": 2.8
+  },
+  "press_hall": {
+   "z": [
+    30.2,
+    34.45
+   ],
+   "ceiling_y": 5.6,
+   "trusses": "3 king-post trusses at z 31.2 / 32.4 / 33.6, tie beams y 4.6"
+  },
+  "partition": {
+   "z": 30.2,
+   "thickness": 0.12,
+   "opening_x": [
+    12.0,
+    13.4
+   ],
+   "counter_flap_x": [
+    15.0,
+    16.4
+   ],
+   "counter_z": [
+    29.62,
+    30.14
+   ]
+  },
+  "loft": "decor loft front + rail above the partition (hall side); not walkable (no collider on top)"
+ },
+ "door_check": {
+  "measured_from": "ray probe of V4F_GreyHarbourTimes_Front in harbour-world-v6.blend (COL_*, hidden props, porch posts and lamps ignored)",
+  "exterior_door_leaf_x": [
+   14.66,
+   15.7
+  ],
+  "door_centre_x": 15.18,
+  "door_height": "0.13 (top of the stone step) to 2.15",
+  "glazed_top_panel_y": [
+   1.71,
+   2.14
+  ],
+  "glazing_bars_x": [
+   15.02,
+   15.32
+  ],
+  "stone_jambs_x": [
+   [
+    14.475,
+    14.655
+   ],
+   [
+    15.705,
+    15.89
+   ]
+  ],
+  "lintel": {
+   "y": [
+    2.15,
+    2.47
+   ],
+   "x": [
+    14.33,
+    16.03
+   ]
+  },
+  "leaf_face_z": [
+   26.42,
+   26.47
+  ],
+  "outer_step": "QuayStone step y 0..0.12, front edge z 26.05",
+  "hinge": "east side (iron straps x 15.14..15.70)",
+  "brief_said": "door at x 15.4 (14.85..15.95), 1.1 x 2.15 m",
+  "result": "The brief value 15.4 comes from the hidden, unexported PF_TimesDoor prop (x 14.898..15.904) in the v6 blend; no exported GLB contains it. The visible door in the exported front mesh is centred at x 15.18: offset -0.22 m. The interior door opening and all door empties use the measured 15.18.",
+  "ray_check": {
+   "interior_opening_vs_exterior_leaf": "rays from z 26.58 (between the interior shut leaf and the exterior leaf) at y 2.05 hit the exterior leaf over x 14.66..15.69 and the interior frame outside it: matches the measured leaf 14.66..15.70 (<= 1 cm)",
+   "glazing": "rays from inside at y 2.0 see the exterior panes through the interior panes at x 14.72-15.01 / 15.08-15.32 / 15.38-15.63; interior bars 15.02-15.07 and 15.33-15.37 line up with the exterior bars at 15.02 / 15.32 (<= 2 cm)",
+   "press_window": "rays at y 1.2 / 1.8 reach the exterior glass over x 10.92..12.99 = exterior glass 10.92..13.00",
+   "door_rows_y_0_5_to_1_5": "from z 27.2 the rays stop on the interior's own shut plank leaf (z 26.60..26.67) except at the board joints x 14.87 / 15.49, as intended",
+   "raw": "scripts/int_times_doorcheck.json"
+  },
+  "other_openings": {
+   "press_window": {
+    "x": [
+     10.92,
+     13.0
+    ],
+    "sill": 0.86,
+    "head": 2.34,
+    "note": "brief: x 12.0, 2.2 x 1.5, sill 0.85 - matches"
+   },
+   "boarded_front_window": {
+    "x": [
+     9.12,
+     9.96
+    ],
+    "sill": 0.95,
+    "head": 2.31
+   },
+   "boarded_west_window": {
+    "z": [
+     30.4,
+     31.48
+    ],
+    "sill": 0.93,
+    "head": 2.27
+   }
+  }
+ },
+ "tris": {
+  "per_node": {
+   "INT_TIMES_Shell": 10916,
+   "INT_TIMES_Partition": 2852,
+   "INT_TIMES_CounterFlap": 56,
+   "INT_TIMES_Trusses": 804,
+   "INT_TIMES_Press": 1596,
+   "INT_TIMES_Press_Cylinder": 212,
+   "INT_TIMES_Press_Bed": 264,
+   "INT_TIMES_Press_Lever": 76,
+   "INT_TIMES_Stairs": 1640,
+   "INT_TIMES_PressPendant": 64,
+   "INT_TIMES_PressPendant_Glow": 28,
+   "INT_TIMES_Furniture": 5740,
+   "INT_TIMES_TypistLamp_Glow": 20,
+   "INT_TIMES_EditorLamp_Glow": 20,
+   "INT_TIMES_CandlestickPhone": 116,
+   "INT_TIMES_Signs": 374,
+   "INT_TIMES_Decor": 268,
+   "INT_TIMES_WindowCards": 8
+  },
+  "total_visual": 25054,
+  "budget": 40000
+ },
+ "draw_calls": {
+  "count": 18,
+  "budget": 60,
+  "note": "one draw per material per node"
+ },
+ "materials": {
+  "INT_TIMES_VC": "vertex colour (COLOR_0) with the lighting baked in: almost every surface",
+  "INT_TIMES_Signs": "atlas texture x vertex colour (all lettering / printed pages); single-sided (backface culling on)",
+  "INT_TIMES_Lamp_Glow": "emissive: typist desk lamp (INT_TIMES_TypistLamp_Glow, origin (13.35, 0.76, 28.2)), editor desk lamp (INT_TIMES_EditorLamp_Glow, origin (16.9, 0.76, 31.9)) and press pendant (INT_TIMES_PressPendant_Glow); three separate nodes, same material",
+  "INT_TIMES_WindowCard": "unlit card behind the press window and the door glazing; drive its colour from the day/night clock",
+  "INT_TIMES_Collider": "collider-only meshes (not rendered)"
+ },
+ "godot_setup": [
+  "On INT_TIMES_VC and INT_TIMES_Signs set vertex_color_use_as_albedo = true and vertex_color_is_srgb = false (glTF has no flag for it; same as main.gd for the harbour).",
+  "Light is baked into COLOR_0: make those materials SHADING_MODE_UNSHADED, or keep them lit with ambient ~1.0 white and low omni lights (0.3-0.6) so the room is not lit twice.",
+  "v2 bright bake: use bake_gain 1.0 (no boost). The baked VC is ~6.3x v1 at the median (linear, scripts/vc_gain_compare.py), so v1 x 6.3 is the equivalent; highlights are compressed (mean x2.0) so lamps and window do not clip.",
+  "INT_TIMES_Signs is single-sided (cull back); keep cull_mode = CULL_BACK so the page backs do not show mirrored text.",
+  "INT_TIMES_WindowCard: unshaded, disable_fog; quay colour by day (cold grey-blue), dark blue at night.",
+  "No lights in the GLB. Suggested omni lights at the INT_TIMES_Light_* empties: Window (cold 0.75/0.8/0.9, range 5, day only), TypistLamp and EditorLamp (warm 2700 K, range 2.5), Pendant (warm 2700 K, range 6). At dark only EditorLamp + Pendant are lit (DESIGN.md). The desk-lamp glows are separate nodes (INT_TIMES_TypistLamp_Glow, INT_TIMES_EditorLamp_Glow): at dark hide TypistLamp_Glow and keep EditorLamp_Glow + PressPendant_Glow.",
+  "Animated nodes have their own pivots: INT_TIMES_Press_Lever (pivot (14.88, 0.55, 32.17), swings about Godot Z), INT_TIMES_Press_Cylinder (axis through (13.2, 1.3, 32.42), spins about Godot Z), INT_TIMES_Press_Bed (origin (12.7, 0.85, 32.42), slides along Godot X ~0.6 m), INT_TIMES_CounterFlap (hinge (15.7, 1.05, 30.32), lifts about Godot X), INT_TIMES_CandlestickPhone (base on the roll-top; shake when it rings), INT_TIMES_PressPendant (hook at y 4.6; INT_TIMES_PressPendant_Glow is its child, so a sway moves both).",
+  "Colliders import automatically from the -convcolonly suffix (StaticBody3D + convex shape). Names follow the brief, no GH_ prefix.",
+  "DoorOut sits on the wall face (z 26.85); make the exit trigger at least 0.6 m deep (e.g. 1.2 x 2 x 0.8 m box centred at (15.18, 1, 27.15)).",
+  "The exterior Times front still has COL_GreyHarbourTimes as a solid box: the interior is a pocket (POCKET offset), not walked into from the quay."
+ ],
+ "empties": {
+  "INT_TIMES_DoorIn": {
+   "godot": [
+    15.18,
+    0.12,
+    26.4
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_TIMES_DoorOut": {
+   "godot": [
+    15.18,
+    0.0,
+    26.85
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_TIMES_SpawnIn": {
+   "godot": [
+    15.18,
+    0.0,
+    28.05
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_TIMES_SpawnOut": {
+   "godot": [
+    15.18,
+    0.0,
+    25.2
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_TIMES_Bounds": {
+   "godot": [
+    13.15,
+    2.8,
+    30.65
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "half_extents_godot": [
+    4.2,
+    2.8,
+    3.8
+   ]
+  },
+  "INT_TIMES_NPC_Editor": {
+   "godot": [
+    16.05,
+    0,
+    31.3
+   ],
+   "yaw_deg_godot": -90.0,
+   "forward_godot": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TIMES_NPC_Hawker": {
+   "godot": [
+    16.3,
+    0,
+    28.2
+   ],
+   "yaw_deg_godot": 16.7,
+   "forward_godot": [
+    -0.287,
+    0.0,
+    -0.958
+   ]
+  },
+  "INT_TIMES_NPC_PrintersDevil": {
+   "godot": [
+    15.42,
+    0,
+    32.72
+   ],
+   "yaw_deg_godot": 73.3,
+   "forward_godot": [
+    -0.958,
+    0.0,
+    -0.287
+   ]
+  },
+  "INT_TIMES_NPC_CrabClerk": {
+   "godot": [
+    15.7,
+    0,
+    29.2
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_TIMES_NPC_Typist": {
+   "godot": [
+    13.0,
+    0,
+    28.62
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_TIMES_IA_TodaysIssue": {
+   "godot": [
+    10.1,
+    0,
+    29.0
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_TIMES_IA_BackIssueRack": {
+   "godot": [
+    9.75,
+    0,
+    28.1
+   ],
+   "yaw_deg_godot": 90.0,
+   "forward_godot": [
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TIMES_IA_FrontPages": {
+   "godot": [
+    9.9,
+    0,
+    28.55
+   ],
+   "yaw_deg_godot": 90.0,
+   "forward_godot": [
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TIMES_IA_FrontPagesEast": {
+   "godot": [
+    16.35,
+    0,
+    29.0
+   ],
+   "yaw_deg_godot": -90.0,
+   "forward_godot": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TIMES_IA_Typewriter": {
+   "godot": [
+    13.0,
+    0,
+    28.75
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_TIMES_IA_Ticker": {
+   "godot": [
+    10.9,
+    0,
+    28.0
+   ],
+   "yaw_deg_godot": 90.0,
+   "forward_godot": [
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TIMES_IA_Counter": {
+   "godot": [
+    15.7,
+    0,
+    29.15
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_TIMES_IA_WallPhone": {
+   "godot": [
+    16.75,
+    0,
+    29.0
+   ],
+   "yaw_deg_godot": -90.0,
+   "forward_godot": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TIMES_IA_Press": {
+   "godot": [
+    15.7,
+    0,
+    32.17
+   ],
+   "yaw_deg_godot": 90.0,
+   "forward_godot": [
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TIMES_IA_CandlestickPhone": {
+   "godot": [
+    15.75,
+    0,
+    30.75
+   ],
+   "yaw_deg_godot": -106.7,
+   "forward_godot": [
+    0.958,
+    0.0,
+    0.287
+   ]
+  },
+  "INT_TIMES_IA_BackIssueCabinets": {
+   "godot": [
+    12.7,
+    0,
+    33.45
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_TIMES_IA_TypeCases": {
+   "godot": [
+    10.4,
+    0,
+    33.45
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_TIMES_IA_Linotype": {
+   "godot": [
+    10.75,
+    0,
+    32.45
+   ],
+   "yaw_deg_godot": 90.0,
+   "forward_godot": [
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TIMES_Cam_Entrance": {
+   "godot": [
+    14.98,
+    1.6,
+    27.3
+   ],
+   "yaw_deg_godot": 163.3,
+   "forward_godot": [
+    -0.287,
+    0.0,
+    0.958
+   ]
+  },
+  "INT_TIMES_Cam_Hall": {
+   "godot": [
+    12.7,
+    1.7,
+    30.7
+   ],
+   "yaw_deg_godot": -158.2,
+   "forward_godot": [
+    0.371,
+    0.0,
+    0.928
+   ]
+  },
+  "INT_TIMES_Light_Window": {
+   "godot": [
+    11.96,
+    1.6,
+    27.2
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_TIMES_Light_TypistLamp": {
+   "godot": [
+    13.35,
+    1.0,
+    28.06
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_TIMES_Light_EditorLamp": {
+   "godot": [
+    16.9,
+    1.0,
+    31.76
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_TIMES_Light_Pendant": {
+   "godot": [
+    13.2,
+    2.85,
+    32.3
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  }
+ },
+ "npc_roles": {
+  "Editor": "roll-top desk on the east wall of the hall (green eyeshade, sleeve garters, waistcoat); reads proofs, answers the candlestick phone, gives \"assignments\"",
+  "Hawker": "by the bundles at the door (Ep135 look); collects a bundle, leaves through DoorOut on a timer, comes back",
+  "PrintersDevil": "east of the press by the lever (boy, apron, inky); works the lever on the attract loop",
+  "CrabClerk": "at the counter flap (reuse BureauCrab_*.glb); delivers forms once per in-game day (nice)",
+  "Typist": "swivel chair at the typewriter desk (optional NPC; the Watcher uses IA_Typewriter when empty)"
+ },
+ "interactions": {
+  "IA_TodaysIssue": "reading stand: today's issue (lore page UI) - WHALE SEEN OFF THE PIER / BUREAU OF SAND RAISES FEES, Price 1 Groten",
+  "IA_BackIssueRack": "back issues = collectible lore pages, one per episode headline",
+  "IA_FrontPages": "west wall framed front pages (4)",
+  "IA_FrontPagesEast": "east wall framed front pages (3)",
+  "IA_Typewriter": "the Watcher types his one line: \"I am the news.\"",
+  "IA_Ticker": "the ticker spits a one-line rumour (tape: SALVOLTAR SAYS SO! ... WHALE SEEN OFF THE PIER ...)",
+  "IA_Counter": "counter: buy today's paper (1 Groten) / ENQUIRIES",
+  "IA_WallPhone": "wall phone by the counter (decor ring)",
+  "IA_Press": "pull the lever: prints the issue (3 s loop)",
+  "IA_CandlestickPhone": "rings now and then (\"1912 calling\", Ep93)",
+  "IA_BackIssueCabinets": "morgue cabinets (drawers No.1-25): back-issue collectibles",
+  "IA_TypeCases": "compositor's frame, composing stick",
+  "IA_Linotype": "Linotype (decor / attract clatter)"
+ },
+ "colliders": [
+  "COL_INT_TIMES_Floor-convcolonly",
+  "COL_INT_TIMES_WallFront-convcolonly",
+  "COL_INT_TIMES_WallBack-convcolonly",
+  "COL_INT_TIMES_WallW-convcolonly",
+  "COL_INT_TIMES_WallE-convcolonly",
+  "COL_INT_TIMES_CeilingOffice-convcolonly",
+  "COL_INT_TIMES_CeilingHall-convcolonly",
+  "COL_INT_TIMES_Partition_W-convcolonly",
+  "COL_INT_TIMES_Partition_Mid-convcolonly",
+  "COL_INT_TIMES_Counter-convcolonly",
+  "COL_INT_TIMES_Partition_E-convcolonly",
+  "COL_INT_TIMES_OpeningHeader-convcolonly",
+  "COL_INT_TIMES_Press-convcolonly",
+  "COL_INT_TIMES_Press_Flywheel-convcolonly",
+  "COL_INT_TIMES_Press_FeedBoard-convcolonly",
+  "COL_INT_TIMES_Press_FlyBoard-convcolonly",
+  "COL_INT_TIMES_Linotype-convcolonly",
+  "COL_INT_TIMES_TypeCases-convcolonly",
+  "COL_INT_TIMES_Cabinets-convcolonly",
+  "COL_INT_TIMES_PaperStock-convcolonly",
+  "COL_INT_TIMES_GalleyBench-convcolonly",
+  "COL_INT_TIMES_RollTop-convcolonly",
+  "COL_INT_TIMES_Stairs-convcolonly",
+  "COL_INT_TIMES_ReadingStand-convcolonly",
+  "COL_INT_TIMES_BackIssueRack-convcolonly",
+  "COL_INT_TIMES_TypewriterDesk-convcolonly",
+  "COL_INT_TIMES_Bundles-convcolonly",
+  "COL_INT_TIMES_Bench-convcolonly",
+  "COL_INT_TIMES_Ticker-convcolonly"
+ ],
+ "music_zone": {
+  "int_times": [
+   13.15,
+   2.8,
+   30.65,
+   8.4,
+   5.6,
+   7.6,
+   3
+  ],
+  "note": "centre (13.15, 2.8, 30.65), size 8.4 x 5.6 x 7.6, priority 3 (room coordinates; the game adds POCKET). INT_TIMES_Bounds has the same box."
+ },
+ "must_haves": {
+  "flatbed cylinder press + lever, fly-sheet board, ink drum": "INT_TIMES_Press (+ _Cylinder, _Bed, _Lever) x 11.6..14.8, z 31.72..33.12 - 1.4 m deep instead of 1.6 to keep 0.6+ m aisles in front of and behind it; flywheel on the south side, feed board west, fly-board east",
+  "front counter + flap, partition": "INT_TIMES_Partition (timber, panelled, ENQUIRIES board) with the 1.4 m opening x 12.0..13.4 and the counter x 15.0..16.4 + INT_TIMES_CounterFlap",
+  "typewriter desk (upright typewriter, swivel chair, spike)": "INT_TIMES_Furniture: desk x 12.4..13.6, z 27.6..28.3, typewriter with the sheet \"I am the news.\", green lamp, copy spike, swivel chair",
+  "reading stand with today's issue + back-issue rack": "reading stand x 9.3..10.9, z 29.45..30.05 (slope 20 deg) with today's issue; back-issue rack on the west wall",
+  "roll-top desk, green-shade lamp, candlestick telephone": "east wall of the hall x 16.55..17.35, z 30.55..32.05, + INT_TIMES_CandlestickPhone node",
+  "type cases with composing stick": "back wall x 9.1..11.1",
+  "6 bundles of tied newspapers by the door": "x 16.0..17.25, z 27.0..27.85",
+  "pinned front pages wall (5-8 framed headlines)": "7 framed pages: 4 on the west wall, 3 on the east wall (atlas headlines below)"
+ },
+ "nice_to_haves": {
+  "Linotype": "west wall of the hall x 8.97..10.17, z 31.85..33.05",
+  "morgue / back-issue cabinets": "back wall x 11.5..13.9 (drawer labels No.1-25)",
+  "stock ticker on a glass-dome pedestal": "(10.35, 28.0) with tape",
+  "drying lines of printed sheets, paper rolls, ink cans, galley bench": "drying lines at z 31.75 / 32.25 / 32.75 (y 2.45) hung from a batten and the east wall (no floor posts), stock + galley bench at the east back",
+  "stair to the loft with STAFF chain": "against the hall side of the partition, x 9.0..11.9, 0.7 m wide (decor, collider blocks it)",
+  "wall clock, wall phone, PSY-CORP poster, bench under the press window": "yes",
+  "pigeon on the sill / pigeon cubby": "not done"
+ },
+ "text_spelling": {
+  "masthead": "GREY HARBOUR TIMES",
+  "price": "Price 1 Groten",
+  "todays_issue": [
+   "WHALE SEEN OFF THE PIER",
+   "BUREAU OF SAND RAISES FEES"
+  ],
+  "framed_headlines": [
+   {
+    "text": "SALVOLTAR FAN CLUB QUEUE REACHES THE PIER",
+    "sub": "Fortunes for Groten",
+    "source": "Ep94"
+   },
+   {
+    "text": "\"IT IS ALL GONNA CHANGE\" SAYS SALVOLTAR",
+    "sub": "Salvoltar says so!",
+    "source": "Ep18"
+   },
+   {
+    "text": "PSY-CORP SPONSORS FROG RAIN FORECAST",
+    "sub": null,
+    "source": "Ep115"
+   },
+   {
+    "text": "JELLY JOY BLIMP DROPS CANDY ON THE HARBOUR",
+    "sub": "PSY-CORP mood candy",
+    "source": "Ep121"
+   },
+   {
+    "text": "PSY-CORP SCIENTISTS THROWN FROM TAVERN",
+    "sub": null,
+    "source": "Ep154"
+   },
+   {
+    "text": "MEAT CLOWN CONVENTION COMES TO TOWN",
+    "sub": "Angel Wings 10 Groten",
+    "source": "Ep64"
+   },
+   {
+    "text": "ATLANTEANS SEARCH MARKET FOR SELKIE",
+    "sub": "\"They won't find you.\"",
+    "source": "Ep137"
+   }
+  ],
+  "other": [
+   "ENQUIRIES / Today's paper 1 Groten",
+   "PSY-CORP PHARMACEUTICALS / JELLY JOY mood candy (poster)",
+   "typewriter sheet: \"I am the news.\"",
+   "ticker: SALVOLTAR SAYS SO! ... WHALE SEEN OFF THE PIER ...",
+   "STAFF (stair chain)",
+   "drawer labels No.1-25"
+  ],
+  "font": "Crimson Text (Bold / Italic), as INT_TAVERN",
+  "note": "headlines are the canon list from DESIGN.md (Ep refs); SIRENA HEARD SINGING OFF THE BUOY not framed (kept for the cabinets / later)"
+ },
+ "lighting_bake": "v2 per-corner bake in Blender (v6 look, bright pass): wide faces densified (edges > 0.45 m split) so light pools show; press window (cold grey-blue, k 0.95) + door glazing, 2 green-shade desk lamps and the press pendant as downward cones (shaded lamps: light below the shade only), 2 high hall fills x0.22, neutral-cool ambient (0.27, 0.27, 0.295) x AO x amb_gain 4.0 (falls off above 2.6 m so the roof reads dim), lights x light_gain 15 with falloff 1/(1+(d/0.85)^2), luminance-only tone L*(1-exp(-l*3.6))/l (hue kept), saturation x0.6. Vertex alpha 1. Target: v6 street render mid-tones (median 0.255 / p75 0.344); previews now median 0.16-0.31.",
+ "look": {
+  "target": "world-expansion-v6/AESTHETIC_REFERENCE.md graphic-novel look (bold ink, hatching in darks, cross-hatch in deepest darks, paper grain, muted palette, dark mauve timber) - same palette and bake as INT_TAVERN v2",
+  "palette_linear": {
+   "oak": [
+    0.23,
+    0.18,
+    0.19
+   ],
+   "oak_dark": [
+    0.115,
+    0.09,
+    0.1
+   ],
+   "oak_light": [
+    0.285,
+    0.23,
+    0.235
+   ],
+   "beam": [
+    0.085,
+    0.068,
+    0.076
+   ],
+   "floor": [
+    0.205,
+    0.165,
+    0.175
+   ],
+   "wall": [
+    0.33,
+    0.34,
+    0.335
+   ],
+   "wall_dado": [
+    0.25,
+    0.26,
+    0.255
+   ],
+   "iron": [
+    0.165,
+    0.17,
+    0.185
+   ],
+   "iron_light": [
+    0.27,
+    0.275,
+    0.29
+   ],
+   "brass": [
+    0.44,
+    0.37,
+    0.22
+   ],
+   "paper": [
+    0.66,
+    0.64,
+    0.6
+   ],
+   "green_shade": [
+    0.11,
+    0.21,
+    0.15
+   ],
+   "ink": [
+    0.03,
+    0.03,
+    0.035
+   ]
+  },
+  "atlas": "int_times_atlas.py: printed pages, muted (colour x0.6), text unchanged",
+  "outlines": "none baked: the v6 GLBs carry no outline geometry; ink comes from the game post shader godot-pier/shaders/ink_v6.gdshader + ink_post (as in the previews)",
+  "preview_compositor": "scripts/ink_v6_comp.py (v6 compositor node for node), GH_FogK 0.015 indoors, 960x540"
+ },
+ "walker_test": {
+  "run": "work/godot_int_test/test_times_walker.gd (Godot 4 headless, capsule r 0.3 h 1.75, 1.4 m/s, colliders from the GLB)",
+  "collision_shapes_imported": 29,
+  "passed": "20/20",
+  "legs": {
+   "back_to_spawn": {
+    "dist_to_target": 0.044,
+    "end": [
+     15.141,
+     0.001,
+     28.07
+    ],
+    "expect": "reach",
+    "pass": true,
+    "time_s": 2.9,
+    "y_max": 0.001,
+    "y_min": 0.001
+   },
+   "counter_push": {
+    "dist_to_target": 1.333,
+    "end": [
+     15.7,
+     0.001,
+     29.267
+    ],
+    "expect": "blocked",
+    "pass": true,
+    "time_s": 1.6,
+    "y_max": 0.001,
+    "y_min": 0.001
+   },
+   "front_wall_push": {
+    "dist_to_target": 1.163,
+    "end": [
+     15.18,
+     0.001,
+     27.163
+    ],
+    "expect": "blocked",
+    "pass": true,
+    "time_s": 2.15,
+    "y_max": 0.001,
+    "y_min": 0.001
+   },
+   "hall_to_linotype_ia": {
+    "dist_to_target": 0.042,
+    "end": [
+     10.751,
+     0.001,
+     32.408
+    ],
+    "expect": "reach",
+    "pass": true,
+    "time_s": 2.58,
+    "y_max": 0.001,
+    "y_min": 0.001
+   },
+   "issue_to_backissue_rack_ia": {
+    "dist_to_target": 0.056,
+    "end": [
+     9.77,
+     0.001,
+     28.152
+    ],
+    "expect": "reach",
+    "pass": true,
+    "time_s": 0.65,
+    "y_max": 0.001,
+    "y_min": 0.001
+   },
+   "linotype_to_typecases_ia": {
+    "dist_to_target": 0.049,
+    "end": [
+     10.449,
+     0.001,
+     33.444
+    ],
+    "expect": "reach",
+    "pass": true,
+    "time_s": 0.9,
+    "y_max": 0.001,
+    "y_min": 0.001
+   },
+   "paper_stock_push": {
+    "dist_to_target": 1.988,
+    "end": [
+     14.612,
+     0.01,
+     33.428
+    ],
+    "expect": "blocked",
+    "pass": true,
+    "time_s": 2.92,
+    "y_max": 0.01,
+    "y_min": 0.001
+   },
+   "partition_push": {
+    "dist_to_target": 0.73,
+    "end": [
+     15.7,
+     0.001,
+     30.63
+    ],
+    "expect": "blocked",
+    "pass": true,
+    "time_s": 1.57,
+    "y_max": 0.001,
+    "y_min": 0.001
+   },
+   "press_push": {
+    "dist_to_target": 0.993,
+    "end": [
+     12.7,
+     0.001,
+     31.407
+    ],
+    "expect": "blocked",
+    "pass": true,
+    "time_s": 1.55,
+    "y_max": 0.001,
+    "y_min": 0.001
+   },
+   "press_to_candlestick_ia": {
+    "dist_to_target": 0.044,
+    "end": [
+     15.748,
+     0.001,
+     30.794
+    ],
+    "expect": "reach",
+    "pass": true,
+    "time_s": 0.98,
+    "y_max": 0.001,
+    "y_min": 0.001
+   },
+   "rack_to_frontpages_ia": {
+    "dist_to_target": 0.054,
+    "end": [
+     9.883,
+     0.001,
+     28.498
+    ],
+    "expect": "reach",
+    "pass": true,
+    "time_s": 0.3,
+    "y_max": 0.001,
+    "y_min": 0.001
+   },
+   "spawn_to_counter_ia": {
+    "dist_to_target": 0.05,
+    "end": [
+     15.679,
+     0.001,
+     29.105
+    ],
+    "expect": "reach",
+    "pass": true,
+    "time_s": 0.83,
+    "y_max": 0.047,
+    "y_min": 0.001
+   },
+   "spawn_to_frontpages_east_ia": {
+    "dist_to_target": 0.037,
+    "end": [
+     16.321,
+     0.001,
+     28.977
+    ],
+    "expect": "reach",
+    "pass": true,
+    "time_s": 1.05,
+    "y_max": 0.001,
+    "y_min": 0.001
+   },
+   "spawn_to_press_ia": {
+    "dist_to_target": 0.048,
+    "end": [
+     15.699,
+     0.001,
+     32.122
+    ],
+    "expect": "reach",
+    "pass": true,
+    "time_s": 6.1,
+    "y_max": 0.001,
+    "y_min": 0.001
+   },
+   "spawn_to_ticker_ia": {
+    "dist_to_target": 0.037,
+    "end": [
+     10.914,
+     0.001,
+     28.034
+    ],
+    "expect": "reach",
+    "pass": true,
+    "time_s": 3.7,
+    "y_max": 0.001,
+    "y_min": 0.001
+   },
+   "spawn_to_todays_issue_ia": {
+    "dist_to_target": 0.038,
+    "end": [
+     10.138,
+     0.001,
+     29.0
+    ],
+    "expect": "reach",
+    "pass": true,
+    "time_s": 3.83,
+    "y_max": 0.001,
+    "y_min": 0.001
+   },
+   "spawn_to_typewriter_ia": {
+    "dist_to_target": 0.045,
+    "end": [
+     13.045,
+     0.001,
+     28.751
+    ],
+    "expect": "reach",
+    "pass": true,
+    "time_s": 1.7,
+    "y_max": 0.001,
+    "y_min": 0.001
+   },
+   "spawn_to_wallphone_ia": {
+    "dist_to_target": 0.038,
+    "end": [
+     16.717,
+     0.001,
+     28.98
+    ],
+    "expect": "reach",
+    "pass": true,
+    "time_s": 1.28,
+    "y_max": 0.001,
+    "y_min": 0.001
+   },
+   "stairs_push": {
+    "dist_to_target": 0.913,
+    "end": [
+     10.75,
+     0.001,
+     31.313
+    ],
+    "expect": "blocked",
+    "pass": true,
+    "time_s": 1.55,
+    "y_max": 0.001,
+    "y_min": 0.001
+   },
+   "typecases_to_cabinets_ia": {
+    "dist_to_target": 0.06,
+    "end": [
+     12.64,
+     0.001,
+     33.45
+    ],
+    "expect": "reach",
+    "pass": true,
+    "time_s": 1.6,
+    "y_max": 0.001,
+    "y_min": 0.001
+   }
+  }
+ },
+ "not_done": [
+  "NPC models / animations (roles and spots only)",
+  "ink pass is the game's shader, not baked",
+  "partition is solid timber (no glass panes in the upper half)",
+  "no pigeon / pigeon cubby",
+  "loft not walkable",
+  "v2 brightness checked in Blender previews only, not in the running game",
+  "layout differs from the DESIGN.md sketch: stair on the west half of the partition (not by the editor), roll-top desk on the east wall, press 1.4 m deep"
+ ],
+ "brightness_v2": {
+  "before_after": "glb/compare/INT_TIMES_before_after_v2.jpg",
+  "stats": {
+   "preview": {
+    "before": [
+     0.054,
+     0.14
+    ],
+    "after": [
+     0.203,
+     0.388
+    ]
+   },
+   "preview_b": {
+    "before": [
+     0.058,
+     0.137
+    ],
+    "after": [
+     0.192,
+     0.37
+    ]
+   },
+   "preview_c": {
+    "before": [
+     0.086,
+     0.234
+    ],
+    "after": [
+     0.239,
+     0.383
+    ]
+   },
+   "preview_d": {
+    "before": [
+     0.114,
+     0.207
+    ],
+    "after": [
+     0.313,
+     0.536
+    ]
+   },
+   "preview_e": {
+    "before": [
+     0.043,
+     0.117
+    ],
+    "after": [
+     0.159,
+     0.303
+    ]
+   }
+  },
+  "vc_gain": {
+   "old_median": 0.0155,
+   "new_median": 0.0973,
+   "ratio_median": 6.28,
+   "old_p75": 0.0599,
+   "new_p75": 0.2327,
+   "ratio_mean": 2.02
+  },
+  "bake_gain": 1.0
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "door_push": {
+  "dist_to_target": 1.079,
+  "end": [
+   -1.923,
+   0.18,
+   -26.328
+  ],
+  "expect": "blocked",
+  "on_floor": true,
+  "pass": true,
+  "time_s": 1.98,
+  "y_max": 0.18,
+  "y_min": 0.125
+ },
+ "door_to_pier": {
+  "dist_to_target": 0.047,
+  "end": [
+   0.255,
+   0.009,
+   -25.614
+  ],
+  "expect": "reach",
+  "on_floor": true,
+  "pass": true,
+  "time_s": 1.43,
+  "y_max": 0.105,
+  "y_min": 0.009
+ },
+ "north_rail": {
+  "dist_to_target": 1.223,
+  "end": [
+   -1.862,
+   0.145,
+   -26.577
+  ],
+  "expect": "blocked",
+  "on_floor": true,
+  "pass": true,
+  "time_s": 1.57,
+  "y_max": 0.157,
+  "y_min": 0.145
+ },
+ "off_south": {
+  "dist_to_target": 1.389,
+  "end": [
+   -1.759,
+   0.006,
+   -24.988
+  ],
+  "expect": "blocked",
+  "on_floor": true,
+  "pass": true,
+  "time_s": 1.95,
+  "y_max": 0.179,
+  "y_min": 0.006
+ },
+ "off_south_west": {
+  "dist_to_target": 1.37,
+  "end": [
+   -1.842,
+   0.001,
+   -24.987
+  ],
+  "expect": "blocked",
+  "on_floor": true,
+  "pass": true,
+  "time_s": 1.58,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "pier_to_door": {
+  "dist_to_target": 0.056,
+  "end": [
+   -1.654,
+   0.101,
+   -26.144
+  ],
+  "expect": "reach",
+  "on_floor": true,
+  "pass": true,
+  "time_s": 1.23,
+  "y_max": 0.101,
+  "y_min": 0.001
+ }
+}

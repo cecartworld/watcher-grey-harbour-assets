@@ -1,0 +1,351 @@
+{
+ "air_collision_frames": 5,
+ "air_collisions": 5,
+ "air_hits": [
+  [
+   70.7,
+   "Gull5",
+   "CIRCLE",
+   [
+    47.9,
+    13.1,
+    38.0
+   ],
+   "GH_COL_Land"
+  ],
+  [
+   156.9,
+   "Gull5",
+   "CIRCLE",
+   [
+    36.2,
+    5.2,
+    26.9
+   ],
+   "GH_COL_NetShed_B"
+  ],
+  [
+   178.9,
+   "Gull4",
+   "APPROACH",
+   [
+    17.6,
+    6.6,
+    32.6
+   ],
+   "GH_COL_GreyHarbourTimes"
+  ],
+  [
+   363.1,
+   "Gull7",
+   "APPROACH",
+   [
+    40.2,
+    8.9,
+    46.6
+   ],
+   "GH_COL_Land"
+  ],
+  [
+   447.9,
+   "Gull2",
+   "FLY_THROUGH",
+   [
+    58.0,
+    13.4,
+    23.0
+   ],
+   "GH_COL_Land"
+  ]
+ ],
+ "anim_starts": {
+  "Flap": 878,
+  "Glide": 844,
+  "Hop": 62,
+  "IdleLook": 145,
+  "Land": 85,
+  "PeckEat": 36,
+  "TakeOff": 84
+ },
+ "avoid_frames": 1681,
+ "below_water_frames": 0,
+ "eaten_log": [
+  [
+   49.6,
+   "food_7",
+   "Gull0"
+  ],
+  [
+   85.7,
+   "food_3",
+   "Gull4"
+  ],
+  [
+   88.4,
+   "food_0",
+   "Gull7"
+  ],
+  [
+   104.8,
+   "food_2",
+   "Gull5"
+  ],
+  [
+   107.0,
+   "food_6",
+   "Gull6"
+  ],
+  [
+   112.0,
+   "food_5",
+   "Gull7"
+  ],
+  [
+   120.0,
+   "food_1",
+   "Gull4"
+  ],
+  [
+   156.5,
+   "food_7",
+   "Gull0"
+  ],
+  [
+   162.5,
+   "food_4",
+   "Gull4"
+  ],
+  [
+   194.9,
+   "food_1",
+   "Gull5"
+  ],
+  [
+   202.4,
+   "food_6",
+   "Gull4"
+  ],
+  [
+   206.8,
+   "food_5",
+   "Gull5"
+  ],
+  [
+   250.7,
+   "food_3",
+   "Gull1"
+  ],
+  [
+   266.0,
+   "food_6",
+   "Gull0"
+  ],
+  [
+   308.2,
+   "food_0",
+   "Gull1"
+  ],
+  [
+   318.3,
+   "food_7",
+   "Gull5"
+  ],
+  [
+   371.9,
+   "food_6",
+   "Gull3"
+  ],
+  [
+   379.3,
+   "food_2",
+   "Gull7"
+  ],
+  [
+   406.8,
+   "food_4",
+   "Gull0"
+  ],
+  [
+   439.6,
+   "food_3",
+   "Gull2"
+  ],
+  [
+   505.0,
+   "food_6",
+   "Gull1"
+  ],
+  [
+   536.0,
+   "food_5",
+   "Gull3"
+  ],
+  [
+   537.9,
+   "food_2",
+   "Gull7"
+  ],
+  [
+   545.2,
+   "food_1",
+   "Gull3"
+  ],
+  [
+   571.4,
+   "food_0",
+   "Gull2"
+  ],
+  [
+   578.4,
+   "food_7",
+   "Gull7"
+  ],
+  [
+   640.8,
+   "food_6",
+   "Gull3"
+  ],
+  [
+   649.2,
+   "food_2",
+   "Gull0"
+  ],
+  [
+   653.8,
+   "food_4",
+   "Gull5"
+  ],
+  [
+   690.1,
+   "food_3",
+   "Gull6"
+  ]
+ ],
+ "flee_dist_max": 3.0,
+ "flee_events": 14,
+ "flee_player_dist": [
+  2.99,
+  2.97,
+  2.98,
+  2.98,
+  3.0,
+  2.99,
+  2.99,
+  2.98,
+  2.99,
+  2.99,
+  2.98,
+  2.98,
+  3.0,
+  2.98
+ ],
+ "flock_passes": 0,
+ "food_eaten_by_id": {
+  "food_0": 4,
+  "food_1": 3,
+  "food_2": 5,
+  "food_3": 4,
+  "food_4": 4,
+  "food_5": 3,
+  "food_6": 7,
+  "food_7": 6
+ },
+ "food_eaten_total": 36,
+ "ground_contact_err_max_m": 0.424,
+ "ground_err_by_kind": {
+  "beach": 0.056,
+  "deck": 0.003,
+  "seawall": 0.424
+ },
+ "ground_samples": 65162,
+ "gulls_created": 8,
+ "landed_total": 85,
+ "min_player_ctx": [
+  237.9,
+  "Gull6",
+  "WALK_TO_FOOD"
+ ],
+ "min_player_to_grounded_gull_m": 2.97,
+ "missing_anims": [],
+ "missing_states": [],
+ "mode": "standalone",
+ "out_of_bounds_frames": 0,
+ "per_gull": {
+  "Gull0": {
+   "eaten": 5,
+   "fled": 0,
+   "landed": 9,
+   "transitions": 113
+  },
+  "Gull1": {
+   "eaten": 5,
+   "fled": 1,
+   "landed": 8,
+   "transitions": 99
+  },
+  "Gull2": {
+   "eaten": 3,
+   "fled": 1,
+   "landed": 9,
+   "transitions": 102
+  },
+  "Gull3": {
+   "eaten": 4,
+   "fled": 0,
+   "landed": 8,
+   "transitions": 102
+  },
+  "Gull4": {
+   "eaten": 5,
+   "fled": 6,
+   "landed": 15,
+   "transitions": 136
+  },
+  "Gull5": {
+   "eaten": 6,
+   "fled": 1,
+   "landed": 11,
+   "transitions": 122
+  },
+  "Gull6": {
+   "eaten": 2,
+   "fled": 2,
+   "landed": 11,
+   "transitions": 107
+  },
+  "Gull7": {
+   "eaten": 6,
+   "fled": 3,
+   "landed": 14,
+   "transitions": 124
+  }
+ },
+ "sim_seconds": 900.0,
+ "state_entries": {
+  "APPROACH": 93,
+  "CIRCLE": 121,
+  "FLEE": 14,
+  "FLY_THROUGH": 187,
+  "GONE": 92,
+  "IDLE_LOOK": 145,
+  "LAND": 85,
+  "PECK": 36,
+  "TAKEOFF": 70,
+  "WALK": 24,
+  "WALK_TO_FOOD": 38
+ },
+ "taken_over": 0,
+ "time_in_state_s": {
+  "APPROACH": 637.4,
+  "CIRCLE": 1758.5,
+  "FLEE": 10.5,
+  "FLY_THROUGH": 2276.2,
+  "GONE": 1006.2,
+  "IDLE_LOOK": 1021.2,
+  "LAND": 70.8,
+  "PECK": 143.1,
+  "TAKEOFF": 52.5,
+  "WALK": 69.8,
+  "WALK_TO_FOOD": 153.7
+ }
+}

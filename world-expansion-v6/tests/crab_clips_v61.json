@@ -1,0 +1,300 @@
+{
+ "BureauCrab_Carapace.glb": {
+  "BureauCrab_Carapace_Eat": {
+   "first_key_s": 0.0,
+   "imported_length_s": 1.9583,
+   "keys": 52,
+   "last_key_s": 1.9583,
+   "seam_max_rad": 0.0157,
+   "step_max_rad": 0.0951,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Carapace_Idle": {
+   "first_key_s": 0.0,
+   "imported_length_s": 1.9583,
+   "keys": 58,
+   "last_key_s": 1.9583,
+   "seam_max_rad": 0.0419,
+   "step_max_rad": 0.067,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Carapace_Phone": {
+   "first_key_s": 0.0,
+   "imported_length_s": 2.9583,
+   "keys": 85,
+   "last_key_s": 2.9583,
+   "seam_max_rad": 0.0388,
+   "step_max_rad": 0.12,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Carapace_Shuffle": {
+   "first_key_s": 0.0,
+   "imported_length_s": 1.9583,
+   "keys": 60,
+   "last_key_s": 1.9583,
+   "seam_max_rad": 0.0647,
+   "step_max_rad": 0.1035,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Carapace_Type": {
+   "first_key_s": 0.0,
+   "imported_length_s": 0.9583,
+   "keys": 29,
+   "last_key_s": 0.9583,
+   "seam_max_rad": 0.3031,
+   "step_max_rad": 0.2425,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Carapace_Walk": {
+   "first_key_s": 0.0,
+   "imported_length_s": 0.625,
+   "keys": 20,
+   "last_key_s": 0.625,
+   "seam_max_rad": 0.116,
+   "step_max_rad": 0.1347,
+   "tracks_with_dup_closing_key": 0
+  }
+ },
+ "BureauCrab_Hermitage.glb": {
+  "BureauCrab_Hermitage_Eat": {
+   "first_key_s": 0.0,
+   "imported_length_s": 1.9583,
+   "keys": 52,
+   "last_key_s": 1.9583,
+   "seam_max_rad": 0.0157,
+   "step_max_rad": 0.0951,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Hermitage_Idle": {
+   "first_key_s": 0.0,
+   "imported_length_s": 1.9583,
+   "keys": 58,
+   "last_key_s": 1.9583,
+   "seam_max_rad": 0.0419,
+   "step_max_rad": 0.067,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Hermitage_Phone": {
+   "first_key_s": 0.0,
+   "imported_length_s": 2.9583,
+   "keys": 85,
+   "last_key_s": 2.9583,
+   "seam_max_rad": 0.0388,
+   "step_max_rad": 0.12,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Hermitage_Shuffle": {
+   "first_key_s": 0.0,
+   "imported_length_s": 1.9583,
+   "keys": 60,
+   "last_key_s": 1.9583,
+   "seam_max_rad": 0.0647,
+   "step_max_rad": 0.1035,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Hermitage_Type": {
+   "first_key_s": 0.0,
+   "imported_length_s": 0.9583,
+   "keys": 29,
+   "last_key_s": 0.9583,
+   "seam_max_rad": 0.3031,
+   "step_max_rad": 0.2425,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Hermitage_Walk": {
+   "first_key_s": 0.0,
+   "imported_length_s": 0.625,
+   "keys": 20,
+   "last_key_s": 0.625,
+   "seam_max_rad": 0.116,
+   "step_max_rad": 0.1347,
+   "tracks_with_dup_closing_key": 0
+  }
+ },
+ "BureauCrab_Nipper.glb": {
+  "BureauCrab_Nipper_Eat": {
+   "first_key_s": 0.0,
+   "imported_length_s": 1.9583,
+   "keys": 52,
+   "last_key_s": 1.9583,
+   "seam_max_rad": 0.0157,
+   "step_max_rad": 0.0951,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Nipper_Idle": {
+   "first_key_s": 0.0,
+   "imported_length_s": 1.9583,
+   "keys": 58,
+   "last_key_s": 1.9583,
+   "seam_max_rad": 0.0419,
+   "step_max_rad": 0.067,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Nipper_LunchBreak": {
+   "first_key_s": 0.0,
+   "imported_length_s": 55.9583,
+   "keys": 1595,
+   "last_key_s": 55.9583,
+   "seam_max_rad": 0.0647,
+   "step_max_rad": 0.5,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Nipper_Phone": {
+   "first_key_s": 0.0,
+   "imported_length_s": 2.9583,
+   "keys": 85,
+   "last_key_s": 2.9583,
+   "seam_max_rad": 0.0388,
+   "step_max_rad": 0.12,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Nipper_Shuffle": {
+   "first_key_s": 0.0,
+   "imported_length_s": 1.9583,
+   "keys": 60,
+   "last_key_s": 1.9583,
+   "seam_max_rad": 0.0647,
+   "step_max_rad": 0.1035,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Nipper_Type": {
+   "first_key_s": 0.0,
+   "imported_length_s": 0.9583,
+   "keys": 29,
+   "last_key_s": 0.9583,
+   "seam_max_rad": 0.3031,
+   "step_max_rad": 0.2425,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Nipper_Walk": {
+   "first_key_s": 0.0,
+   "imported_length_s": 0.625,
+   "keys": 20,
+   "last_key_s": 0.625,
+   "seam_max_rad": 0.116,
+   "step_max_rad": 0.1347,
+   "tracks_with_dup_closing_key": 0
+  }
+ },
+ "BureauCrab_Pinchley.glb": {
+  "BureauCrab_Pinchley_Eat": {
+   "first_key_s": 0.0,
+   "imported_length_s": 1.9583,
+   "keys": 52,
+   "last_key_s": 1.9583,
+   "seam_max_rad": 0.0157,
+   "step_max_rad": 0.0951,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Pinchley_Idle": {
+   "first_key_s": 0.0,
+   "imported_length_s": 1.9583,
+   "keys": 58,
+   "last_key_s": 1.9583,
+   "seam_max_rad": 0.0419,
+   "step_max_rad": 0.067,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Pinchley_LunchBreak": {
+   "first_key_s": 0.0,
+   "imported_length_s": 55.9583,
+   "keys": 1600,
+   "last_key_s": 55.9583,
+   "seam_max_rad": 0.3031,
+   "step_max_rad": 0.5,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Pinchley_Phone": {
+   "first_key_s": 0.0,
+   "imported_length_s": 2.9583,
+   "keys": 85,
+   "last_key_s": 2.9583,
+   "seam_max_rad": 0.0388,
+   "step_max_rad": 0.12,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Pinchley_Shuffle": {
+   "first_key_s": 0.0,
+   "imported_length_s": 1.9583,
+   "keys": 60,
+   "last_key_s": 1.9583,
+   "seam_max_rad": 0.0647,
+   "step_max_rad": 0.1035,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Pinchley_Type": {
+   "first_key_s": 0.0,
+   "imported_length_s": 0.9583,
+   "keys": 29,
+   "last_key_s": 0.9583,
+   "seam_max_rad": 0.3031,
+   "step_max_rad": 0.2425,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Pinchley_Walk": {
+   "first_key_s": 0.0,
+   "imported_length_s": 0.625,
+   "keys": 20,
+   "last_key_s": 0.625,
+   "seam_max_rad": 0.116,
+   "step_max_rad": 0.1347,
+   "tracks_with_dup_closing_key": 0
+  }
+ },
+ "BureauCrab_Scuttle.glb": {
+  "BureauCrab_Scuttle_Eat": {
+   "first_key_s": 0.0,
+   "imported_length_s": 1.9583,
+   "keys": 52,
+   "last_key_s": 1.9583,
+   "seam_max_rad": 0.0157,
+   "step_max_rad": 0.0951,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Scuttle_Idle": {
+   "first_key_s": 0.0,
+   "imported_length_s": 1.9583,
+   "keys": 58,
+   "last_key_s": 1.9583,
+   "seam_max_rad": 0.0419,
+   "step_max_rad": 0.067,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Scuttle_Phone": {
+   "first_key_s": 0.0,
+   "imported_length_s": 2.9583,
+   "keys": 85,
+   "last_key_s": 2.9583,
+   "seam_max_rad": 0.0389,
+   "step_max_rad": 0.12,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Scuttle_Shuffle": {
+   "first_key_s": 0.0,
+   "imported_length_s": 1.9583,
+   "keys": 60,
+   "last_key_s": 1.9583,
+   "seam_max_rad": 0.0647,
+   "step_max_rad": 0.1035,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Scuttle_Type": {
+   "first_key_s": 0.0,
+   "imported_length_s": 0.9583,
+   "keys": 29,
+   "last_key_s": 0.9583,
+   "seam_max_rad": 0.3031,
+   "step_max_rad": 0.2425,
+   "tracks_with_dup_closing_key": 0
+  },
+  "BureauCrab_Scuttle_Walk": {
+   "first_key_s": 0.0,
+   "imported_length_s": 0.625,
+   "keys": 20,
+   "last_key_s": 0.625,
+   "seam_max_rad": 0.116,
+   "step_max_rad": 0.1347,
+   "tracks_with_dup_closing_key": 0
+  }
+ }
+}

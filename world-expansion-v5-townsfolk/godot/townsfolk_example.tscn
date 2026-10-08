@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://townsfolk_v5/godot/townsfolk_manager.gd" id="1_folk"]
+
+[node name="TownsfolkV5" type="Node3D"]
+script = ExtResource("1_folk")
+data_dir = "res://townsfolk_v5"
+player_path = NodePath("../Player")

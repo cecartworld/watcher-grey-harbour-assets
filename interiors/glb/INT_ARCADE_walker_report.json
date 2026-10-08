@@ -1,0 +1,384 @@
+{
+ "_cabinet": {
+  "figure_front_dir_world": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "figure_mount_found": true,
+  "figure_mount_world": [
+   -15.215,
+   1.18,
+   34.0
+  ],
+  "mount_found": true,
+  "orb_glow_found": true,
+  "orb_world": [
+   -15.215,
+   1.2,
+   33.76
+  ]
+ },
+ "_figure": {
+  "animation_players": 1,
+  "animations": [
+   "Salvoltar_Dispense",
+   "Salvoltar_Fortune",
+   "Salvoltar_Gaze",
+   "Salvoltar_Idle",
+   "Salvoltar_Sleep",
+   "Salvoltar_Speak",
+   "Salvoltar_Wake"
+  ],
+  "bones": 19,
+  "jaw_rot_deg_at_fortune_5s": 11.2,
+  "jaw_rot_deg_at_idle_0s": 0.0,
+  "len_Salvoltar_Dispense": 2.0,
+  "len_Salvoltar_Fortune": 8.0,
+  "len_Salvoltar_Gaze": 3.0,
+  "len_Salvoltar_Idle": 4.0,
+  "len_Salvoltar_Sleep": 2.0,
+  "len_Salvoltar_Speak": 2.0,
+  "len_Salvoltar_Wake": 1.0,
+  "skeletons": 1
+ },
+ "bagatelle_to_mutoscope_0_ia": {
+  "dist_to_target": 0.05,
+  "end": [
+   -10.666,
+   0.001,
+   28.769
+  ],
+  "expect": "reach",
+  "pass": true,
+  "time_s": 0.8,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "booth_push": {
+  "dist_to_target": 1.08,
+  "end": [
+   -14.48,
+   0.001,
+   27.92
+  ],
+  "expect": "blocked",
+  "pass": true,
+  "time_s": 1.57,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "collision_shapes": 25,
+ "crane_push": {
+  "dist_to_target": 0.833,
+  "end": [
+   -16.767,
+   0.001,
+   32.7
+  ],
+  "expect": "blocked",
+  "pass": true,
+  "time_s": 1.55,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "crane_to_shellslot_ia": {
+  "dist_to_target": 0.043,
+  "end": [
+   -17.216,
+   0.01,
+   33.799
+  ],
+  "expect": "reach",
+  "pass": true,
+  "time_s": 0.93,
+  "y_max": 0.01,
+  "y_min": 0.0
+ },
+ "front_wall_push": {
+  "dist_to_target": 1.413,
+  "end": [
+   -15.215,
+   0.001,
+   27.413
+  ],
+  "expect": "blocked",
+  "pass": true,
+  "time_s": 2.15,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "grip_to_prizecounter_ia": {
+  "dist_to_target": 0.053,
+  "end": [
+   -12.347,
+   0.001,
+   33.4
+  ],
+  "expect": "reach",
+  "pass": true,
+  "time_s": 1.23,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "lantern_0_to_2_ia": {
+  "dist_to_target": 0.053,
+  "end": [
+   -10.65,
+   0.001,
+   32.447
+  ],
+  "expect": "reach",
+  "pass": true,
+  "time_s": 1.03,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "lantern_2_to_grip_ia": {
+  "dist_to_target": 0.037,
+  "end": [
+   -10.621,
+   0.001,
+   33.363
+  ],
+  "expect": "reach",
+  "pass": true,
+  "time_s": 0.62,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "mutoscope_0_to_2_ia": {
+  "dist_to_target": 0.047,
+  "end": [
+   -10.62,
+   0.001,
+   30.103
+  ],
+  "expect": "reach",
+  "pass": true,
+  "time_s": 0.97,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "mutoscope_2_to_lantern_0_ia": {
+  "dist_to_target": 0.057,
+  "end": [
+   -10.648,
+   0.001,
+   30.943
+  ],
+  "expect": "reach",
+  "pass": true,
+  "time_s": 0.57,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "mutoscope_push": {
+  "dist_to_target": 0.873,
+  "end": [
+   -10.573,
+   0.001,
+   29.45
+  ],
+  "expect": "blocked",
+  "pass": true,
+  "time_s": 1.55,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "pinball_A_to_B_ia": {
+  "dist_to_target": 0.053,
+  "end": [
+   -12.703,
+   0.001,
+   29.3
+  ],
+  "expect": "reach",
+  "pass": true,
+  "time_s": 0.53,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "pinball_B_to_bagatelle_ia": {
+  "dist_to_target": 0.045,
+  "end": [
+   -11.745,
+   0.001,
+   29.205
+  ],
+  "expect": "reach",
+  "pass": true,
+  "time_s": 0.65,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "pinball_push": {
+  "dist_to_target": 1.03,
+  "end": [
+   -13.45,
+   0.001,
+   29.37
+  ],
+  "expect": "blocked",
+  "pass": true,
+  "time_s": 1.57,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "prizecounter_push": {
+  "dist_to_target": 0.783,
+  "end": [
+   -12.4,
+   0.001,
+   33.517
+  ],
+  "expect": "blocked",
+  "pass": true,
+  "time_s": 1.6,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "prizecounter_to_salvoltar_ia": {
+  "dist_to_target": 0.043,
+  "end": [
+   -15.172,
+   0.001,
+   33.049
+  ],
+  "expect": "reach",
+  "pass": true,
+  "time_s": 2.02,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "rope_push": {
+  "dist_to_target": 1.155,
+  "end": [
+   -15.845,
+   0.001,
+   30.5
+  ],
+  "expect": "blocked",
+  "pass": true,
+  "time_s": 1.97,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "salvoltar_back_to_spawn": {
+  "dist_to_target": 0.037,
+  "end": [
+   -15.215,
+   0.001,
+   28.337
+  ],
+  "expect": "reach",
+  "pass": true,
+  "time_s": 3.37,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "salvoltar_push": {
+  "dist_to_target": 1.133,
+  "end": [
+   -15.215,
+   0.001,
+   33.167
+  ],
+  "expect": "blocked",
+  "pass": true,
+  "time_s": 1.6,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "skeeball_push": {
+  "dist_to_target": 1.11,
+  "end": [
+   -16.9,
+   0.001,
+   27.89
+  ],
+  "expect": "blocked",
+  "pass": true,
+  "time_s": 1.62,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "spawn_to_crane_ia": {
+  "dist_to_target": 0.053,
+  "end": [
+   -16.669,
+   0.001,
+   32.689
+  ],
+  "expect": "reach",
+  "pass": true,
+  "time_s": 3.77,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "spawn_to_exchange_ia": {
+  "dist_to_target": 0.043,
+  "end": [
+   -14.587,
+   0.001,
+   27.941
+  ],
+  "expect": "reach",
+  "pass": true,
+  "time_s": 0.52,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "spawn_to_pinball_A_ia": {
+  "dist_to_target": 0.052,
+  "end": [
+   -13.501,
+   0.001,
+   29.29
+  ],
+  "expect": "reach",
+  "pass": true,
+  "time_s": 1.48,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "spawn_to_salvoltar_ia": {
+  "dist_to_target": 0.037,
+  "end": [
+   -15.215,
+   0.001,
+   33.013
+  ],
+  "expect": "reach",
+  "pass": true,
+  "time_s": 3.37,
+  "y_max": 0.047,
+  "y_min": 0.001
+ },
+ "spawn_to_skeeball_A_ia": {
+  "dist_to_target": 0.051,
+  "end": [
+   -17.699,
+   0.001,
+   27.751
+  ],
+  "expect": "reach",
+  "pass": true,
+  "time_s": 1.97,
+  "y_max": 0.001,
+  "y_min": 0.001
+ },
+ "spawn_to_skeeball_B_ia": {
+  "dist_to_target": 0.041,
+  "end": [
+   -16.859,
+   0.001,
+   27.751
+  ],
+  "expect": "reach",
+  "pass": true,
+  "time_s": 1.37,
+  "y_max": 0.001,
+  "y_min": 0.001
+ }
+}

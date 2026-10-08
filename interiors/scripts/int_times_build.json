@@ -1,0 +1,510 @@
+{
+ "vis_tris": {
+  "INT_TIMES_Shell": 12134,
+  "INT_TIMES_Partition": 2852,
+  "INT_TIMES_CounterFlap": 56,
+  "INT_TIMES_Trusses": 804,
+  "INT_TIMES_Press": 1596,
+  "INT_TIMES_Press_Cylinder": 212,
+  "INT_TIMES_Press_Bed": 264,
+  "INT_TIMES_Press_Lever": 76,
+  "INT_TIMES_Chair_01": 136,
+  "INT_TIMES_Chair_02": 72,
+  "INT_TIMES_Chair_03": 136,
+  "INT_TIMES_Stairs": 1640,
+  "INT_TIMES_PressPendant": 64,
+  "INT_TIMES_PressPendant_Glow": 28,
+  "INT_TIMES_Furniture": 6424,
+  "INT_TIMES_TypistLamp_Glow": 20,
+  "INT_TIMES_EditorLamp_Glow": 20,
+  "INT_TIMES_CandlestickPhone": 116,
+  "INT_TIMES_Signs": 374,
+  "INT_TIMES_Decor": 268,
+  "INT_TIMES_WindowCards": 8
+ },
+ "total": 27300,
+ "draw_calls": 21,
+ "colliders": [
+  "COL_INT_TIMES_Floor-convcolonly",
+  "COL_INT_TIMES_WallFront-convcolonly",
+  "COL_INT_TIMES_WallBack-convcolonly",
+  "COL_INT_TIMES_WallW-convcolonly",
+  "COL_INT_TIMES_WallE-convcolonly",
+  "COL_INT_TIMES_CeilingOffice-convcolonly",
+  "COL_INT_TIMES_CeilingHall-convcolonly",
+  "COL_INT_TIMES_Partition_W-convcolonly",
+  "COL_INT_TIMES_Partition_Mid-convcolonly",
+  "COL_INT_TIMES_Counter-convcolonly",
+  "COL_INT_TIMES_Partition_E-convcolonly",
+  "COL_INT_TIMES_OpeningHeader-convcolonly",
+  "COL_INT_TIMES_Press-convcolonly",
+  "COL_INT_TIMES_Press_Flywheel-convcolonly",
+  "COL_INT_TIMES_Press_FeedBoard-convcolonly",
+  "COL_INT_TIMES_Press_FlyBoard-convcolonly",
+  "COL_INT_TIMES_Linotype-convcolonly",
+  "COL_INT_TIMES_TypeCases-convcolonly",
+  "COL_INT_TIMES_Cabinets-convcolonly",
+  "COL_INT_TIMES_PaperStock-convcolonly",
+  "COL_INT_TIMES_GalleyBench-convcolonly",
+  "COL_INT_TIMES_RollTop-convcolonly",
+  "COL_INT_TIMES_Stairs-convcolonly",
+  "COL_INT_TIMES_ReadingStand-convcolonly",
+  "COL_INT_TIMES_BackIssueRack-convcolonly",
+  "COL_INT_TIMES_TypewriterDesk-convcolonly",
+  "COL_INT_TIMES_Bundles-convcolonly",
+  "COL_INT_TIMES_Bench-convcolonly",
+  "COL_INT_TIMES_Ticker-convcolonly"
+ ],
+ "empties": {
+  "INT_TIMES_DoorIn": {
+   "godot": [
+    15.18,
+    0.12,
+    26.4
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_TIMES_DoorOut": {
+   "godot": [
+    15.18,
+    0.0,
+    26.85
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_TIMES_SpawnIn": {
+   "godot": [
+    15.18,
+    0.0,
+    28.05
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_TIMES_SpawnOut": {
+   "godot": [
+    15.18,
+    0.0,
+    25.2
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_TIMES_Bounds": {
+   "godot": [
+    13.15,
+    2.8,
+    30.65
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "half_extents_godot": [
+    4.2,
+    2.8,
+    3.8
+   ]
+  },
+  "INT_TIMES_NPC_Editor": {
+   "godot": [
+    16.05,
+    0,
+    31.3
+   ],
+   "yaw_deg_godot": -90.0,
+   "forward_godot": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TIMES_NPC_Hawker": {
+   "godot": [
+    16.3,
+    0,
+    28.2
+   ],
+   "yaw_deg_godot": 16.7,
+   "forward_godot": [
+    -0.287,
+    0.0,
+    -0.958
+   ]
+  },
+  "INT_TIMES_NPC_PrintersDevil": {
+   "godot": [
+    15.42,
+    0,
+    32.72
+   ],
+   "yaw_deg_godot": 73.3,
+   "forward_godot": [
+    -0.958,
+    0.0,
+    -0.287
+   ]
+  },
+  "INT_TIMES_NPC_CrabClerk": {
+   "godot": [
+    15.7,
+    0,
+    29.2
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_TIMES_NPC_Typist": {
+   "godot": [
+    13.0,
+    0,
+    28.62
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_TIMES_IA_TodaysIssue": {
+   "godot": [
+    10.1,
+    0,
+    29.0
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_TIMES_IA_BackIssueRack": {
+   "godot": [
+    9.75,
+    0,
+    28.1
+   ],
+   "yaw_deg_godot": 90.0,
+   "forward_godot": [
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TIMES_IA_FrontPages": {
+   "godot": [
+    9.9,
+    0,
+    28.55
+   ],
+   "yaw_deg_godot": 90.0,
+   "forward_godot": [
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TIMES_IA_FrontPagesEast": {
+   "godot": [
+    16.35,
+    0,
+    29.0
+   ],
+   "yaw_deg_godot": -90.0,
+   "forward_godot": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TIMES_IA_Typewriter": {
+   "godot": [
+    13.0,
+    0,
+    28.75
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_TIMES_IA_Ticker": {
+   "godot": [
+    10.9,
+    0,
+    28.0
+   ],
+   "yaw_deg_godot": 90.0,
+   "forward_godot": [
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TIMES_IA_Counter": {
+   "godot": [
+    15.7,
+    0,
+    29.15
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_TIMES_IA_WallPhone": {
+   "godot": [
+    16.75,
+    0,
+    29.0
+   ],
+   "yaw_deg_godot": -90.0,
+   "forward_godot": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TIMES_IA_Press": {
+   "godot": [
+    15.7,
+    0,
+    32.17
+   ],
+   "yaw_deg_godot": 90.0,
+   "forward_godot": [
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TIMES_IA_CandlestickPhone": {
+   "godot": [
+    15.75,
+    0,
+    30.75
+   ],
+   "yaw_deg_godot": -106.7,
+   "forward_godot": [
+    0.958,
+    0.0,
+    0.287
+   ]
+  },
+  "INT_TIMES_IA_BackIssueCabinets": {
+   "godot": [
+    12.7,
+    0,
+    33.45
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_TIMES_IA_TypeCases": {
+   "godot": [
+    10.4,
+    0,
+    33.45
+   ],
+   "yaw_deg_godot": 180.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "INT_TIMES_IA_Linotype": {
+   "godot": [
+    10.75,
+    0,
+    32.45
+   ],
+   "yaw_deg_godot": 90.0,
+   "forward_godot": [
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "INT_TIMES_Cam_Entrance": {
+   "godot": [
+    14.98,
+    1.6,
+    27.3
+   ],
+   "yaw_deg_godot": 163.3,
+   "forward_godot": [
+    -0.287,
+    0.0,
+    0.958
+   ]
+  },
+  "INT_TIMES_Cam_Hall": {
+   "godot": [
+    16.9,
+    2.2,
+    30.7
+   ],
+   "yaw_deg_godot": 113.0,
+   "forward_godot": [
+    -0.921,
+    0.0,
+    0.39
+   ]
+  },
+  "INT_TIMES_Light_Window": {
+   "godot": [
+    11.96,
+    1.6,
+    27.2
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_TIMES_Light_TypistLamp": {
+   "godot": [
+    13.35,
+    1.0,
+    28.06
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_TIMES_Light_EditorLamp": {
+   "godot": [
+    16.9,
+    1.0,
+    31.76
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "INT_TIMES_Light_Pendant": {
+   "godot": [
+    13.2,
+    2.85,
+    32.3
+   ],
+   "yaw_deg_godot": 0.0,
+   "forward_godot": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  }
+ },
+ "chairs": [
+  {
+   "name": "INT_TIMES_Chair_01",
+   "godot": [
+    13.0,
+    0,
+    28.66
+   ],
+   "back_yaw_deg": 0,
+   "swivel": true
+  },
+  {
+   "name": "INT_TIMES_Chair_02",
+   "godot": [
+    10.52,
+    0,
+    32.45
+   ],
+   "back_yaw_deg": 90,
+   "swivel": false
+  },
+  {
+   "name": "INT_TIMES_Chair_03",
+   "godot": [
+    16.19,
+    0,
+    31.299999999999997
+   ],
+   "back_yaw_deg": -90,
+   "swivel": true
+  }
+ ],
+ "measured": {
+  "door_leaf_x": [
+   14.66,
+   15.7
+  ],
+  "door_centre_x": 15.18,
+  "door_h": 2.15,
+  "door_glazing_y": [
+   1.71,
+   2.14
+  ],
+  "press_window": {
+   "x": [
+    10.92,
+    13.0
+   ],
+   "sill": 0.86,
+   "head": 2.34
+  },
+  "boarded_front": {
+   "x": [
+    9.12,
+    9.96
+   ],
+   "sill": 0.95,
+   "head": 2.31
+  },
+  "boarded_west": {
+   "z": [
+    30.4,
+    31.48
+   ],
+   "sill": 0.93,
+   "head": 2.27
+  }
+ }
+}

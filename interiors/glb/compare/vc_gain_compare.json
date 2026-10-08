@@ -1,0 +1,18 @@
+{
+ "INT_TAVERN": {
+  "old_median": 0.0154,
+  "new_median": 0.0689,
+  "ratio_median": 4.49,
+  "old_p75": 0.0456,
+  "new_p75": 0.1939,
+  "ratio_mean": 2.39
+ },
+ "INT_TIMES": {
+  "old_median": 0.0155,
+  "new_median": 0.0973,
+  "ratio_median": 6.28,
+  "old_p75": 0.0599,
+  "new_p75": 0.2327,
+  "ratio_mean": 2.02
+ }
+}

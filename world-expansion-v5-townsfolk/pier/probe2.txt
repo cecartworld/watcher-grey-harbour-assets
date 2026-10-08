@@ -1,0 +1,97 @@
+POSTS near y-15: n 40
+ side -1 x -1.536 -1.288 y -15.136 -14.868 z -2.602 1.032
+  zlevels [-2.6, 1.03]
+ side 1 x 1.289 1.544 y -15.118 -14.895 z -2.602 1.0
+  zlevels [-2.6, 1.0]
+post y centres [-15, -12, -9, -6, -3, 0, 3, 6, 9, 12, 15, 18] ... 21
+deck end verts 36 z [-0.27, -0.054, -0.051, -0.05, -0.048, -0.004, -0.001, 0.002] x -1.374 1.388
+deck z levels [-0.27, -0.054, -0.053, -0.052, -0.051, -0.05, -0.049, -0.048, -0.047, -0.004, -0.003, -0.002, -0.001, 0.0, 0.001, 0.002, 0.003]
+deck mats ['PierWood'] posts mats ['PierPost']
+RAYS {'-2.3,-18.0': ('PF_PierHeadLamp_Dead_0', 2.118), '-2.3,-17.8': ('PF_PierHeadLamp_Dead_0', 2.11), '-2.3,-17.7': ('PF_TelephonePole_2', 8.126), '-2.3,-17.6': ('EXP_QuayFlagStreet', -0.004), '-2.3,-17.5': ('Water', -1.7), '-2.3,-16.5': ('PF_SeaWall_-4_0', 0.39), '-2.3,-16.1': ('EXP_Land', -0.04), '-2.3,-16.0': ('EXP_Land', -0.04), '-2.3,-15.97': ('Water', -1.7), '-2.1,-18.0': ('EXP_QuayFlagStreet', -0.004), '-2.1,-17.8': ('Water', -1.7), '-2.1,-17.7': ('PF_TelephonePole_2', 8.12), '-2.1,-17.6': ('Water', -1.7), '-2.1,-17.5': ('Water', -1.7), '-2.1,-16.5': ('EXP_QuayFlagStreet', -0.004), '-2.1,-16.1': ('EXP_QuayFlagStreet', -0.004), '-2.1,-16.0': ('EXP_Land', -0.04), '-2.1,-15.97': ('Water', -1.7), '-1.9,-18.0': ('EXP_QuayFlagStreet', -0.004), '-1.9,-17.8': ('EXP_QuayFlagStreet', -0.004), '-1.9,-17.7': ('PF_TelephonePole_2', 8.113), '-1.9,-17.6': ('EXP_QuayFlagStreet', -0.004), '-1.9,-17.5': ('EXP_QuayFlagStreet', -0.004), '-1.9,-16.5': ('EXP_QuayFlagStreet', -0.004), '-1.9,-16.1': ('EXP_QuayFlagStreet', -0.004), '-1.9,-16.0': ('Water', -1.7), '-1.9,-15.97': ('Water', -1.7), '0,-18.0': ('EXP_QuayFlagStreet', -0.004), '0,-17.8': ('EXP_QuayFlagStreet', -0.004), '0,-17.7': ('PF_TelephonePole_2', 8.07), '0,-17.6': ('EXP_QuayFlagStreet', -0.004), '0,-17.5': ('EXP_QuayFlagStreet', -0.004), '0,-16.5': ('EXP_QuayFlagStreet', -0.004), '0,-16.1': ('EXP_QuayFlagStreet', -0.004), '0,-16.0': ('Water', -1.7), '0,-15.97': ('PierDeck', -0.001), '1.9,-18.0': ('EXP_QuayFlagStreet', -0.004), '1.9,-17.8': ('EXP_QuayFlagStreet', -0.004), '1.9,-17.7': ('PF_TelephonePole_2', 8.174), '1.9,-17.6': ('EXP_QuayFlagStreet', -0.004), '1.9,-17.5': ('EXP_QuayFlagStreet', -0.004), '1.9,-16.5': ('EXP_QuayFlagStreet', 0.0), '1.9,-16.1': ('EXP_QuayFlagStreet', 0.0), '1.9,-16.0': ('Water', -1.7), '1.9,-15.97': ('Water', -1.7), '2.1,-18.0': ('EXP_QuayFlagStreet', -0.004), '2.1,-17.8': ('EXP_QuayFlagStreet', 0.0), '2.1,-17.7': ('PF_TelephonePole_2', 8.203), '2.1,-17.6': ('EXP_QuayFlagStreet', -0.004), '2.1,-17.5': ('EXP_QuayFlagStreet', -0.004), '2.1,-16.5': ('EXP_QuayFlagStreet', 0.0), '2.1,-16.1': ('EXP_QuayFlagStreet', 0.0), '2.1,-16.0': ('EXP_Land', -0.04), '2.1,-15.97': ('Water', -1.7), '2.3,-18.0': ('PF_PierHeadLamp_Dead_1', 2.391), '2.3,-17.8': ('PF_PierHeadLamp_Dead_1', 2.059), '2.3,-17.7': ('PF_TelephonePole_2', 8.23), '2.3,-17.6': ('EXP_QuayFlagStreet', -0.004), '2.3,-17.5': ('Water', -1.7), '2.3,-16.5': ('PF_SeaWall_2_0', 0.79), '2.3,-16.1': ('EXP_Land', -0.04), '2.3,-16.0': ('Water', -1.7), '2.3,-15.97': ('Water', -1.7)}
+PF_SeaWall_-4_0 mats ['GH_QuayStone'] tris 957
+  edge x -2.16 y range all -17.528 -15.966
+  inner-face verts 36 y -17.484 -16.579 z [-1.98, -1.96, -1.87, -1.82, -1.76, -1.73, -1.63, -1.58, -1.57, -1.56, -1.55, -0.84, -0.78, -0.01, -0.0, 0.09]
+PF_SeaWall_2_0 mats ['GH_QuayStone'] tris 968
+  edge x 2.126 y range all -17.548 -15.978
+  inner-face verts 131 y -17.522 -16.152 z [-1.97, -1.93, -1.81, -1.65, -0.89, -0.87, -0.76, -0.62, -0.1, -0.09, -0.08, -0.04, -0.02, 0.01, 0.05, 0.06, 0.09, 0.1, 0.17, 0.18, 0.33, 0.34, 0.35]
+water mat ['HarbourWater']
+BB Landmarks TelephoneBooth [-1.7, 1.0, -0.0] [-0.1, 2.3, 2.8]
+BB Landmarks BoothLeaves [-1.7, 1.0, 0.1] [-0.3, 2.3, 2.8]
+BB Landmarks GalleonHull [2.5, 31.7, -5.6] [18.6, 54.5, 4.1]
+BB Landmarks GalleonStern [11.3, 47.6, 1.5] [18.1, 54.1, 4.4]
+BB Landmarks GalleonRail [4.4, 34.8, 0.1] [16.3, 50.7, 1.4]
+BB Landmarks GalleonMast [12.7, 47.6, -0.2] [14.1, 49.4, 19.8]
+BB Landmarks GalleonYard [8.4, 45.6, 12.6] [18.2, 51.0, 12.9]
+BB Landmarks GalleonSail [7.9, 44.1, 5.2] [17.7, 50.6, 12.5]
+BB Landmarks GalleonYard.001 [9.7, 46.5, 18.1] [17.1, 50.6, 18.4]
+BB Landmarks GalleonSail.001 [9.2, 45.1, 12.8] [16.7, 50.3, 18.1]
+BB Landmarks GalleonMast.001 [9.7, 41.8, 0.1] [11.1, 43.9, 25.1]
+BB Landmarks GalleonYard.002 [5.4, 40.0, 16.0] [15.3, 45.4, 16.3]
+BB Landmarks GalleonSail.002 [4.9, 38.5, 7.0] [14.7, 45.0, 16.0]
+BB Landmarks GalleonYard.003 [6.8, 41.0, 23.0] [14.2, 45.1, 23.3]
+BB Landmarks GalleonSail.003 [6.3, 39.5, 16.9] [13.8, 44.8, 23.0]
+BB Landmarks GalleonMast.002 [6.9, 36.5, 0.4] [8.2, 38.3, 19.5]
+BB Landmarks GalleonYard.004 [2.5, 34.6, 12.6] [12.4, 40.0, 12.9]
+BB Landmarks GalleonSail.004 [2.1, 33.1, 5.6] [11.8, 39.6, 12.5]
+BB Landmarks GalleonYard.005 [3.9, 35.5, 17.9] [11.3, 39.6, 18.2]
+BB Landmarks GalleonSail.005 [3.3, 34.0, 12.9] [10.8, 39.2, 17.8]
+BB Landmarks GalleonBowsprit [1.1, 25.6, 1.0] [6.6, 35.4, 7.1]
+BB Landmarks LHTower [-14.5, 45.0, 7.8] [-10.5, 49.0, 21.8]
+BB Landmarks LHGallery [-14.4, 45.1, 21.9] [-10.6, 48.9, 22.2]
+BB Landmarks LHCap [-13.9, 45.7, 23.7] [-11.1, 48.3, 25.3]
+BB Landmarks LHBand [-14.3, 45.2, 10.4] [-10.7, 48.8, 11.3]
+BB Landmarks LHBand.001 [-14.2, 45.3, 13.9] [-10.8, 48.7, 14.8]
+BB Landmarks LHBand.002 [-14.0, 45.5, 17.4] [-11.0, 48.5, 18.3]
+BB Landmarks LHLampRoom [-13.6, 45.9, 22.2] [-11.4, 48.1, 23.7]
+BB Landmarks GullPerched [1.0, -8.2, 1.3] [1.3, -7.8, 1.5]
+BB Landmarks GullPerchedBeak [1.0, -8.2, 1.4] [1.1, -8.2, 1.5]
+BB Landmarks GullPerchedWing [1.1, -8.1, 1.4] [1.4, -7.8, 1.4]
+BB Landmarks GullPerchedWing.001 [1.0, -8.0, 1.4] [1.3, -7.8, 1.4]
+BB Landmarks GullFlying [-9.3, 21.9, 7.4] [-8.7, 22.1, 7.7]
+BB Landmarks GullFlyingBeak [-8.7, 22.1, 7.6] [-8.6, 22.1, 7.6]
+BB Landmarks GullFlyingWing [-9.3, 22.0, 7.3] [-8.9, 22.9, 7.5]
+BB Landmarks GullFlyingWing.001 [-9.1, 21.1, 7.3] [-8.7, 22.0, 7.5]
+BB SetDressing PF_MooringPost_FG [0.8, -8.3, -0.0] [1.5, -7.6, 1.3]
+BB SetDressing PF_MooringPost_MG [-1.5, 7.3, -0.0] [-0.8, 8.0, 1.3]
+BB SetDressing PF_Barrel_A [-1.4, -7.9, -0.0] [-0.5, -7.1, 0.9]
+BB SetDressing PF_Barrel_B [-1.5, -7.3, 0.0] [-0.6, -6.3, 0.9]
+BB SetDressing PF_Barrel_C [-1.1, 2.1, -0.0] [-0.2, 3.2, 0.7]
+BB SetDressing PF_Crate_Hero [0.5, -5.0, 0.0] [1.4, -4.0, 0.8]
+BB SetDressing PF_Crate_Stack [0.5, -5.0, 0.8] [1.4, -4.1, 1.5]
+BB SetDressing PF_Crate_Lean [0.5, -4.1, -0.0] [1.5, -3.1, 1.0]
+BB SetDressing CrateStrap [0.4, -4.9, 0.0] [0.6, -4.7, 0.1]
+BB SetDressing CrateStrap.001 [0.5, -4.9, 0.7] [0.6, -4.7, 0.8]
+BB SetDressing CrateStrap.002 [0.5, -4.2, 0.0] [0.7, -4.0, 0.1]
+BB SetDressing CrateStrap.003 [0.6, -4.2, 0.7] [0.7, -4.0, 0.8]
+BB SetDressing CrateStrap.004 [1.2, -5.0, 0.0] [1.3, -4.8, 0.1]
+BB SetDressing CrateStrap.005 [1.2, -5.0, 0.7] [1.3, -4.8, 0.8]
+BB SetDressing CrateStrap.006 [1.3, -4.3, 0.0] [1.4, -4.1, 0.1]
+BB SetDressing CrateStrap.007 [1.3, -4.3, 0.7] [1.4, -4.1, 0.8]
+BB SetDressing CrateStencil [0.6, -4.9, 0.2] [1.1, -4.9, 0.6]
+BB SetDressing PF_Sack_A [0.2, -5.5, -0.0] [0.9, -4.8, 0.6]
+BB SetDressing PF_Sack_B [0.4, -5.9, -0.0] [1.2, -5.1, 0.6]
+BB SetDressing PF_LanternPost [0.7, 0.3, 0.0] [1.8, 0.9, 2.6]
+BB SetDressing PF_LanternPost_Dead0 [-1.7, 13.3, -0.0] [-0.7, 14.0, 2.7]
+BB SetDressing PF_LanternPost_Dead1 [0.7, 25.3, -0.0] [1.7, 25.9, 2.6]
+BB SetDressing PF_LanternPost_Dead2 [-1.7, 37.3, -0.0] [-0.7, 37.9, 2.6]
+BB SetDressing PF_NetRack [0.6, 2.2, 0.0] [1.4, 4.4, 1.7]
+BB SetDressing PF_MessageBottle [-0.7, -6.5, -0.0] [-0.5, -6.2, 0.1]
+BB SetDressing PF_Sloop_A [1.6, 5.2, -2.5] [4.8, 12.5, 6.1]
+BB SetDressing PF_Sloop_B [-5.2, 11.4, -2.5] [-1.7, 19.8, 7.9]
+BB SetDressing PF_Buoy [2.9, 4.7, -5.9] [3.7, 5.3, -1.1]
+BB SetDressing PF_Storehouse [-7.6, 24.2, -2.3] [-1.9, 29.5, 4.1]
+BB SetDressing PF_Headland [-17.0, 43.3, -3.5] [-8.0, 50.7, 8.6]
+BB Harbour PierDeck [-1.4, -16.0, -0.3] [1.4, 46.0, 0.0]
+BB Harbour PierPosts [-1.5, -15.1, -2.6] [1.5, 45.1, 1.1]
+BB Harbour Water [-200.0, -160.0, -1.7] [200.0, 240.0, -1.7]
+BB Harbour GroundMist [-35.0, -15.0, -1.9] [35.0, 65.0, -0.4]
+LAND (16, -6) Water -1.7
+LAND (16, -8) Water -1.7
+LAND (16, -10) Water -1.7
+LAND (14, -12) Water -1.7
+LAND (20, -6) Water -1.7
+LAND (20, -8) Water -1.7
+LAND (24, -4) Water -1.7
+LAND (-20, -15.5) Water -1.7
+LAND (-32, -15.5) Water -1.7
+

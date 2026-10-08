@@ -1,0 +1,4965 @@
+{
+ "what": "Bureau-crab lunch break: Nipper and Pinchley leave their desks, scuttle sideways out through the open door and down the sand ramp to BUREAU_LunchSpot, eat, and go back.",
+ "coords": "godot = world metres (Blender (x,y,z) -> Godot (x,z,-y)); local = castle-local Blender metres under BUREAU_OF_SAND",
+ "castle_root": {
+  "node": "BUREAU_OF_SAND",
+  "position_godot": [
+   46.8,
+   -0.2306,
+   32.6
+  ],
+  "yaw_deg_godot": -123.06
+ },
+ "loop_seconds": 56.0,
+ "fps": 24,
+ "walk_speed_m_s": 0.15,
+ "walk_clip_stride_m": 0.1,
+ "heading_note": "crabs walk SIDEWAYS: while moving, the crab local +X (Godot +X of the crab node) points along the path (or -X; whichever needs less turn). Front = local -Y Blender = +Z Godot.",
+ "lunch_spot": {
+  "node": "BUREAU_LunchSpot",
+  "local": [
+   0.8,
+   -0.9,
+   0.0608
+  ],
+  "godot": [
+   45.6093,
+   -0.1698,
+   32.7796
+  ],
+  "seats": {
+   "BureauCrab_Nipper": {
+    "local": [
+     0.915,
+     -0.925,
+     0.061
+    ],
+    "godot": [
+     45.5256,
+     -0.1696,
+     32.8624
+    ]
+   },
+   "BureauCrab_Pinchley": {
+    "local": [
+     0.685,
+     -0.875,
+     0.0606
+    ],
+    "godot": [
+     45.693,
+     -0.17,
+     32.6968
+    ]
+   }
+  }
+ },
+ "doorway": {
+  "local_centre": [
+   0.0,
+   -0.27749999999999997,
+   0.1
+  ],
+  "godot": [
+   46.5674,
+   -0.1306,
+   32.4486
+  ],
+  "visual_opening_m": [
+   0.14,
+   0.2
+  ],
+  "collider_opening_m": [
+   0.14,
+   0.16
+  ],
+  "threshold_z_local": 0.112
+ },
+ "how_to_drive": {
+  "option_A": "Simplest: keep each crab node at its desk transform (bureau_of_sand.json crabs[].position_godot / yaw_deg_godot) and play <Name>_LunchBreak for BOTH crabs at the SAME moment (no delay: the 4 s stagger is baked in), once or looped, then back to the work clip. Set the clip length to loop_seconds for a seamless loop. The root bone carries the crab out and back; the node never moves.",
+  "option_B": "Path-driven: move the node along waypoints_godot at walk_speed_m_s playing <Name>_Walk (loop, in place), yaw from samples or heading_note; at the seat play <Name>_Eat facing the lunch spot; walk the reversed list back; then the default work clip. samples[] gives the exact baked pose path at 4 Hz.",
+  "timer_example": "every 90-180 s (random) start Nipper and Pinchley together (delay 0). Tested safe for a Pinchley start delay of 0 .. 3.5 s (see clearance_v61)."
+ },
+ "crabs": {
+  "BureauCrab_Pinchley": {
+   "clips": {
+    "lunch": "BureauCrab_Pinchley_LunchBreak",
+    "walk": "BureauCrab_Pinchley_Walk",
+    "eat": "BureauCrab_Pinchley_Eat",
+    "work": "BureauCrab_Pinchley_Type"
+   },
+   "schedule_s": {
+    "leave_desk_s": 7.0,
+    "arrive_lunch_s": 18.29,
+    "leave_lunch_s": 30.0,
+    "back_at_desk_s": 41.29,
+    "path_length_m": 1.693
+   },
+   "waypoints_local": [
+    [
+     -0.25,
+     -0.075,
+     0.108
+    ],
+    [
+     -0.1,
+     -0.07,
+     0.108
+    ],
+    [
+     0.0,
+     -0.24,
+     0.108
+    ],
+    [
+     0.0,
+     -0.36,
+     0.104
+    ],
+    [
+     0.0,
+     -0.56,
+     0.104
+    ],
+    [
+     0.0,
+     -0.9,
+     0.0372
+    ],
+    [
+     0.4,
+     -0.89,
+     0.0521
+    ],
+    [
+     0.685,
+     -0.875,
+     0.0606
+    ]
+   ],
+   "waypoints_godot": [
+    [
+     46.8735,
+     -0.1226,
+     32.3496
+    ],
+    [
+     46.7959,
+     -0.1226,
+     32.478
+    ],
+    [
+     46.5988,
+     -0.1226,
+     32.4691
+    ],
+    [
+     46.4983,
+     -0.1266,
+     32.4036
+    ],
+    [
+     46.3306,
+     -0.1266,
+     32.2945
+    ],
+    [
+     46.0457,
+     -0.1935,
+     32.1091
+    ],
+    [
+     45.8359,
+     -0.1785,
+     32.4498
+    ],
+    [
+     45.693,
+     -0.17,
+     32.6968
+    ]
+   ],
+   "samples": [
+    {
+     "t": 0.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 0.25,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 0.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 0.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 1.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 1.25,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 1.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 1.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 2.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 2.25,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 2.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 2.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 3.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 3.25,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 3.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 3.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 4.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 4.25,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 4.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 4.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 5.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 5.25,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 5.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 5.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 6.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 6.25,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 6.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 6.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 7.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -121.15,
+     "state": "walk_out"
+    },
+    {
+     "t": 7.25,
+     "godot": [
+      46.8541,
+      -0.1226,
+      32.3816
+     ],
+     "yaw_deg_godot": -121.15,
+     "state": "walk_out"
+    },
+    {
+     "t": 7.5,
+     "godot": [
+      46.8347,
+      -0.1226,
+      32.4137
+     ],
+     "yaw_deg_godot": -121.15,
+     "state": "walk_out"
+    },
+    {
+     "t": 7.75,
+     "godot": [
+      46.8153,
+      -0.1226,
+      32.4458
+     ],
+     "yaw_deg_godot": -121.15,
+     "state": "walk_out"
+    },
+    {
+     "t": 8.0,
+     "godot": [
+      46.7959,
+      -0.1226,
+      32.4779
+     ],
+     "yaw_deg_godot": -121.15,
+     "state": "walk_out"
+    },
+    {
+     "t": 8.25,
+     "godot": [
+      46.7585,
+      -0.1226,
+      32.4763
+     ],
+     "yaw_deg_godot": 177.41,
+     "state": "walk_out"
+    },
+    {
+     "t": 8.5,
+     "godot": [
+      46.721,
+      -0.1226,
+      32.4746
+     ],
+     "yaw_deg_godot": 177.41,
+     "state": "walk_out"
+    },
+    {
+     "t": 8.75,
+     "godot": [
+      46.6836,
+      -0.1226,
+      32.4729
+     ],
+     "yaw_deg_godot": 177.41,
+     "state": "walk_out"
+    },
+    {
+     "t": 9.0,
+     "godot": [
+      46.6461,
+      -0.1226,
+      32.4712
+     ],
+     "yaw_deg_godot": 177.41,
+     "state": "walk_out"
+    },
+    {
+     "t": 9.25,
+     "godot": [
+      46.6087,
+      -0.1226,
+      32.4695
+     ],
+     "yaw_deg_godot": 177.41,
+     "state": "walk_out"
+    },
+    {
+     "t": 9.5,
+     "godot": [
+      46.5756,
+      -0.1186,
+      32.454
+     ],
+     "yaw_deg_godot": 146.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 9.75,
+     "godot": [
+      46.5442,
+      -0.1186,
+      32.4335
+     ],
+     "yaw_deg_godot": 146.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 10.0,
+     "godot": [
+      46.5128,
+      -0.1266,
+      32.4131
+     ],
+     "yaw_deg_godot": 146.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 10.25,
+     "godot": [
+      46.4813,
+      -0.1266,
+      32.3926
+     ],
+     "yaw_deg_godot": 146.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 10.5,
+     "godot": [
+      46.4499,
+      -0.1266,
+      32.3722
+     ],
+     "yaw_deg_godot": 146.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 10.75,
+     "godot": [
+      46.4185,
+      -0.1266,
+      32.3517
+     ],
+     "yaw_deg_godot": 146.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 11.0,
+     "godot": [
+      46.3871,
+      -0.1266,
+      32.3313
+     ],
+     "yaw_deg_godot": 146.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 11.25,
+     "godot": [
+      46.3556,
+      -0.1266,
+      32.3108
+     ],
+     "yaw_deg_godot": 146.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 11.5,
+     "godot": [
+      46.3242,
+      -0.129,
+      32.2904
+     ],
+     "yaw_deg_godot": 146.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 11.75,
+     "godot": [
+      46.2928,
+      -0.1403,
+      32.2699
+     ],
+     "yaw_deg_godot": 146.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 12.0,
+     "godot": [
+      46.2613,
+      -0.1517,
+      32.2494
+     ],
+     "yaw_deg_godot": 146.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 12.25,
+     "godot": [
+      46.2299,
+      -0.1631,
+      32.229
+     ],
+     "yaw_deg_godot": 146.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 12.5,
+     "godot": [
+      46.1985,
+      -0.1745,
+      32.2085
+     ],
+     "yaw_deg_godot": 146.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 12.75,
+     "godot": [
+      46.167,
+      -0.1858,
+      32.1881
+     ],
+     "yaw_deg_godot": 146.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 13.0,
+     "godot": [
+      46.1356,
+      -0.1901,
+      32.1676
+     ],
+     "yaw_deg_godot": 146.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 13.25,
+     "godot": [
+      46.1042,
+      -0.1913,
+      32.1472
+     ],
+     "yaw_deg_godot": 146.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 13.5,
+     "godot": [
+      46.0728,
+      -0.1925,
+      32.1267
+     ],
+     "yaw_deg_godot": 146.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 13.75,
+     "godot": [
+      46.043,
+      -0.1931,
+      32.1135
+     ],
+     "yaw_deg_godot": 135.01,
+     "state": "walk_out"
+    },
+    {
+     "t": 14.0,
+     "godot": [
+      46.0233,
+      -0.1904,
+      32.1454
+     ],
+     "yaw_deg_godot": 63.39,
+     "state": "walk_out"
+    },
+    {
+     "t": 14.25,
+     "godot": [
+      46.0036,
+      -0.1877,
+      32.1774
+     ],
+     "yaw_deg_godot": 58.38,
+     "state": "walk_out"
+    },
+    {
+     "t": 14.5,
+     "godot": [
+      45.984,
+      -0.1861,
+      32.2093
+     ],
+     "yaw_deg_godot": 58.38,
+     "state": "walk_out"
+    },
+    {
+     "t": 14.75,
+     "godot": [
+      45.9643,
+      -0.1851,
+      32.2412
+     ],
+     "yaw_deg_godot": 58.38,
+     "state": "walk_out"
+    },
+    {
+     "t": 15.0,
+     "godot": [
+      45.9446,
+      -0.1841,
+      32.2732
+     ],
+     "yaw_deg_godot": 58.38,
+     "state": "walk_out"
+    },
+    {
+     "t": 15.25,
+     "godot": [
+      45.925,
+      -0.1831,
+      32.3051
+     ],
+     "yaw_deg_godot": 58.38,
+     "state": "walk_out"
+    },
+    {
+     "t": 15.5,
+     "godot": [
+      45.9053,
+      -0.1821,
+      32.337
+     ],
+     "yaw_deg_godot": 58.38,
+     "state": "walk_out"
+    },
+    {
+     "t": 15.75,
+     "godot": [
+      45.8857,
+      -0.1811,
+      32.369
+     ],
+     "yaw_deg_godot": 58.38,
+     "state": "walk_out"
+    },
+    {
+     "t": 16.0,
+     "godot": [
+      45.866,
+      -0.1801,
+      32.4009
+     ],
+     "yaw_deg_godot": 58.38,
+     "state": "walk_out"
+    },
+    {
+     "t": 16.25,
+     "godot": [
+      45.8463,
+      -0.1791,
+      32.4328
+     ],
+     "yaw_deg_godot": 58.38,
+     "state": "walk_out"
+    },
+    {
+     "t": 16.5,
+     "godot": [
+      45.8271,
+      -0.178,
+      32.465
+     ],
+     "yaw_deg_godot": 59.96,
+     "state": "walk_out"
+    },
+    {
+     "t": 16.75,
+     "godot": [
+      45.8083,
+      -0.1769,
+      32.4975
+     ],
+     "yaw_deg_godot": 59.96,
+     "state": "walk_out"
+    },
+    {
+     "t": 17.0,
+     "godot": [
+      45.7895,
+      -0.1758,
+      32.5299
+     ],
+     "yaw_deg_godot": 59.96,
+     "state": "walk_out"
+    },
+    {
+     "t": 17.25,
+     "godot": [
+      45.7708,
+      -0.1747,
+      32.5624
+     ],
+     "yaw_deg_godot": 59.96,
+     "state": "walk_out"
+    },
+    {
+     "t": 17.5,
+     "godot": [
+      45.752,
+      -0.1735,
+      32.5948
+     ],
+     "yaw_deg_godot": 59.96,
+     "state": "walk_out"
+    },
+    {
+     "t": 17.75,
+     "godot": [
+      45.7332,
+      -0.1724,
+      32.6273
+     ],
+     "yaw_deg_godot": 59.96,
+     "state": "walk_out"
+    },
+    {
+     "t": 18.0,
+     "godot": [
+      45.7144,
+      -0.1713,
+      32.6598
+     ],
+     "yaw_deg_godot": 59.96,
+     "state": "walk_out"
+    },
+    {
+     "t": 18.25,
+     "godot": [
+      45.6957,
+      -0.1702,
+      32.6922
+     ],
+     "yaw_deg_godot": 59.96,
+     "state": "walk_out"
+    },
+    {
+     "t": 18.5,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -11.66,
+     "state": "eat"
+    },
+    {
+     "t": 18.75,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 19.0,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 19.25,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 19.5,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 19.75,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 20.0,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 20.25,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 20.5,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 20.75,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 21.0,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 21.25,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 21.5,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 21.75,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 22.0,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 22.25,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 22.5,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 22.75,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 23.0,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 23.25,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 23.5,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 23.75,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 24.0,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 24.25,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 24.5,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 24.75,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 25.0,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 25.25,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 25.5,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 25.75,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 26.0,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 26.25,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 26.5,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 26.75,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 27.0,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 27.25,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 27.5,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 27.75,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 28.0,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 28.25,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 28.5,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 28.75,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 29.0,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 29.25,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 29.5,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 29.75,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -45.32,
+     "state": "eat"
+    },
+    {
+     "t": 30.0,
+     "godot": [
+      45.693,
+      -0.17,
+      32.6968
+     ],
+     "yaw_deg_godot": -57.26,
+     "state": "walk_back"
+    },
+    {
+     "t": 30.25,
+     "godot": [
+      45.7118,
+      -0.1712,
+      32.6644
+     ],
+     "yaw_deg_godot": -120.04,
+     "state": "walk_back"
+    },
+    {
+     "t": 30.5,
+     "godot": [
+      45.7305,
+      -0.1723,
+      32.6319
+     ],
+     "yaw_deg_godot": -120.04,
+     "state": "walk_back"
+    },
+    {
+     "t": 30.75,
+     "godot": [
+      45.7493,
+      -0.1734,
+      32.5995
+     ],
+     "yaw_deg_godot": -120.04,
+     "state": "walk_back"
+    },
+    {
+     "t": 31.0,
+     "godot": [
+      45.7681,
+      -0.1745,
+      32.567
+     ],
+     "yaw_deg_godot": -120.04,
+     "state": "walk_back"
+    },
+    {
+     "t": 31.25,
+     "godot": [
+      45.7869,
+      -0.1756,
+      32.5345
+     ],
+     "yaw_deg_godot": -120.04,
+     "state": "walk_back"
+    },
+    {
+     "t": 31.5,
+     "godot": [
+      45.8056,
+      -0.1767,
+      32.5021
+     ],
+     "yaw_deg_godot": -120.04,
+     "state": "walk_back"
+    },
+    {
+     "t": 31.75,
+     "godot": [
+      45.8244,
+      -0.1778,
+      32.4696
+     ],
+     "yaw_deg_godot": -120.04,
+     "state": "walk_back"
+    },
+    {
+     "t": 32.0,
+     "godot": [
+      45.8435,
+      -0.1789,
+      32.4374
+     ],
+     "yaw_deg_godot": -121.62,
+     "state": "walk_back"
+    },
+    {
+     "t": 32.25,
+     "godot": [
+      45.8632,
+      -0.1799,
+      32.4054
+     ],
+     "yaw_deg_godot": -121.62,
+     "state": "walk_back"
+    },
+    {
+     "t": 32.5,
+     "godot": [
+      45.8829,
+      -0.1809,
+      32.3735
+     ],
+     "yaw_deg_godot": -121.62,
+     "state": "walk_back"
+    },
+    {
+     "t": 32.75,
+     "godot": [
+      45.9025,
+      -0.1819,
+      32.3416
+     ],
+     "yaw_deg_godot": -121.62,
+     "state": "walk_back"
+    },
+    {
+     "t": 33.0,
+     "godot": [
+      45.9222,
+      -0.183,
+      32.3096
+     ],
+     "yaw_deg_godot": -121.62,
+     "state": "walk_back"
+    },
+    {
+     "t": 33.25,
+     "godot": [
+      45.9418,
+      -0.184,
+      32.2777
+     ],
+     "yaw_deg_godot": -121.62,
+     "state": "walk_back"
+    },
+    {
+     "t": 33.5,
+     "godot": [
+      45.9615,
+      -0.185,
+      32.2458
+     ],
+     "yaw_deg_godot": -121.62,
+     "state": "walk_back"
+    },
+    {
+     "t": 33.75,
+     "godot": [
+      45.9812,
+      -0.186,
+      32.2138
+     ],
+     "yaw_deg_godot": -121.62,
+     "state": "walk_back"
+    },
+    {
+     "t": 34.0,
+     "godot": [
+      46.0008,
+      -0.1873,
+      32.1819
+     ],
+     "yaw_deg_godot": -121.62,
+     "state": "walk_back"
+    },
+    {
+     "t": 34.25,
+     "godot": [
+      46.0205,
+      -0.19,
+      32.15
+     ],
+     "yaw_deg_godot": -121.62,
+     "state": "walk_back"
+    },
+    {
+     "t": 34.5,
+     "godot": [
+      46.0402,
+      -0.1927,
+      32.118
+     ],
+     "yaw_deg_godot": -121.62,
+     "state": "walk_back"
+    },
+    {
+     "t": 34.75,
+     "godot": [
+      46.0683,
+      -0.1926,
+      32.1238
+     ],
+     "yaw_deg_godot": -61.94,
+     "state": "walk_back"
+    },
+    {
+     "t": 35.0,
+     "godot": [
+      46.0997,
+      -0.1915,
+      32.1443
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 35.25,
+     "godot": [
+      46.1311,
+      -0.1903,
+      32.1647
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 35.5,
+     "godot": [
+      46.1626,
+      -0.1874,
+      32.1852
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 35.75,
+     "godot": [
+      46.194,
+      -0.1761,
+      32.2056
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 36.0,
+     "godot": [
+      46.2254,
+      -0.1647,
+      32.2261
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 36.25,
+     "godot": [
+      46.2569,
+      -0.1533,
+      32.2465
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 36.5,
+     "godot": [
+      46.2883,
+      -0.142,
+      32.267
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 36.75,
+     "godot": [
+      46.3197,
+      -0.1306,
+      32.2874
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 37.0,
+     "godot": [
+      46.3512,
+      -0.1266,
+      32.3079
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 37.25,
+     "godot": [
+      46.3826,
+      -0.1266,
+      32.3284
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 37.5,
+     "godot": [
+      46.414,
+      -0.1266,
+      32.3488
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 37.75,
+     "godot": [
+      46.4454,
+      -0.1266,
+      32.3693
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 38.0,
+     "godot": [
+      46.4769,
+      -0.1266,
+      32.3897
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 38.25,
+     "godot": [
+      46.5083,
+      -0.1266,
+      32.4102
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 38.5,
+     "godot": [
+      46.5397,
+      -0.1186,
+      32.4306
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 38.75,
+     "godot": [
+      46.5712,
+      -0.1186,
+      32.4511
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 39.0,
+     "godot": [
+      46.6033,
+      -0.1226,
+      32.4693
+     ],
+     "yaw_deg_godot": -21.12,
+     "state": "walk_back"
+    },
+    {
+     "t": 39.25,
+     "godot": [
+      46.6408,
+      -0.1226,
+      32.471
+     ],
+     "yaw_deg_godot": -2.59,
+     "state": "walk_back"
+    },
+    {
+     "t": 39.5,
+     "godot": [
+      46.6782,
+      -0.1226,
+      32.4727
+     ],
+     "yaw_deg_godot": -2.59,
+     "state": "walk_back"
+    },
+    {
+     "t": 39.75,
+     "godot": [
+      46.7157,
+      -0.1226,
+      32.4744
+     ],
+     "yaw_deg_godot": -2.59,
+     "state": "walk_back"
+    },
+    {
+     "t": 40.0,
+     "godot": [
+      46.7532,
+      -0.1226,
+      32.4761
+     ],
+     "yaw_deg_godot": -2.59,
+     "state": "walk_back"
+    },
+    {
+     "t": 40.25,
+     "godot": [
+      46.7906,
+      -0.1226,
+      32.4778
+     ],
+     "yaw_deg_godot": -2.59,
+     "state": "walk_back"
+    },
+    {
+     "t": 40.5,
+     "godot": [
+      46.8126,
+      -0.1226,
+      32.4504
+     ],
+     "yaw_deg_godot": 58.85,
+     "state": "walk_back"
+    },
+    {
+     "t": 40.75,
+     "godot": [
+      46.832,
+      -0.1226,
+      32.4183
+     ],
+     "yaw_deg_godot": 58.85,
+     "state": "walk_back"
+    },
+    {
+     "t": 41.0,
+     "godot": [
+      46.8513,
+      -0.1226,
+      32.3862
+     ],
+     "yaw_deg_godot": 58.85,
+     "state": "walk_back"
+    },
+    {
+     "t": 41.25,
+     "godot": [
+      46.8707,
+      -0.1226,
+      32.3541
+     ],
+     "yaw_deg_godot": 58.85,
+     "state": "walk_back"
+    },
+    {
+     "t": 41.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": 130.47,
+     "state": "work"
+    },
+    {
+     "t": 41.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -157.91,
+     "state": "work"
+    },
+    {
+     "t": 42.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 42.25,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 42.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 42.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 43.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 43.25,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 43.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 43.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 44.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 44.25,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 44.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 44.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 45.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 45.25,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 45.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 45.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 46.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 46.25,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 46.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 46.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 47.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 47.25,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 47.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 47.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 48.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 48.25,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 48.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 48.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 49.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 49.25,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 49.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 49.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 50.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 50.25,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 50.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 50.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 51.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 51.25,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 51.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 51.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 52.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 52.25,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 52.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 52.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 53.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 53.25,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 53.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 53.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 54.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 54.25,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 54.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 54.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 55.0,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 55.25,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 55.5,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 55.75,
+     "godot": [
+      46.8735,
+      -0.1226,
+      32.3496
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    }
+   ]
+  },
+  "BureauCrab_Nipper": {
+   "clips": {
+    "lunch": "BureauCrab_Nipper_LunchBreak",
+    "walk": "BureauCrab_Nipper_Walk",
+    "eat": "BureauCrab_Nipper_Eat",
+    "work": "BureauCrab_Nipper_Shuffle"
+   },
+   "schedule_s": {
+    "leave_desk_s": 3.0,
+    "arrive_lunch_s": 17.01,
+    "leave_lunch_s": 38.0,
+    "back_at_desk_s": 52.01,
+    "path_length_m": 2.102
+   },
+   "waypoints_local": [
+    [
+     0.15,
+     0.135,
+     0.108
+    ],
+    [
+     0.06,
+     0.1,
+     0.108
+    ],
+    [
+     0.02,
+     -0.02,
+     0.108
+    ],
+    [
+     0.0,
+     -0.24,
+     0.108
+    ],
+    [
+     0.0,
+     -0.36,
+     0.104
+    ],
+    [
+     0.0,
+     -0.56,
+     0.104
+    ],
+    [
+     0.0,
+     -0.9,
+     0.0372
+    ],
+    [
+     0.35,
+     -1.06,
+     0.0333
+    ],
+    [
+     0.75,
+     -1.06,
+     0.0431
+    ],
+    [
+     0.915,
+     -0.925,
+     0.061
+    ]
+   ],
+   "waypoints_godot": [
+    [
+     46.8313,
+     -0.1226,
+     32.7994
+    ],
+    [
+     46.8511,
+     -0.1226,
+     32.7048
+    ],
+    [
+     46.7723,
+     -0.1226,
+     32.6059
+    ],
+    [
+     46.5988,
+     -0.1226,
+     32.4691
+    ],
+    [
+     46.4983,
+     -0.1266,
+     32.4036
+    ],
+    [
+     46.3306,
+     -0.1266,
+     32.2945
+    ],
+    [
+     46.0457,
+     -0.1935,
+     32.1091
+    ],
+    [
+     45.7207,
+     -0.1973,
+     32.3152
+    ],
+    [
+     45.5025,
+     -0.1876,
+     32.6504
+    ],
+    [
+     45.5256,
+     -0.1696,
+     32.8624
+    ]
+   ],
+   "samples": [
+    {
+     "t": 0.0,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 0.25,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 0.5,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 0.75,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 1.0,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 1.25,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 1.5,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 1.75,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 2.0,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 2.25,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 2.5,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 2.75,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 3.0,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -111.12,
+     "state": "walk_out"
+    },
+    {
+     "t": 3.25,
+     "godot": [
+      46.839,
+      -0.1226,
+      32.7626
+     ],
+     "yaw_deg_godot": -101.81,
+     "state": "walk_out"
+    },
+    {
+     "t": 3.5,
+     "godot": [
+      46.8467,
+      -0.1226,
+      32.7259
+     ],
+     "yaw_deg_godot": -101.81,
+     "state": "walk_out"
+    },
+    {
+     "t": 3.75,
+     "godot": [
+      46.8412,
+      -0.1226,
+      32.6924
+     ],
+     "yaw_deg_godot": -66.0,
+     "state": "walk_out"
+    },
+    {
+     "t": 4.0,
+     "godot": [
+      46.8178,
+      -0.1226,
+      32.663
+     ],
+     "yaw_deg_godot": -51.49,
+     "state": "walk_out"
+    },
+    {
+     "t": 4.25,
+     "godot": [
+      46.7945,
+      -0.1226,
+      32.6337
+     ],
+     "yaw_deg_godot": -51.49,
+     "state": "walk_out"
+    },
+    {
+     "t": 4.5,
+     "godot": [
+      46.7708,
+      -0.1226,
+      32.6046
+     ],
+     "yaw_deg_godot": -39.55,
+     "state": "walk_out"
+    },
+    {
+     "t": 4.75,
+     "godot": [
+      46.7414,
+      -0.1226,
+      32.5814
+     ],
+     "yaw_deg_godot": -38.25,
+     "state": "walk_out"
+    },
+    {
+     "t": 5.0,
+     "godot": [
+      46.7119,
+      -0.1226,
+      32.5582
+     ],
+     "yaw_deg_godot": -38.25,
+     "state": "walk_out"
+    },
+    {
+     "t": 5.25,
+     "godot": [
+      46.6825,
+      -0.1226,
+      32.535
+     ],
+     "yaw_deg_godot": -38.25,
+     "state": "walk_out"
+    },
+    {
+     "t": 5.5,
+     "godot": [
+      46.653,
+      -0.1226,
+      32.5118
+     ],
+     "yaw_deg_godot": -38.25,
+     "state": "walk_out"
+    },
+    {
+     "t": 5.75,
+     "godot": [
+      46.6236,
+      -0.1226,
+      32.4886
+     ],
+     "yaw_deg_godot": -38.25,
+     "state": "walk_out"
+    },
+    {
+     "t": 6.0,
+     "godot": [
+      46.5938,
+      -0.1226,
+      32.4658
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_out"
+    },
+    {
+     "t": 6.25,
+     "godot": [
+      46.5624,
+      -0.1186,
+      32.4453
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_out"
+    },
+    {
+     "t": 6.5,
+     "godot": [
+      46.5309,
+      -0.1186,
+      32.4249
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_out"
+    },
+    {
+     "t": 6.75,
+     "godot": [
+      46.4995,
+      -0.1266,
+      32.4044
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_out"
+    },
+    {
+     "t": 7.0,
+     "godot": [
+      46.4681,
+      -0.1266,
+      32.384
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_out"
+    },
+    {
+     "t": 7.25,
+     "godot": [
+      46.4366,
+      -0.1266,
+      32.3635
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_out"
+    },
+    {
+     "t": 7.5,
+     "godot": [
+      46.4052,
+      -0.1266,
+      32.3431
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_out"
+    },
+    {
+     "t": 7.75,
+     "godot": [
+      46.3738,
+      -0.1266,
+      32.3226
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_out"
+    },
+    {
+     "t": 8.0,
+     "godot": [
+      46.3423,
+      -0.1266,
+      32.3022
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_out"
+    },
+    {
+     "t": 8.25,
+     "godot": [
+      46.3109,
+      -0.1338,
+      32.2817
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_out"
+    },
+    {
+     "t": 8.5,
+     "godot": [
+      46.2795,
+      -0.1451,
+      32.2612
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_out"
+    },
+    {
+     "t": 8.75,
+     "godot": [
+      46.2481,
+      -0.1565,
+      32.2408
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_out"
+    },
+    {
+     "t": 9.0,
+     "godot": [
+      46.2166,
+      -0.1679,
+      32.2203
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_out"
+    },
+    {
+     "t": 9.25,
+     "godot": [
+      46.1852,
+      -0.1793,
+      32.1999
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_out"
+    },
+    {
+     "t": 9.5,
+     "godot": [
+      46.1538,
+      -0.1894,
+      32.1794
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_out"
+    },
+    {
+     "t": 9.75,
+     "godot": [
+      46.1223,
+      -0.1906,
+      32.159
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_out"
+    },
+    {
+     "t": 10.0,
+     "godot": [
+      46.0909,
+      -0.1918,
+      32.1385
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_out"
+    },
+    {
+     "t": 10.25,
+     "godot": [
+      46.0595,
+      -0.193,
+      32.1181
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_out"
+    },
+    {
+     "t": 10.5,
+     "godot": [
+      46.0279,
+      -0.1924,
+      32.1204
+     ],
+     "yaw_deg_godot": 14.69,
+     "state": "walk_out"
+    },
+    {
+     "t": 10.75,
+     "godot": [
+      45.9962,
+      -0.1905,
+      32.1404
+     ],
+     "yaw_deg_godot": 32.38,
+     "state": "walk_out"
+    },
+    {
+     "t": 11.0,
+     "godot": [
+      45.9646,
+      -0.1913,
+      32.1605
+     ],
+     "yaw_deg_godot": 32.38,
+     "state": "walk_out"
+    },
+    {
+     "t": 11.25,
+     "godot": [
+      45.9329,
+      -0.1921,
+      32.1806
+     ],
+     "yaw_deg_godot": 32.38,
+     "state": "walk_out"
+    },
+    {
+     "t": 11.5,
+     "godot": [
+      45.9012,
+      -0.1929,
+      32.2007
+     ],
+     "yaw_deg_godot": 32.38,
+     "state": "walk_out"
+    },
+    {
+     "t": 11.75,
+     "godot": [
+      45.8696,
+      -0.1936,
+      32.2208
+     ],
+     "yaw_deg_godot": 32.38,
+     "state": "walk_out"
+    },
+    {
+     "t": 12.0,
+     "godot": [
+      45.8379,
+      -0.1944,
+      32.2408
+     ],
+     "yaw_deg_godot": 32.38,
+     "state": "walk_out"
+    },
+    {
+     "t": 12.25,
+     "godot": [
+      45.8062,
+      -0.1952,
+      32.2609
+     ],
+     "yaw_deg_godot": 32.38,
+     "state": "walk_out"
+    },
+    {
+     "t": 12.5,
+     "godot": [
+      45.7745,
+      -0.196,
+      32.281
+     ],
+     "yaw_deg_godot": 32.38,
+     "state": "walk_out"
+    },
+    {
+     "t": 12.75,
+     "godot": [
+      45.7429,
+      -0.1968,
+      32.3011
+     ],
+     "yaw_deg_godot": 32.38,
+     "state": "walk_out"
+    },
+    {
+     "t": 13.0,
+     "godot": [
+      45.7146,
+      -0.197,
+      32.3246
+     ],
+     "yaw_deg_godot": 56.25,
+     "state": "walk_out"
+    },
+    {
+     "t": 13.25,
+     "godot": [
+      45.6941,
+      -0.1961,
+      32.356
+     ],
+     "yaw_deg_godot": 56.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 13.5,
+     "godot": [
+      45.6736,
+      -0.1952,
+      32.3874
+     ],
+     "yaw_deg_godot": 56.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 13.75,
+     "godot": [
+      45.6532,
+      -0.1943,
+      32.4188
+     ],
+     "yaw_deg_godot": 56.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 14.0,
+     "godot": [
+      45.6327,
+      -0.1934,
+      32.4503
+     ],
+     "yaw_deg_godot": 56.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 14.25,
+     "godot": [
+      45.6123,
+      -0.1925,
+      32.4817
+     ],
+     "yaw_deg_godot": 56.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 14.5,
+     "godot": [
+      45.5918,
+      -0.1916,
+      32.5131
+     ],
+     "yaw_deg_godot": 56.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 14.75,
+     "godot": [
+      45.5714,
+      -0.1907,
+      32.5446
+     ],
+     "yaw_deg_godot": 56.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 15.0,
+     "godot": [
+      45.5509,
+      -0.1897,
+      32.576
+     ],
+     "yaw_deg_godot": 56.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 15.25,
+     "godot": [
+      45.5305,
+      -0.1888,
+      32.6074
+     ],
+     "yaw_deg_godot": 56.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 15.5,
+     "godot": [
+      45.51,
+      -0.1879,
+      32.6389
+     ],
+     "yaw_deg_godot": 56.94,
+     "state": "walk_out"
+    },
+    {
+     "t": 15.75,
+     "godot": [
+      45.5051,
+      -0.1856,
+      32.674
+     ],
+     "yaw_deg_godot": 96.23,
+     "state": "walk_out"
+    },
+    {
+     "t": 16.0,
+     "godot": [
+      45.5091,
+      -0.1824,
+      32.7113
+     ],
+     "yaw_deg_godot": 96.23,
+     "state": "walk_out"
+    },
+    {
+     "t": 16.25,
+     "godot": [
+      45.5132,
+      -0.1793,
+      32.7485
+     ],
+     "yaw_deg_godot": 96.23,
+     "state": "walk_out"
+    },
+    {
+     "t": 16.5,
+     "godot": [
+      45.5173,
+      -0.1761,
+      32.7858
+     ],
+     "yaw_deg_godot": 96.23,
+     "state": "walk_out"
+    },
+    {
+     "t": 16.75,
+     "godot": [
+      45.5213,
+      -0.1729,
+      32.8231
+     ],
+     "yaw_deg_godot": 96.23,
+     "state": "walk_out"
+    },
+    {
+     "t": 17.0,
+     "godot": [
+      45.5254,
+      -0.1698,
+      32.8604
+     ],
+     "yaw_deg_godot": 96.23,
+     "state": "walk_out"
+    },
+    {
+     "t": 17.25,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 17.5,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 17.75,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 18.0,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 18.25,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 18.5,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 18.75,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 19.0,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 19.25,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 19.5,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 19.75,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 20.0,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 20.25,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 20.5,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 20.75,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 21.0,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 21.25,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 21.5,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 21.75,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 22.0,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 22.25,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 22.5,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 22.75,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 23.0,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 23.25,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 23.5,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 23.75,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 24.0,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 24.25,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 24.5,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 24.75,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 25.0,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 25.25,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 25.5,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 25.75,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 26.0,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 26.25,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 26.5,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 26.75,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 27.0,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 27.25,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 27.5,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 27.75,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 28.0,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 28.25,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 28.5,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 28.75,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 29.0,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 29.25,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 29.5,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 29.75,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 30.0,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 30.25,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 30.5,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 30.75,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 31.0,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 31.25,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 31.5,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 31.75,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 32.0,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 32.25,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 32.5,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 32.75,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 33.0,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 33.25,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 33.5,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 33.75,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 34.0,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 34.25,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 34.5,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 34.75,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 35.0,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 35.25,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 35.5,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 35.75,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 36.0,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 36.25,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 36.5,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 36.75,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 37.0,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 37.25,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 37.5,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 37.75,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 134.68,
+     "state": "eat"
+    },
+    {
+     "t": 38.0,
+     "godot": [
+      45.5256,
+      -0.1696,
+      32.8624
+     ],
+     "yaw_deg_godot": 122.74,
+     "state": "walk_back"
+    },
+    {
+     "t": 38.25,
+     "godot": [
+      45.5216,
+      -0.1728,
+      32.8251
+     ],
+     "yaw_deg_godot": 96.23,
+     "state": "walk_back"
+    },
+    {
+     "t": 38.5,
+     "godot": [
+      45.5175,
+      -0.1759,
+      32.7878
+     ],
+     "yaw_deg_godot": 96.23,
+     "state": "walk_back"
+    },
+    {
+     "t": 38.75,
+     "godot": [
+      45.5134,
+      -0.1791,
+      32.7505
+     ],
+     "yaw_deg_godot": 96.23,
+     "state": "walk_back"
+    },
+    {
+     "t": 39.0,
+     "godot": [
+      45.5093,
+      -0.1823,
+      32.7132
+     ],
+     "yaw_deg_godot": 96.23,
+     "state": "walk_back"
+    },
+    {
+     "t": 39.25,
+     "godot": [
+      45.5053,
+      -0.1854,
+      32.676
+     ],
+     "yaw_deg_godot": 96.23,
+     "state": "walk_back"
+    },
+    {
+     "t": 39.5,
+     "godot": [
+      45.5089,
+      -0.1879,
+      32.6405
+     ],
+     "yaw_deg_godot": 72.36,
+     "state": "walk_back"
+    },
+    {
+     "t": 39.75,
+     "godot": [
+      45.5294,
+      -0.1888,
+      32.6091
+     ],
+     "yaw_deg_godot": 56.94,
+     "state": "walk_back"
+    },
+    {
+     "t": 40.0,
+     "godot": [
+      45.5498,
+      -0.1897,
+      32.5777
+     ],
+     "yaw_deg_godot": 56.94,
+     "state": "walk_back"
+    },
+    {
+     "t": 40.25,
+     "godot": [
+      45.5703,
+      -0.1906,
+      32.5462
+     ],
+     "yaw_deg_godot": 56.94,
+     "state": "walk_back"
+    },
+    {
+     "t": 40.5,
+     "godot": [
+      45.5907,
+      -0.1915,
+      32.5148
+     ],
+     "yaw_deg_godot": 56.94,
+     "state": "walk_back"
+    },
+    {
+     "t": 40.75,
+     "godot": [
+      45.6112,
+      -0.1924,
+      32.4834
+     ],
+     "yaw_deg_godot": 56.94,
+     "state": "walk_back"
+    },
+    {
+     "t": 41.0,
+     "godot": [
+      45.6316,
+      -0.1933,
+      32.4519
+     ],
+     "yaw_deg_godot": 56.94,
+     "state": "walk_back"
+    },
+    {
+     "t": 41.25,
+     "godot": [
+      45.6521,
+      -0.1943,
+      32.4205
+     ],
+     "yaw_deg_godot": 56.94,
+     "state": "walk_back"
+    },
+    {
+     "t": 41.5,
+     "godot": [
+      45.6726,
+      -0.1952,
+      32.3891
+     ],
+     "yaw_deg_godot": 56.94,
+     "state": "walk_back"
+    },
+    {
+     "t": 41.75,
+     "godot": [
+      45.693,
+      -0.1961,
+      32.3577
+     ],
+     "yaw_deg_godot": 56.94,
+     "state": "walk_back"
+    },
+    {
+     "t": 42.0,
+     "godot": [
+      45.7135,
+      -0.197,
+      32.3262
+     ],
+     "yaw_deg_godot": 56.94,
+     "state": "walk_back"
+    },
+    {
+     "t": 42.25,
+     "godot": [
+      45.7412,
+      -0.1968,
+      32.3021
+     ],
+     "yaw_deg_godot": 32.38,
+     "state": "walk_back"
+    },
+    {
+     "t": 42.5,
+     "godot": [
+      45.7729,
+      -0.196,
+      32.2821
+     ],
+     "yaw_deg_godot": 32.38,
+     "state": "walk_back"
+    },
+    {
+     "t": 42.75,
+     "godot": [
+      45.8045,
+      -0.1952,
+      32.262
+     ],
+     "yaw_deg_godot": 32.38,
+     "state": "walk_back"
+    },
+    {
+     "t": 43.0,
+     "godot": [
+      45.8362,
+      -0.1945,
+      32.2419
+     ],
+     "yaw_deg_godot": 32.38,
+     "state": "walk_back"
+    },
+    {
+     "t": 43.25,
+     "godot": [
+      45.8679,
+      -0.1937,
+      32.2218
+     ],
+     "yaw_deg_godot": 32.38,
+     "state": "walk_back"
+    },
+    {
+     "t": 43.5,
+     "godot": [
+      45.8995,
+      -0.1929,
+      32.2017
+     ],
+     "yaw_deg_godot": 32.38,
+     "state": "walk_back"
+    },
+    {
+     "t": 43.75,
+     "godot": [
+      45.9312,
+      -0.1921,
+      32.1817
+     ],
+     "yaw_deg_godot": 32.38,
+     "state": "walk_back"
+    },
+    {
+     "t": 44.0,
+     "godot": [
+      45.9629,
+      -0.1913,
+      32.1616
+     ],
+     "yaw_deg_godot": 32.38,
+     "state": "walk_back"
+    },
+    {
+     "t": 44.25,
+     "godot": [
+      45.9946,
+      -0.1906,
+      32.1415
+     ],
+     "yaw_deg_godot": 32.38,
+     "state": "walk_back"
+    },
+    {
+     "t": 44.5,
+     "godot": [
+      46.0262,
+      -0.1923,
+      32.1214
+     ],
+     "yaw_deg_godot": 32.38,
+     "state": "walk_back"
+    },
+    {
+     "t": 44.75,
+     "godot": [
+      46.0578,
+      -0.193,
+      32.117
+     ],
+     "yaw_deg_godot": -3.43,
+     "state": "walk_back"
+    },
+    {
+     "t": 45.0,
+     "godot": [
+      46.0892,
+      -0.1918,
+      32.1374
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 45.25,
+     "godot": [
+      46.1207,
+      -0.1907,
+      32.1579
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 45.5,
+     "godot": [
+      46.1521,
+      -0.1895,
+      32.1783
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 45.75,
+     "godot": [
+      46.1835,
+      -0.1799,
+      32.1988
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 46.0,
+     "godot": [
+      46.215,
+      -0.1685,
+      32.2193
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 46.25,
+     "godot": [
+      46.2464,
+      -0.1571,
+      32.2397
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 46.5,
+     "godot": [
+      46.2778,
+      -0.1458,
+      32.2602
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 46.75,
+     "godot": [
+      46.3092,
+      -0.1344,
+      32.2806
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 47.0,
+     "godot": [
+      46.3407,
+      -0.1266,
+      32.3011
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 47.25,
+     "godot": [
+      46.3721,
+      -0.1266,
+      32.3215
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 47.5,
+     "godot": [
+      46.4035,
+      -0.1266,
+      32.342
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 47.75,
+     "godot": [
+      46.435,
+      -0.1266,
+      32.3624
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 48.0,
+     "godot": [
+      46.4664,
+      -0.1266,
+      32.3829
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 48.25,
+     "godot": [
+      46.4978,
+      -0.1266,
+      32.4033
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 48.5,
+     "godot": [
+      46.5293,
+      -0.1186,
+      32.4238
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 48.75,
+     "godot": [
+      46.5607,
+      -0.1186,
+      32.4443
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 49.0,
+     "godot": [
+      46.5921,
+      -0.1226,
+      32.4647
+     ],
+     "yaw_deg_godot": -33.06,
+     "state": "walk_back"
+    },
+    {
+     "t": 49.25,
+     "godot": [
+      46.622,
+      -0.1226,
+      32.4873
+     ],
+     "yaw_deg_godot": -38.25,
+     "state": "walk_back"
+    },
+    {
+     "t": 49.5,
+     "godot": [
+      46.6514,
+      -0.1226,
+      32.5106
+     ],
+     "yaw_deg_godot": -38.25,
+     "state": "walk_back"
+    },
+    {
+     "t": 49.75,
+     "godot": [
+      46.6809,
+      -0.1226,
+      32.5338
+     ],
+     "yaw_deg_godot": -38.25,
+     "state": "walk_back"
+    },
+    {
+     "t": 50.0,
+     "godot": [
+      46.7103,
+      -0.1226,
+      32.557
+     ],
+     "yaw_deg_godot": -38.25,
+     "state": "walk_back"
+    },
+    {
+     "t": 50.25,
+     "godot": [
+      46.7398,
+      -0.1226,
+      32.5802
+     ],
+     "yaw_deg_godot": -38.25,
+     "state": "walk_back"
+    },
+    {
+     "t": 50.5,
+     "godot": [
+      46.7692,
+      -0.1226,
+      32.6034
+     ],
+     "yaw_deg_godot": -38.25,
+     "state": "walk_back"
+    },
+    {
+     "t": 50.75,
+     "godot": [
+      46.7932,
+      -0.1226,
+      32.6321
+     ],
+     "yaw_deg_godot": -51.49,
+     "state": "walk_back"
+    },
+    {
+     "t": 51.0,
+     "godot": [
+      46.8166,
+      -0.1226,
+      32.6615
+     ],
+     "yaw_deg_godot": -51.49,
+     "state": "walk_back"
+    },
+    {
+     "t": 51.25,
+     "godot": [
+      46.8399,
+      -0.1226,
+      32.6908
+     ],
+     "yaw_deg_godot": -51.49,
+     "state": "walk_back"
+    },
+    {
+     "t": 51.5,
+     "godot": [
+      46.8471,
+      -0.1226,
+      32.724
+     ],
+     "yaw_deg_godot": -99.24,
+     "state": "walk_back"
+    },
+    {
+     "t": 51.75,
+     "godot": [
+      46.8394,
+      -0.1226,
+      32.7607
+     ],
+     "yaw_deg_godot": -101.81,
+     "state": "walk_back"
+    },
+    {
+     "t": 52.0,
+     "godot": [
+      46.8317,
+      -0.1226,
+      32.7974
+     ],
+     "yaw_deg_godot": -101.81,
+     "state": "walk_back"
+    },
+    {
+     "t": 52.25,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 52.5,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 52.75,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 53.0,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 53.25,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 53.5,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 53.75,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 54.0,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 54.25,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 54.5,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 54.75,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 55.0,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 55.25,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 55.5,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    },
+    {
+     "t": 55.75,
+     "godot": [
+      46.8313,
+      -0.1226,
+      32.7994
+     ],
+     "yaw_deg_godot": -123.06,
+     "state": "work"
+    }
+   ]
+  }
+ },
+ "clearances": {
+  "lunch_spot": {
+   "route_m": 3.34,
+   "meeting_spot_m": 7.08,
+   "booth_m": 9.53,
+   "reserved_spots_within_2m": []
+  },
+  "paths": {
+   "BureauCrab_Pinchley": {
+    "min_route_m": 2.81,
+    "min_meeting_spot_m": 7.13,
+    "reserved_hits": []
+   },
+   "BureauCrab_Nipper": {
+    "min_route_m": 2.81,
+    "min_meeting_spot_m": 6.93,
+    "reserved_hits": []
+   }
+  },
+  "note": "blender-xy metres; routes = every routes_v6.json route (v6.1 re-run); reserved = the 8 reserved character spots"
+ },
+ "version": "v6.1",
+ "plan_v61": "Separate lanes: Nipper (out first) takes the far seat by a southern arc (local y -1.06); Pinchley (4 s later) the near seat by the inner lane (y -0.89). Door and ramp are single file; out order Nipper, Pinchley; Pinchley eats 11.7 s and goes home first, so back order Pinchley, Nipper. Nobody passes anybody.",
+ "clearance_v61": {
+  "required_m": 0.15,
+  "worst_min_crab_crab_m": 0.235,
+  "seat_to_seat_m": 0.235,
+  "by_pinchley_start_delay_s": {
+   "0.00": {
+    "min_crab_crab_m": 0.235,
+    "at_s_states": [
+     18.29,
+     "eat",
+     "eat"
+    ],
+    "lane_order_swaps": 0
+   },
+   "0.25": {
+    "min_crab_crab_m": 0.235,
+    "at_s_states": [
+     18.54,
+     "eat",
+     "eat"
+    ],
+    "lane_order_swaps": 0
+   },
+   "0.50": {
+    "min_crab_crab_m": 0.235,
+    "at_s_states": [
+     18.79,
+     "eat",
+     "eat"
+    ],
+    "lane_order_swaps": 0
+   },
+   "0.75": {
+    "min_crab_crab_m": 0.235,
+    "at_s_states": [
+     19.04,
+     "eat",
+     "eat"
+    ],
+    "lane_order_swaps": 0
+   },
+   "1.00": {
+    "min_crab_crab_m": 0.235,
+    "at_s_states": [
+     19.29,
+     "eat",
+     "eat"
+    ],
+    "lane_order_swaps": 0
+   },
+   "1.25": {
+    "min_crab_crab_m": 0.235,
+    "at_s_states": [
+     19.54,
+     "eat",
+     "eat"
+    ],
+    "lane_order_swaps": 0
+   },
+   "1.50": {
+    "min_crab_crab_m": 0.235,
+    "at_s_states": [
+     19.79,
+     "eat",
+     "eat"
+    ],
+    "lane_order_swaps": 0
+   },
+   "1.75": {
+    "min_crab_crab_m": 0.235,
+    "at_s_states": [
+     20.04,
+     "eat",
+     "eat"
+    ],
+    "lane_order_swaps": 0
+   },
+   "2.00": {
+    "min_crab_crab_m": 0.235,
+    "at_s_states": [
+     20.29,
+     "eat",
+     "eat"
+    ],
+    "lane_order_swaps": 0
+   },
+   "2.25": {
+    "min_crab_crab_m": 0.235,
+    "at_s_states": [
+     20.54,
+     "eat",
+     "eat"
+    ],
+    "lane_order_swaps": 0
+   },
+   "2.50": {
+    "min_crab_crab_m": 0.235,
+    "at_s_states": [
+     20.79,
+     "eat",
+     "eat"
+    ],
+    "lane_order_swaps": 0
+   },
+   "2.75": {
+    "min_crab_crab_m": 0.235,
+    "at_s_states": [
+     21.04,
+     "eat",
+     "eat"
+    ],
+    "lane_order_swaps": 0
+   },
+   "3.00": {
+    "min_crab_crab_m": 0.235,
+    "at_s_states": [
+     21.29,
+     "eat",
+     "eat"
+    ],
+    "lane_order_swaps": 0
+   },
+   "3.25": {
+    "min_crab_crab_m": 0.235,
+    "at_s_states": [
+     21.54,
+     "eat",
+     "eat"
+    ],
+    "lane_order_swaps": 0
+   },
+   "3.50": {
+    "min_crab_crab_m": 0.235,
+    "at_s_states": [
+     21.79,
+     "eat",
+     "eat"
+    ],
+    "lane_order_swaps": 0
+   }
+  },
+  "walking_crab_to_desk_crabs_min_m": {
+   "BureauCrab_Nipper": {
+    "BureauCrab_Scuttle": 0.233,
+    "BureauCrab_Carapace": 0.182,
+    "BureauCrab_Hermitage": 0.315
+   },
+   "BureauCrab_Pinchley": {
+    "BureauCrab_Scuttle": 0.299,
+    "BureauCrab_Carapace": 0.206,
+    "BureauCrab_Hermitage": 0.225
+   }
+  },
+  "method": "centre-to-centre, every 1/24 s over the loop, castle-local metres"
+ }
+}
