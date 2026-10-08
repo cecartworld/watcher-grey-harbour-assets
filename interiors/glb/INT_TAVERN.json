@@ -582,178 +582,364 @@
   "walker_test": {
     "run": "work/godot_int_test/test_tavern_walker_v4.gd (two-state: default + event, patrons instanced)",
     "report": {
-      "back_to_spawn": {
-        "dist_to_target": 0.053,
-        "end": [
-          -0.059,
-          0.001,
-          35.753
-        ],
-        "expect": "reach",
-        "pass": true,
-        "time_s": 2.33,
-        "y_max": 0.001,
-        "y_min": 0.001
+      "all_pass": true,
+      "collision_shapes_room": 34,
+      "default": {
+        "_summary": {
+          "all_pass": true,
+          "pass": 13,
+          "state": "default",
+          "total": 13
+        },
+        "back_to_spawn": {
+          "dist_to_target": 0.053,
+          "end": [
+            -0.059,
+            0.001,
+            35.753
+          ],
+          "expect": "reach",
+          "pass": true,
+          "time_s": 2.33,
+          "y_max": 0.001,
+          "y_min": 0.001
+        },
+        "bar_push": {
+          "dist_to_target": 1.59,
+          "end": [
+            0.3,
+            0.001,
+            39.21
+          ],
+          "expect": "blocked",
+          "pass": true,
+          "time_s": 1.67,
+          "y_max": 0.001,
+          "y_min": 0.001
+        },
+        "front_wall_push": {
+          "dist_to_target": 1.413,
+          "end": [
+            -0.065,
+            0.001,
+            34.813
+          ],
+          "expect": "blocked",
+          "pass": true,
+          "time_s": 2.15,
+          "y_max": 0.001,
+          "y_min": 0.001
+        },
+        "hearth_to_wheel_ia": {
+          "dist_to_target": 0.053,
+          "end": [
+            3.954,
+            0.001,
+            35.327
+          ],
+          "expect": "reach",
+          "pass": true,
+          "time_s": 0.42,
+          "y_max": 0.001,
+          "y_min": 0.001
+        },
+        "kitchen_door_push": {
+          "dist_to_target": 1.017,
+          "end": [
+            -4.0,
+            0.001,
+            41.583
+          ],
+          "expect": "blocked",
+          "pass": true,
+          "time_s": 1.93,
+          "y_max": 0.001,
+          "y_min": 0.001
+        },
+        "notice_to_musician_ia": {
+          "dist_to_target": 0.042,
+          "end": [
+            -3.315,
+            0.001,
+            38.389
+          ],
+          "expect": "reach",
+          "pass": true,
+          "time_s": 1.22,
+          "y_max": 0.001,
+          "y_min": 0.001
+        },
+        "spawn_to_bar": {
+          "dist_to_target": 0.053,
+          "end": [
+            0.294,
+            0.001,
+            38.947
+          ],
+          "expect": "reach",
+          "pass": true,
+          "time_s": 2.33,
+          "y_max": 0.047,
+          "y_min": 0.001
+        },
+        "spawn_to_hearth_ia": {
+          "dist_to_target": 0.046,
+          "end": [
+            3.405,
+            0.0,
+            35.615
+          ],
+          "expect": "reach",
+          "pass": true,
+          "time_s": 2.73,
+          "y_max": 0.01,
+          "y_min": 0.0
+        },
+        "spawn_to_menu_ia": {
+          "dist_to_target": 0.052,
+          "end": [
+            -3.499,
+            0.001,
+            38.946
+          ],
+          "expect": "reach",
+          "pass": true,
+          "time_s": 4.75,
+          "y_max": 0.001,
+          "y_min": 0.001
+        },
+        "spawn_to_notice_ia": {
+          "dist_to_target": 0.054,
+          "end": [
+            -4.161,
+            0.001,
+            39.763
+          ],
+          "expect": "reach",
+          "pass": true,
+          "time_s": 5.43,
+          "y_max": 0.001,
+          "y_min": 0.001
+        },
+        "spawn_to_shove_ia": {
+          "dist_to_target": 0.041,
+          "end": [
+            -3.959,
+            0.0,
+            35.35
+          ],
+          "expect": "reach",
+          "pass": true,
+          "time_s": 4.43,
+          "y_max": 0.01,
+          "y_min": 0.0
+        },
+        "stairs_push": {
+          "dist_to_target": 0.973,
+          "end": [
+            3.56,
+            0.01,
+            39.349
+          ],
+          "expect": "blocked",
+          "pass": true,
+          "time_s": 2.57,
+          "y_max": 0.01,
+          "y_min": 0.001
+        },
+        "window_seat_push": {
+          "dist_to_target": 1.279,
+          "end": [
+            -2.95,
+            0.001,
+            35.278
+          ],
+          "expect": "blocked",
+          "pass": true,
+          "time_s": 1.65,
+          "y_max": 0.001,
+          "y_min": 0.001
+        }
       },
-      "bar_push": {
-        "dist_to_target": 1.59,
-        "end": [
-          0.3,
-          0.001,
-          39.21
-        ],
-        "expect": "blocked",
-        "pass": true,
-        "time_s": 1.67,
-        "y_max": 0.001,
-        "y_min": 0.001
-      },
-      "collision_shapes": 21,
-      "front_wall_push": {
-        "dist_to_target": 1.413,
-        "end": [
-          -0.065,
-          0.001,
-          34.813
-        ],
-        "expect": "blocked",
-        "pass": true,
-        "time_s": 2.15,
-        "y_max": 0.001,
-        "y_min": 0.001
-      },
-      "hearth_to_wheel_ia": {
-        "dist_to_target": 0.053,
-        "end": [
-          3.954,
-          0.001,
-          35.327
-        ],
-        "expect": "reach",
-        "pass": true,
-        "time_s": 0.42,
-        "y_max": 0.001,
-        "y_min": 0.001
-      },
-      "kitchen_door_push": {
-        "dist_to_target": 1.017,
-        "end": [
-          -4.0,
-          0.001,
-          41.583
-        ],
-        "expect": "blocked",
-        "pass": true,
-        "time_s": 1.93,
-        "y_max": 0.001,
-        "y_min": 0.001
-      },
-      "notice_to_musician_ia": {
-        "dist_to_target": 0.042,
-        "end": [
-          -3.315,
-          0.001,
-          38.389
-        ],
-        "expect": "reach",
-        "pass": true,
-        "time_s": 1.22,
-        "y_max": 0.001,
-        "y_min": 0.001
-      },
-      "spawn_to_bar": {
-        "dist_to_target": 0.053,
-        "end": [
-          0.294,
-          0.001,
-          38.947
-        ],
-        "expect": "reach",
-        "pass": true,
-        "time_s": 2.33,
-        "y_max": 0.047,
-        "y_min": 0.001
-      },
-      "spawn_to_hearth_ia": {
-        "dist_to_target": 0.046,
-        "end": [
-          3.405,
-          0.0,
-          35.615
-        ],
-        "expect": "reach",
-        "pass": true,
-        "time_s": 2.73,
-        "y_max": 0.01,
-        "y_min": 0.0
-      },
-      "spawn_to_menu_ia": {
-        "dist_to_target": 0.052,
-        "end": [
-          -3.499,
-          0.001,
-          38.946
-        ],
-        "expect": "reach",
-        "pass": true,
-        "time_s": 4.75,
-        "y_max": 0.001,
-        "y_min": 0.001
-      },
-      "spawn_to_notice_ia": {
-        "dist_to_target": 0.054,
-        "end": [
-          -4.161,
-          0.001,
-          39.763
-        ],
-        "expect": "reach",
-        "pass": true,
-        "time_s": 5.43,
-        "y_max": 0.001,
-        "y_min": 0.001
-      },
-      "spawn_to_shove_ia": {
-        "dist_to_target": 0.041,
-        "end": [
-          -3.959,
-          0.0,
-          35.35
-        ],
-        "expect": "reach",
-        "pass": true,
-        "time_s": 4.43,
-        "y_max": 0.01,
-        "y_min": 0.0
-      },
-      "stairs_push": {
-        "dist_to_target": 0.973,
-        "end": [
-          3.56,
-          0.01,
-          39.349
-        ],
-        "expect": "blocked",
-        "pass": true,
-        "time_s": 2.57,
-        "y_max": 0.01,
-        "y_min": 0.001
-      },
-      "window_seat_push": {
-        "dist_to_target": 1.279,
-        "end": [
-          -2.95,
-          0.001,
-          35.278
-        ],
-        "expect": "blocked",
-        "pass": true,
-        "time_s": 1.65,
-        "y_max": 0.001,
-        "y_min": 0.001
+      "event": {
+        "_summary": {
+          "all_pass": true,
+          "pass": 13,
+          "state": "event",
+          "total": 13
+        },
+        "back_to_spawn": {
+          "dist_to_target": 0.053,
+          "end": [
+            -0.059,
+            0.001,
+            35.753
+          ],
+          "expect": "reach",
+          "pass": true,
+          "time_s": 2.33,
+          "y_max": 0.001,
+          "y_min": 0.001
+        },
+        "bar_push": {
+          "dist_to_target": 1.59,
+          "end": [
+            0.3,
+            0.001,
+            39.21
+          ],
+          "expect": "blocked",
+          "pass": true,
+          "time_s": 1.67,
+          "y_max": 0.001,
+          "y_min": 0.001
+        },
+        "front_wall_push": {
+          "dist_to_target": 1.413,
+          "end": [
+            -0.065,
+            0.001,
+            34.813
+          ],
+          "expect": "blocked",
+          "pass": true,
+          "time_s": 2.15,
+          "y_max": 0.001,
+          "y_min": 0.001
+        },
+        "hearth_to_wheel_ia": {
+          "dist_to_target": 0.053,
+          "end": [
+            3.954,
+            0.001,
+            35.327
+          ],
+          "expect": "reach",
+          "pass": true,
+          "time_s": 0.42,
+          "y_max": 0.001,
+          "y_min": 0.001
+        },
+        "kitchen_door_push": {
+          "dist_to_target": 1.017,
+          "end": [
+            -4.0,
+            0.001,
+            41.583
+          ],
+          "expect": "blocked",
+          "pass": true,
+          "time_s": 1.93,
+          "y_max": 0.001,
+          "y_min": 0.001
+        },
+        "notice_to_musician_ia": {
+          "dist_to_target": 0.042,
+          "end": [
+            -3.315,
+            0.001,
+            38.389
+          ],
+          "expect": "reach",
+          "pass": true,
+          "time_s": 1.22,
+          "y_max": 0.001,
+          "y_min": 0.001
+        },
+        "spawn_to_bar": {
+          "dist_to_target": 0.053,
+          "end": [
+            0.294,
+            0.001,
+            38.947
+          ],
+          "expect": "reach",
+          "pass": true,
+          "time_s": 2.33,
+          "y_max": 0.001,
+          "y_min": 0.001
+        },
+        "spawn_to_hearth_ia": {
+          "dist_to_target": 0.046,
+          "end": [
+            3.405,
+            0.0,
+            35.615
+          ],
+          "expect": "reach",
+          "pass": true,
+          "time_s": 2.73,
+          "y_max": 0.01,
+          "y_min": 0.0
+        },
+        "spawn_to_menu_ia": {
+          "dist_to_target": 0.052,
+          "end": [
+            -3.499,
+            0.001,
+            38.946
+          ],
+          "expect": "reach",
+          "pass": true,
+          "time_s": 4.75,
+          "y_max": 0.001,
+          "y_min": 0.001
+        },
+        "spawn_to_notice_ia": {
+          "dist_to_target": 0.054,
+          "end": [
+            -4.161,
+            0.001,
+            39.763
+          ],
+          "expect": "reach",
+          "pass": true,
+          "time_s": 5.43,
+          "y_max": 0.001,
+          "y_min": 0.001
+        },
+        "spawn_to_shove_ia": {
+          "dist_to_target": 0.041,
+          "end": [
+            -3.959,
+            0.0,
+            35.35
+          ],
+          "expect": "reach",
+          "pass": true,
+          "time_s": 4.43,
+          "y_max": 0.01,
+          "y_min": 0.0
+        },
+        "stairs_push": {
+          "dist_to_target": 0.973,
+          "end": [
+            3.56,
+            0.01,
+            39.349
+          ],
+          "expect": "blocked",
+          "pass": true,
+          "time_s": 2.57,
+          "y_max": 0.01,
+          "y_min": 0.001
+        },
+        "window_seat_push": {
+          "dist_to_target": 1.279,
+          "end": [
+            -2.95,
+            0.001,
+            35.278
+          ],
+          "expect": "blocked",
+          "pass": true,
+          "time_s": 1.65,
+          "y_max": 0.001,
+          "y_min": 0.001
+        }
       }
     },
-    "all_pass": null
+    "all_pass": true
   },
   "not_done": [
     "in-Godot clip playback of character NLA tracks not verified in the running game",

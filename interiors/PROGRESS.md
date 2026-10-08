@@ -24,3 +24,14 @@
 - Flyer beach preview: glb/MeatClown_Flyer_Beach_preview.png; JSON glb/MeatClown_Flyer_Beach.json; NOTES trigger flags documented.
 - Spelling sweep outside work/ and godot-pier: MEAT Clown. EVENT_MeatClown node names kept (hide rule).
 - Previews: INT_TAVERN_preview_default_patrons{,_b}, _event{,_b}, INT_TAVERN_topdown_chairs (earlier), arcade d/playfields/f/salvoltar_face/f_fortune, MeatClown_Flyer_Beach_preview.
+
+## 13:04 PT — walker + Salvoltar v3 confirmed
+- Salvoltar FIGURE tris 3507 / 19 bones (hair back-shell p.z < -0.35).
+- Arcade walker 26/26. Tavern two-state walker: default 13/13, event 13/13, all_pass True.
+- default summary {'all_pass': True, 'pass': 13, 'state': 'default', 'total': 13}; event {'all_pass': True, 'pass': 13, 'state': 'event', 'total': 13}.
+
+## 13:08 PT — close-out
+- Peg/Mortadella seat forward_godot = (0,0,-1) into the room. Tavern GLB + seated preview re-exported.
+- Playfields atlas lift v3 (pin mean ~181/192/206, bag ~162/182/156) + VC white; arcade rebuilt.
+- Walkers unchanged: tavern 13+13, arcade 26/26, times 20/20.
+- godot-pier untouched. TTS untouched.

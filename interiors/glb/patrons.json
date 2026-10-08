@@ -408,11 +408,11 @@
     0,
     40.98
    ],
-   "yaw_deg_godot": 180.0,
+   "yaw_deg_godot": 0.0,
    "forward_godot": [
     -0.0,
     0.0,
-    1.0
+    -1.0
    ],
    "empty": "EVENT_MeatClown_Seat_Mortadella"
   },
