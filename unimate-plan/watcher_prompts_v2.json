@@ -1,0 +1,19 @@
+{
+ "single": {
+  "Watcher-flinch": "An object flinches suddenly, hunching its shoulders and quickly raising both arms to shield its head.",
+  "Watcher-pockets": "An object stands still and slowly slides both hands into the pockets at the front of its hips.",
+  "Watcher-lookleftright": "An object stands still and warily turns its head to look to the left, then turns its head to look to the right.",
+  "Watcher-jogstop": "An object jogs forward stiffly, then slows down and comes to a stop, standing still.",
+  "Watcher-sidestep": "An object quickly sidesteps to the left as if dodging, stumbles slightly, then regains its balance and stands still."
+ },
+ "expand": {
+  "Watcher-startleseq": [
+   "An object jogs forward stiffly with short steps.",
+   "An object slows down from a jog and stops, standing still.",
+   "An object stands still and turns its head to look to the left, then to the right.",
+   "An object flinches in surprise, raises its arms, and quickly sidesteps to dodge.",
+   "An object regains its balance and starts walking forward slowly."
+  ]
+ },
+ "_notes": "UniMate style: motion only, starts with 'An object', each prompt/segment = one 60-frame (2 s @30 fps) sample. Expand chain uses --motion_expand --expand_overlap 10 -> 60+4*50 = 260 frames (8.7 s). Inspired by (not copied from) reference/user-reference-video.mp4. 3 samples each, seed 10."
+}

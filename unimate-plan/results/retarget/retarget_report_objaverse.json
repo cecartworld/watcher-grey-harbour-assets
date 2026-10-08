@@ -1,0 +1,884 @@
+{
+ "Watcher-idle-rep_0-4": {
+  "action": "Watcher_UniMate_Watcher-idle-rep_0-4",
+  "src_frames": 60,
+  "dst_frames": 48,
+  "scale": 1.2954,
+  "heading": "facing",
+  "travel_m": 0.394,
+  "ground_shift": 0.035,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 0,
+    "toe_contact_frames": 4,
+    "mean_abs_corr": 0.0008447754274432858,
+    "max_corr": 0.028476625215262175
+   },
+   "r": {
+    "heel_contact_frames": 4,
+    "toe_contact_frames": 2,
+    "mean_abs_corr": 0.0011099780547536083,
+    "max_corr": 0.016692829628785454
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 15,
+    "mean_slide_mm_per_frame": 30.09,
+    "min_sole_z_mm": -1.7
+   },
+   "r": {
+    "planted_frames": 3,
+    "mean_slide_mm_per_frame": 4.9,
+    "min_sole_z_mm": 5.7
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.088
+  ],
+  "pelvis_end": [
+   0.316,
+   -0.235,
+   1.044
+  ],
+  "head_pitch_src_deg": [
+   9.0,
+   20.4
+  ]
+ },
+ "Watcher-idle-rep_1-4": {
+  "action": "Watcher_UniMate_Watcher-idle-rep_1-4",
+  "src_frames": 60,
+  "dst_frames": 48,
+  "scale": 1.2954,
+  "heading": "facing",
+  "travel_m": 0.462,
+  "ground_shift": 0.0007,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 18,
+    "toe_contact_frames": 16,
+    "mean_abs_corr": 0.006391488258183624,
+    "max_corr": 0.037295274436473846
+   },
+   "r": {
+    "heel_contact_frames": 0,
+    "toe_contact_frames": 0,
+    "mean_abs_corr": 0.0,
+    "max_corr": 0.0
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 31,
+    "mean_slide_mm_per_frame": 20.91,
+    "min_sole_z_mm": -1.0
+   },
+   "r": {
+    "planted_frames": 0,
+    "mean_slide_mm_per_frame": 0.0,
+    "min_sole_z_mm": 21.4
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.093
+  ],
+  "pelvis_end": [
+   0.462,
+   0.017,
+   1.057
+  ],
+  "head_pitch_src_deg": [
+   6.9,
+   11.9
+  ]
+ },
+ "Watcher-idle-rep_2-4": {
+  "action": "Watcher_UniMate_Watcher-idle-rep_2-4",
+  "src_frames": 60,
+  "dst_frames": 48,
+  "scale": 1.2954,
+  "heading": "facing",
+  "travel_m": 0.138,
+  "ground_shift": -0.0218,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 10,
+    "toe_contact_frames": 28,
+    "mean_abs_corr": 0.007780681481462023,
+    "max_corr": 0.02823151896397273
+   },
+   "r": {
+    "heel_contact_frames": 4,
+    "toe_contact_frames": 3,
+    "mean_abs_corr": 0.0010744078738045776,
+    "max_corr": 0.026126154232770205
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 18,
+    "mean_slide_mm_per_frame": 23.75,
+    "min_sole_z_mm": -1.5
+   },
+   "r": {
+    "planted_frames": 1,
+    "mean_slide_mm_per_frame": 0.0,
+    "min_sole_z_mm": 8.0
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.083
+  ],
+  "pelvis_end": [
+   0.114,
+   0.079,
+   1.043
+  ],
+  "head_pitch_src_deg": [
+   14.3,
+   22.5
+  ]
+ },
+ "Watcher-lookback-rep_0-1": {
+  "action": "Watcher_UniMate_Watcher-lookback-rep_0-1",
+  "src_frames": 60,
+  "dst_frames": 48,
+  "scale": 1.2954,
+  "heading": "facing",
+  "travel_m": 0.024,
+  "ground_shift": 0.0146,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 48,
+    "toe_contact_frames": 48,
+    "mean_abs_corr": 0.010128924503987946,
+    "max_corr": 0.03424834832549095
+   },
+   "r": {
+    "heel_contact_frames": 48,
+    "toe_contact_frames": 48,
+    "mean_abs_corr": 0.010758282149254228,
+    "max_corr": 0.03004409372806549
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 48,
+    "mean_slide_mm_per_frame": 0.59,
+    "min_sole_z_mm": -0.2
+   },
+   "r": {
+    "planted_frames": 48,
+    "mean_slide_mm_per_frame": 0.61,
+    "min_sole_z_mm": 0.9
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.064
+  ],
+  "pelvis_end": [
+   -0.018,
+   0.016,
+   1.066
+  ],
+  "head_pitch_src_deg": [
+   -23.7,
+   17.8
+  ]
+ },
+ "Watcher-lookback-rep_1-1": {
+  "action": "Watcher_UniMate_Watcher-lookback-rep_1-1",
+  "src_frames": 60,
+  "dst_frames": 48,
+  "scale": 1.2954,
+  "heading": "facing",
+  "travel_m": 0.014,
+  "ground_shift": 0.0258,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 48,
+    "toe_contact_frames": 48,
+    "mean_abs_corr": 0.006347964590531774,
+    "max_corr": 0.010829678736627102
+   },
+   "r": {
+    "heel_contact_frames": 48,
+    "toe_contact_frames": 48,
+    "mean_abs_corr": 0.004719745343512234,
+    "max_corr": 0.01219846960157156
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 48,
+    "mean_slide_mm_per_frame": 0.4,
+    "min_sole_z_mm": -0.1
+   },
+   "r": {
+    "planted_frames": 48,
+    "mean_slide_mm_per_frame": 0.34,
+    "min_sole_z_mm": -0.3
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.066
+  ],
+  "pelvis_end": [
+   0.013,
+   0.006,
+   1.07
+  ],
+  "head_pitch_src_deg": [
+   -26.0,
+   2.7
+  ]
+ },
+ "Watcher-lookback-rep_2-1": {
+  "action": "Watcher_UniMate_Watcher-lookback-rep_2-1",
+  "src_frames": 60,
+  "dst_frames": 48,
+  "scale": 1.2954,
+  "heading": "facing",
+  "travel_m": 0.059,
+  "ground_shift": 0.0629,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 48,
+    "toe_contact_frames": 44,
+    "mean_abs_corr": 0.01636411611899449,
+    "max_corr": 0.06003597378730774
+   },
+   "r": {
+    "heel_contact_frames": 29,
+    "toe_contact_frames": 0,
+    "mean_abs_corr": 0.0020776381134055555,
+    "max_corr": 0.0328986831009388
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 27,
+    "mean_slide_mm_per_frame": 0.48,
+    "min_sole_z_mm": -0.2
+   },
+   "r": {
+    "planted_frames": 0,
+    "mean_slide_mm_per_frame": 0.0,
+    "min_sole_z_mm": 19.2
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.058
+  ],
+  "pelvis_end": [
+   -0.058,
+   0.012,
+   1.074
+  ],
+  "head_pitch_src_deg": [
+   3.0,
+   48.3
+  ]
+ },
+ "Watcher-pierwalk-rep_0-0": {
+  "action": "Watcher_UniMate_Watcher-pierwalk-rep_0-0",
+  "src_frames": 60,
+  "dst_frames": 48,
+  "scale": 1.2954,
+  "heading": "travel",
+  "travel_m": 1.827,
+  "ground_shift": 0.0385,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 0,
+    "toe_contact_frames": 0,
+    "mean_abs_corr": 0.0,
+    "max_corr": 0.0
+   },
+   "r": {
+    "heel_contact_frames": 18,
+    "toe_contact_frames": 19,
+    "mean_abs_corr": 0.00479227759125125,
+    "max_corr": 0.028238119557499886
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 0,
+    "mean_slide_mm_per_frame": 0.0,
+    "min_sole_z_mm": 50.5
+   },
+   "r": {
+    "planted_frames": 22,
+    "mean_slide_mm_per_frame": 4.53,
+    "min_sole_z_mm": -0.5
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.054
+  ],
+  "pelvis_end": [
+   -0.0,
+   -1.827,
+   0.972
+  ],
+  "head_pitch_src_deg": [
+   56.9,
+   64.4
+  ]
+ },
+ "Watcher-pierwalk-rep_1-0": {
+  "action": "Watcher_UniMate_Watcher-pierwalk-rep_1-0",
+  "src_frames": 60,
+  "dst_frames": 48,
+  "scale": 1.2954,
+  "heading": "travel",
+  "travel_m": 2.423,
+  "ground_shift": -0.0109,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 12,
+    "toe_contact_frames": 20,
+    "mean_abs_corr": 0.009601461904821917,
+    "max_corr": 0.07136144737402597
+   },
+   "r": {
+    "heel_contact_frames": 3,
+    "toe_contact_frames": 15,
+    "mean_abs_corr": 0.005453555640997365,
+    "max_corr": 0.05211973190307617
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 20,
+    "mean_slide_mm_per_frame": 2.47,
+    "min_sole_z_mm": -1.4
+   },
+   "r": {
+    "planted_frames": 15,
+    "mean_slide_mm_per_frame": 4.43,
+    "min_sole_z_mm": -1.3
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.068
+  ],
+  "pelvis_end": [
+   -0.0,
+   -2.423,
+   0.93
+  ],
+  "head_pitch_src_deg": [
+   57.0,
+   71.9
+  ]
+ },
+ "Watcher-pierwalk-rep_2-0": {
+  "action": "Watcher_UniMate_Watcher-pierwalk-rep_2-0",
+  "src_frames": 60,
+  "dst_frames": 48,
+  "scale": 1.2954,
+  "heading": "travel",
+  "travel_m": 2.299,
+  "ground_shift": 0.0453,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 17,
+    "toe_contact_frames": 19,
+    "mean_abs_corr": 0.01245872817364418,
+    "max_corr": 0.09708757946888606
+   },
+   "r": {
+    "heel_contact_frames": 13,
+    "toe_contact_frames": 20,
+    "mean_abs_corr": 0.010025634294530997,
+    "max_corr": 0.0683289368947347
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 25,
+    "mean_slide_mm_per_frame": 9.58,
+    "min_sole_z_mm": -1.9
+   },
+   "r": {
+    "planted_frames": 18,
+    "mean_slide_mm_per_frame": 3.04,
+    "min_sole_z_mm": -1.0
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.061
+  ],
+  "pelvis_end": [
+   0.0,
+   -2.299,
+   0.955
+  ],
+  "head_pitch_src_deg": [
+   64.3,
+   77.1
+  ]
+ },
+ "Watcher-stopwatch-rep_0-2": {
+  "action": "Watcher_UniMate_Watcher-stopwatch-rep_0-2",
+  "src_frames": 60,
+  "dst_frames": 48,
+  "scale": 1.2954,
+  "heading": "travel",
+  "travel_m": 1.341,
+  "ground_shift": 0.0099,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 20,
+    "toe_contact_frames": 24,
+    "mean_abs_corr": 0.01119624703682752,
+    "max_corr": 0.03972046822309494
+   },
+   "r": {
+    "heel_contact_frames": 0,
+    "toe_contact_frames": 2,
+    "mean_abs_corr": 0.0003898954504014303,
+    "max_corr": 0.023976709693670273
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 27,
+    "mean_slide_mm_per_frame": 2.21,
+    "min_sole_z_mm": -1.8
+   },
+   "r": {
+    "planted_frames": 1,
+    "mean_slide_mm_per_frame": 0.0,
+    "min_sole_z_mm": 5.8
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.106
+  ],
+  "pelvis_end": [
+   0.0,
+   -1.341,
+   1.086
+  ],
+  "head_pitch_src_deg": [
+   22.9,
+   44.2
+  ]
+ },
+ "Watcher-stopwatch-rep_1-2": {
+  "action": "Watcher_UniMate_Watcher-stopwatch-rep_1-2",
+  "src_frames": 60,
+  "dst_frames": 48,
+  "scale": 1.2954,
+  "heading": "travel",
+  "travel_m": 2.075,
+  "ground_shift": -0.0015,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 23,
+    "toe_contact_frames": 14,
+    "mean_abs_corr": 0.007341807158405169,
+    "max_corr": 0.045400023460388184
+   },
+   "r": {
+    "heel_contact_frames": 12,
+    "toe_contact_frames": 7,
+    "mean_abs_corr": 0.0032555720665388642,
+    "max_corr": 0.027190105989575386
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 21,
+    "mean_slide_mm_per_frame": 2.47,
+    "min_sole_z_mm": -2.0
+   },
+   "r": {
+    "planted_frames": 14,
+    "mean_slide_mm_per_frame": 24.38,
+    "min_sole_z_mm": -2.1
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.037
+  ],
+  "pelvis_end": [
+   0.0,
+   -2.075,
+   1.053
+  ],
+  "head_pitch_src_deg": [
+   -0.0,
+   5.0
+  ]
+ },
+ "Watcher-stopwatch-rep_2-2": {
+  "action": "Watcher_UniMate_Watcher-stopwatch-rep_2-2",
+  "src_frames": 60,
+  "dst_frames": 48,
+  "scale": 1.2954,
+  "heading": "travel",
+  "travel_m": 1.512,
+  "ground_shift": -0.0149,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 2,
+    "toe_contact_frames": 0,
+    "mean_abs_corr": 0.00040076172444969416,
+    "max_corr": 0.017959450837224722
+   },
+   "r": {
+    "heel_contact_frames": 10,
+    "toe_contact_frames": 6,
+    "mean_abs_corr": 0.004982331340822081,
+    "max_corr": 0.0762748122215271
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 10,
+    "mean_slide_mm_per_frame": 22.99,
+    "min_sole_z_mm": -7.0
+   },
+   "r": {
+    "planted_frames": 12,
+    "mean_slide_mm_per_frame": 6.09,
+    "min_sole_z_mm": -1.2
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.08
+  ],
+  "pelvis_end": [
+   0.0,
+   -1.512,
+   1.043
+  ],
+  "head_pitch_src_deg": [
+   10.2,
+   13.8
+  ]
+ },
+ "Watcher-turnaround-rep_0-3": {
+  "action": "Watcher_UniMate_Watcher-turnaround-rep_0-3",
+  "src_frames": 60,
+  "dst_frames": 48,
+  "scale": 1.2954,
+  "heading": "facing",
+  "travel_m": 0.105,
+  "ground_shift": 0.1009,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 27,
+    "toe_contact_frames": 26,
+    "mean_abs_corr": 0.01038241228141285,
+    "max_corr": 0.05965310956041018
+   },
+   "r": {
+    "heel_contact_frames": 11,
+    "toe_contact_frames": 24,
+    "mean_abs_corr": 0.008496244731860416,
+    "max_corr": 0.04521303391084075
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 31,
+    "mean_slide_mm_per_frame": 7.04,
+    "min_sole_z_mm": -0.5
+   },
+   "r": {
+    "planted_frames": 36,
+    "mean_slide_mm_per_frame": 10.46,
+    "min_sole_z_mm": -2.5
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   0.986
+  ],
+  "pelvis_end": [
+   -0.08,
+   0.068,
+   0.928
+  ],
+  "head_pitch_src_deg": [
+   3.5,
+   11.6
+  ]
+ },
+ "Watcher-turnaround-rep_1-3": {
+  "action": "Watcher_UniMate_Watcher-turnaround-rep_1-3",
+  "src_frames": 60,
+  "dst_frames": 48,
+  "scale": 1.2954,
+  "heading": "facing",
+  "travel_m": 0.226,
+  "ground_shift": 0.077,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 8,
+    "toe_contact_frames": 29,
+    "mean_abs_corr": 0.006020410630299011,
+    "max_corr": 0.042409833520650864
+   },
+   "r": {
+    "heel_contact_frames": 17,
+    "toe_contact_frames": 40,
+    "mean_abs_corr": 0.010049792082605159,
+    "max_corr": 0.043004476465284824
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 33,
+    "mean_slide_mm_per_frame": 5.46,
+    "min_sole_z_mm": -0.3
+   },
+   "r": {
+    "planted_frames": 46,
+    "mean_slide_mm_per_frame": 7.19,
+    "min_sole_z_mm": -2.8
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.03
+  ],
+  "pelvis_end": [
+   0.089,
+   -0.208,
+   1.002
+  ],
+  "head_pitch_src_deg": [
+   2.0,
+   10.4
+  ]
+ },
+ "Watcher-turnaround-rep_2-3": {
+  "action": "Watcher_UniMate_Watcher-turnaround-rep_2-3",
+  "src_frames": 60,
+  "dst_frames": 48,
+  "scale": 1.2954,
+  "heading": "facing",
+  "travel_m": 0.115,
+  "ground_shift": 0.0754,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 11,
+    "toe_contact_frames": 19,
+    "mean_abs_corr": 0.006958884814391948,
+    "max_corr": 0.03291488578543067
+   },
+   "r": {
+    "heel_contact_frames": 20,
+    "toe_contact_frames": 32,
+    "mean_abs_corr": 0.009527391351892017,
+    "max_corr": 0.06642629578709602
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 23,
+    "mean_slide_mm_per_frame": 5.52,
+    "min_sole_z_mm": -0.6
+   },
+   "r": {
+    "planted_frames": 41,
+    "mean_slide_mm_per_frame": 12.84,
+    "min_sole_z_mm": -0.8
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.028
+  ],
+  "pelvis_end": [
+   0.114,
+   0.013,
+   0.99
+  ],
+  "head_pitch_src_deg": [
+   17.4,
+   24.2
+  ]
+ },
+ "Watcher-pierseq-rep_0-0": {
+  "action": "Watcher_UniMate_Watcher-pierseq-rep_0-0",
+  "src_frames": 210,
+  "dst_frames": 168,
+  "scale": 1.2954,
+  "heading": "travel",
+  "travel_m": 5.793,
+  "ground_shift": 0.0411,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 36,
+    "toe_contact_frames": 29,
+    "mean_abs_corr": 0.006105294861342935,
+    "max_corr": 0.04592055082321167
+   },
+   "r": {
+    "heel_contact_frames": 28,
+    "toe_contact_frames": 39,
+    "mean_abs_corr": 0.01309928374515342,
+    "max_corr": 0.11633217334747314
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 46,
+    "mean_slide_mm_per_frame": 8.05,
+    "min_sole_z_mm": -4.7
+   },
+   "r": {
+    "planted_frames": 51,
+    "mean_slide_mm_per_frame": 6.37,
+    "min_sole_z_mm": -0.8
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.095
+  ],
+  "pelvis_end": [
+   0.0,
+   -5.793,
+   1.033
+  ],
+  "head_pitch_src_deg": [
+   -2.7,
+   9.6
+  ]
+ },
+ "Watcher-pierseq-rep_1-0": {
+  "action": "Watcher_UniMate_Watcher-pierseq-rep_1-0",
+  "src_frames": 210,
+  "dst_frames": 168,
+  "scale": 1.2954,
+  "heading": "travel",
+  "travel_m": 5.768,
+  "ground_shift": 0.0503,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 35,
+    "toe_contact_frames": 33,
+    "mean_abs_corr": 0.003994234078120263,
+    "max_corr": 0.048533983528614044
+   },
+   "r": {
+    "heel_contact_frames": 18,
+    "toe_contact_frames": 41,
+    "mean_abs_corr": 0.00478225641436727,
+    "max_corr": 0.05419971328228712
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 49,
+    "mean_slide_mm_per_frame": 24.3,
+    "min_sole_z_mm": -5.4
+   },
+   "r": {
+    "planted_frames": 58,
+    "mean_slide_mm_per_frame": 9.79,
+    "min_sole_z_mm": -14.0
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.024
+  ],
+  "pelvis_end": [
+   -0.0,
+   -5.768,
+   1.053
+  ],
+  "head_pitch_src_deg": [
+   -14.0,
+   36.2
+  ]
+ },
+ "Watcher-pierseq-rep_2-0": {
+  "action": "Watcher_UniMate_Watcher-pierseq-rep_2-0",
+  "src_frames": 210,
+  "dst_frames": 168,
+  "scale": 1.2954,
+  "heading": "travel",
+  "travel_m": 5.754,
+  "ground_shift": 0.0406,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 52,
+    "toe_contact_frames": 53,
+    "mean_abs_corr": 0.0068257535209081,
+    "max_corr": 0.05441182851791382
+   },
+   "r": {
+    "heel_contact_frames": 48,
+    "toe_contact_frames": 54,
+    "mean_abs_corr": 0.0025298734655648117,
+    "max_corr": 0.030739147681742907
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 67,
+    "mean_slide_mm_per_frame": 10.88,
+    "min_sole_z_mm": -2.2
+   },
+   "r": {
+    "planted_frames": 57,
+    "mean_slide_mm_per_frame": 5.02,
+    "min_sole_z_mm": -2.0
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.077
+  ],
+  "pelvis_end": [
+   -0.0,
+   -5.754,
+   1.052
+  ],
+  "head_pitch_src_deg": [
+   -20.6,
+   31.2
+  ]
+ }
+}

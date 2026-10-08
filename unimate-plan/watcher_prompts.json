@@ -1,0 +1,17 @@
+{
+ "single": {
+  "Watcher-pierwalk": "An object walks forward slowly with heavy steps, shoulders slightly hunched, arms hanging close to the body.",
+  "Watcher-lookback": "An object stands still, then slowly turns its head and upper body to look back over its right shoulder.",
+  "Watcher-stopwatch": "An object walks forward slowly, stops, and stands still with its head tilted slightly down.",
+  "Watcher-turnaround": "An object turns around slowly in place to face the opposite direction.",
+  "Watcher-idle": "An object stands still, shifting its weight slightly from one leg to the other, head bowed."
+ },
+ "expand": {
+  "Watcher-pierseq": [
+   "An object walks forward slowly with heavy steps, arms hanging close to the body.",
+   "An object walks forward slowly with heavy steps, arms hanging close to the body.",
+   "An object slows down and stops, standing still.",
+   "An object slowly turns its head and upper body to look back over its right shoulder."
+  ]
+ }
+}
