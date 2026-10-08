@@ -1,0 +1,1 @@
+2c5b384715aa63d8639b1ed7eb74bfe614570c7a 2026-09-30 19:58:31 -0400 Move the checkpoint update into News and the Note before Inference; add a TODO for the OOD-rig preprocessing pipeline
