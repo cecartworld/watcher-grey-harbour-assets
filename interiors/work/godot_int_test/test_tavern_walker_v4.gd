@@ -85,7 +85,7 @@ func _apply_event() -> void:
 	var sd := _find("INT_TAVERN_Sign_Default")
 	if sd: sd.visible = false
 	for nm in patrons:
-		var on := nm not in hide_on_event
+		var on: bool = nm not in hide_on_event
 		_set_col_enabled(placed.get(nm), on)
 		if placed.get(nm): placed[nm].visible = on
 	for nm in attendees:
