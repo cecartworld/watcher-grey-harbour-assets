@@ -12,7 +12,7 @@ Look: flat materials + vertex colour, lighting baked to vertex colour, ≤ 4 omn
 - Door (v5): x 0.0, front face z ≈ 34.1, 1.15 × 2.35 m with top light, opens to the plaza (faces −Z). Shop windows x ±2.9 (2.3 × 1.85, sill 0.95) must read from inside.
 - Empties: DoorIn (0,0,33.9), DoorOut (0,0,34.5), SpawnIn (0,0,35.7) facing +Z, SpawnOut (0,0,32.7) facing −Z.
 - Layout: bar along the back (z ~39.6..40.2) with back bar; round + barrel tables in the middle; hearth + settle east; piano/musician west; kitchen door back-left; stairs back-right (decor).
-- Must: bar + 6 stools, back bar + casks, 3 round + 2 barrel tables, ship's wheel + framed ship, 5 lanterns, NO HARPOONS ALLOWED INSIDE sign + harpoon rack, MEAT CLOWN CONVENTION banner, Meat Clown sandwich board + menu chalkboard (Groten prices), hearth, kitchen door, window curtains.
+- Must: bar + 6 stools, back bar + casks, 3 round + 2 barrel tables, ship's wheel + framed ship, 5 lanterns, NO HARPOONS ALLOWED INSIDE sign + harpoon rack, MEAT Clown Convention banner, MEAT Clown sandwich board + menu chalkboard (Groten prices), hearth, kitchen door, window curtains.
 - Budget ≤ 50k tris. Refs: refs/tavern/ (Ep201, Ep64, Ep154).
 
 ## 2. INT_TIMES — Grey Harbour Times, quay front

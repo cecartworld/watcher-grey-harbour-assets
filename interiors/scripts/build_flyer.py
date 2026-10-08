@@ -1,6 +1,6 @@
 """MeatClown_Flyer_Beach.glb - a water-stained, half-sand-buried flyer for the MEAT Clown Convention at the Grey Harbour Tavern.
-Local space (Godot): origin = the sand surface under the flyer's middle, the sheet lies in the XZ plane tilted ~8 deg (its top end
-higher, half buried), long axis along +X, readable from +Z. Node FLYER_Interact (empty) sits over the readable half = the pickup.
+Local space (Godot): origin = the sand surface under the flyer's middle, the portrait sheet (0.21 x 0.315 m) lies in the XZ plane, its top
+edge (far, -Z) lifted ~8 deg, its bottom third sunk under a sand heap (+Z end); it reads upright for someone standing at +Z. Node FLYER_Interact (empty) sits over the readable half = the pickup.
 The same texture (glb/MeatClown_Flyer_inspect.png, 1024x1536) is the inspect close-up.
 Spots (Godot, sand surface, clear of townsfolk routes >= 3 m, meeting spots, the Bureau and the beach booth; see NOTES.md):
   FLYER_Spot_A (23.0, -1.56, 20.0)  FLYER_Spot_B (34.0, -1.65, 19.0)  FLYER_Spot_C (46.0, -1.56, 19.0)
@@ -88,10 +88,10 @@ NX, NY = 8, 10
 for j in range(NY):
     for i in range(NX):
         pass
-def P(i, j):
+def P(i, j):        # portrait sheet 0.21 x 0.315: u along +X, image top at -Z (far), bottom (sand end) at +Z (near the reader)
     u, v = i / NX, j / NY
-    x = -0.21 + 0.42 * u; z = -0.15 + 0.30 * v
-    y = z * math.tan(math.radians(8)) - 0.02 * max(0.0, (0.34 - v) / 0.34) + 0.004 * math.sin(u * math.pi) * v
+    x = -0.105 + 0.21 * u; z = 0.1575 - 0.315 * v
+    y = 0.315 * v * math.tan(math.radians(8)) - 0.022 * max(0.0, (0.34 - v) / 0.34) + 0.005 * math.sin(u * math.pi) * (1 - v) - 0.008
     return (x, y, z)
 for j in range(NY):
     for i in range(NX):
@@ -102,13 +102,14 @@ for j in range(NY):
 o = m.tomesh('MeatClown_Flyer_Beach', [M])
 for p in o.data.polygons: p.use_smooth = True
 # sand heap over the buried end
-S = MB(); S.sphereg((0, -0.03, -0.13), (0.26, 0.05, 0.09), (0.62, 0.55, 0.40), 12, 6, keep=lambda p: p.y > -0.2)
+S = MB(); S.sphereg((0.01, -0.025, 0.125), (0.17, 0.045, 0.085), (0.62, 0.55, 0.40), 12, 6, keep=lambda p: p.y > -0.2)
+S.sphereg((-0.09, -0.02, 0.06), (0.06, 0.03, 0.05), (0.58, 0.52, 0.38), 8, 5, keep=lambda p: p.y > -0.2)
 so = S.tomesh('MeatClown_Flyer_Sand', [K.mat_vc('FlyerSand')])
 # spots + interact
 SPOTS = dict(FLYER_Spot_A=(23.0, -1.56, 20.0), FLYER_Spot_B=(34.0, -1.65, 19.0), FLYER_Spot_C=(46.0, -1.56, 19.0))
 def empty(name, p, size=0.3):
     e = bpy.data.objects.new(name, None); sc.collection.objects.link(e); e.empty_display_type = 'PLAIN_AXES'; e.empty_display_size = size; e.location = g(*p); return e
-empty('FLYER_Interact', (0.0, 0.02, 0.06), 0.15)
+empty('FLYER_Interact', (0.0, 0.04, -0.04), 0.15)
 for n, p in SPOTS.items(): empty(n, p, 0.4)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, 'blend', 'MeatClown_Flyer_Beach.blend'))
 bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'MeatClown_Flyer_Beach.glb'), export_format='GLB', export_yup=True, export_apply=True,

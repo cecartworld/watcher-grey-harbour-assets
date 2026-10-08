@@ -29,7 +29,7 @@ OUT = {}
 for nm, seat in B['seats'].items():
     e = bpy.data.objects[seat['empty']]; OUT[nm] = place(nm, e, seat['empty']); OUT[nm]['seat'] = seat
 for nm in ('Brisket', 'Saveloy', 'Chuckles', 'Gristle', 'Mortadella'):
-    e = bpy.data.objects['EVENT_MeatClown_Seat_' + nm]; OUT[nm] = place(nm, e, e.name); OUT[nm]['seat'] = B['empties'][e.name]; OUT[nm]['event'] = True
+    e = bpy.data.objects['EVENT_MeatClown_Seat_' + nm]; OUT[nm] = place(nm, e, e.name); OUT[nm]['seat'] = dict(B['empties'][e.name], empty=e.name); OUT[nm]['event'] = True
 bpy.context.view_layer.update()
 os.makedirs(os.path.join(ROOT, 'blend'), exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, 'blend', 'INT_TAVERN_preview_seated.blend'))

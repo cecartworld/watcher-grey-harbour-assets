@@ -80,7 +80,7 @@ HEAD = [('SALVOLTAR FAN CLUB QUEUE REACHES THE PIER', 'Fortunes for Groten', 'Ep
         ('PSY-CORP SPONSORS FROG RAIN FORECAST', None, 'Ep115'),
         ('JELLY JOY BLIMP DROPS CANDY ON THE HARBOUR', 'PSY-CORP mood candy', 'Ep121'),
         ('PSY-CORP SCIENTISTS THROWN FROM TAVERN', None, 'Ep154'),
-        ('MEAT CLOWN CONVENTION COMES TO TOWN', 'Angel Wings 10 Groten', 'Ep64'),
+        ('MEAT Clown Convention Comes to Town', 'Angel Wings 10 Groten', 'Ep64'),
         ('ATLANTEANS SEARCH MARKET FOR SELKIE', '"They won\'t find you."', 'Ep137')]
 for i, (hd, sb, ep) in enumerate(HEAD):
     page(rect('front_%d' % i, i * 240 + 4, 4, 232, 312), hd, sb, small=True)

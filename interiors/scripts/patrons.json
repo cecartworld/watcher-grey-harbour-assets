@@ -261,7 +261,8 @@
     0.94,
     0.0,
     0.342
-   ]
+   ],
+   "empty": "EVENT_MeatClown_Seat_Brisket"
   },
   "event": true
  },
@@ -298,7 +299,8 @@
     0.906,
     0.0,
     -0.423
-   ]
+   ],
+   "empty": "EVENT_MeatClown_Seat_Saveloy"
   },
   "event": true
  },
@@ -335,7 +337,8 @@
     -0.423,
     0.0,
     -0.906
-   ]
+   ],
+   "empty": "EVENT_MeatClown_Seat_Chuckles"
   },
   "event": true
  },
@@ -372,7 +375,8 @@
     -1.0,
     0.0,
     0.0
-   ]
+   ],
+   "empty": "EVENT_MeatClown_Seat_Gristle"
   },
   "event": true
  },
@@ -409,7 +413,8 @@
     -0.0,
     0.0,
     1.0
-   ]
+   ],
+   "empty": "EVENT_MeatClown_Seat_Mortadella"
   },
   "event": true
  }

@@ -1,0 +1,24 @@
+{
+ "tris": 320,
+ "spots_godot": {
+  "FLYER_Spot_A": [
+   23.0,
+   -1.56,
+   20.0
+  ],
+  "FLYER_Spot_B": [
+   34.0,
+   -1.65,
+   19.0
+  ],
+  "FLYER_Spot_C": [
+   46.0,
+   -1.56,
+   19.0
+  ]
+ },
+ "interact": "FLYER_Interact",
+ "inspect_texture": "glb/MeatClown_Flyer_inspect.png",
+ "world_texture": "glb/MeatClown_Flyer_world.png",
+ "note": "instance at the origin (the spot empties carry the world positions) or parent the mesh under one FLYER_Spot_*"
+}

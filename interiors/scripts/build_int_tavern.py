@@ -418,7 +418,7 @@ frame_x(36.55, 37.45, 1.6, 2.2, 4.35, -0.04, C['brass'], 0.05)               # f
 Dm.cylg((-4.5, 1.73, Z0), (-4.5, 1.73, Z0 + 0.04), 0.26, 0.26, 16, C['black'])  # dartboard backing (front wall)
 Dm.boxg(-4.68, -4.48, 0.76, 0.78, 34.8, 35.4, C['oakd'])                       # shove-ha'penny board (face in Signs)
 for k in range(5): Dm.cylg((-4.62 + k * 0.025, 0.78, 35.42), (-4.62 + k * 0.025, 0.785, 35.42), 0.012, 0.012, 6, C['brass'])
-# sandwich board (A-frame) near the door, Meat Clown's
+# sandwich board (A-frame) near the door, MEAT Clown's
 SBX, SBZ, SBR = -1.1, 35.1, math.radians(-15)
 Ms = Matrix.Translation(g(SBX, 0, SBZ)) @ Matrix.Rotation(SBR, 4, 'Z') @ Matrix.Translation(-g(SBX, 0, SBZ))
 for sgn in (-1, 1):
@@ -693,7 +693,7 @@ for nm, (tk, ang) in PATRON_SEATS.items():
     cx, cz = TABLES[tk]; an = math.radians(ang); x, z = cx + CHAIR_R * math.cos(an), cz + CHAIR_R * math.sin(an)
     empty('INT_TAVERN_Seat_%s' % nm, x, 0, z, (math.cos(an), math.sin(an))); SEATS[nm] = dict(empty='INT_TAVERN_Seat_%s' % nm, table=tk, chair_angle_deg=ang, godot=[round(x, 3), 0.0, round(z, 3)])
 bx_, bz_ = BARRELS['B1']; empty('INT_TAVERN_Seat_Barnaby', bx_ + 0.5, 0, bz_, (1, 0)); SEATS['Barnaby'] = dict(empty='INT_TAVERN_Seat_Barnaby', table='B1 (stool east)', godot=[bx_ + 0.5, 0.0, bz_])
-empty('INT_TAVERN_Seat_Peg', 0.3, 0, 40.95, (0, -1)); SEATS['Peg'] = dict(empty='INT_TAVERN_Seat_Peg', table='behind the bar (standing, faces the room)', godot=[0.3, 0.0, 40.95])
+empty('INT_TAVERN_Seat_Peg', 0.3, 0, 40.95, (0, 1)); SEATS['Peg'] = dict(empty='INT_TAVERN_Seat_Peg', table='behind the bar (standing, faces the room)', godot=[0.3, 0.0, 40.95])   # +Z (model front) faces the room (-Z)
 # attendee seat empties (4 seated at the tables, 1 standing at the sign-in table). Watcher hides the regulars and instances these.
 ATT = dict(Brisket=('T1', 20), Saveloy=('T2', 335), Chuckles=('T2', 245), Gristle=('T3', 180))   # the regulars' seats; Hook keeps T3-90
 for nm, (tk, ang) in ATT.items():

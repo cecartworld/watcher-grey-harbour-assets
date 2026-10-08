@@ -55,7 +55,7 @@ for a, bb in lines:
     y += 6
 d.rectangle((40, y + 4, 680, y + 84), outline=(220, 120, 110), width=4)
 ctext((40, 0, 680, 0), y + 12, 'MEAT-like PRODUCTS 20% OFF', F(54), (232, 140, 128))
-# 4. sandwich board face (Meat Clown, Ep71 Angel Wings)
+# 4. sandwich board face (MEAT Clown, Ep71 Angel Wings)
 b = rect('sandwich', 728, 368, 480, 400); grain(b, (230, 216, 186), 12); frame(b, (150, 36, 30), 16)
 mw_ = d.textlength('MEAT ', font=AF(80)); cw_ = d.textlength('Clown', font=F(62)); x_ = 728 + (480 - mw_ - cw_) / 2
 d.text((x_, 384), 'MEAT ', font=AF(80), fill=(160, 30, 26)); d.text((x_ + mw_, 400), 'Clown', font=F(62, 'Italic'), fill=(160, 30, 26)); ctext(b, 486, 'presents', F(44, 'Italic'), (40, 30, 26))

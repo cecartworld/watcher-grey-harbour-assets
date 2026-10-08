@@ -37,8 +37,8 @@
  },
  "cabinet_total": 1726,
  "cabinet_draw_calls": 5,
- "figure_tris": 3527,
- "grand_total": 26927,
+ "figure_tris": 3519,
+ "grand_total": 26919,
  "colliders": [
   "COL_INT_ARCADE_Floor-convcolonly",
   "COL_INT_ARCADE_WallFront-convcolonly",

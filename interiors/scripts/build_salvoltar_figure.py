@@ -76,9 +76,9 @@ def head(m):
         m.cylg((sgn * 0.034, 0.665, 0.1046), (sgn * 0.034, 0.665, 0.1052), 0.0046, 0.0044, 10, C['iris'])
         m.sphereg((sgn * 0.034, 0.665, 0.084), (0.025, 0.0235, 0.0205), C['skind'], 10, 6, keep=lambda p: p.y < -0.62)   # thin lower lid only
 part('head', 'Head', head, smooth=True)
-def hair(m):    # v2: slicked straight back, dark and glossy, a high widow's-peak hairline; NO bowler any more (CEC: slicked dark hair must read)
+def hair(m):    # v3: slicked back, no bowler; back shell only where p.z < -0.35 (no side ring)
     m.sphereg((HC[0], HC[1] + 0.006, HC[2] - 0.008), (HR[0] * 1.07, HR[1] * 1.05, HR[2] * 1.08), C['hair'], 18, 12,
-              keep=lambda p: (p.y > 0.42 and not (p.z > 0.62 and p.y < 0.72 and abs(p.x) > 0.12)) or (p.y > -0.3 and p.z < -0.05))
+              keep=lambda p: (p.y > 0.42 and not (p.z > 0.62 and p.y < 0.72 and abs(p.x) > 0.12)) or (p.y > -0.3 and p.z < -0.35))
     for k in range(5):   # comb lines / shine streaks running front to back over the crown
         xo = (k - 2) * 0.022; pts = []
         for j in range(9):

@@ -277,7 +277,8 @@
    "INT_ARCADE_Marquee": 24,
    "INT_ARCADE_StringWires": 384,
    "INT_ARCADE_Alcove_Glow": 2,
-   "INT_ARCADE_Signs": 56,
+   "INT_ARCADE_Signs": 50,
+   "INT_ARCADE_Playfields": 6,
    "INT_ARCADE_Screens_Glow": 20,
    "INT_ARCADE_Bulbs_Glow": 944,
    "INT_ARCADE_Glass": 18,
@@ -291,15 +292,15 @@
    "INT_ARCADE_Salvoltar_Backlight_Glow": 2,
    "INT_ARCADE_Salvoltar_Orb_Glow": 288
   },
-  "figure": 3261,
-  "total_with_cabinet_and_figure": 26661,
+  "figure": 3519,
+  "total_with_cabinet_and_figure": 26919,
   "budget": "<= 60k incl. cabinet <= 4k and figure <= 6k: OK"
  },
  "draw_calls": {
-  "room": 24,
+  "room": 25,
   "cabinet": 5,
   "figure": 1,
-  "total": 30
+  "total": 31
  },
  "materials": {
   "INT_ARCADE_VC": "vertex colour with the light baked in (most surfaces)",
@@ -368,7 +369,7 @@
  },
  "figure": {
   "file": "glb/Salvoltar_Figure_PLACEHOLDER.glb",
-  "tris": 3261,
+  "tris": 3519,
   "bones": [
    "root",
    "spine",
@@ -457,7 +458,7 @@
    0.02,
    0.24
   ],
-  "height_waist_to_hat_top": 0.83,
+  "height_waist_to_hat_top": 0.766,
   "look": "PLACEHOLDER (DESIGN.md spec, Dali-like): black bowler with curled brim, slicked hair + sideburns, pale face, wide eyes, heavy arched brows, waxed handlebar moustache curling up past the cheeks + chin strip, teal suit, white shirt, gold tie, long pale spread hands over the orb. Rigid skinning (one bone per part).",
   "godot_check": {
    "animation_players": 1,
@@ -1160,11 +1161,11 @@
    "p75": 0.596
   },
   "INT_ARCADE_preview_f.png": {
-   "median": 0.502,
-   "p75": 0.541
+   "median": 0.525,
+   "p75": 0.565
   },
   "INT_ARCADE_preview_f_fortune.png": {
-   "median": 0.522,
+   "median": 0.525,
    "p75": 0.565
   },
   "INT_ARCADE_preview_f_sleep.png": {

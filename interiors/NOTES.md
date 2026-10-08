@@ -7,7 +7,7 @@ The full data for each room is in `glb/<ROOM>.json`.
 - v1 was a warm, flat, low-poly cartoon. v1 files are in `work/tavern_v1/`; v1 previews are `glb/compare/INT_TAVERN_preview*_before.png`.
 - The compare sheet is `glb/compare/INT_TAVERN_before_after.jpg` (v1 on the left, v2 on the right).
 - Palette: muted mauve-brown timber (oak 0.20/0.155/0.165, beams 0.085/0.068/0.076), grey plaster, dull brick and brass.
-- Bake: lantern, hearth and window colours were muted; neutral-cool ambient; tone 1-exp(-alb*L*3.6); saturation x0.8. The atlas is muted (colour x0.55) and its text is unchanged, including the MEAT CLOWN CONVENTION banner.
+- Bake: lantern, hearth and window colours were muted; neutral-cool ambient; tone 1-exp(-alb*L*3.6); saturation x0.8. The atlas is muted (colour x0.55) and its text is unchanged, including the MEAT Clown Convention banner.
 - Outlines: the v6 exterior GLBs have no outline geometry. The v6 ink is post-process only (`godot-pier/shaders/ink_v6.gdshader` + `ink_post`), so the interior relies on the same shader.
 - Previews use `scripts/ink_v6_comp.py`, the v6 compositor rebuilt node for node from `harbour-world-v6.blend` (the dump is `scripts/v6_compositor.json`), with GH_FogK 0.015 indoors. They are rendered by `scripts/render_interior_v6.py`.
 - Geometry is unchanged: 12,758 tris, 21 draw calls, 21 colliders, 26 empties. Godot walker 13/13.
@@ -50,3 +50,16 @@ See `../world-expansion-v6/NOTES.md`, section "Townsfolk v6.2".
 - Cabinet: instance on `INT_ARCADE_Salvoltar_CabinetMount` (-15.215, 0, 34.0) with identity (front faces -Z). Figure on `INT_ARCADE_Salvoltar_FigureMount`. The orb is the cabinet's own `INT_ARCADE_Salvoltar_Orb_Glow`.
 - Figure clips: Idle (4 s loop), Fortune (8 s, all-in-one), plus Sleep / Wake / Gaze / Speak / Dispense cut from the same poses. Godot import checked: 1 Skeleton3D (19 bones), 7 animations.
 - Not done: Balthazar, orchestrion, carousel, popcorn cart, whale, NPC models, the door trigger in godot-pier.
+
+
+## MEAT Clown flyer + convention trigger (Watcher)
+
+Flyer root GLB: `glb/MeatClown_Flyer_Beach.glb` (mesh `MeatClown_Flyer_Beach` + sand heaps; empty `FLYER_Interact`).
+World placement empties (Godot coords, in the same GLB): `FLYER_Spot_A` (23.0, -1.56, 20.0), `FLYER_Spot_B` (34.0, -1.65, 19.0), `FLYER_Spot_C` (46.0, -1.56, 19.0). Instance the flyer mesh at a spot with identity, or parent under the spot empty. Inspect texture: `glb/MeatClown_Flyer_inspect.png`.
+
+**Flags (story):**
+1. Player finds / inspects the beach flyer → set `meat_clown_flyer_found`.
+2. On a later tavern visit (or after dark) → set `meat_clown_event_active` and show the convention.
+3. After the player has entered the tavern while the event is on → set `meat_clown_event_seen`.
+
+**Tavern hide rule (tavern-scoped):** Watcher's default tavern hides any node whose name contains `MeatClown`, `Convention` or `Banner`. All convention-only geometry and attendee seats live under the single empty `EVENT_MeatClown` (names match that rule). Default-visible nodes must not use those substrings — the ordinary hanging sign is `INT_TAVERN_Sign_Default`. The menu chalkboard and the A-frame sandwich board stay visible by default (they are not under EVENT). While the event is active: enable `EVENT_MeatClown` (and its colliders; set process_mode back), hide `INT_TAVERN_Sign_Default`, hide/disable the five replaced regulars (OldJory, Silas, Ned, Barnaby, DozyDan) and their `COL_*` boxes; Hook and Peg stay. Character GLBs are instanced at the seat empties (`INT_TAVERN_Seat_*` / `EVENT_MeatClown_Seat_*`); seat empty +Z = model front (faces the table). Spelling in player-facing text: **MEAT Clown** (MEAT capitals, Clown title case).

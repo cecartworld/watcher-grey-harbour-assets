@@ -133,7 +133,7 @@ only the editor's lamp and the press pendant are lit.
 **Lore tie-in (canon):** the Times is the town's paper (Ep135: hawker shouting the GREY HARBOUR TIMES, the Watcher with his Watcher lapel patch:
 "I am the news."). Front pages on the wall and in the back-issue cabinets are written from the episodes, e.g.: SALVOLTAR FAN CLUB QUEUE REACHES THE
 PIER (Ep94), "IT IS ALL GONNA CHANGE" SAYS SALVOLTAR (Ep18), PSY-CORP SPONSORS FROG RAIN FORECAST (Ep115), JELLY JOY BLIMP DROPS CANDY ON THE
-HARBOUR (Ep121), PSY-CORP SCIENTISTS THROWN FROM TAVERN (Ep154), MEAT CLOWN CONVENTION COMES TO TOWN (Ep64), ATLANTEANS SEARCH MARKET FOR SELKIE (Ep137),
+HARBOUR (Ep121), PSY-CORP SCIENTISTS THROWN FROM TAVERN (Ep154), MEAT Clown Convention Comes to Town (Ep64), ATLANTEANS SEARCH MARKET FOR SELKIE (Ep137),
 SIRENA HEARD SINGING OFF THE BUOY (Ep116/219), BUREAU OF SAND RAISES FEES, prices in **Groten** (the paper costs 1 Groten). PSY-CORP
 adverts in the classifieds.
 
@@ -303,7 +303,7 @@ the plaza setts with the ChandStock props), not the building. The room goes **be
 ```
  +Z (back)                                                          x →
  z 41.9 +-----------------------------------------------------------+
-        |[KITCHEN DOOR]  [ BACK BAR: bottles, casks, MEAT CLOWN       |
+        |[KITCHEN DOOR]  [ BACK BAR: bottles, casks, MEAT Clown       |
         | (closed, the   [ CONVENTION banner above (Ep64)    ]        |
         |  ejection door)[============ BAR 5.6 x 0.6 =========]  [STAIRS|
         |                  o  o  o  o  o  o   stools               up  ]|
@@ -328,12 +328,12 @@ the plaza setts with the ChandStock props), not the building. The room goes **be
 | Ship's wheel on the wall, framed ship painting, nets, glass floats | wheel Ø 1.2 | must | Ep201 |
 | Hanging oil lanterns ×5 (emissive) | 0.3 × 0.5 | must | Ep201/64 |
 | "NO HARPOONS ALLOWED INSIDE" sign + harpoon rack just inside the door | 0.8 × 0.6 | must | Ep201 |
-| MEAT CLOWN CONVENTION banner (cloth) over the bar | 3.0 × 0.7 | must | Ep64 |
-| Meat Clown sandwich board ("Angel Wings – 10 Groten", Ep71) and menu chalkboard ("Ocean-Sourced fish-like meat food cutlets – 2 Groten", Ep2; "MEAT-like PRODUCTS 20% OFF", Ep136) | 0.6 × 0.5 × 1.1 / 1.2 × 0.8 | must | Ep2/71/136 |
+| MEAT Clown Convention banner (cloth) over the bar | 3.0 × 0.7 | must | Ep64 |
+| MEAT Clown sandwich board ("Angel Wings – 10 Groten", Ep71) and menu chalkboard ("Ocean-Sourced fish-like meat food cutlets – 2 Groten", Ep2; "MEAT-like PRODUCTS 20% OFF", Ep136) | 0.6 × 0.5 × 1.1 / 1.2 × 0.8 | must | Ep2/71/136 |
 | Hearth (cast-iron stove or brick fireplace) + high-backed settle | 1.6 × 0.6 × 1.4 | must | — |
 | Upright piano (or a stool + fiddle case for a musician) | 1.5 × 0.6 × 1.3 | nice | music tie-in |
 | Shove-ha'penny board, dartboard (period pub games) | small | nice | — |
-| Notice board (Meat Clown flyers, "rooms to let", Times front page) | 1.0 × 0.8 | nice | — |
+| Notice board (MEAT Clown flyers, "rooms to let", Times front page) | 1.0 × 0.8 | nice | — |
 | Stairs to the rooms (decor, rope across) | 1.0 × 3.4 | nice | — |
 | Kitchen door (closed; the bouncer's ejection door) | 0.9 × 2.1 | must | Ep154 |
 | Shop-window interior: half-curtains on brass rails, window seats | 2.3 wide ×2 | must (matches the exterior) | — |
@@ -342,9 +342,9 @@ the plaza setts with the ChandStock props), not the building. The room goes **be
 plaza's colour (cold by day, near-black blue at dark with the plaza lamps). Ep154's door glow (deep amber) is the target colour. Smoky haze as a cheap fog in
 the room's WorldEnvironment. Mood: warm, smoky, funny and melancholy; fullest at twilight and dark, half-empty in the morning.
 
-**Lore tie-in (canon):** the **Grey Harbour Tavern** (on-screen variants GREY HARBOR / GREY HABOUR / GREY HARBOUR TAVERNA, Ep64/201) is where Meat Clown
-sells his "Ocean-Sourced fish-like meat food cutlets" (2 **Groten**, Ep2), Angel Wings (10 Groten, Ep71) and Meat Clown Industries' 20 % off (Ep136); the
-MEAT CLOWN CONVENTION (Ep64); "the tavern wears a lighthouse of brass and bulbs, guiding the thirsty home" and NO HARPOONS ALLOWED INSIDE (Ep201); the
+**Lore tie-in (canon):** the **Grey Harbour Tavern** (on-screen variants GREY HARBOR / GREY HABOUR / GREY HARBOUR TAVERNA, Ep64/201) is where MEAT Clown
+sells his "Ocean-Sourced fish-like meat food cutlets" (2 **Groten**, Ep2), Angel Wings (10 Groten, Ep71) and MEAT Clown Industries' 20 % off (Ep136); the
+MEAT Clown Convention (Ep64); "the tavern wears a lighthouse of brass and bulbs, guiding the thirsty home" and NO HARPOONS ALLOWED INSIDE (Ep201); the
 bouncer throwing out **PSY-CORP** scientists: "All you PSY-CORP scientists are causing a skirmish!" (Ep154). Menu jokes from the EYE SEE THEM pack: Special
 Meat Pie (7 Groten), Bottomless Stew, the drink "The Watcher" (it watches you drink it). Overheard talk mentions **Selkie** (the swim-away bride, Ep157) and
 **Sirena**'s song. Canon spelling on the inside signage: "Grey Harbour Tavern".
@@ -357,7 +357,7 @@ Meat Pie (7 Groten), Bottomless Stew, the drink "The Watcher" (it watches you dr
 | Woman with the camera (Ep201) | round table 2 | photographs the Watcher when he enters (Ep201's Polaroid; suggest a period box camera, see questions) and hands him the photo |
 | Bearded fisherman with steaming mug + yellow-raincoat man (Ep64) | barrel table | chat pair, "Masters of mesmerization" |
 | The bouncer (red beanie, big beard, navy pea coat; Ep154) | by the kitchen door | twice a day throws a PSY-CORP scientist (white coat, glasses) out of the kitchen door (an animated beat, off-screen thud) |
-| Meat Clown (Ep2/Ep136 look: clown face, bell, MEAT apron or striped shirt + green hat) | by the sandwich board | pitches his products in the evenings |
+| MEAT Clown (Ep2/Ep136 look: clown face, bell, MEAT apron or striped shirt + green hat) | by the sandwich board | pitches his products in the evenings |
 | Musician (fiddle or piano) | piano spot | plays when Cornelius' tavern track plays; the "D–F–E" Grey Harbour motif as a drunken fiddle line (EYE SEE THEM notes) |
 
 **Interactive objects:** order at the bar (food/drink menu, Groten; a drink can trigger a short wry Watcher line); sit by the hearth to pass time to the next

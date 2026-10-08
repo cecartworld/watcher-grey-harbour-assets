@@ -11,7 +11,7 @@ Layout
    forearm sleeve (pinned, so it is exactly the visible sleeve) and HandCollider = the hands/fingers.
 Cloth: mass 0.08 kg/vertex, tension/compression 40, shear 15, bending 6, air 1, quality 8, collision quality 3,
 distance 4 mm, no self-collision (all values in the report)."""
-import bpy, bmesh, json, sys
+import bpy, bmesh, json, sys, os
 from mathutils import Vector
 OUT = sys.argv[sys.argv.index('--') + 1:][0]
 sc = bpy.context.scene; rig = bpy.data.objects['Human.rig']
@@ -85,7 +85,11 @@ hand = subset_copy(bpy.data.objects['Human'], 'HandCollider',
                    lambda w, v: sum(x for n, x in w.items() if n.startswith(('hand_', 'thumb_', 'index_', 'middle_', 'ring_', 'pinky_'))) > 0.5)
 sleeve = subset_copy(coat, 'SleeveCollider',
                      lambda w, v: sum(x for n, x in w.items() if n.startswith(('lowerarm', 'hand', 'thumb'))) > 0.3)
-collider(hand, 0.004); collider(sleeve, 0.004)
+collider(sleeve, 0.004)
+if os.environ.get('HAND_COLLIDER') == '1':
+    collider(hand, 0.004)
+else:      # hands pass through the cloth (they end up hidden inside the bag); only the sleeve/cuff parts the slit
+    bpy.data.objects.remove(hand, do_unlink=True)
 suit = bpy.data.objects['Human.male_casualsuit01']
 st = collider(suit, 0.005); st.use_culling = False; st.use_normal = False     # closed-ish legs: plain two-sided
 # ---------- surface-deform the render meshes onto CoatSim (bound in the rest pose, cloth off)
@@ -93,10 +97,23 @@ rig.data.pose_position = 'REST'; cl.show_viewport = False
 sc.frame_set(1); bpy.context.view_layer.update()
 for name in ('Coat', 'CoatPocketBags', 'CoatButtonsFlaps'):
     ob = bpy.data.objects[name]
+    keep_arm = (name == 'CoatPocketBags')
     for m in list(ob.modifiers):
-        if m.type == 'ARMATURE': ob.modifiers.remove(m)
+        if m.type == 'ARMATURE' and not keep_arm: ob.modifiers.remove(m)
     sd = ob.modifiers.new('FollowCloth', 'SURFACE_DEFORM'); sd.target = sim; sd.falloff = 4.0
-    ob.modifiers.move(ob.modifiers.find('FollowCloth'), 0)
+    ob.modifiers.move(ob.modifiers.find('FollowCloth'), 1 if keep_arm else 0)
+    if keep_arm:
+        # bag mouth follows the cloth slit, the deep part of the bag stays skinned (it is hidden and must not poke out)
+        F = json.load(open(os.environ.get('POCKETS', '/workspace/watcher-grey-harbour/kimodo-test/pockets-v2/model/pocket_frames.json')))
+        vg = ob.vertex_groups.get('BagMouth') or ob.vertex_groups.new(name='BagMouth')
+        for v in ob.data.vertices:
+            dmin = 9.0
+            for sd_ in 'lr':
+                c, t = Vector(F[sd_]['c']), Vector(F[sd_]['t'])
+                u = max(-0.08, min(0.08, (v.co - c).dot(t)))
+                dmin = min(dmin, (v.co - (c + t * u)).length)
+            x = max(0.0, min(1.0, (0.07 - dmin) / 0.045)); vg.add([v.index], x * x * (3 - 2 * x), 'REPLACE')
+        sd.vertex_group = 'BagMouth'
     bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob
     r = bpy.ops.object.surfacedeform_bind(modifier='FollowCloth')
     bpy.context.view_layer.update()

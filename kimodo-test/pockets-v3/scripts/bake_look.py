@@ -44,12 +44,13 @@ for f in (1, max(2, FEND//2), FEND):
     sc.frame_set(f); sk = surf(False); sm = surf(True)
     d = [(sm[i]-sk[i]).length for i in range(len(sk))]
     dp = [d[i] for i in range(len(d)) if pin[i] > 0.99]
-    df = [d[i] for i in range(len(d)) if pin[i] < 0.05]
+    df = [d[i] for i in range(len(d)) if pin[i] < 0.6]
     hem = [d[i] for i in range(len(d)) if restz[i] < 0.6]
     hz = sorted(p.z for p in sm)[:40]; hz0 = sorted(p.z for p in sk)[:40]
+    hz = sorted(p.z for p in sm)[:40]; hz0 = sorted(p.z for p in sk)[:40]
     print('HEMZ', f, 'sim %.3f skin %.3f' % (sum(hz)/40, sum(hz0)/40))
-    print('F', f, 'pinned_max_mm %.1f' % (max(dp)*1000), 'free_mean_mm %.1f' % (sum(df)/len(df)*1000),
-          'hem_mean_mm %.1f' % (sum(hem)/len(hem)*1000), 'max_mm %.1f' % (max(d)*1000), 'n', len(d))
+    mm = lambda xs: 0 if not xs else sum(xs) / len(xs) * 1000
+    print('F', f, 'pinned_max_mm %.1f' % (max(dp or [0])*1000), 'skirt_mean_mm %.1f' % mm(df), 'hem_mean_mm %.1f' % mm(hem), 'max_mm %.1f' % (max(d)*1000))
 cl.show_viewport = True
 for m, v in off: m.show_viewport = v
 # stills
@@ -61,13 +62,17 @@ sc.render.resolution_x = 700; sc.render.resolution_y = 900
 cd = bpy.data.cameras.new('C'); cam = bpy.data.objects.new('C', cd); sc.collection.objects.link(cam); sc.camera = cam
 cd.lens = 38
 VIEWS = os.environ.get('VIEWS', 'q')
-for f in (1, max(2, FEND//2), FEND):
+FRS = [int(x) for x in os.environ['FRS'].split(',')] if os.environ.get('FRS') else (1, max(2, FEND//2), FEND)
+for f in FRS:
   for vw in VIEWS:
     sc.frame_set(f)
-    off_v = {'q': Vector((1.9, -2.7, 0.35)), 's': Vector((3.3, 0, 0.3)), 'f': Vector((0, -3.3, 0.3))}[vw]
-    pel = (rig.matrix_world @ rig.pose.bones['pelvis'].matrix).to_translation()
+    off_v, aim, cd.lens = {'q': (Vector((1.9, -2.7, 0.35)), Vector((0, 0, -0.05)), 38), 's': (Vector((3.3, 0, 0.3)), Vector((0, 0, -0.05)), 38),
+                           'f': (Vector((0, -3.3, 0.3)), Vector((0, 0, -0.05)), 38),
+                           'c': (Vector((0.95, -1.05, 0.2)), Vector((0.12, -0.08, -0.05)), 50),
+                           'r': (Vector((-0.95, -1.05, 0.2)), Vector((-0.12, -0.08, -0.05)), 50)}[vw]
+    pel = (rig.matrix_world @ rig.pose.bones['pelvis'].matrix).to_translation(); pel.z = 1.05
     cam.location = pel + off_v
-    d = (pel + Vector((0, 0, -0.05))) - cam.location
+    d = (pel + aim) - cam.location
     cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
     sc.render.filepath = os.path.join(OUT, 'f%03d_%s.png' % (f, vw)); bpy.ops.render.render(write_still=True)
 print('STILLS', OUT)
