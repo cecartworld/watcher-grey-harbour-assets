@@ -1,0 +1,8 @@
+# ep017 | This Is Solace
+# id: I3IUYo-cUpQ
+# url: https://www.youtube.com/watch?v=I3IUYo-cUpQ
+# similarity_to_ep1: 0.8385
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+extraordinary fishing for ideas. This one is nutritious.

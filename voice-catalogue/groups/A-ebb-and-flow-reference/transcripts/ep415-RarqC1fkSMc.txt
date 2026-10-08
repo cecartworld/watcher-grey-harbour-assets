@@ -1,0 +1,8 @@
+# ep415 | The Watcher of Grey Harbour- “Their Stories”.
+# id: RarqC1fkSMc
+# url: https://www.youtube.com/watch?v=RarqC1fkSMc
+# similarity_to_ep1: 0.8113
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+and sometimes they leave pieces of their stories behind. This one's been salt bitten long before I was born. Marks of a kingdom that sank while the world forgot.

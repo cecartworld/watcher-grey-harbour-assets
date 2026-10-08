@@ -1,0 +1,8 @@
+# ep153 | “Big Friend”
+# id: -XNxrjtarQI
+# url: https://www.youtube.com/watch?v=-XNxrjtarQI
+# similarity_to_ep1: 0.8102
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+And then the pier gives up something heavier than a secret. Takes a dozen ropes and twice as many hands to lift it. The sea remembers every hoof that ever left the paving stones. It'll remember yours, big friend.

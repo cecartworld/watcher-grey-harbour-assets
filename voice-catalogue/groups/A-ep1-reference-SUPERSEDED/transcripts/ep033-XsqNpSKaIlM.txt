@@ -1,0 +1,8 @@
+# ep033 | “Goofy Gulls”
+# id: XsqNpSKaIlM
+# url: https://www.youtube.com/watch?v=XsqNpSKaIlM
+# similarity_to_ep1: 0.7848
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Is this why the gulls are acting erratic?

@@ -1,0 +1,8 @@
+# ep053 | “Groove and Grove”
+# id: K3OCSqzBqMM
+# url: https://www.youtube.com/watch?v=K3OCSqzBqMM
+# similarity_to_ep1: 0.7508
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Is this my screw, mate? It's got a groove and a groove. I'm in!

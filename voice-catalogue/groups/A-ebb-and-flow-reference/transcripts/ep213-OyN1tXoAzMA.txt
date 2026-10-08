@@ -1,0 +1,8 @@
+# ep213 | Drags a Myth
+# id: OyN1tXoAzMA
+# url: https://www.youtube.com/watch?v=OyN1tXoAzMA
+# similarity_to_ep1: 0.8905
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+This one drags a myth behind it. Silver's orphaned moonlight, a sea-or-standing guard over its own tide.

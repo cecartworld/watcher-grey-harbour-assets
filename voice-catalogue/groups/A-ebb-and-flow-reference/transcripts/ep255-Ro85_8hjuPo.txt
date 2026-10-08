@@ -1,0 +1,8 @@
+# ep255 | The Watcher of Grey Harbour- “Flying Lunch”
+# id: Ro85_8hjuPo
+# url: https://www.youtube.com/watch?v=Ro85_8hjuPo
+# similarity_to_ep1: 0.8378
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+stay like pick pockets of the wind, dinner, served mid-air, and the deep keeps its tide. Whatever waits under those waves has more eyes than we have lamps.

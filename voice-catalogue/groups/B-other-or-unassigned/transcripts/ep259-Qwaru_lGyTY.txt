@@ -1,0 +1,8 @@
+# ep259 | “Fishing Journal”
+# id: Qwaru_lGyTY
+# url: https://www.youtube.com/watch?v=Qwaru_lGyTY
+# similarity_to_ep1: 0.7756
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Evening tide left you far from home, Siren. Where is your fishing journal? Tucked in oil cloth beneath this coat, why ask? I heard it keeps every name you set back to the sea. It remembers...

@@ -1,0 +1,8 @@
+# ep128 | “Fog Forgives Nothing”
+# id: NeWG1OeSZgs
+# url: https://www.youtube.com/watch?v=NeWG1OeSZgs
+# similarity_to_ep1: 0.7555
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+For fuck, forgive us nothing.

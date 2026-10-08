@@ -1,0 +1,8 @@
+# ep193 | “Keep Your Hands”
+# id: J4tn2iBB3Yw
+# url: https://www.youtube.com/watch?v=J4tn2iBB3Yw
+# similarity_to_ep1: 0.8468
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Keep it quick, got it. Keep your hands to yourself. You'll keep your hands.

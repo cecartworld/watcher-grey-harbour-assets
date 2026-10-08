@@ -1,0 +1,8 @@
+# ep211 | Weathered Skiff
+# id: Ai5CYPrxJvY
+# url: https://www.youtube.com/watch?v=Ai5CYPrxJvY
+# similarity_to_ep1: 0.8469
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+He was an old man, gone to entire, fishing from a weathered skiff. For 84 mornings to see it given him not a single silver scale, yet he rode into the granite dawn believing the 85th would see.

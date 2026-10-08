@@ -1,0 +1,8 @@
+# ep049 | “Fair Winds”
+# id: iA7kMa9dFyI
+# url: https://www.youtube.com/watch?v=iA7kMa9dFyI
+# similarity_to_ep1: 0.8696
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+But tonight the tide carries a vessel no chart ever inked fair winds traveler

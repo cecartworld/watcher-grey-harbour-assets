@@ -1,0 +1,8 @@
+# ep254 | “Roots In Its Crown”
+# id: wSDnvwQKbaE
+# url: https://www.youtube.com/watch?v=wSDnvwQKbaE
+# similarity_to_ep1: 0.8700
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+lantern prying at the tide and there it is again old booth roots in its crown

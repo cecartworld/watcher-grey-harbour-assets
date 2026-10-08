@@ -1,0 +1,8 @@
+# ep098 | “Chased By Something”
+# id: HuESgDBL7Zg
+# url: https://www.youtube.com/watch?v=HuESgDBL7Zg
+# similarity_to_ep1: 0.7319
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I'm going to kill you! I'm going to kill you!

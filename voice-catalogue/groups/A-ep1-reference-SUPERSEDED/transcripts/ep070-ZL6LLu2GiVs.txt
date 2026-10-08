@@ -1,0 +1,8 @@
+# ep070 | “Every Hull Has Secrets”
+# id: ZL6LLu2GiVs
+# url: https://www.youtube.com/watch?v=ZL6LLu2GiVs
+# similarity_to_ep1: 0.8301
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+arrive with bellies full of coin and lies others leave lighter than the fog they slip through. I keep count though the tide doesn't hear that groan timber talking to the sea. Every hull carries a secret.

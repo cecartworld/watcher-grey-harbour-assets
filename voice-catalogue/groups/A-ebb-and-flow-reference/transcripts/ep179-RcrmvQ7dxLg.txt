@@ -1,0 +1,8 @@
+# ep179 | “Silver Postcards”
+# id: RcrmvQ7dxLg
+# url: https://www.youtube.com/watch?v=RcrmvQ7dxLg
+# similarity_to_ep1: 0.8552
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+but the sea keeps its own clock. And sometimes it chars, silver postcards from the deep, stamped with salt and panic. The girls collect them before they can finish the message. Another story.

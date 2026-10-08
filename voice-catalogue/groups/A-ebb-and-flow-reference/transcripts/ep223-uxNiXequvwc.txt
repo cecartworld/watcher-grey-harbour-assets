@@ -1,0 +1,8 @@
+# ep223 | The Watcher of Grey Harbour- “50 Folded Messengers”
+# id: uxNiXequvwc
+# url: https://www.youtube.com/watch?v=uxNiXequvwc
+# similarity_to_ep1: 0.8476
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+and some bring gifts too small for the tide to steal. 50 folded messengers watched to shore like lost thoughts and more marching in behind them, inside this one, a boy I used to be.

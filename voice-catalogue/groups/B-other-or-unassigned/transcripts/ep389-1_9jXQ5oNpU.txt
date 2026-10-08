@@ -1,0 +1,8 @@
+# ep389 | The Watcher of Grey Harbour- “In My Toe”.
+# id: 1_9jXQ5oNpU
+# url: https://www.youtube.com/watch?v=1_9jXQ5oNpU
+# similarity_to_ep1: 0.7827
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Got a splinter in my toe. That sure looks sharp.

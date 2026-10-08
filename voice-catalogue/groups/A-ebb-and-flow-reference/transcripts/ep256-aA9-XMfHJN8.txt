@@ -1,0 +1,8 @@
+# ep256 | “Prayers and Sunlight”
+# id: aA9-XMfHJN8
+# url: https://www.youtube.com/watch?v=aA9-XMfHJN8
+# similarity_to_ep1: 0.8202
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Like rumors on a tide they arrive heavy with promise and leave lighter than lies out there on that rust-bitten bell the harbors-grey monks stack themselves seals saying prayers and sunlit

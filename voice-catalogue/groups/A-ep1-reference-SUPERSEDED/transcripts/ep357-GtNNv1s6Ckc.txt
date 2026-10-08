@@ -1,0 +1,8 @@
+# ep357 | Catalogued In Silence
+# id: GtNNv1s6Ckc
+# url: https://www.youtube.com/watch?v=GtNNv1s6Ckc
+# similarity_to_ep1: 0.7951
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Tide keeps the ledger, every harbor hides a vault. Sometimes it's bound in shadows cataloged in silence. Incense suction its own kind of clerkship. She blesses each survivor with a scal-

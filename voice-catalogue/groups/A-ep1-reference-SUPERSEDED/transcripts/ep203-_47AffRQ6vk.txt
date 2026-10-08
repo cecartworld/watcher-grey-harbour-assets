@@ -1,0 +1,8 @@
+# ep203 | “Sails Bloom”
+# id: _47AffRQ6vk
+# url: https://www.youtube.com/watch?v=_47AffRQ6vk
+# similarity_to_ep1: 0.8735
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+sales balloon like weary flags the wind reads the creases. Dread your tight lad, whether there's no friend or slack canvas. And a crisp before nightfall. Cold's got teeth today. Storm's don't always announce them.

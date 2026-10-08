@@ -1,0 +1,8 @@
+# ep338 | The Watcher of Grey Harbour- “Tired Telegrapher”
+# id: Dd_F1_6KByc
+# url: https://www.youtube.com/watch?v=Dd_F1_6KByc
+# similarity_to_ep1: 0.8069
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+but the lighthouse keeps count. Tonight it blinks like a tired telegrapher, fingers of light drumming on the water, dots dashes scratched in fire across the tide, come home.

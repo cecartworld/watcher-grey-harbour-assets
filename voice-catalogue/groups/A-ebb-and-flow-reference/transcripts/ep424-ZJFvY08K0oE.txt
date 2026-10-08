@@ -1,0 +1,8 @@
+# ep424 | “Sun Is Crawling Up”.
+# id: ZJFvY08K0oE
+# url: https://www.youtube.com/watch?v=ZJFvY08K0oE
+# similarity_to_ep1: 0.8330
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Sun's crawling up now. Light picks out the old tower. Must be a life, living inside a lamp for the sea.

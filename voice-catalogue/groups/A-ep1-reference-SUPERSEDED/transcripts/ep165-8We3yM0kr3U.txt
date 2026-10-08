@@ -1,0 +1,8 @@
+# ep165 | Across The Wires
+# id: 8We3yM0kr3U
+# url: https://www.youtube.com/watch?v=8We3yM0kr3U
+# similarity_to_ep1: 0.8500
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Dashes are lengthening. Dots and dashes skitter like crabs across the wires yet the sea keeps its own council. Every single ship...

@@ -1,0 +1,8 @@
+# ep419 | The Watcher of Grey Harbour- “Loose Knots”.
+# id: 8i_kQtrSZaE
+# url: https://www.youtube.com/watch?v=8i_kQtrSZaE
+# similarity_to_ep1: 0.8459
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Skies full of strangers today. Five of them, hanging like loose nuts. Storm will have the last word.

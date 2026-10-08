@@ -1,0 +1,8 @@
+# ep367 | It's Hiding Something
+# id: LPHDQmTaeNM
+# url: https://www.youtube.com/watch?v=LPHDQmTaeNM
+# similarity_to_ep1: 0.8380
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+and tidings something. What's he got there? Looks heavy. Think it's a trap. Maybe a treasure chest. Could be a safe. My uncle Swar won win over in the 60s. Or a body.

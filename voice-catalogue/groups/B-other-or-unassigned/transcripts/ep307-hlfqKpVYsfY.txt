@@ -1,0 +1,8 @@
+# ep307 | The Watcher of Grey Harbour- “Bottled With Cackle”
+# id: hlfqKpVYsfY
+# url: https://www.youtube.com/watch?v=hlfqKpVYsfY
+# similarity_to_ep1: 0.7246
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+A tempest may steal your necks, but it leaves this behind pure, MIRTH BOTTLEMENT CACCLE. One twist of the cork and the gloom scurries like rats. Listen, here it love.

@@ -1,0 +1,8 @@
+# ep405 | The Watcher of Grey Harbour-“They Don’t Stay Long”.
+# id: XUJDhJDWsxM
+# url: https://www.youtube.com/watch?v=XUJDhJDWsxM
+# similarity_to_ep1: 0.7695
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+They don't stay long.

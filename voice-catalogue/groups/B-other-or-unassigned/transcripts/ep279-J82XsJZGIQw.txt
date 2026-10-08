@@ -1,0 +1,8 @@
+# ep279 | The Watcher of Grey Harbour- “Howie and Jack”
+# id: J82XsJZGIQw
+# url: https://www.youtube.com/watch?v=J82XsJZGIQw
+# similarity_to_ep1: 0.7738
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+off the griddle. Gummy's tucked right inside. Butter scotch by the river full. Catch it before it runs away. Don't mind if I do. Looks like it's already planned on a jailbreak.

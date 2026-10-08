@@ -1,0 +1,8 @@
+# ep439 | “Ebb And Flow”.
+# id: Ii0GPplYMSE
+# url: https://www.youtube.com/watch?v=Ii0GPplYMSE
+# similarity_to_ep1: 0.8623
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Folks come and go. Same tie, different day. Can't help but watch them float past. Wonder where they're headed. Wonder if I'll ever follow.

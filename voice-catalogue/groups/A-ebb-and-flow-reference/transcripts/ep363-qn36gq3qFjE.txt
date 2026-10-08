@@ -1,0 +1,8 @@
+# ep363 | Ghosts With Feathers
+# id: qn36gq3qFjE
+# url: https://www.youtube.com/watch?v=qn36gq3qFjE
+# similarity_to_ep1: 0.8759
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+guys restless tonight. Not just birds, their shadows wear faces, ghosts with feathers. The harbor keeps its secrets even in daylight.

@@ -1,0 +1,8 @@
+# ep368 | Handsome Boats
+# id: rd2QEgn98MQ
+# url: https://www.youtube.com/watch?v=rd2QEgn98MQ
+# similarity_to_ep1: 0.8426
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+George keeps its secrets on a tight leash. Take that one with the cloche and the smile. She walks the tideline barefoot, but the sand forgets her every step. Hold still handsome boats. Perfect.

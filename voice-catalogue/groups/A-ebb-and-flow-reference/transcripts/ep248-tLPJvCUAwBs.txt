@@ -1,0 +1,8 @@
+# ep248 | “Surf To Feathers”
+# id: tLPJvCUAwBs
+# url: https://www.youtube.com/watch?v=tLPJvCUAwBs
+# similarity_to_ep1: 0.8624
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+But a craft like that stays more, it knows the weight of patience. See how he stitches surf to feathers hammering moonlit clam beds into slippers. They cue like dockside poets for a ride.

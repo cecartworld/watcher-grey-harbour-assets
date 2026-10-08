@@ -1,0 +1,8 @@
+# ep362 | That Little Fortress
+# id: oBv-QgJX7_s
+# url: https://www.youtube.com/watch?v=oBv-QgJX7_s
+# similarity_to_ep1: 0.8502
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+who does the tide, but that little fortress, it stays, surf can't move it. Claw might, we'll see which way the story breaks.

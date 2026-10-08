@@ -1,0 +1,8 @@
+# ep012 | Its Own Emblem
+# id: X0VY6eZC6cQ
+# url: https://www.youtube.com/watch?v=X0VY6eZC6cQ
+# similarity_to_ep1: 0.8526
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+like steam curls like the breath of old ghosts. Among warms my hands but my eyes drift farther in the depths of a pupil the tide writes its own emblem and infinity trying to remember itself.

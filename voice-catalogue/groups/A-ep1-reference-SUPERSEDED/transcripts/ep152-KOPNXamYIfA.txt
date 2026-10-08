@@ -1,0 +1,8 @@
+# ep152 | “Wheel Of Cheese”
+# id: KOPNXamYIfA
+# url: https://www.youtube.com/watch?v=KOPNXamYIfA
+# similarity_to_ep1: 0.8515
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+No! Keep that side steady! Oh no! Oh no! What the fuck! Get out of here! Get out of here! We have not fa- And every feathered thief in the county smells so-

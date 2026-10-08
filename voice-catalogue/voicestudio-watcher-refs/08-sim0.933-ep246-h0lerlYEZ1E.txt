@@ -1,0 +1,8 @@
+# ep246 | “UNO, Oh No!”
+# id: h0lerlYEZ1E
+# url: https://www.youtube.com/watch?v=h0lerlYEZ1E
+# similarity_to_ep1: 0.8839
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The wind tugs my scarf like a ship's pen and letting me know which way the day leans. Out there it appears in five mustaches bent over a circle painted.

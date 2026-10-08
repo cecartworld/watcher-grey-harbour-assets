@@ -1,0 +1,8 @@
+# ep375 | The Watcher of Grey Harbour- “Steady As A Heart”.
+# id: H9WSppEWwtc
+# url: https://www.youtube.com/watch?v=H9WSppEWwtc
+# similarity_to_ep1: 0.8385
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+but the doctor remembers. Every plank's got a beat, you can feel it if you listen. Steady as a heart. And beneath it, something ancient stirs, waiting for the tide to turn.

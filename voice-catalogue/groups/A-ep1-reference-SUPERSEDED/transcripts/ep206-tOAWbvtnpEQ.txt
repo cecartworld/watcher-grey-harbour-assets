@@ -1,0 +1,8 @@
+# ep206 | “Bind It Honest””
+# id: tOAWbvtnpEQ
+# url: https://www.youtube.com/watch?v=tOAWbvtnpEQ
+# similarity_to_ep1: 0.8915
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Shook loose in the blow. We're swapping a link before she drifts into the fairway. The beacon of drift is a lie on the water. Best you bind it honest.

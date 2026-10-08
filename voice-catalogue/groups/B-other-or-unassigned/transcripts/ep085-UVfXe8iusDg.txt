@@ -1,0 +1,8 @@
+# ep085 | “The Hidden Cove”
+# id: UVfXe8iusDg
+# url: https://www.youtube.com/watch?v=UVfXe8iusDg
+# similarity_to_ep1: 0.7905
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The tide is restless yet from its churn a passage is carved. Trust the lantern within, Sieger. It's blowing even brighter. Look at the...

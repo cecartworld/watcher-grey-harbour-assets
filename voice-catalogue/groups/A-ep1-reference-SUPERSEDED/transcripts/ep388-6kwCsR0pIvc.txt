@@ -1,0 +1,8 @@
+# ep388 | The Watcher of Grey Harbour- “Under The Pier”.
+# id: 6kwCsR0pIvc
+# url: https://www.youtube.com/watch?v=6kwCsR0pIvc
+# similarity_to_ep1: 0.8682
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+But the gulls stick around. They don't like what they hear either. Something under the pier, not a fish. Too long, too quiet. Water keeps its secret.

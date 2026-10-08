@@ -1,0 +1,8 @@
+# ep180 | “Dry Seat”
+# id: 1Bv3DXFdvd8
+# url: https://www.youtube.com/watch?v=1Bv3DXFdvd8
+# similarity_to_ep1: 0.8231
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The last two planks are wetter than a drowned rat. Count a spirit catch a dry seat. This pier keeps raining the way and echo keeps a shout. Sit anywhere, you're already half vapor. Half vapor still feels the chill.

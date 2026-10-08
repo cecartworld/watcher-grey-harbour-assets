@@ -1,0 +1,8 @@
+# ep051 | “Thought Clouds”
+# id: T8fmoMIJEw0
+# url: https://www.youtube.com/watch?v=T8fmoMIJEw0
+# similarity_to_ep1: 0.8861
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+What's the bright idea? I am! I am! I am! I am Captain.

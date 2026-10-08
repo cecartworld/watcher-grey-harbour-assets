@@ -1,0 +1,8 @@
+# ep303 | “Colour For The Grey”
+# id: JKProRFtR7w
+# url: https://www.youtube.com/watch?v=JKProRFtR7w
+# similarity_to_ep1: 0.7547
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Warning, Watchmen. I brought some color for the gray. Color's a rare guest here. The sea likes to borrow it. Then we'll lend it back. People need something blooming while they wait for their cats. Harbor's a long conversation.

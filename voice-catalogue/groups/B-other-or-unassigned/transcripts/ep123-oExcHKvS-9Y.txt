@@ -1,0 +1,8 @@
+# ep123 | “Flower Dolphin Race”
+# id: oExcHKvS-9Y
+# url: https://www.youtube.com/watch?v=oExcHKvS-9Y
+# similarity_to_ep1: 0.7269
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I made the flower necklaces for their race. Fibrillative.

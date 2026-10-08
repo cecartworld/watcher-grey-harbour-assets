@@ -1,0 +1,8 @@
+# ep321 | The Watcher of Grey Harbour- “Glass Winter”
+# id: 8wYCgleh-Vc
+# url: https://www.youtube.com/watch?v=8wYCgleh-Vc
+# similarity_to_ep1: 0.8526
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Unlight slicks the rigging painting summer on the water but I've learned not to trust the glow. Through the glass winter keeps its vigil, a beach sealed a nice five frosted watchman waiting in silence.

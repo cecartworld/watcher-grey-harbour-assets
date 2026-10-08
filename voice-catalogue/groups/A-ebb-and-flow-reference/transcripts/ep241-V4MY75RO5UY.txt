@@ -1,0 +1,8 @@
+# ep241 | “Stranger Cargo”
+# id: V4MY75RO5UY
+# url: https://www.youtube.com/watch?v=V4MY75RO5UY
+# similarity_to_ep1: 0.8438
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Some freight you expect. Fish, rope, usual brine bitten stories, but under the appear today the tide cuffed up a strange cargo.

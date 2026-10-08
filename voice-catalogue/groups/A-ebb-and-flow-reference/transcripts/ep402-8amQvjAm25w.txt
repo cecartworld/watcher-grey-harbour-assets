@@ -1,0 +1,8 @@
+# ep402 | “More Than Waves”.
+# id: 8amQvjAm25w
+# url: https://www.youtube.com/watch?v=8amQvjAm25w
+# similarity_to_ep1: 0.8629
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Clouds usually keep their distance, not today. Crushed the gall like it was nothing. Harbors got more than waves to watch.

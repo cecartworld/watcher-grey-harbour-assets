@@ -1,0 +1,8 @@
+# ep006 | The Tide's Confession
+# id: WLB1CmZL1Ek
+# url: https://www.youtube.com/watch?v=WLB1CmZL1Ek
+# similarity_to_ep1: 0.8538
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+When the tide retreats, it leaves its confession behind. Tiny shards of salt sharp as regret. Look close at one and you'll find the harbor it remembers, and a weathered fool.

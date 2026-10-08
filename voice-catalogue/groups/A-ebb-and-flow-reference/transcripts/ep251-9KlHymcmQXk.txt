@@ -1,0 +1,8 @@
+# ep251 | “Some Tides”
+# id: 9KlHymcmQXk
+# url: https://www.youtube.com/watch?v=9KlHymcmQXk
+# similarity_to_ep1: 0.8072
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I'll never let you go, I'll never let you go, I'll never let you go

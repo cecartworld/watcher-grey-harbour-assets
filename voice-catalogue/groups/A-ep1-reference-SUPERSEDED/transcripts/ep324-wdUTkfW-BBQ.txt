@@ -1,0 +1,8 @@
+# ep324 | The Watcher of Grey Harbour- “Stillness For Peace”
+# id: wdUTkfW-BBQ
+# url: https://www.youtube.com/watch?v=wdUTkfW-BBQ
+# similarity_to_ep1: 0.8426
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Some folks mistake stillness for peace. Gross! Puck it again! Do it! Go! Stay! Go! Help! I see he keeps its own accounts.

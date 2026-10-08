@@ -1,0 +1,8 @@
+# ep394 | The Watcher of Grey Harbour- “Worth The Weight”.
+# id: NTDfO46hfZQ
+# url: https://www.youtube.com/watch?v=NTDfO46hfZQ
+# similarity_to_ep1: 0.8523
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I got it! I finally got it! Some catches are worth the wait.

@@ -1,0 +1,8 @@
+# ep105 | “Cheese Monster”
+# id: _JreJj273ck
+# url: https://www.youtube.com/watch?v=_JreJj273ck
+# similarity_to_ep1: 0.8442
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+This universe is filled with questions with no answers

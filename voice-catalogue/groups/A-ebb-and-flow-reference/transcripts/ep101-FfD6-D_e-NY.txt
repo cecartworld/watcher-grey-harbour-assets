@@ -1,0 +1,8 @@
+# ep101 | “Bleached By Brine”
+# id: FfD6-D_e-NY
+# url: https://www.youtube.com/watch?v=FfD6-D_e-NY
+# similarity_to_ep1: 0.8606
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The tide writes its secrets in the sand and some days it leaves footnotes. A corner of paper biting the breeze, Polaroid bleached by brown yet stubborn. Someone call...

@@ -1,0 +1,8 @@
+# ep034 | “Atlantean Taxation”
+# id: pHZmERS3jxU
+# url: https://www.youtube.com/watch?v=pHZmERS3jxU
+# similarity_to_ep1: 0.7746
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Help me understand this. I only read Atlantian. They're trying to tax your Atlantian pearls.

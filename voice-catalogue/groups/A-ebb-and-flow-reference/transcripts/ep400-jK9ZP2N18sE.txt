@@ -1,0 +1,8 @@
+# ep400 | The Watcher of Grey Harbour- “They Stick Around”.
+# id: jK9ZP2N18sE
+# url: https://www.youtube.com/watch?v=jK9ZP2N18sE
+# similarity_to_ep1: 0.8195
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Morning's quite enough for walking. These gulls, they stick around. Got a little something for them. Come on friend, guess you're hungry too.

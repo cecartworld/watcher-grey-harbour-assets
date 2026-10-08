@@ -1,0 +1,8 @@
+# ep397 | The Watcher of Grey Harbour- “Air Carries Sparks”.
+# id: Doobij2DQ0Q
+# url: https://www.youtube.com/watch?v=Doobij2DQ0Q
+# similarity_to_ep1: 0.8577
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+rolls in, same as ever. Yet tonight, the air carries sparks, lanterns with no hands to hold them.

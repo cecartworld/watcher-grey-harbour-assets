@@ -1,0 +1,8 @@
+# ep189 | “Knot Knows Not”
+# id: 3kPan9dbB3U
+# url: https://www.youtube.com/watch?v=3kPan9dbB3U
+# similarity_to_ep1: 0.8372
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I'm using out as twist-wantly flat. Some things don't forget where they've been pulled.

@@ -1,0 +1,8 @@
+# ep156 | “Nervous Inmates”
+# id: JeL4fdX4TpM
+# url: https://www.youtube.com/watch?v=JeL4fdX4TpM
+# similarity_to_ep1: 0.8520
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The Harbour and Pudor, ghouls spelling their names across the wind, but somebody drew a cage on these boards. Six sides need as a compass and three crabs keep the borders like nervous inmates.

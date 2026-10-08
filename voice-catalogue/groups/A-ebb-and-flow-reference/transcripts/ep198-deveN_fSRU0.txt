@@ -1,0 +1,8 @@
+# ep198 | “Surface Rust”
+# id: deveN_fSRU0
+# url: https://www.youtube.com/watch?v=deveN_fSRU0
+# similarity_to_ep1: 0.8630
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+carry storms in their bellies. Hall 1-7, Surface Rust, Chock for repair. He's gonna tag us, we'll never get clearance. Stoic, maybe he'll skip us. You brand boats like cattle next to Harbor Smokers.

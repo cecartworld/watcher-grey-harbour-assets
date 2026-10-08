@@ -1,0 +1,8 @@
+# ep293 | “Gamble With Wings”
+# id: 9L-fm962sRs
+# url: https://www.youtube.com/watch?v=9L-fm962sRs
+# similarity_to_ep1: 0.8786
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+But that... that drifts above the tide, a gamble with wings. Lost another bet! Another story for the tide.

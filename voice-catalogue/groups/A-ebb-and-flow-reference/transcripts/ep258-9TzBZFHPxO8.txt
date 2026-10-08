@@ -1,0 +1,8 @@
+# ep258 | “Like An Anchor”
+# id: 9TzBZFHPxO8
+# url: https://www.youtube.com/watch?v=9TzBZFHPxO8
+# similarity_to_ep1: 0.8563
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The girls have their gossip, scribbling in the clouds with their wings. Look, he's got a crack, too. A sentiment seldom penned on a salt stain page. Bay! A word like an anchor.

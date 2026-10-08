@@ -1,0 +1,8 @@
+# ep399 | The Watcher of Grey Harbour-“Sea’s Writing”.
+# id: trdUPZ-12Vs
+# url: https://www.youtube.com/watch?v=trdUPZ-12Vs
+# similarity_to_ep1: 0.8344
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Seize writing again. Never stays long enough to read.

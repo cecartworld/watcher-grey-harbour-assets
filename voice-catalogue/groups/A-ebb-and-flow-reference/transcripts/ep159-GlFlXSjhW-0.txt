@@ -1,0 +1,8 @@
+# ep159 | Vibrant Florals
+# id: GlFlXSjhW-0
+# url: https://www.youtube.com/watch?v=GlFlXSjhW-0
+# similarity_to_ep1: 0.8472
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Revibrant florals have made a big difference... Why? ...the fog so ominous. I haven't got the foggiest!

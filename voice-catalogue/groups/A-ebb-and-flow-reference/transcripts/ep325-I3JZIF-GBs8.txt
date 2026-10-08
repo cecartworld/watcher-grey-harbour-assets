@@ -1,0 +1,8 @@
+# ep325 | The Watcher of Grey Harbour- “Artisan of Vapor”
+# id: I3JZIF-GBs8
+# url: https://www.youtube.com/watch?v=I3JZIF-GBs8
+# similarity_to_ep1: 0.8272
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Horizons are rumored until you look at in the eye. And there an artisan of vapor chiseling a face I know too well. Guess even the clouds keep a watchman.

@@ -1,0 +1,8 @@
+# ep283 | The Watcher of Grey Harbour- “Santa’s Pizza”
+# id: XnBC96D5qRM
+# url: https://www.youtube.com/watch?v=XnBC96D5qRM
+# similarity_to_ep1: 0.7824
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+of starlight, peppermint delight. Oh, here you go. And a laugh to warm the mittens. More peppermint pizza on its way. Never saw a time.

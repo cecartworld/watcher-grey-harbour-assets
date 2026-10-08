@@ -1,0 +1,8 @@
+# ep178 | “Omen With A Shine”
+# id: -Vf-JJCkTvc
+# url: https://www.youtube.com/watch?v=-Vf-JJCkTvc
+# similarity_to_ep1: 0.8396
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+but a pair of shoes left pristine on a pier. That's an omen with a shine on it. Lucklaced Titan wade the triple fool. Gold doesn't care for Sailor's Tales. Hunger makes deaf profits. See though, she keeps...

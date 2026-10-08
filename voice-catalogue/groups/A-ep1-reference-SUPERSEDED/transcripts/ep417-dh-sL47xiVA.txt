@@ -1,0 +1,8 @@
+# ep417 | The Watcher of Grey Harbour- “Wind Keeps The Tally”.
+# id: dh-sL47xiVA
+# url: https://www.youtube.com/watch?v=dh-sL47xiVA
+# similarity_to_ep1: 0.8033
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The wind keeps the tally. Tonight it cuts through woolen bone. Down the sailboat pier two young ones wrestle with it. They're kite strange and shining climb into the clouds. I watched them for a while.

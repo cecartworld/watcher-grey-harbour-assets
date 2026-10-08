@@ -1,0 +1,8 @@
+# ep111 | “Seaweed Sprint”
+# id: iQN9fpt3vno
+# url: https://www.youtube.com/watch?v=iQN9fpt3vno
+# similarity_to_ep1: 0.8872
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+makes fade like chalk on wet slate but the sand keeps score. Down the strand something less predictable. What a scene, even the weeds fight.

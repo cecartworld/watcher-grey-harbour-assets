@@ -1,0 +1,3 @@
+Tier-max uses the existing full-set archives from group-A-ebb-and-flow-CLEAN/exports.
+Files: part01-of-03, part02-of-03, part03-of-03.
+See ../manifest-durations.csv for all 324 clip durations and totals.

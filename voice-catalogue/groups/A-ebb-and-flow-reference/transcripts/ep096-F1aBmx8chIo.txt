@@ -1,0 +1,8 @@
+# ep096 | “Starway To Stillness”
+# id: F1aBmx8chIo
+# url: https://www.youtube.com/watch?v=F1aBmx8chIo
+# similarity_to_ep1: 0.8264
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The pair groans with every footfall. Old wood complaining like an arthritic sailor. Yet at the end of it, there's a stimulus. The figure rooted deeper than the piles.

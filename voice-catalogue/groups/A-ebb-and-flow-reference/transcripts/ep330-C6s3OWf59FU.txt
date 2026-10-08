@@ -1,0 +1,8 @@
+# ep330 | The Watcher of Grey Harbour- “Spooked Dog”
+# id: C6s3OWf59FU
+# url: https://www.youtube.com/watch?v=C6s3OWf59FU
+# similarity_to_ep1: 0.8153
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+But the ocean's not the only dockyard. Even the moon keeps a harbor. Cold dry and secret. See there, a ghost galleon pitched in powder, it's capped in fleeing like a spook dog. Moon can't hide.

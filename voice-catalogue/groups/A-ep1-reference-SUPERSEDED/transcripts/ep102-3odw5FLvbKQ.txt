@@ -1,0 +1,8 @@
+# ep102 | “Flameless Lanterns”
+# id: 3odw5FLvbKQ
+# url: https://www.youtube.com/watch?v=3odw5FLvbKQ
+# similarity_to_ep1: 0.8592
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Water remembers, even when the halls forget. Tonight it remembers something strange. Lanterns without flames, a slow convoy of ghosts drifting just under the skin of the tide. Whatever storm.

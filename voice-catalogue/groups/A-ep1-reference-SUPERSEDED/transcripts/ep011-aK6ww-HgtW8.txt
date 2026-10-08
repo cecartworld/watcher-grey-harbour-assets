@@ -1,0 +1,8 @@
+# ep011 | Surf Crab Circus
+# id: aK6ww-HgtW8
+# url: https://www.youtube.com/watch?v=aK6ww-HgtW8
+# similarity_to_ep1: 0.7807
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Perfect tide for the surf crab circus

@@ -1,0 +1,8 @@
+# ep195 | “Instantaneous Karma”
+# id: BHg9CU-yA8I
+# url: https://www.youtube.com/watch?v=BHg9CU-yA8I
+# similarity_to_ep1: 0.7893
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Maintain! The shield pavner of the forest has been destroyed! Instantaneous karma!

@@ -1,0 +1,8 @@
+# ep358 | Somewhere A Bell
+# id: QjQZVdXcaZ0
+# url: https://www.youtube.com/watch?v=QjQZVdXcaZ0
+# similarity_to_ep1: 0.8250
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The cranes grown, ropes ache, and somewhere a bell forgets which hour it is, but at the slips far edge, a voice wrestles the weather.

@@ -1,0 +1,8 @@
+# ep205 | “Dramatists”
+# id: iTKN7WfYbBw
+# url: https://www.youtube.com/watch?v=iTKN7WfYbBw
+# similarity_to_ep1: 0.8483
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Where is the Atlantin? It's a rooma told by dramatists.

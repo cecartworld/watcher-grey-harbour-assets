@@ -1,0 +1,8 @@
+# ep233 | Beach Bear
+# id: Lmc0b0SPmZU
+# url: https://www.youtube.com/watch?v=Lmc0b0SPmZU
+# similarity_to_ep1: 0.8573
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Tonight the lighthouse keeps the ledger. It's being scribbling chalk lines across the black glass. The goals don't sleep. They just trade clouds. Down on the sand a big soft room of a bear.

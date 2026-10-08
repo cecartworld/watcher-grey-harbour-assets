@@ -1,0 +1,8 @@
+# ep155 | “Just A Slice”
+# id: mSaSdDOxiks
+# url: https://www.youtube.com/watch?v=mSaSdDOxiks
+# similarity_to_ep1: 0.8293
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I'm gonna go to the later water. Excuse me, may I take a picture? Pictures can't smell the tide, but go on. Huh? Thank you. She takes a slice of the moment. I keep the rest.

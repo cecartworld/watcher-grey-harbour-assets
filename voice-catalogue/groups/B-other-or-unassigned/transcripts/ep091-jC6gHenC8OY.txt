@@ -1,0 +1,8 @@
+# ep091 | “Fish-like MEAT Cutlets”
+# id: jC6gHenC8OY
+# url: https://www.youtube.com/watch?v=jC6gHenC8OY
+# similarity_to_ep1: 0.8158
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+on Ocean Source Fish like meat food cut, LaGialle, now available at the Grey Harbor Tavern. Wow, sounds fishy.

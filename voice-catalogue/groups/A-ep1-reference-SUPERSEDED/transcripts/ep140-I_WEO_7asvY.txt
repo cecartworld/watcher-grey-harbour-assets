@@ -1,0 +1,8 @@
+# ep140 | “Do You Remember?”
+# id: I_WEO_7asvY
+# url: https://www.youtube.com/watch?v=I_WEO_7asvY
+# similarity_to_ep1: 0.8885
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Do you remember my funeral? I remember the wind slamming the church door and the ocean holding its breath.

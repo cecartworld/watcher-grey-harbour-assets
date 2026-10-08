@@ -1,0 +1,8 @@
+# ep262 | The Watcher of Grey Harbour- “Me Clockadile”
+# id: wTX2E07Yju4
+# url: https://www.youtube.com/watch?v=wTX2E07Yju4
+# similarity_to_ep1: 0.8575
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Thank you for following to me clock it all! Keeps better time in the tide ever will.

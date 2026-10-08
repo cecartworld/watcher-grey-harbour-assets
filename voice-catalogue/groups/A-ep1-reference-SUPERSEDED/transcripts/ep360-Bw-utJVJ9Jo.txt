@@ -1,0 +1,8 @@
+# ep360 | Some Secrets Sing
+# id: Bw-utJVJ9Jo
+# url: https://www.youtube.com/watch?v=Bw-utJVJ9Jo
+# similarity_to_ep1: 0.7810
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+the sea keeps its secrets and some secrets sing.

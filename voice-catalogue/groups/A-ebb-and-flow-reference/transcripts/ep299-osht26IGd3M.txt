@@ -1,0 +1,8 @@
+# ep299 | “Evening Tide Tamer”
+# id: osht26IGd3M
+# url: https://www.youtube.com/watch?v=osht26IGd3M
+# similarity_to_ep1: 0.8445
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+But the tide leaves its footprints to salt scales and cigarette ends. That's where he comes in. Evening tide, tamer. Evening, watchman. Slipery tonight. The harbor writes poetry.

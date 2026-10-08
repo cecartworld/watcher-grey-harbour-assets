@@ -1,0 +1,8 @@
+# ep438 | “Sea Surprises”.
+# id: -oIpR9-nFVY
+# url: https://www.youtube.com/watch?v=-oIpR9-nFVY
+# similarity_to_ep1: 0.8047
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+drift in, take what they need, and vanish with the tide. Every so often, it reminds you what's under all that gray. Best keep that to yourself.

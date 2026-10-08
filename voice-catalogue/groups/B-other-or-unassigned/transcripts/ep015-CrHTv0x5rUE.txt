@@ -1,0 +1,8 @@
+# ep015 | Snowmen Grin
+# id: CrHTv0x5rUE
+# url: https://www.youtube.com/watch?v=CrHTv0x5rUE
+# similarity_to_ep1: 0.7384
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Icicles hang like lantern strings snowman grin in the silver night picking a tune where the cold wind blows keeps me warm in the harbor

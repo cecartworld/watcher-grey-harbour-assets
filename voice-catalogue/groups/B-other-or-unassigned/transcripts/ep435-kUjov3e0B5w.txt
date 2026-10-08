@@ -1,0 +1,8 @@
+# ep435 | “Breathe While You Can”.
+# id: kUjov3e0B5w
+# url: https://www.youtube.com/watch?v=kUjov3e0B5w
+# similarity_to_ep1: 0.7141
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+You're far from deep water, aren't you? Tied, carried me here, watchmen. Barbers, no place for your kind, but you're welcome enough. All I need is a breath in someone who sees. Then breathe while you can.

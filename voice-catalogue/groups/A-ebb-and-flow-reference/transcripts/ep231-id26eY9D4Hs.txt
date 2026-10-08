@@ -1,0 +1,8 @@
+# ep231 | Every Grain
+# id: id26eY9D4Hs
+# url: https://www.youtube.com/watch?v=id26eY9D4Hs
+# similarity_to_ep1: 0.8600
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Sand keeps its own ledger. Every grain, number and italian no one finishes. Some folks still try to write it down. Tide audits the books without mercy. Doesn't matter how fine the ruler is still.

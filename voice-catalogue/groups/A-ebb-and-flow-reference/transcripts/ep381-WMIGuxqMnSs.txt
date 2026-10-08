@@ -1,0 +1,8 @@
+# ep381 | The Watcher of Grey Harbour- “Hear Us”.
+# id: WMIGuxqMnSs
+# url: https://www.youtube.com/watch?v=WMIGuxqMnSs
+# similarity_to_ep1: 0.8842
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Some leave hooks behind. Watch her, Tide's turning here at her noisy catch. Currents know your name. Keep your mouths moving if you must. Wind will take what it wants.

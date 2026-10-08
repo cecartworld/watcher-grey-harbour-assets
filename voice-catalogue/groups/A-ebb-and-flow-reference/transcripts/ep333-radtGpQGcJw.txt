@@ -1,0 +1,8 @@
+# ep333 | The Watcher of Grey Harbour- “Wrong Intentions”
+# id: radtGpQGcJw
+# url: https://www.youtube.com/watch?v=radtGpQGcJw
+# similarity_to_ep1: 0.7503
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+the breakwater the lighthouse spins its cold halo a brass coin tossed on slate but the shore has other stars tonight sparks of fire and wrong intentions.

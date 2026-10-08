@@ -1,0 +1,8 @@
+# ep225 | Borrowed Gold
+# id: Joi3VDNmoUc
+# url: https://www.youtube.com/watch?v=Joi3VDNmoUc
+# similarity_to_ep1: 0.8406
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Morning paints the water with borrowed gold. Yet the sky keeps secrets of its own. Somewhere up there, mischief with a pulse.

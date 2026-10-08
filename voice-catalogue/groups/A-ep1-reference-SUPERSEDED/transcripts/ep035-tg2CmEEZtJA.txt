@@ -1,0 +1,8 @@
+# ep035 | “Clockmaker’s Alley”
+# id: tg2CmEEZtJA
+# url: https://www.youtube.com/watch?v=tg2CmEEZtJA
+# similarity_to_ep1: 0.8583
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+This time piece gets cranky Yes, I'm surprised! What the? Barnacles!

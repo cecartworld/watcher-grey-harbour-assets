@@ -1,0 +1,8 @@
+# ep286 | The Watcher of Grey Harbour- “Santa’s Patties”
+# id: NVwwSxoCYQ8
+# url: https://www.youtube.com/watch?v=NVwwSxoCYQ8
+# similarity_to_ep1: 0.7934
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Get bright up friends, caramel's singing on the coals and these bellies are about to get married. Ho-ho, hungry? Listen to that sizzle, like sleigh bells and a skillet. Candyburger Delivery! Sweet and savory shipmates!

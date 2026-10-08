@@ -1,0 +1,8 @@
+# ep269 | “Amphibian Hands”
+# id: 3F_NDQtDXHk
+# url: https://www.youtube.com/watch?v=3F_NDQtDXHk
+# similarity_to_ep1: 0.8306
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The day the pier homes like a beehive, stalls sprouting between the mooring posts, smelling of bread apples and a whiff of diesel. By my boots a bucket lies on its side, a pigeon with a slick black pompadour stands on it.

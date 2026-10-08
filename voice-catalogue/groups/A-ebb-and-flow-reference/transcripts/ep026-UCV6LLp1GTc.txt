@@ -1,0 +1,8 @@
+# ep026 | “Silence Too Heavy”
+# id: UCV6LLp1GTc
+# url: https://www.youtube.com/watch?v=UCV6LLp1GTc
+# similarity_to_ep1: 0.8677
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+some arrive with their anchors rattling like bad intentions. That hole carries a silence too heavy for trade, ironing their hands, storming their throats. Get that cannon ready, you sluggards!

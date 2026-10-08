@@ -1,0 +1,8 @@
+# ep229 | Muted Ink
+# id: 2oG8zMmUS7Q
+# url: https://www.youtube.com/watch?v=2oG8zMmUS7Q
+# similarity_to_ep1: 0.8567
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Sometimes the only storms I can stomach are printed in muted ink. This old fisherman and his stubborn Marlin, they keep me company. But the tide still drafts its own stories. The glass heart still beating.

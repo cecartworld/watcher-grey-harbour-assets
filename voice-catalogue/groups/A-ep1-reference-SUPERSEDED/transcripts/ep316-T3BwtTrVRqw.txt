@@ -1,0 +1,8 @@
+# ep316 | The Watcher of Grey Harbour- “Split and Wander”
+# id: T3BwtTrVRqw
+# url: https://www.youtube.com/watch?v=T3BwtTrVRqw
+# similarity_to_ep1: 0.7998
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I've watched Cloud's boil split in wonder, but that one squats like a secret with its wings torn off. My compass hates its stare, screams like a gall gaff by the wind.

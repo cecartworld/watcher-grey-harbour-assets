@@ -1,0 +1,8 @@
+# ep403 | The Watcher of Grey Harbour-“Off Guard”.
+# id: Oswqq-rOyyY
+# url: https://www.youtube.com/watch?v=Oswqq-rOyyY
+# similarity_to_ep1: 0.8634
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+But some sites still catch you off guard, like this. At least the sandwich is safe.

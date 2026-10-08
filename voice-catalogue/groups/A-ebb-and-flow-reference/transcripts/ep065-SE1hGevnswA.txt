@@ -1,0 +1,8 @@
+# ep065 | “Bureaucracy Scuttles”
+# id: SE1hGevnswA
+# url: https://www.youtube.com/watch?v=SE1hGevnswA
+# similarity_to_ep1: 0.8467
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Even the pigeons cue now, ruffled feathers like tempers before a squall, waiting on a verdict from walls made of yesterday's tide, through that slit of light bureaucracy scuttles, claws clattering over keys.

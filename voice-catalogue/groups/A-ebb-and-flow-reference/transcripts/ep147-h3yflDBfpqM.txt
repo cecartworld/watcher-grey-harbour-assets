@@ -1,0 +1,8 @@
+# ep147 | “Pier Library Book Faire”
+# id: h3yflDBfpqM
+# url: https://www.youtube.com/watch?v=h3yflDBfpqM
+# similarity_to_ep1: 0.8702
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+the strand wears its armor. Little shell skittering on borrowed tides, they write their own trail of ellipses straight into the pierce throat and look what waits in the paws.

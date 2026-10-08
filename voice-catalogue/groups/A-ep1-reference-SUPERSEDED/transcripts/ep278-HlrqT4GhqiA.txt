@@ -1,0 +1,8 @@
+# ep278 | The Watcher of Grey Harbour Dec- “Snowman Mobile”
+# id: HlrqT4GhqiA
+# url: https://www.youtube.com/watch?v=HlrqT4GhqiA
+# similarity_to_ep1: 0.8443
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Ice holds the harbor like a memory, yet some souls still chase ripples. There he goes. Carving his signature on Winner's Ledger, 10, a perfect circle.

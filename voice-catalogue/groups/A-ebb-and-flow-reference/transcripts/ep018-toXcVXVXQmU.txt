@@ -1,0 +1,8 @@
+# ep018 | A Loud Cat
+# id: toXcVXVXQmU
+# url: https://www.youtube.com/watch?v=toXcVXVXQmU
+# similarity_to_ep1: 0.8853
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Peter's got a new tide of faces. Arcade draws him like lanternfish to a hole. It is all gonna change! Salvatore says so! Even Goals know a loud cat makes a fine.

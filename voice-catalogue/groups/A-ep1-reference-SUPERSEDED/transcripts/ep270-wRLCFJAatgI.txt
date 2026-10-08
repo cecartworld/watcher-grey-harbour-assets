@@ -1,0 +1,8 @@
+# ep270 | The Watcher of Grey Harbour- “800 More Years”
+# id: wRLCFJAatgI
+# url: https://www.youtube.com/watch?v=wRLCFJAatgI
+# similarity_to_ep1: 0.8589
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Happy birthday. May you have 800 more years of watching. Here's to the long view.

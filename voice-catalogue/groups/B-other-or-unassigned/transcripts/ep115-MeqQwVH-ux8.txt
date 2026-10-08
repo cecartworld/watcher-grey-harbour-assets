@@ -1,0 +1,8 @@
+# ep115 | “Chance of Frog Rain”
+# id: MeqQwVH-ux8
+# url: https://www.youtube.com/watch?v=MeqQwVH-ux8
+# similarity_to_ep1: 0.7841
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+2% chance of frog rain upon grey harbor dogs today. This weather report sponsored by Cycorp, Better Pharmaceuticals for Better Living. Pharmaceutical Frogs.

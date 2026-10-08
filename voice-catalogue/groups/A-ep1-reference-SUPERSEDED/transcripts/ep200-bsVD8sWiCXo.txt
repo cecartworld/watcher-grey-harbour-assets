@@ -1,0 +1,8 @@
+# ep200 | “Exclamation Marks”
+# id: bsVD8sWiCXo
+# url: https://www.youtube.com/watch?v=bsVD8sWiCXo
+# similarity_to_ep1: 0.8725
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+and scribbles exclamation marks across the tide. I claim the big one! Hey! You're the skims the surface laughing at the spray.

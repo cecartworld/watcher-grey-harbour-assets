@@ -1,0 +1,8 @@
+# ep385 | The Watcher of Grey Harbour- “Don’t Look Up”.
+# id: qxOonAP9ch8
+# url: https://www.youtube.com/watch?v=qxOonAP9ch8
+# similarity_to_ep1: 0.7275
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Don't look up. Don't look up.

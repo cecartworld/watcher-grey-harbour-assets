@@ -1,0 +1,8 @@
+# ep120 | “Turned Inside Out”
+# id: 8dNDtGDfNv8
+# url: https://www.youtube.com/watch?v=8dNDtGDfNv8
+# similarity_to_ep1: 0.8545
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Markets turned inside out today, even the goals look puzzled. Ellen's strange tied Pullman backward through their own footprint.

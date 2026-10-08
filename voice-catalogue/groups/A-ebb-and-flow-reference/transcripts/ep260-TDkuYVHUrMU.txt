@@ -1,0 +1,8 @@
+# ep260 | “Blankets Bloom”
+# id: TDkuYVHUrMU
+# url: https://www.youtube.com/watch?v=TDkuYVHUrMU
+# similarity_to_ep1: 0.8462
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The goals have a whole parade of the sky. Below them blankets bloom on the sand like winter flowers. Steam rising from mugs and place the petals.

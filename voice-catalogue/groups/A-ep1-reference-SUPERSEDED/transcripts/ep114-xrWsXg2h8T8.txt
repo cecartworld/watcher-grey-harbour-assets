@@ -1,0 +1,8 @@
+# ep114 | “Odin’s Ravens”
+# id: xrWsXg2h8T8
+# url: https://www.youtube.com/watch?v=xrWsXg2h8T8
+# similarity_to_ep1: 0.8264
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Give Odin the ledger of what you've seen today.

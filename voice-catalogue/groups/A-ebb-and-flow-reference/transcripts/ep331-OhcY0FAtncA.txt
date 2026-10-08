@@ -1,0 +1,8 @@
+# ep331 | The Watcher of Grey Harbour- “Salt and Wind”
+# id: OhcY0FAtncA
+# url: https://www.youtube.com/watch?v=OhcY0FAtncA
+# similarity_to_ep1: 0.8279
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+but the tide keeps the ledger, scribbling in salt and wind. Tonight it sketches a sorrow, a face I almost knew, just as soon it smudges the page.

@@ -1,0 +1,8 @@
+# ep103 | “Tired Doctor”
+# id: DAqNpQAsmqY
+# url: https://www.youtube.com/watch?v=DAqNpQAsmqY
+# similarity_to_ep1: 0.8739
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+of this pier keep the city's pulse, boots, go wings, and the hush between them. I follow it like a tired doctor. I head, align long as...

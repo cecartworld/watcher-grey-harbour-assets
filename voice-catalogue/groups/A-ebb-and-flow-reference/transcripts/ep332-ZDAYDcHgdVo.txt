@@ -1,0 +1,8 @@
+# ep332 | The Watcher of Grey Harbour- “Sea Journals”
+# id: ZDAYDcHgdVo
+# url: https://www.youtube.com/watch?v=ZDAYDcHgdVo
+# similarity_to_ep1: 0.8325
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Yet the bedroom members every hull that has ever nudged this sand. Even the sea keeps journals, some pages just refuse to drown. And some custodians prefer their libraries bright.

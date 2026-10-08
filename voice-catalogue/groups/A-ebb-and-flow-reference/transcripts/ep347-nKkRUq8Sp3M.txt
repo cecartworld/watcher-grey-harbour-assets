@@ -1,0 +1,8 @@
+# ep347 | The Watcher of Grey Harbour- “Bigger Than Crumbs”
+# id: nKkRUq8Sp3M
+# url: https://www.youtube.com/watch?v=nKkRUq8Sp3M
+# similarity_to_ep1: 0.8649
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+nights the pier hears more than tired. Even the sky rats have grievances tonight. Longer lunches better fries, can't fault them for dreaming bigger than crumbs. Hope the wind carries their ballots.

@@ -1,0 +1,8 @@
+# ep060 | “Time Chaser”
+# id: hOfGKtujTj4
+# url: https://www.youtube.com/watch?v=hOfGKtujTj4
+# similarity_to_ep1: 0.7961
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+That's not part of the show, right? Wrong time is a chaser.

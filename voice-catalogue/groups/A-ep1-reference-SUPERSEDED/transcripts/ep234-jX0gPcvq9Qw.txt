@@ -1,0 +1,8 @@
+# ep234 | Morning Post
+# id: jX0gPcvq9Qw
+# url: https://www.youtube.com/watch?v=jX0gPcvq9Qw
+# similarity_to_ep1: 0.8691
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Morning post for you sir. Much obliged, Prince Smoler than a sand flea. Want me to read it for you? Comes with the uniform. If you would. My eyes are fogged glass this hour.

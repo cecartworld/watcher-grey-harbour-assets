@@ -1,0 +1,8 @@
+# ep207 | Offered To Daylight
+# id: 1b2XN6o404I
+# url: https://www.youtube.com/watch?v=1b2XN6o404I
+# similarity_to_ep1: 0.8190
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+the tide bring stranger cargo than cotton crates. May I show you what? The lightings trinkets they say, or miracles wrapped in shell. Pearls born under the weight of the abyss offer to daylight. Daylight likes to...

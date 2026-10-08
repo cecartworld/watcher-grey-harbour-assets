@@ -1,0 +1,8 @@
+# ep431 | “Let Them Have It”.
+# id: Dt2wy1XwKKg
+# url: https://www.youtube.com/watch?v=Dt2wy1XwKKg
+# similarity_to_ep1: 0.8201
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The goals know the scraps are theirs. You learn to let them have it. Keep your eyes open. Even when they crowd you.

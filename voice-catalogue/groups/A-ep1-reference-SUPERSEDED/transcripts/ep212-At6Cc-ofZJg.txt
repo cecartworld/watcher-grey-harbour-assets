@@ -1,0 +1,8 @@
+# ep212 | Here's A Sleeper
+# id: At6Cc-ofZJg
+# url: https://www.youtube.com/watch?v=At6Cc-ofZJg
+# similarity_to_ep1: 0.8199
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+and keeps the footprints till the tide edits the draft. Here's a sleeper breathing telegrams to nobody. Old tape still turns, let's catch the code dash dash dot still a drift. Happy to stay that way.

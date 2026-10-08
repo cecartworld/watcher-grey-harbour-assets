@@ -1,0 +1,8 @@
+# ep139 | “Buried Treasure”
+# id: ttybO87qkEY
+# url: https://www.youtube.com/watch?v=ttybO87qkEY
+# similarity_to_ep1: 0.8043
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I found it! I found it! I knew the buried treasure was here!

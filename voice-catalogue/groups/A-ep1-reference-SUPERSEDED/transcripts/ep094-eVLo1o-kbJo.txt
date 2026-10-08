@@ -1,0 +1,8 @@
+# ep094 | “Salvoltarr Fan Club”
+# id: eVLo1o-kbJo
+# url: https://www.youtube.com/watch?v=eVLo1o-kbJo
+# similarity_to_ep1: 0.8517
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Excuse me sir, which way to Salvo Tard, the fortune teller? Salvo Tard has a fam club. Oh no, I thought so. Come on everyone.

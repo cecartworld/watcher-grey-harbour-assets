@@ -1,0 +1,8 @@
+# ep061 | “Hits The Target”
+# id: EdizMMu2rV4
+# url: https://www.youtube.com/watch?v=EdizMMu2rV4
+# similarity_to_ep1: 0.8195
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I'm just a gift, it's your way, my daughter. I'm sorry, I always have to do it. No, we said it would happen.

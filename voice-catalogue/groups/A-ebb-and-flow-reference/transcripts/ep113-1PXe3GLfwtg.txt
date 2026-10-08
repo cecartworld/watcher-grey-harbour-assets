@@ -1,0 +1,8 @@
+# ep113 | “Terpsichore My Friend”
+# id: 1PXe3GLfwtg
+# url: https://www.youtube.com/watch?v=1PXe3GLfwtg
+# similarity_to_ep1: 0.7769
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Is that you, Terpsichor? My old friend, have you missed my inspiration? Yes, we all have.

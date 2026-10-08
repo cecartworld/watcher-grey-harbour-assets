@@ -1,0 +1,8 @@
+# ep274 | “Octopus Gift”
+# id: KCyXejrupI8
+# url: https://www.youtube.com/watch?v=KCyXejrupI8
+# similarity_to_ep1: 0.8059
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Thank you, dears. Merry Christmas, library, and a nice surprise.

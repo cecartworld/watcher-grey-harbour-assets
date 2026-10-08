@@ -1,0 +1,8 @@
+# ep067 | “Saltwater Calling”
+# id: Tc0sxJ1ElUE
+# url: https://www.youtube.com/watch?v=Tc0sxJ1ElUE
+# similarity_to_ep1: 0.8527
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+the cells keep score and the lobsters toss their shells like dockside drunks playing darts then the blue throes like a boolean with secrets knocking against the tide I answer saltwater straight from the throat of the oaf

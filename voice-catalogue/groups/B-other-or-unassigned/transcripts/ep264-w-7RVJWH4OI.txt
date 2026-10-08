@@ -1,0 +1,8 @@
+# ep264 | “Giggling Pier”
+# id: w-7RVJWH4OI
+# url: https://www.youtube.com/watch?v=w-7RVJWH4OI
+# similarity_to_ep1: 0.7917
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The pier holds a legend.

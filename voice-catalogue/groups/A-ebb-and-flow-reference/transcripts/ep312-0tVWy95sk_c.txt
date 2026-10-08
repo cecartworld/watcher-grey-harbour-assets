@@ -1,0 +1,8 @@
+# ep312 | The Watcher of Grey Harbour- “One Of Yours?”
+# id: 0tVWy95sk_c
+# url: https://www.youtube.com/watch?v=0tVWy95sk_c
+# similarity_to_ep1: 0.8842
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Watch man! Pull this from our nets. One of yours. If the tide keeps a ledger, this page isn't mine. The sea dreams up stranger.

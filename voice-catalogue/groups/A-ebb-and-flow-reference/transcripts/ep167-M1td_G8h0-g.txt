@@ -1,0 +1,8 @@
+# ep167 | Fragile Mystery
+# id: M1td_G8h0-g
+# url: https://www.youtube.com/watch?v=M1td_G8h0-g
+# similarity_to_ep1: 0.8493
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+He's in our meet with something's caught in the mesh. Not fish. Feels like stone. Pull together, one, two, three. fragile mystery. Feels to sell. It's full of jars. Edison, maybe. Why would it...

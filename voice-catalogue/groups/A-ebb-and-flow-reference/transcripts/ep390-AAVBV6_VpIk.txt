@@ -1,0 +1,8 @@
+# ep390 | The Watcher of Grey Harbour- “Hold Steady Friend”.
+# id: AAVBV6_VpIk
+# url: https://www.youtube.com/watch?v=AAVBV6_VpIk
+# similarity_to_ep1: 0.8785
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+But the sea keeps its own schedule. Hold steady friend. Vin off your starboard. What the? It's huge! Easy now. Tide's got teeth today.

@@ -1,0 +1,8 @@
+# ep136 | “Meet MEAT Clown”
+# id: daNzKg66MuQ
+# url: https://www.youtube.com/watch?v=daNzKg66MuQ
+# similarity_to_ep1: 0.7387
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Yee Harbor folk, meet clown industries, meet like delights. Now 20% off at the Grey Harbor Tavern, ring it in, ding, ding, fresh and friendly. Crown peddling pretend beef, I would see the irony.

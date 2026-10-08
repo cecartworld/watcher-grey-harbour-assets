@@ -1,0 +1,8 @@
+# ep377 | The Watcher of Grey Harbour- “The Dock Feels”.
+# id: LWLjcb9a5PU
+# url: https://www.youtube.com/watch?v=LWLjcb9a5PU
+# similarity_to_ep1: 0.8569
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+But the dog feels another way, when no eyes can follow. Grey Harbor keeps its secrets.

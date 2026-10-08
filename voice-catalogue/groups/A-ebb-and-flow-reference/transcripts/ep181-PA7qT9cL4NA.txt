@@ -1,0 +1,8 @@
+# ep181 | “Moonlight On Foam”
+# id: PA7qT9cL4NA
+# url: https://www.youtube.com/watch?v=PA7qT9cL4NA
+# similarity_to_ep1: 0.7527
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Where on my paycheck we saw our last night? How past the point a woman and white just drifting between the swell no boat no wake thought it was moonlight on the foam until she turned and looked eyes like

@@ -1,0 +1,8 @@
+# ep295 | The Watcher of Grey Harbour- “Runaway Bride”
+# id: 9RoywE81xmc
+# url: https://www.youtube.com/watch?v=9RoywE81xmc
+# similarity_to_ep1: 0.7453
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+And so do brides if they slip the knots. You let the tide then. Lapt, swam, fled. Whatever word fits a girl who leaves an altar under the waves. Atlantis and searchers. Likely.

@@ -1,0 +1,8 @@
+# ep083 | “Floating Cities”
+# id: jIUTzSQFDFY
+# url: https://www.youtube.com/watch?v=jIUTzSQFDFY
+# similarity_to_ep1: 0.7066
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+breath, fun, shim, and a story takes sale. Watch this, an entire world on the tip of the loop. A city adrift spun from Sophan 1 there and see how it streets all over the city's.

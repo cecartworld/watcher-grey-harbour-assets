@@ -1,0 +1,8 @@
+# ep297 | “Turn In The Current”
+# id: pABQXvd7vFE
+# url: https://www.youtube.com/watch?v=pABQXvd7vFE
+# similarity_to_ep1: 0.8316
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+and knife. Polkosha come with a warning label. At least I'm here. Yes, good. Feels colder than last week and that was miserable. It's the sea's handwriting salted script telling about turning the current.

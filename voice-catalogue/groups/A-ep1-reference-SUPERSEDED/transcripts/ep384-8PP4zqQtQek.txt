@@ -1,0 +1,8 @@
+# ep384 | The Watcher of Grey Harbour- “The Ones Beneath”.
+# id: 8PP4zqQtQek
+# url: https://www.youtube.com/watch?v=8PP4zqQtQek
+# similarity_to_ep1: 0.8551
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+But the ones beneath don't leave. Their lights beat like a heart to remind us.

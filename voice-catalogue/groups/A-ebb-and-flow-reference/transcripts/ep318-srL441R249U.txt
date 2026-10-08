@@ -1,0 +1,8 @@
+# ep318 | The Watcher of Grey Harbour- “Speak”
+# id: srL441R249U
+# url: https://www.youtube.com/watch?v=srL441R249U
+# similarity_to_ep1: 0.8365
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Great hearted watchman. Speak.

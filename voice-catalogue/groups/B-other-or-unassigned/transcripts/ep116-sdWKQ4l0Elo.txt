@@ -1,0 +1,8 @@
+# ep116 | “Moonbathing In Moonbeams”
+# id: sdWKQ4l0Elo
+# url: https://www.youtube.com/watch?v=sdWKQ4l0Elo
+# similarity_to_ep1: 0.5631
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Bad work is this the tight they drape over scales like a silken shot

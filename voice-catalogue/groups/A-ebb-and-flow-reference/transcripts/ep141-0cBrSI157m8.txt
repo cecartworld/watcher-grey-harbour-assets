@@ -1,0 +1,8 @@
+# ep141 | “The Gulls Gossip!”
+# id: 0cBrSI157m8
+# url: https://www.youtube.com/watch?v=0cBrSI157m8
+# similarity_to_ep1: 0.8288
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+a chalkwing courier trades the wind from my shoulder. And here comes the dark accountant, talling the gills gossip, day on one side, night on the other, balance like a lantern beam. Now the pier sends an armored pick pocket clause.

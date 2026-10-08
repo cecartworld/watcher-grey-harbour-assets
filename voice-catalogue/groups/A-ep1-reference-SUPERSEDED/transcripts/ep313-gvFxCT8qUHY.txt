@@ -1,0 +1,8 @@
+# ep313 | The Watcher of Grey Harbour- “Loyal Liar”
+# id: gvFxCT8qUHY
+# url: https://www.youtube.com/watch?v=gvFxCT8qUHY
+# similarity_to_ep1: 0.8421
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Sky. It's a loyal liar. Today it sheds its own alibi, curling like paint blistered by salt. Behind it, high noon over a tide, I don't recognize. Bright as a minted coin, harbor maybe.

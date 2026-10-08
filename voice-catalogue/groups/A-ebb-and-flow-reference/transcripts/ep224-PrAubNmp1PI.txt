@@ -1,0 +1,8 @@
+# ep224 | The Pale Child
+# id: PrAubNmp1PI
+# url: https://www.youtube.com/watch?v=PrAubNmp1PI
+# similarity_to_ep1: 0.8540
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The sea keeps a ledger no harbormaster could hope to balance. When the pale child of the deep points you take note of the horizon, not the finger. No voice yet every wave hears the order. The storm's already lacing its-

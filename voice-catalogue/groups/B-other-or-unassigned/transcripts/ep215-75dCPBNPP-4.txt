@@ -1,0 +1,8 @@
+# ep215 | This Town Is Ours
+# id: 75dCPBNPP-4
+# url: https://www.youtube.com/watch?v=75dCPBNPP-4
+# similarity_to_ep1: 0.7677
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Take a few liters! This town is ours now!

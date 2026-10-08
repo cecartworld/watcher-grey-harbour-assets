@@ -1,0 +1,8 @@
+# ep108 | “Polite Invitation”
+# id: 8LTg_R59Q8Q
+# url: https://www.youtube.com/watch?v=8LTg_R59Q8Q
+# similarity_to_ep1: 0.8335
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+every so often the tide keeps warm. That spiral out there is the sea's polite invitation and comes the hand behind the hounder. Wood and iron gone like a coin down a drain. Another ghost.

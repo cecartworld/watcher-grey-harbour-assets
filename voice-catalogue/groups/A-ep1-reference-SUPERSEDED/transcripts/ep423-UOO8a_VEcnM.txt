@@ -1,0 +1,8 @@
+# ep423 | Ketchup Joe - “Red For The Bite".
+# id: UOO8a_VEcnM
+# url: https://www.youtube.com/watch?v=UOO8a_VEcnM
+# similarity_to_ep1: 0.8398
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Folks, little red for your bike. Thanks, Chief. And for you. Bless you, sir. Keep the waves company while you eat. Some watch for storms, some for ships. I watch for the quiet between them.

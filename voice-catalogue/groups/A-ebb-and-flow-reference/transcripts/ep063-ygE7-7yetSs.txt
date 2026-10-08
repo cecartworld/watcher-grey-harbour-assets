@@ -1,0 +1,8 @@
+# ep063 | “Invisible Girl”
+# id: ygE7-7yetSs
+# url: https://www.youtube.com/watch?v=ygE7-7yetSs
+# similarity_to_ep1: 0.8098
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Have you seen a run to the walraces again? Seen who? The invisible girl! Haven't seen her yet.

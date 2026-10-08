@@ -1,0 +1,8 @@
+# ep308 | “Tellin’ Tales”
+# id: ZHSlhGYsua8
+# url: https://www.youtube.com/watch?v=ZHSlhGYsua8
+# similarity_to_ep1: 0.8324
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Golly Miss Jar, I brought something special just for you. Bye, sir. Lovely. And how's about this little number? Will you marry me? I...I will. Ha, diggin' it all steady. You folks are teletaires.

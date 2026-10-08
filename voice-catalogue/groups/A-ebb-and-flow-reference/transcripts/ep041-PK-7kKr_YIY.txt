@@ -1,0 +1,8 @@
+# ep041 | “Something Funny”
+# id: PK-7kKr_YIY
+# url: https://www.youtube.com/watch?v=PK-7kKr_YIY
+# similarity_to_ep1: 0.8592
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Oh, Saints Present us! Give it space! What then the police is isn't it? You know something funny about meat clown products.

@@ -1,0 +1,8 @@
+# ep121 | “Laboratory Sea Coal”
+# id: BfPUmxZJLes
+# url: https://www.youtube.com/watch?v=BfPUmxZJLes
+# similarity_to_ep1: 0.8466
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Over here. Laboratory manufactured Seaco.

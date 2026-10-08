@@ -1,0 +1,8 @@
+# ep202 | “Spirits and Surprises”
+# id: BpOHGuXL6r4
+# url: https://www.youtube.com/watch?v=BpOHGuXL6r4
+# similarity_to_ep1: 0.8203
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+In many spirits and surprises.

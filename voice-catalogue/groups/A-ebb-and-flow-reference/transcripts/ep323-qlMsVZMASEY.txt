@@ -1,0 +1,8 @@
+# ep323 | The Watcher of Grey Harbour- “Much Obliged”
+# id: qlMsVZMASEY
+# url: https://www.youtube.com/watch?v=qlMsVZMASEY
+# similarity_to_ep1: 0.8008
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I'm sorry, hungry are you? Here you go. Good catch. I've never seen a goal with fingers that big. He makes the most of them. Gentlers can be. I'll keep an eye all the same. Much obliged.

@@ -1,0 +1,8 @@
+# ep081 | “Sandy Shoes”
+# id: Ni56dFuqh6U
+# url: https://www.youtube.com/watch?v=Ni56dFuqh6U
+# similarity_to_ep1: 0.8129
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+How many golden groten did you find?

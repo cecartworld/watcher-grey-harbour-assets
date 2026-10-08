@@ -1,0 +1,8 @@
+# ep319 | The Watcher of Grey Harbour- “Look Yonder”
+# id: Q5nVJEQVeVU
+# url: https://www.youtube.com/watch?v=Q5nVJEQVeVU
+# similarity_to_ep1: 0.7849
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The oasis has a trick tucked in its sleeve. Looky on their tides rearing its head, a fellow in black and blonde tickling the teeth of a grand, a drift like a gall on a keg even the gale can't steal his tune.

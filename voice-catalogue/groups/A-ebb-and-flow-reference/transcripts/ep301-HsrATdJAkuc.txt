@@ -1,0 +1,8 @@
+# ep301 | “Bureau-Crabs”
+# id: HsrATdJAkuc
+# url: https://www.youtube.com/watch?v=HsrATdJAkuc
+# similarity_to_ep1: 0.8586
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+and it keeps its own ledgers. Somebody built a courthouse of tight packed grit inside put a perhaps jab around wires claws, clicking like tight brighter shelving the day grain by grain.

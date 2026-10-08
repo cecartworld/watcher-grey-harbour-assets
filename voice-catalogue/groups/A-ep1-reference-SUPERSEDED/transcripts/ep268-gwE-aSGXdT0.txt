@@ -1,0 +1,8 @@
+# ep268 | “New Prescription ”
+# id: gwE-aSGXdT0
+# url: https://www.youtube.com/watch?v=gwE-aSGXdT0
+# similarity_to_ep1: 0.8482
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Your new prescription even the moon's got a hunger tonight

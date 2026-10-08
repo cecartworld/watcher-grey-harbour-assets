@@ -1,0 +1,8 @@
+# ep075 | “Monkey Business”
+# id: dQWaYSEQ-mU
+# url: https://www.youtube.com/watch?v=dQWaYSEQ-mU
+# similarity_to_ep1: 0.8272
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+old story of a fisherman is in the ocean. Well now, that's a tied one face and it's mine. Seems time keeps a Polaroid of its own.

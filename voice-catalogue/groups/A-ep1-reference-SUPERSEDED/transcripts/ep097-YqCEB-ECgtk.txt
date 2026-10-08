@@ -1,0 +1,8 @@
+# ep097 | “Ghost In A Machine”
+# id: YqCEB-ECgtk
+# url: https://www.youtube.com/watch?v=YqCEB-ECgtk
+# similarity_to_ep1: 0.8062
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+a ghost in the machine. It's six-odd six antis. Is it the jukebox?

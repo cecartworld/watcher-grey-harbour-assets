@@ -1,0 +1,8 @@
+# ep020 | An Old Debt
+# id: f77VhbRdRBk
+# url: https://www.youtube.com/watch?v=f77VhbRdRBk
+# similarity_to_ep1: 0.8417
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+the horizon mutters when it has a story to spill. Out there are gray knots untying, see the memory in old debt. A finger from some drowned giant slip with tide pool light comes up to...

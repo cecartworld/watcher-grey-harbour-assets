@@ -1,0 +1,8 @@
+# ep021 | “Derelict Galleon”
+# id: mzHVPObUOVY
+# url: https://www.youtube.com/watch?v=mzHVPObUOVY
+# similarity_to_ep1: 0.7697
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+some sail where tides could never reach. Up there on that pale lantern a derelict galleon squats its bones bare and a peg-legged old mariners scurries from it like a spooked animal. Even the

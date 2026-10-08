@@ -1,0 +1,8 @@
+# ep217 | Lavender
+# id: 6lfawjSCieI
+# url: https://www.youtube.com/watch?v=6lfawjSCieI
+# similarity_to_ep1: 0.8413
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Lavender. I could use it. Thanks.

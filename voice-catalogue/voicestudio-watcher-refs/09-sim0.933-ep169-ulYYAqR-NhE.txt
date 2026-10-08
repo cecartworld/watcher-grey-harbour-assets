@@ -1,0 +1,8 @@
+# ep169 | Clap For Courage
+# id: ulYYAqR-NhE
+# url: https://www.youtube.com/watch?v=ulYYAqR-NhE
+# similarity_to_ep1: 0.8593
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+when he peels away like a page from a well-loved book. Its corner still warns the story. Hear that? Even the waves give it a slow clap for courage. They'll vanish into the crease of the horizon and I'll stay-

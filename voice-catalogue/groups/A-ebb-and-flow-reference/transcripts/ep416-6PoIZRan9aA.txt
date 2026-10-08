@@ -1,0 +1,8 @@
+# ep416 | The Watcher of Grey Harbour- “Tide Brings All Sorts”.
+# id: 6PoIZRan9aA
+# url: https://www.youtube.com/watch?v=6PoIZRan9aA
+# similarity_to_ep1: 0.8325
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+It's heavy today. Todd brings all sorts. There he is. Steady pal, let it rain. Harbour's best, straight from the source. You're gonna drown that burger. Keep the lid on, Joe. Caps never far.

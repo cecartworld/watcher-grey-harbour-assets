@@ -1,0 +1,8 @@
+# ep077 | “Felt And Folly”
+# id: lEV5_f4ySFM
+# url: https://www.youtube.com/watch?v=lEV5_f4ySFM
+# similarity_to_ep1: 0.8690
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The market day paints the pier with questions and coins, but my eyes catch strange occurrence. The Adolfan and the shark stitch from Felton Folly spinning where the herring used to dry.

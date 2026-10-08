@@ -1,0 +1,8 @@
+# ep107 | “Salvoltarr Fortunes”
+# id: gZREPKf-Ezk
+# url: https://www.youtube.com/watch?v=gZREPKf-Ezk
+# similarity_to_ep1: 0.7913
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+2 grotin and Salvoltar will grant you 4 tunes. I will be rich like my future self. Maybe I'll play Salvoltar a visit.

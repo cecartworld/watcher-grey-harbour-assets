@@ -1,0 +1,8 @@
+# ep289 | The Watcher of Grey Harbour- “Santa Claus Arrives”
+# id: bJaeqVaMBXM
+# url: https://www.youtube.com/watch?v=bJaeqVaMBXM
+# similarity_to_ep1: 0.7928
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+No boat that's a story said it drifted. Oh, winter sails, but joy rides with the tide. He's in a slavehole. Make a little room on your peer friends. I've gifs and giggles.

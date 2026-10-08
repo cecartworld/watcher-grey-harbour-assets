@@ -1,0 +1,8 @@
+# ep016 | Clerks of Surf
+# id: tTWYrEvG_O8
+# url: https://www.youtube.com/watch?v=tTWYrEvG_O8
+# similarity_to_ep1: 0.8535
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+that thing. It's no vessel. It's a tide frozen into posture. Every beat of it, the memory of a moonlit wave. Now look at them. Clirks of the surf, pincers full of paperwork. They march like ledgers.

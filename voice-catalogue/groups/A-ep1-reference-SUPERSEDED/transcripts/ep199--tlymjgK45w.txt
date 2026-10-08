@@ -1,0 +1,8 @@
+# ep199 | “Hull Still Knows”
+# id: -tlymjgK45w
+# url: https://www.youtube.com/watch?v=-tlymjgK45w
+# similarity_to_ep1: 0.8697
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The doc remembers every keel that kisses. These holes gather a whole colony at stowaways. Takes a strong risk to evict them. Barnacles clean like rumors scrape them off and the hole still knows. You talk like this.

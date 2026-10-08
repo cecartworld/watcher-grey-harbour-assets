@@ -1,0 +1,8 @@
+# ep420 | The Watcher  of Grey Harbour- “Some Carry Secrets.
+# id: xvFYndwPZDY
+# url: https://www.youtube.com/watch?v=xvFYndwPZDY
+# similarity_to_ep1: 0.8269
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Some carry secrets they hope to lose. Tonight the sea keeps one more.

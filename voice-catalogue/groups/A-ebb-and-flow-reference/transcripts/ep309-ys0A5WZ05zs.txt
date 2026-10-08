@@ -1,0 +1,8 @@
+# ep309 | The Watcher of Grey Harbour- “Tooth of Silver”
+# id: ys0A5WZ05zs
+# url: https://www.youtube.com/watch?v=ys0A5WZ05zs
+# similarity_to_ep1: 0.8524
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Sometimes the tide gives something back. The tooth of silver rising out of yesterday's playground. Alright, get a shot of this thing! Woah, it's coming out. That's me. With a kid? Same smile though. Mine's got wrinkles in a surfboard. That's wild. Tomorrow, printed in pocket-sized prophecy.

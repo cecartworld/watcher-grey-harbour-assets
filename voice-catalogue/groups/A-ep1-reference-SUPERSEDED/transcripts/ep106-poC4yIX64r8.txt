@@ -1,0 +1,8 @@
+# ep106 | “Triangle 734”
+# id: poC4yIX64r8
+# url: https://www.youtube.com/watch?v=poC4yIX64r8
+# similarity_to_ep1: 0.8540
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Here's as many secrets as Goals most of them are between the boards, but sometimes the tide leaves a no copper cold as a sunken bell Three edges three numerals seven three four someone carved like

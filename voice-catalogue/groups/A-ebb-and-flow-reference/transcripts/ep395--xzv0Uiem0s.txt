@@ -1,0 +1,8 @@
+# ep395 | The Watcher of Grey Harbour- “Against The Drizzle”.
+# id: -xzv0Uiem0s
+# url: https://www.youtube.com/watch?v=-xzv0Uiem0s
+# similarity_to_ep1: 0.7965
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+the jetty. The sand stretches like a faded chart. She's there. Umbrella against the drizzle. Step after step, letting the wind draw patterns at her heels. She stoops for something that I left behind.

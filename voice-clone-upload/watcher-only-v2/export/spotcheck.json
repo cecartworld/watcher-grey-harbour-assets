@@ -1,0 +1,158 @@
+{
+ "segment_ecapa": {
+  "min": 0.5117284655570984,
+  "mean": 0.6948729753494263,
+  "p05": 0.53754723072052
+ },
+ "segment_rz": {
+  "min": 0.7866724729537964,
+  "mean": 0.8898375630378723,
+  "p05": 0.8253891468048096
+ },
+ "leave_one_out_centroid_ecapa": {
+  "min": 0.5771416425704956,
+  "mean": 0.7423498630523682,
+  "lowest": [
+   [
+    47,
+    "ep096-F1aBmx8chIo",
+    0.577
+   ],
+   [
+    233,
+    "ep425-9lZAEC5OkSk",
+    0.588
+   ],
+   [
+    141,
+    "ep298-guKlOvVOUAQ",
+    0.593
+   ],
+   [
+    112,
+    "ep234-jX0gPcvq9Qw",
+    0.602
+   ],
+   [
+    120,
+    "ep247-2gLR92S7vFs",
+    0.602
+   ],
+   [
+    203,
+    "ep397-Doobij2DQ0Q",
+    0.606
+   ],
+   [
+    194,
+    "ep381-WMIGuxqMnSs",
+    0.607
+   ],
+   [
+    31,
+    "ep056-BaD0c5vdMR0",
+    0.61
+   ]
+  ]
+ },
+ "two_cluster_test": {
+  "sizes": [
+   242,
+   1
+  ],
+  "centroid_cos": 0.6015399098396301,
+  "small_cluster": [
+   [
+    112,
+    "ep234-jX0gPcvq9Qw"
+   ]
+  ]
+ },
+ "whisper_windows": [
+  {
+   "t": "01:30",
+   "segments": [
+    13,
+    14,
+    15,
+    16
+   ],
+   "text": "that. A finger from some drowned giant slicked with tide-cooled light comes up to come. Some sail where tides could never reach. Up there, on that pale lantern, a derelict galleon squats its bones bare, and a peg-legged old mariner scurries from it like a spooked animal. Even the moon-sculls stay for crumbs and whispers, and tonight the dunes deliver a procession of hooded echoes, lanterns of bug-light-bottled stars mocking a grave yet to be named. Curiosity keeps meeting. The peer keeps inventing spectacles the tide alone would swear to. A pelican of a tal . . .",
+   "win3s_ecapa_min": 0.388,
+   "win3s_ecapa_mean": 0.586
+  },
+  {
+   "t": "02:30",
+   "segments": [
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "text": "over an undecided square. The tide will erase their battle. It remembers every boot print, but the tide is a forgetful archivist. Then I saw it, a seahorse stitched from moonlit pearls, standing like a lighthouse for lost curiosities. Message received. That's the tide turning sideways. Someone out there wants a secret carried on black wings, and I aim to read the weather of their words. Is this why the gulls are acting erratic? You smell of salt and sunburned leather like they've been rolled in the tide. Hemingway pins a man's hunger to the paper.",
+   "win3s_ecapa_min": 0.416,
+   "win3s_ecapa_mean": 0.615
+  },
+  {
+   "t": "06:00",
+   "segments": [
+    49,
+    50,
+    51,
+    52,
+    53
+   ],
+   "text": "little convoy of ghosts drifting just under the skin of the tide. Whatever storm. I follow it like a tired doctor, ahead of a head of a tired doctor. This field is filled. There are many secrets for all of us. There are many few secrets. But sometimes, the tide keeps warm. Sometimes, the tide keeps warm. Sometimes, the tide keeps warm. Sometimes, the tide keeps warm. Sometimes, the tide keeps warm. And sometimes, the tide keeps warm.",
+   "win3s_ecapa_min": 0.462,
+   "win3s_ecapa_mean": 0.624
+  },
+  {
+   "t": "24:00",
+   "segments": [
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219
+   ],
+   "text": "with the deep. Wind bites harder when it carries salt. The sea keeps its own watch. Those seahorses out there, tails like whips kicking up weather, they make waves bigger than the quarrels of men. I just stand here and take note. The wind carries the creak of the boards. Barnacles gnaw at the legs, slow and faithful. Sometimes I think they'll eat this pure down to memory. Put that stone in from the clouds. Sometimes they bring shadows with them.",
+   "win3s_ecapa_min": 0.369,
+   "win3s_ecapa_mean": 0.547
+  },
+  {
+   "t": "24:30",
+   "segments": [
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225
+   ],
+   "text": "But that spec's no boat. Tiny engine. Ducking low. Gulls rise to meet it, then scatter as one. Smart flock knows when a wheel has teeth. Sky keeps its secret. Sometimes they leave pieces of their stories behind. This one's been salt bitten long before I was born. Marks of a king qua the world forgot. It's heavy today. Tide brings all sorts. There he is. Wind keeps through woolen bone. Down the sailboat pier.",
+   "win3s_ecapa_min": 0.44,
+   "win3s_ecapa_mean": 0.577
+  },
+  {
+   "t": "25:00",
+   "segments": [
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232
+   ],
+   "text": "two young ones wrestle with it. Their kites strange and shining, climbing to the clouds. I watched them for a while. The sky's full of strangers today, hanging like loose knots. Storm will have the last word. Dragged secrets in, carries them back out again, but tonight it's just that pair at the end of the planks. They dance like the storm forgot them. Wind bites, gulls cry, but they keep turning. Light picks out the old tower, living inside a lamp for the sea.",
+   "win3s_ecapa_min": 0.296,
+   "win3s_ecapa_mean": 0.531
+  }
+ ]
+}

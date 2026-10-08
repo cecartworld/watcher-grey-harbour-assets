@@ -1,0 +1,8 @@
+# ep146 | “You’re In Good Wings”
+# id: GKMKxf3_fIU
+# url: https://www.youtube.com/watch?v=GKMKxf3_fIU
+# similarity_to_ep1: 0.8045
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Grey Harbor booth Butterflies are lucky almonds watching you're in good wings as it were

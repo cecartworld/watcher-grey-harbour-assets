@@ -1,0 +1,8 @@
+# ep029 | “Crab Chess”
+# id: o6M-rAnLX9w
+# url: https://www.youtube.com/watch?v=o6M-rAnLX9w
+# similarity_to_ep1: 0.8606
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+here two armored philosophers wage a quiet war with seashells for soldiers. I've seen captain's bluff storms yet none show the patience of a claw poised over an undecided square. The tide will erase their battle.

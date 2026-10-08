@@ -1,0 +1,8 @@
+# ep336 | The Watcher of Grey Harbour- “Ghost Ship”
+# id: DvqxabPn-nM
+# url: https://www.youtube.com/watch?v=DvqxabPn-nM
+# similarity_to_ep1: 0.8436
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Engines talk louder than captain sometimes, but this one rides ghosted. No hands on the wheel, only the tide keeping a company. Drift short of the boards won't tie up.

@@ -1,0 +1,8 @@
+# ep334 | The Watcher of Grey Harbour- “In The Margins”
+# id: Zv5QEI6l72Y
+# url: https://www.youtube.com/watch?v=Zv5QEI6l72Y
+# similarity_to_ep1: 0.8195
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+clouds, scribble notes in the margins, turn around they write. Polite is graffiti, but behind me there's only the pier licking its wounds. Whatever stories hunting me it'll have to catch me from the front.

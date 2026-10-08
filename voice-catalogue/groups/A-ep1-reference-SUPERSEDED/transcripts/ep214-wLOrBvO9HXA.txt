@@ -1,0 +1,8 @@
+# ep214 | Stubborn Not Shy
+# id: wLOrBvO9HXA
+# url: https://www.youtube.com/watch?v=wLOrBvO9HXA
+# similarity_to_ep1: 0.8134
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+We keep tangling this bit, the rabbit's meant to pop out of the hole, yeah? Think of him as stubborn, not shy. Lead him round the tree, back the way he came, and let the tide do the pulling. Like this? A sailor's handshake, it won't slip if you-

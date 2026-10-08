@@ -1,0 +1,8 @@
+# ep151 | “Don’t Open The Door”
+# id: L5bqGucLa7A
+# url: https://www.youtube.com/watch?v=L5bqGucLa7A
+# similarity_to_ep1: 0.7607
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Open the door, okay? Do not open the door! Some doors are better left to the tide.

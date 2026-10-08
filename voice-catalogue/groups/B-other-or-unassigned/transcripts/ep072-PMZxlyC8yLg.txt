@@ -1,0 +1,8 @@
+# ep072 | “Time Is Ticking ”
+# id: PMZxlyC8yLg
+# url: https://www.youtube.com/watch?v=PMZxlyC8yLg
+# similarity_to_ep1: 0.7801
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Time is ticking.

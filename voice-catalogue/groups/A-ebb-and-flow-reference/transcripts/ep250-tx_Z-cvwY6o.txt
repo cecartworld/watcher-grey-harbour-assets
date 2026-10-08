@@ -1,0 +1,8 @@
+# ep250 | “Is That You?”
+# id: tx_Z-cvwY6o
+# url: https://www.youtube.com/watch?v=tx_Z-cvwY6o
+# similarity_to_ep1: 0.8444
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Is that you Harold? You've been gone 37 years. Some names you expect to forget. The tide has other plans.

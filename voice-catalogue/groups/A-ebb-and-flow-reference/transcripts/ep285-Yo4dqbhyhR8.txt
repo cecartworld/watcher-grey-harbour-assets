@@ -1,0 +1,8 @@
+# ep285 | The Watcher of Grey Harbour- “Christmas Spirit”
+# id: Yo4dqbhyhR8
+# url: https://www.youtube.com/watch?v=Yo4dqbhyhR8
+# similarity_to_ep1: 0.8895
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Three Groten Abottle for Christmas spirit. Meanwhile Santa cooks barbecue on the pier.

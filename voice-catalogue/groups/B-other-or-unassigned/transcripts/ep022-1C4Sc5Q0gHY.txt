@@ -1,0 +1,8 @@
+# ep022 | “Hoppy Easter”
+# id: 1C4Sc5Q0gHY
+# url: https://www.youtube.com/watch?v=1C4Sc5Q0gHY
+# similarity_to_ep1: 0.7681
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Happy Easter!

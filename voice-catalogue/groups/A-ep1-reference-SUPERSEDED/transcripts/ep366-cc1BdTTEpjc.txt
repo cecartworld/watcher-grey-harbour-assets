@@ -1,0 +1,8 @@
+# ep366 | Glass Leviathan
+# id: cc1BdTTEpjc
+# url: https://www.youtube.com/watch?v=cc1BdTTEpjc
+# similarity_to_ep1: 0.8421
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+visitors are made of weather, not wood. That glass Leviathan, lungs of wind, veins of vapor, a cathedral of clouds adrift in its ribs, a climb size and sinks.

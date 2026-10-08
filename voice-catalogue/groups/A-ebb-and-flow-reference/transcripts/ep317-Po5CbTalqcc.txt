@@ -1,0 +1,8 @@
+# ep317 | The Watcher of Grey Harbour- “Letters This Loud”
+# id: Po5CbTalqcc
+# url: https://www.youtube.com/watch?v=Po5CbTalqcc
+# similarity_to_ep1: 0.8286
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+tide keeps its secrets until it doesn't. Letters this loud shouldn't be this quiet. An SOS carved deep is sorrow yet no footprints to carry the cry.

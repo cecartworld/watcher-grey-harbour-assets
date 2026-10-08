@@ -1,0 +1,8 @@
+# ep088 | “Hitching A Ride”
+# id: vsowam6VG5s
+# url: https://www.youtube.com/watch?v=vsowam6VG5s
+# similarity_to_ep1: 0.8636
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+just a plank between land and letting go. Ha! Let's ride Big fella! Some folks hitch rides on legends, others just watch them leave. Either way the tide keeps the tally.

@@ -1,0 +1,8 @@
+# ep145 | “42 Groten In The Moonlight”
+# id: -y6xps4P51Y
+# url: https://www.youtube.com/watch?v=-y6xps4P51Y
+# similarity_to_ep1: 0.8613
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Some nights the water reads we're back, 42 gr. and colder than moonlight chasing each other into the dark. Whoever tossed them was gone before the echo. The night keeps its mouth shut.

@@ -1,0 +1,8 @@
+# ep047 | “Calm Sea”
+# id: xEuKUSMrfwA
+# url: https://www.youtube.com/watch?v=xEuKUSMrfwA
+# similarity_to_ep1: 0.8477
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+and the show keeps telling. Deeping.

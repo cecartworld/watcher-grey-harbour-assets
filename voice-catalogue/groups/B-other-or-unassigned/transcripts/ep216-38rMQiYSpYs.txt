@@ -1,0 +1,8 @@
+# ep216 | Finally Seeing
+# id: 38rMQiYSpYs
+# url: https://www.youtube.com/watch?v=38rMQiYSpYs
+# similarity_to_ep1: 0.8079
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Are you still watching? Or finally seeing?

@@ -1,0 +1,8 @@
+# ep355 | Ghost Wedding
+# id: bpzOtyVZpA8
+# url: https://www.youtube.com/watch?v=bpzOtyVZpA8
+# similarity_to_ep1: 0.8457
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Beautiful poses aren't they? Specters and Sunday best. The tide remembers what we forget.

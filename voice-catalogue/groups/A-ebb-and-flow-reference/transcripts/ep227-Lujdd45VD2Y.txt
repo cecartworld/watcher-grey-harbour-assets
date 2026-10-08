@@ -1,0 +1,8 @@
+# ep227 | Unquiet Diary
+# id: Lujdd45VD2Y
+# url: https://www.youtube.com/watch?v=Lujdd45VD2Y
+# similarity_to_ep1: 0.8552
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+period, not by salt and thyme, barnacles like scars across its skin every step is a confession listen to those white sailors of air beating the wind like pages of an unquiet diary fall.

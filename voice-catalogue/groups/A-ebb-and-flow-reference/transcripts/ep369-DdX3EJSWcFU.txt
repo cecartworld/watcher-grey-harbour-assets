@@ -1,0 +1,8 @@
+# ep369 | Mid Day Aurora
+# id: DdX3EJSWcFU
+# url: https://www.youtube.com/watch?v=DdX3EJSWcFU
+# similarity_to_ep1: 0.7742
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The goal's gossip the tide keeps its council, then the sky writes with the water swallows, mid-day aurora letters of light telling me to check the water, I listen.

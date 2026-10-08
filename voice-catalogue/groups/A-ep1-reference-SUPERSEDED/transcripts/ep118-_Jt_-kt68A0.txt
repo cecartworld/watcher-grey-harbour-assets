@@ -1,0 +1,8 @@
+# ep118 | “Sandy Sentries”
+# id: _Jt_-kt68A0
+# url: https://www.youtube.com/watch?v=_Jt_-kt68A0
+# similarity_to_ep1: 0.8794
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Tied of tiny scribes and one word of counsel. Wait, even the sand has its own centuries.

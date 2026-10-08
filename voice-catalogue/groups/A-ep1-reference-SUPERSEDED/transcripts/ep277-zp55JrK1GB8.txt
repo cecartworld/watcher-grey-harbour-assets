@@ -1,0 +1,8 @@
+# ep277 | The Watcher of Grey Harbour- “Ketchup Joe Arrives”
+# id: zp55JrK1GB8
+# url: https://www.youtube.com/watch?v=zp55JrK1GB8
+# similarity_to_ep1: 0.8463
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I wish Atlantis had these. Did someone say barbecue?

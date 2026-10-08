@@ -1,0 +1,8 @@
+# ep425 | “A Different Current”.
+# id: 9lZAEC5OkSk
+# url: https://www.youtube.com/watch?v=9lZAEC5OkSk
+# similarity_to_ep1: 0.8365
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Full moon's got a different current tonight. She waves like she knows me. Tides carry everyone somewhere.

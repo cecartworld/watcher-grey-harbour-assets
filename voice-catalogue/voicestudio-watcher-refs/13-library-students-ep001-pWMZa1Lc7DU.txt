@@ -1,0 +1,8 @@
+# ep001 | Library Students
+# id: pWMZa1Lc7DU
+# url: https://www.youtube.com/watch?v=pWMZa1Lc7DU
+# similarity_to_ep1: 1.0000
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+studying in the library. Even the tide learns to whisper or mine sets sail.

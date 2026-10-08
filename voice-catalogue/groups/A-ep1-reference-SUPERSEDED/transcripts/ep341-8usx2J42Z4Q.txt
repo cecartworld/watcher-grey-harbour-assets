@@ -1,0 +1,8 @@
+# ep341 | The Watcher of Grey Harbour- “Stripes and Smiles”
+# id: 8usx2J42Z4Q
+# url: https://www.youtube.com/watch?v=8usx2J42Z4Q
+# similarity_to_ep1: 0.8474
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I'd never repeat itself, it only rhymes. Today it's rhyming and stripes and smiles. Even the seniors who grin once and all.

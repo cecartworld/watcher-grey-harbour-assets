@@ -1,0 +1,8 @@
+# ep267 | “Beekeeping”
+# id: BZuA3rsr1eY
+# url: https://www.youtube.com/watch?v=BZuA3rsr1eY
+# similarity_to_ep1: 0.8283
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+So often the tide delivers something stranger than freight. She came dressed for an argument with the sun, netted veil and all walking the tide line like at Otter's Secrets packed with smoke and sugar. She slid beneath the pier.

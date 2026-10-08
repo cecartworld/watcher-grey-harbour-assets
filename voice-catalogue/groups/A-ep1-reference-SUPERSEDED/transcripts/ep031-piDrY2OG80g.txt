@@ -1,0 +1,8 @@
+# ep031 | “Carrier Raven”
+# id: piDrY2OG80g
+# url: https://www.youtube.com/watch?v=piDrY2OG80g
+# similarity_to_ep1: 0.8339
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+that are raven with a letter. That's the tide turning sideways. Someone out there wants a secret carrot on black wings and I aim to read the weather of their words.

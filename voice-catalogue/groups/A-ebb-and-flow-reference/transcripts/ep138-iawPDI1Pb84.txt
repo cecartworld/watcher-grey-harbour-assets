@@ -1,0 +1,8 @@
+# ep138 | “Draven and The Dynamic Dozen!”
+# id: iawPDI1Pb84
+# url: https://www.youtube.com/watch?v=iawPDI1Pb84
+# similarity_to_ep1: 0.8445
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Planks can play underfoot like old men, but they hold me. Step right up good folk! Nothing up my sleeves, just to pair of hands the tide forgot to count! 8 to a glove if I won't. Incredible. Hold still some men carry me.

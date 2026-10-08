@@ -1,0 +1,8 @@
+# ep351 | No Ordinary Hull
+# id: aX_1NdpJyBI
+# url: https://www.youtube.com/watch?v=aX_1NdpJyBI
+# similarity_to_ep1: 0.8759
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+winds turning. That's no ordinary hull. Sometimes the sea gives back what it took.

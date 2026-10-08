@@ -1,0 +1,8 @@
+# ep042 | “Carry The Deep”
+# id: DupbAo4QJwE
+# url: https://www.youtube.com/watch?v=DupbAo4QJwE
+# similarity_to_ep1: 0.8273
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Some carry crates, some carry ghosts, and some like him carry the deep itself. And when I larger than a tavern door, yet it sees right through my rust, even the scene does how to keep a joke.

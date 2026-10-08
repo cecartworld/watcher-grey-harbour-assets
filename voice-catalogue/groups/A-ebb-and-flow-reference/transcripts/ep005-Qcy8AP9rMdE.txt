@@ -1,0 +1,8 @@
+# ep005 | Miniature Hulls
+# id: Qcy8AP9rMdE
+# url: https://www.youtube.com/watch?v=Qcy8AP9rMdE
+# similarity_to_ep1: 0.8567
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Sentinel, watch the Maestro work his magic. One joystick, one button, and a whole fleet of glory coming up. Every harbor has its scavengers. Tonight, its brass claws dredging miniature holes from a glass.

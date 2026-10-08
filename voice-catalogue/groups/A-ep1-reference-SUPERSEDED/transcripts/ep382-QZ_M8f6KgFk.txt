@@ -1,0 +1,8 @@
+# ep382 | The Watcher of Grey Harbour- “Have A Look”.
+# id: QZ_M8f6KgFk
+# url: https://www.youtube.com/watch?v=QZ_M8f6KgFk
+# similarity_to_ep1: 0.8395
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Let's have a look. That's me. Either the seas playing tricks, or I am. Guess the watchman's being watched.

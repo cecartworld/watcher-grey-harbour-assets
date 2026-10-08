@@ -1,0 +1,8 @@
+# ep302 | The Watcher of Grey Harbour- “Cloud Canoes”
+# id: 2fquQgq4XVk
+# url: https://www.youtube.com/watch?v=2fquQgq4XVk
+# similarity_to_ep1: 0.8795
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+It drapes the harbor like a damp wool cloak. Out there, stormsmiths paddle cloud canoes, evil Aussie sorcerer spirits carving the dark with thunder.

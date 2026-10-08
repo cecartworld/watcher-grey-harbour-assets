@@ -1,0 +1,8 @@
+# ep099 | “Quite A Swab”
+# id: pHdvGZ6PxMA
+# url: https://www.youtube.com/watch?v=pHdvGZ6PxMA
+# similarity_to_ep1: 0.7988
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Pever High Scrubber Low Shine the boards with the trademans blow Pever High Scrubber Low The titles Home for you and me It's quite a swab

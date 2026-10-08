@@ -1,0 +1,8 @@
+# ep125 | “Lantern Omen” ”
+# id: 01tCbco4hew
+# url: https://www.youtube.com/watch?v=01tCbco4hew
+# similarity_to_ep1: 0.8226
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+That lantern sway tells me more than the weather glass.

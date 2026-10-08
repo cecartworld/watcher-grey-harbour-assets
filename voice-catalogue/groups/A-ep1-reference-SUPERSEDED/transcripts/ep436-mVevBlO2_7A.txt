@@ -1,0 +1,8 @@
+# ep436 | “Sky Ships”.
+# id: mVevBlO2_7A
+# url: https://www.youtube.com/watch?v=mVevBlO2_7A
+# similarity_to_ep1: 0.8181
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+seen storms take him. Never the sky.

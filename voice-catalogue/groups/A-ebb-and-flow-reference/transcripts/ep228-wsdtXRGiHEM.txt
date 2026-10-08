@@ -1,0 +1,8 @@
+# ep228 | Tie Your Shoes
+# id: wsdtXRGiHEM
+# url: https://www.youtube.com/watch?v=wsdtXRGiHEM
+# similarity_to_ep1: 0.8626
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+they always find a way to loosen when you least need him. That ain't the tide talking. Well I'll be a storm with fern springboards best raise a roof before it rains havoc Harbor keeps its secrets been out of it.

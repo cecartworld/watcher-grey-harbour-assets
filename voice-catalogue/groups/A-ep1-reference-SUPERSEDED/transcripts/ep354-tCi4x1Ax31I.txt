@@ -1,0 +1,8 @@
+# ep354 | The Watcher of Grey Harbour- “Seed Of Thought”.
+# id: tCi4x1Ax31I
+# url: https://www.youtube.com/watch?v=tCi4x1Ax31I
+# similarity_to_ep1: 0.7826
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+One out there moves like a rumor with no mouth to tell it. Curiosity's a tie that I can't roll against. No hands on the oars, only the sea doing the labor. Something's riding that cradle. The sea of thought.

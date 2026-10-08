@@ -1,0 +1,8 @@
+# ep221 | Pages Buckled
+# id: 5n__WZMoJK0
+# url: https://www.youtube.com/watch?v=5n__WZMoJK0
+# similarity_to_ep1: 0.8430
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The copies as waterlogged as the tale it tells pages buckled like tired sails, those galls on the booth, jury of beaks and feathers passing sentence on everyone that trudges by, but the sea doesn't heed for it.

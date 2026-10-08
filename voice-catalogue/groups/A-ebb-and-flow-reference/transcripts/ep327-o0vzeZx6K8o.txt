@@ -1,0 +1,8 @@
+# ep327 | The Watcher of Grey Harbour- “Memory Keeper”
+# id: o0vzeZx6K8o
+# url: https://www.youtube.com/watch?v=o0vzeZx6K8o
+# similarity_to_ep1: 0.7873
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+It has glass yesterday drifts like smoke across the tide. Each turn of the lamp drags the old day behind it as if the sea refuses to forget. I stand here and watch the harbors' memory keeper.

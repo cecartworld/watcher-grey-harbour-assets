@@ -1,0 +1,8 @@
+# ep064 | “Mesmerizing Tactics ”
+# id: UpuGcNvFgOQ
+# url: https://www.youtube.com/watch?v=UpuGcNvFgOQ
+# similarity_to_ep1: 0.7821
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Masters of mesmerization.

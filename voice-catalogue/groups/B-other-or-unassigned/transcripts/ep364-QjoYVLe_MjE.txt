@@ -1,0 +1,8 @@
+# ep364 | The Watcher of Grey Harbour- “Red Stuff”.
+# id: QjoYVLe_MjE
+# url: https://www.youtube.com/watch?v=QjoYVLe_MjE
+# similarity_to_ep1: 0.7514
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Where do I get more red stuff? Why?

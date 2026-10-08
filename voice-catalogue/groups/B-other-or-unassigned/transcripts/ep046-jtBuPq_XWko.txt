@@ -1,0 +1,8 @@
+# ep046 | “Dragon Fish”
+# id: jtBuPq_XWko
+# url: https://www.youtube.com/watch?v=jtBuPq_XWko
+# similarity_to_ep1: 0.7754
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+These blaschy little dragons. Babies feeding babies.

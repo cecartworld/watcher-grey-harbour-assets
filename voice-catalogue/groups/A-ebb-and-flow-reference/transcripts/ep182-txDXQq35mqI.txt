@@ -1,0 +1,8 @@
+# ep182 | “Keeps Its Grain” ”
+# id: txDXQq35mqI
+# url: https://www.youtube.com/watch?v=txDXQq35mqI
+# similarity_to_ep1: 0.8492
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+He keeps its secrets same as old wood keeps its grain. Give a man a dull evening he'll carve it into something that grouse. Even the smallest scavenger takes its share of the story, a bear from driftwood.

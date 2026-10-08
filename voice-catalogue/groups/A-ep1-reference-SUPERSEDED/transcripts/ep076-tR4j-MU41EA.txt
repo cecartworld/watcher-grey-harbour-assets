@@ -1,0 +1,8 @@
+# ep076 | “I Didn’t Know”
+# id: tR4j-MU41EA
+# url: https://www.youtube.com/watch?v=tR4j-MU41EA
+# similarity_to_ep1: 0.8494
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I didn't know there was a basement.

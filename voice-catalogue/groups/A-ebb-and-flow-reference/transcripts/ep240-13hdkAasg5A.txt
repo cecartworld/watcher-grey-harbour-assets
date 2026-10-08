@@ -1,0 +1,8 @@
+# ep240 | “Tin Sized Troubadours”
+# id: 13hdkAasg5A
+# url: https://www.youtube.com/watch?v=13hdkAasg5A
+# similarity_to_ep1: 0.8707
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Night The Dot comes with Stranger Cargo, tin-sized troubadour's belting ragged joy. Their notes skip across the water like flat stones. I keep watch, but the music keeps me.

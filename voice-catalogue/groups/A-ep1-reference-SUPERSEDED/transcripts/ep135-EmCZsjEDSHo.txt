@@ -1,0 +1,8 @@
+# ep135 | “Iam The NEWS!”
+# id: EmCZsjEDSHo
+# url: https://www.youtube.com/watch?v=EmCZsjEDSHo
+# similarity_to_ep1: 0.8276
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Greyhumber times get the news stories. I am the news

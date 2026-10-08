@@ -1,0 +1,8 @@
+# ep148 | “Gold Rain”
+# id: t8lvHIkG0ek
+# url: https://www.youtube.com/watch?v=t8lvHIkG0ek
+# similarity_to_ep1: 0.8900
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+But today the shore hosts another kind of tide. A queue of strangers obedient as barnacles inching toward a red relic with a chrome handle. Gold rain, ungrace sand.

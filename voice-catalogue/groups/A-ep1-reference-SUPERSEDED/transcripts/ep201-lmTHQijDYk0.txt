@@ -1,0 +1,8 @@
+# ep201 | “Fear Their Spears”
+# id: lmTHQijDYk0
+# url: https://www.youtube.com/watch?v=lmTHQijDYk0
+# similarity_to_ep1: 0.8726
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+a tavern where as a lighthouse of brass and bulbs guiding the thirsty home, and here they fear their spears more than the hands that throw them. They go out to disimpinate, they go out! Hold still, don't-

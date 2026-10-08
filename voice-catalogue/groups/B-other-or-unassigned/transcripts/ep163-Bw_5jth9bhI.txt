@@ -1,0 +1,8 @@
+# ep163 | Shovels Up
+# id: Bw_5jth9bhI
+# url: https://www.youtube.com/watch?v=Bw_5jth9bhI
+# similarity_to_ep1: 0.7673
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+That light out there, chewed on its own secrets. No! It's coming back! Get away from me! Ah, one last! She got smothered! Motherfucker! Keep it covered!

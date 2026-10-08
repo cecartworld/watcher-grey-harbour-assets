@@ -1,0 +1,8 @@
+# ep359 | Faster Than Steam
+# id: 23U7RTks8So
+# url: https://www.youtube.com/watch?v=23U7RTks8So
+# similarity_to_ep1: 0.7788
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+1993 if this line carries through listen well a hurricane's rising from the South faster than steam

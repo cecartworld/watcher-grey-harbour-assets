@@ -1,0 +1,8 @@
+# ep433 | “Easy Now”.
+# id: hdf4d7We1fs
+# url: https://www.youtube.com/watch?v=hdf4d7We1fs
+# similarity_to_ep1: 0.8183
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+someone left you behind huh? Let's put you back where you belong. Easy now, Sun's finding its way through. Even this harbor gets its moment.

@@ -1,0 +1,8 @@
+# ep191 | “Salt And Scripture”
+# id: DlEGhxyyxAA
+# url: https://www.youtube.com/watch?v=DlEGhxyyxAA
+# similarity_to_ep1: 0.8378
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+They get their send-off salt and scripture together. May the sea bear you gentle and may the storms turn aside your bow. Be still.

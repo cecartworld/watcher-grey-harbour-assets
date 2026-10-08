@@ -1,0 +1,8 @@
+# ep032 | “Youthful Tuning ”
+# id: nfBjVVQFgsY
+# url: https://www.youtube.com/watch?v=nfBjVVQFgsY
+# similarity_to_ep1: 0.8389
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+wants to be useful again. Me, please! Herb. By the time, that's no sailors yarn.

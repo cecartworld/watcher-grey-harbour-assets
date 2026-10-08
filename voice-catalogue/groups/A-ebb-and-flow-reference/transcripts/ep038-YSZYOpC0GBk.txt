@@ -1,0 +1,8 @@
+# ep038 | “I Am The Walrus”
+# id: YSZYOpC0GBk
+# url: https://www.youtube.com/watch?v=YSZYOpC0GBk
+# similarity_to_ep1: 0.8388
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I am the wars. Who could got you? Get some diet!

@@ -1,0 +1,8 @@
+# ep080 | “Sea Anenome Choir”
+# id: R7gzPlDHy0w
+# url: https://www.youtube.com/watch?v=R7gzPlDHy0w
+# similarity_to_ep1: 0.8012
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+And I think we're going to be cold to be Anchor hearts where home should be Salt and stone are melodies Singing this harbor free Calling a cling into a kelp rope last fall

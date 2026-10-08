@@ -1,0 +1,8 @@
+# ep119 | “One Lone Gesture”
+# id: nc6XVLroP4k
+# url: https://www.youtube.com/watch?v=nc6XVLroP4k
+# similarity_to_ep1: 0.8349
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The pier tries its hand at theatre, one lone jester pitching little suns into the drizzle. The sky is an amused. Auditors and black feathers arrived. Sharp as overdue bills and lifted him clean off the-

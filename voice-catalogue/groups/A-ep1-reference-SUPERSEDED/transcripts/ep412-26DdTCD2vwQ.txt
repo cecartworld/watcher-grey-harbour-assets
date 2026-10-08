@@ -1,0 +1,8 @@
+# ep412 | The Watcher of Grey Harbour- “From The Clouds”.
+# id: 26DdTCD2vwQ
+# url: https://www.youtube.com/watch?v=26DdTCD2vwQ
+# similarity_to_ep1: 0.8767
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The sea keeps what it wants. I've ever rode that stone in from the clouds. It's in the water now. Maybe it has gills.

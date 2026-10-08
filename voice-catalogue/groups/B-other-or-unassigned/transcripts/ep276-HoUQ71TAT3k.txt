@@ -1,0 +1,8 @@
+# ep276 | The Watcher of Grey Harbour- “Only 3 Groten”
+# id: HoUQ71TAT3k
+# url: https://www.youtube.com/watch?v=HoUQ71TAT3k
+# similarity_to_ep1: 0.7582
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Flip me higher, brother! And catch you brighter.

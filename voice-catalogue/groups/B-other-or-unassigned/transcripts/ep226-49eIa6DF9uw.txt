@@ -1,0 +1,8 @@
+# ep226 | The Duke Approacheth
+# id: 49eIa6DF9uw
+# url: https://www.youtube.com/watch?v=49eIa6DF9uw
+# similarity_to_ep1: 0.8030
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Today the pier is a stage in every merchant of yours. Perfect, all that beacons have picked my heart! Mate is the tide that toys with I heartstrings noble pigeon be school! The Duke approacheth any hungers for...

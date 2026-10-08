@@ -1,0 +1,6 @@
+Group A CLEAN files: 324
+Total duration seconds: 3097.894000
+Total duration hours: 0.860526
+Small: 20 files, 230.970000 sec, 13262210 ZIP bytes
+Medium: 175 files, 1677.222500 sec, 49079587 ZIP bytes
+Max: existing 3-part archives, see tier-max/PARTS-INDEX.txt

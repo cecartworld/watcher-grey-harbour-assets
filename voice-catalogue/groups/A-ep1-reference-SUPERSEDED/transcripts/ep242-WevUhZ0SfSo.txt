@@ -1,0 +1,8 @@
+# ep242 | The Watcher of Grey Harbour- “Bloody Leaves”
+# id: WevUhZ0SfSo
+# url: https://www.youtube.com/watch?v=WevUhZ0SfSo
+# similarity_to_ep1: 0.7911
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I want to know whether you know the weather doubt is there? Bloody leaves! Tell the clouds I know their moods like a lighthouse knows darkness. Westerly winds are pacing the surf.

@@ -1,0 +1,8 @@
+# ep023 | “Hooded Echoes”
+# id: KCnl_4bOBHI
+# url: https://www.youtube.com/watch?v=KCnl_4bOBHI
+# similarity_to_ep1: 0.8465
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+goals, they stay for crumbs and whispers, and tonight the dunes deliver a procession of hooded echoes. Lantons bug light bottled stars marking a grave yet to be named. Curiosity keeps me...

@@ -1,0 +1,8 @@
+# ep328 | The Watcher of Grey Harbour- “Tuxedoed Rider”
+# id: 0l0eybVzc-g
+# url: https://www.youtube.com/watch?v=0l0eybVzc-g
+# similarity_to_ep1: 0.7667
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The skies were the real departures keep their hush. A tuxedoed rider, framed in gears and gas bag churning air like water under his wheels. Each push of the pedal carries a mist.

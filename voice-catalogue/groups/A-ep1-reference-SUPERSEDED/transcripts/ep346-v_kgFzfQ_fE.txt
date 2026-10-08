@@ -1,0 +1,8 @@
+# ep346 | The Watcher of Grey Harbour- “Ghost Choir”
+# id: v_kgFzfQ_fE
+# url: https://www.youtube.com/watch?v=v_kgFzfQ_fE
+# similarity_to_ep1: 0.8587
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+shoreline keeps their confessions carved into its cold ribs. Hear that? A tune no go with their home.

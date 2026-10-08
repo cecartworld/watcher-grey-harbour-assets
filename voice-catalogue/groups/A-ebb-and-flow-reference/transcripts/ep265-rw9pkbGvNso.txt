@@ -1,0 +1,8 @@
+# ep265 | “Half Wood, Half Memory”
+# id: rw9pkbGvNso
+# url: https://www.youtube.com/watch?v=rw9pkbGvNso
+# similarity_to_ep1: 0.8537
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+But the shore keeps its secrets until someone with gentler hands coaxes them out. See that booth? Half wood, half memory. The tree has claimed its roof.

@@ -1,0 +1,8 @@
+# ep247 | “Like Brass Rain”
+# id: 2gLR92S7vFs
+# url: https://www.youtube.com/watch?v=2gLR92S7vFs
+# similarity_to_ep1: 0.8711
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Drages its feet through the sail. But one on Bandit coughing up the sun. Some fortune still quiet as the tide. Others clang like brass ring.

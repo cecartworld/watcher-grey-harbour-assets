@@ -1,0 +1,8 @@
+# ep052 | “Heavy With Silver ”
+# id: R_3GTmcMUUk
+# url: https://www.youtube.com/watch?v=R_3GTmcMUUk
+# similarity_to_ep1: 0.7911
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Here's a hush of the horizon seeker. The tide has been cruel but it's mercy ripens. A ship you thought swallowed by time makes for your harbor now heavy with silver and sweet reunion. Keep watch for the

@@ -1,0 +1,8 @@
+# ep373 | The Watcher of Grey Harbour- “Its Own Ledger”.
+# id: vjnN_laJnrA
+# url: https://www.youtube.com/watch?v=vjnN_laJnrA
+# similarity_to_ep1: 0.8223
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The sea keeps its own ledger. Every so often flips a page, spilled ink, cold as iron. And tonight, it remembers me.

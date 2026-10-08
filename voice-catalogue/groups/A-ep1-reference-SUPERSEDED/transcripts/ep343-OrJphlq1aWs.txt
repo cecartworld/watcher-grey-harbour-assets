@@ -1,0 +1,8 @@
+# ep343 | The Watcher of Grey Harbour- “Two Shadows”
+# id: OrJphlq1aWs
+# url: https://www.youtube.com/watch?v=OrJphlq1aWs
+# similarity_to_ep1: 0.8328
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+spends its last coins on the horizon and the lighthouse sweeps the change. Two shadows gossip about the dying light, no bodies to make them honest. Look at that sky.

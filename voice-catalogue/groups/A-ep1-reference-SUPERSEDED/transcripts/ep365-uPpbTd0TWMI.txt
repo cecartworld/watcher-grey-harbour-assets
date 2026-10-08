@@ -1,0 +1,8 @@
+# ep365 | Sometimes It Whispers
+# id: uPpbTd0TWMI
+# url: https://www.youtube.com/watch?v=uPpbTd0TWMI
+# similarity_to_ep1: 0.8680
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The sea keeps its secrets. Sometimes it whispers back, and sometimes it watches.

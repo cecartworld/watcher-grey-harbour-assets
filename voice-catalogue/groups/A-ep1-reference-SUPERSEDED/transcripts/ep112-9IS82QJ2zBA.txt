@@ -1,0 +1,8 @@
+# ep112 | “Feather Duster”
+# id: 9IS82QJ2zBA
+# url: https://www.youtube.com/watch?v=9IS82QJ2zBA
+# similarity_to_ep1: 0.8395
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Every hull carries a rumor of the sea that shaped it. Even you feather drifter keep watch over the ledger of the tide. Kind until it remembers otherwise. And when it does I'll be here counting the ghosts.

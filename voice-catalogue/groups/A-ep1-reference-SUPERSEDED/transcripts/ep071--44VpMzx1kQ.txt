@@ -1,0 +1,8 @@
+# ep071 | “Famous MEAT Clown”
+# id: -44VpMzx1kQ
+# url: https://www.youtube.com/watch?v=-44VpMzx1kQ
+# similarity_to_ep1: 0.8167
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+They taste like the real thing! Now at Grey Harbor Tavern! I prefer forest vegetables. Oh wow, can you sign this for me?

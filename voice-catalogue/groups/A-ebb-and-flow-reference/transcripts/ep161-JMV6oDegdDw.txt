@@ -1,0 +1,8 @@
+# ep161 | You Never Quit
+# id: JMV6oDegdDw
+# url: https://www.youtube.com/watch?v=JMV6oDegdDw
+# similarity_to_ep1: 0.8607
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The popcorn's the only thing that keeps its nerve in this damp. Then a voice, then as a splinter cuts the air. You never quit, do you? Why would I? You're the one who keeps looking? I look to see if the catch is good not to hear you.

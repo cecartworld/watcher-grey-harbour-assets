@@ -1,0 +1,8 @@
+# ep253 | “That Rumour”
+# id: maXU9b9sjjc
+# url: https://www.youtube.com/watch?v=maXU9b9sjjc
+# similarity_to_ep1: 0.7958
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+It's him! Is it true, a frozen Atlantean washed among your shores? Who told you that rumor of Grey Harbor?

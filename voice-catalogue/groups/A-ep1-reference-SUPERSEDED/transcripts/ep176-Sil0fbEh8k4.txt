@@ -1,0 +1,8 @@
+# ep176 | “Uncork The Day”
+# id: Sil0fbEh8k4
+# url: https://www.youtube.com/watch?v=Sil0fbEh8k4
+# similarity_to_ep1: 0.8201
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+sometimes the wind carries a carnival with it. Right up my sun-soaked adventurers. Glee-bottled fresh this morning, cork sealed and ready to uncolink your day. Five golden buys you a belly full of sparkle. Who's first?

@@ -1,0 +1,8 @@
+# ep379 | The Watcher of Grey Harbour- “What IT Wants”.
+# id: 7rgai0C8o4Y
+# url: https://www.youtube.com/watch?v=7rgai0C8o4Y
+# similarity_to_ep1: 0.8363
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+And some don't say it all. The harbor keeps what it wants. Another ghost on the tide. A shadow.

@@ -1,0 +1,8 @@
+# ep235 | Train Depot
+# id: YWwRMDt6K0w
+# url: https://www.youtube.com/watch?v=YWwRMDt6K0w
+# similarity_to_ep1: 0.8335
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+There used to be a train depot right here instead of a pier. And right where you stand is a varied secret. The tide keeps better records than men ever will. Yes.

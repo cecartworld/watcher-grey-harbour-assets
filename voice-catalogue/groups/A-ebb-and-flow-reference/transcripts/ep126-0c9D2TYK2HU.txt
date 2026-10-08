@@ -1,0 +1,8 @@
+# ep126 | “Hungry For Science”
+# id: 0c9D2TYK2HU
+# url: https://www.youtube.com/watch?v=0c9D2TYK2HU
+# similarity_to_ep1: 0.8643
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Over here the sharks are circling. I'm a researcher not a snack. Shark mating season only for science.

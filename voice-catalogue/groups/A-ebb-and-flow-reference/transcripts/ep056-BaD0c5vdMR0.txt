@@ -1,0 +1,8 @@
+# ep056 | “Dozed Off”
+# id: BaD0c5vdMR0
+# url: https://www.youtube.com/watch?v=BaD0c5vdMR0
+# similarity_to_ep1: 0.8746
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+times they forget which side of sleep they're sailing on. Sorry, watchmen. We dozed off on the tiller. Came in like a dreamer with his eyes shut. I will mend the rail in the pier. That's the word, lad. Some patch of lids while you're at it.

@@ -1,0 +1,8 @@
+# ep305 | The Watcher of Grey Harbour- “Tired Millstone”
+# id: vKoNYY20Zss
+# url: https://www.youtube.com/watch?v=vKoNYY20Zss
+# similarity_to_ep1: 0.8205
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+About C-level station 3, reach Gray Harbor's watchroom, but I'm listening. Can you confirm something Earth is still turning out there? Aye. The planet grinds on like a tired millstone.

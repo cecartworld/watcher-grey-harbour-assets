@@ -1,0 +1,8 @@
+# ep281 | The Watcher of Grey Harbour- “Finkman Meets Gary”
+# id: W60LGLdSpak
+# url: https://www.youtube.com/watch?v=W60LGLdSpak
+# similarity_to_ep1: 0.7843
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+I'm a bad up good folks, bottled Christmas spirit glowing and genuine. Only three groten a bottle warmer than a fireplace lighter than a carol. The beach wears winches lace in my wheels hum like old hymns.

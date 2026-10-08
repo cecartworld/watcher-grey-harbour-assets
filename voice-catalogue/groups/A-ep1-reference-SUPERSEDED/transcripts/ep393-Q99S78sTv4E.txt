@@ -1,0 +1,8 @@
+# ep393 | The Watcher of Grey Harbour- “That’s No Boat”.
+# id: Q99S78sTv4E
+# url: https://www.youtube.com/watch?v=Q99S78sTv4E
+# similarity_to_ep1: 0.8713
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+But that's no boat. Whatever they toss the tide decides, the sea keeps what it wants.

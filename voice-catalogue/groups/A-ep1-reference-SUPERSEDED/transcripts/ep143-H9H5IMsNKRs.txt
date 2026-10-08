@@ -1,0 +1,8 @@
+# ep143 | “Chess Catastrophe”
+# id: H9H5IMsNKRs
+# url: https://www.youtube.com/watch?v=H9H5IMsNKRs
+# similarity_to_ep1: 0.8239
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+That's my night! This is my day.

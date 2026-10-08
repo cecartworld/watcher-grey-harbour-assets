@@ -1,0 +1,8 @@
+# ep427 | “Not Just Weather”.
+# id: e5jtj4b-xnQ
+# url: https://www.youtube.com/watch?v=e5jtj4b-xnQ
+# similarity_to_ep1: 0.7999
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+don't care which way they're headed. Outpass the buoys as well as building, not just weather, something else. Looks like a woman's hand in the churn nails still bright, the sea keeps in secret.

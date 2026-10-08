@@ -1,0 +1,8 @@
+# ep294 | “Gold  Changes The Tide”
+# id: FPpwxO2Xq1s
+# url: https://www.youtube.com/watch?v=FPpwxO2Xq1s
+# similarity_to_ep1: 0.8589
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+unrise lifts the veil off the water and everything that is like a lie you want to believe and here come the harvesters of such dreams. Kamiya, Hirnya, Manumukanhar, Karun, Juno. Go, changes the tie.

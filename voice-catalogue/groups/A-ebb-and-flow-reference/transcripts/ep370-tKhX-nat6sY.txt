@@ -1,0 +1,8 @@
+# ep370 | Tides Trade Thoughts
+# id: tKhX-nat6sY
+# url: https://www.youtube.com/watch?v=tKhX-nat6sY
+# similarity_to_ep1: 0.8423
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Is the ocean dream of us? Or do we dream at wetter? Maybe both. Tide's trade thoughts like shifts on the net. Either way, the sea keeps its council.

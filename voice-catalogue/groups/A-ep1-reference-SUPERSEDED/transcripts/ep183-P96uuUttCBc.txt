@@ -1,0 +1,8 @@
+# ep183 | “Ragged Sky”
+# id: P96uuUttCBc
+# url: https://www.youtube.com/watch?v=P96uuUttCBc
+# similarity_to_ep1: 0.8296
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Beacon's eye sweeps the black glass counting heartbeats of the tide, and there hangs the moon swollen with secrets of tarnished coin in a ragged sky. Some nights the ledger gets an impossible end.

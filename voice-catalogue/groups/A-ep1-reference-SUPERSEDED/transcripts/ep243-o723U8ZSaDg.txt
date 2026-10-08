@@ -1,0 +1,8 @@
+# ep243 | The Watcher of Grey Harbour- “Journal For Tomorrow”
+# id: o723U8ZSaDg
+# url: https://www.youtube.com/watch?v=o723U8ZSaDg
+# similarity_to_ep1: 0.8525
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+would complains under my boots like the pier is tired of secrets of book waiting in the weather. Let her salted letters I can't trace, a tangi konjurnali, a journal for tomorrow.

@@ -1,0 +1,8 @@
+# ep257 | “Annual Picnic”
+# id: qGF388eHF-E
+# url: https://www.youtube.com/watch?v=qGF388eHF-E
+# similarity_to_ep1: 0.8267
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+for me and anchor on the splintered bench counting the knots in the wind, over there the Bureau of Sand and Agency built of ruinous optimism and bucket architecture. Today's their annual picnic the Crestation Clerk.

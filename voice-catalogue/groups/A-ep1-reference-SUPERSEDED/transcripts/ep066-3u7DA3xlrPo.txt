@@ -1,0 +1,8 @@
+# ep066 | “Sea Gets First Word”
+# id: 3u7DA3xlrPo
+# url: https://www.youtube.com/watch?v=3u7DA3xlrPo
+# similarity_to_ep1: 0.8728
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+at a moment, Sailor. You fancy hammer, not a letter for me. I'll lend my fingers if you keep the sand out of your gears, but the sea gets first word, sea scribbles and white caps on a slate of endless gr...

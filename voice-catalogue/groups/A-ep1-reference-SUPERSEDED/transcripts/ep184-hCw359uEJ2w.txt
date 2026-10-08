@@ -1,0 +1,8 @@
+# ep184 | “Return When Ready”
+# id: hCw359uEJ2w
+# url: https://www.youtube.com/watch?v=hCw359uEJ2w
+# similarity_to_ep1: 0.8652
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The tide has its own male service, slow, secretive and sure. Today it's little letter in a wooden envelope, cedar scented and salt scuffed, a label scrolled like a doke.

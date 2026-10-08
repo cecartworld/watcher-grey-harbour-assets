@@ -1,0 +1,8 @@
+# ep429 | “Rust Doesn’t Lie”.
+# id: 9FvYcbRq1Vw
+# url: https://www.youtube.com/watch?v=9FvYcbRq1Vw
+# similarity_to_ep1: 0.8439
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The dock keeps its secrets. Here's one. A brass key. 1920s by the feel of it. Rust doesn't lie. Wonder what door you kept shut.

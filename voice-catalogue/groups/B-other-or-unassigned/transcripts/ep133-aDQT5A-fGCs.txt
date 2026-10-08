@@ -1,0 +1,8 @@
+# ep133 | “We’re This Fearless”
+# id: aDQT5A-fGCs
+# url: https://www.youtube.com/watch?v=aDQT5A-fGCs
+# similarity_to_ep1: 0.7622
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+This is incredible. Hold still, I'm grabbing a shot. Make it too! I want proof we were this fearless. Let's go! Go! Look at it coming to life. Look at it coming to life. Balloon climbs like a...

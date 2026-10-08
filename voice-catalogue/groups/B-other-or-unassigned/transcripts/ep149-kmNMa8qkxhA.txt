@@ -1,0 +1,8 @@
+# ep149 | “Mirror Of Time”
+# id: kmNMa8qkxhA
+# url: https://www.youtube.com/watch?v=kmNMa8qkxhA
+# similarity_to_ep1: 0.7617
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+You're deeply into the mirror of time! See your past life with historical accuracy! Who is brave enough? I have the guts to take a gander. Cracky McFaigy!

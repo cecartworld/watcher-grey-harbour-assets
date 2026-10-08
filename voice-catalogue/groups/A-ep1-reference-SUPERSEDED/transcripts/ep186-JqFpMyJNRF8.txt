@@ -1,0 +1,8 @@
+# ep186 | “Feral Friend”
+# id: JqFpMyJNRF8
+# url: https://www.youtube.com/watch?v=JqFpMyJNRF8
+# similarity_to_ep1: 0.8159
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Yes, still in the line. The Ferrell friend is frolking. He's a man.

@@ -1,0 +1,8 @@
+# ep280 | “Santa’s Sandwiches”
+# id: rODXLhID_3M
+# url: https://www.youtube.com/watch?v=rODXLhID_3M
+# similarity_to_ep1: 0.7509
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Oh, step right up friends. Ooh, hungry. Squares are sliding off the grill. Caramel singing like slay bells. Please! Here you go, snowflake. Catch that steam before it wanders off.

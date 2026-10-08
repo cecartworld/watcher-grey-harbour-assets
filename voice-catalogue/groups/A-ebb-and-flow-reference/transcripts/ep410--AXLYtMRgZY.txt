@@ -1,0 +1,8 @@
+# ep410 | The Watcher of Grey Harbour- “Tails Like Whips”.
+# id: -AXLYtMRgZY
+# url: https://www.youtube.com/watch?v=-AXLYtMRgZY
+# similarity_to_ep1: 0.8161
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The sea keeps its own watch. Those sea horses out there, tails like whips kicking up weather. They make waves bigger than the corals of men. I just stand here and take note.

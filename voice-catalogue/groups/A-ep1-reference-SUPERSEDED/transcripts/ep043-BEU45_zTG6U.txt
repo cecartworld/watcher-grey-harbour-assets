@@ -1,0 +1,8 @@
+# ep043 | “Reels Me In”
+# id: BEU45_zTG6U
+# url: https://www.youtube.com/watch?v=BEU45_zTG6U
+# similarity_to_ep1: 0.8559
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The harbor hums like a rusted engine roaps, gawing while goals preach overhead. Then I spot it, a book water nod and left like a message with no bottle. Curiosity reels me in.

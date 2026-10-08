@@ -1,0 +1,8 @@
+# ep166 | Surfer Squatch
+# id: SwIZQbr5-RQ
+# url: https://www.youtube.com/watch?v=SwIZQbr5-RQ
+# similarity_to_ep1: 0.8064
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+No, that's what I call sassy

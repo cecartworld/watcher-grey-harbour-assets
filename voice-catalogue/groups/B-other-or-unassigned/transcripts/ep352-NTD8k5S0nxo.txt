@@ -1,0 +1,8 @@
+# ep352 | Dental Doc
+# id: NTD8k5S0nxo
+# url: https://www.youtube.com/watch?v=NTD8k5S0nxo
+# similarity_to_ep1: 0.7516
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+He's planks. They got more plaque than a sail as mullers. You scrape a little, you rinse, you let the gum line breathe. Barnacles like Tata, Capish, leave it in the whole mouth for the docs that's rotten.

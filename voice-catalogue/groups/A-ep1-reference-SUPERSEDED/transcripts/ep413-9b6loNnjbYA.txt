@@ -1,0 +1,8 @@
+# ep413 | “They Bring Shadows”.
+# id: 9b6loNnjbYA
+# url: https://www.youtube.com/watch?v=9b6loNnjbYA
+# similarity_to_ep1: 0.8173
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+and sometimes they bring shadows with them. See that face in the glass? Not a sailor's look. Whatever scared it is still on board. Harba keeps its secrets.

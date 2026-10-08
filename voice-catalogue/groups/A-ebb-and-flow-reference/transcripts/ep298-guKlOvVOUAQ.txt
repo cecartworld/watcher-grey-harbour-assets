@@ -1,0 +1,8 @@
+# ep298 | “Fashion Instinct”
+# id: guKlOvVOUAQ
+# url: https://www.youtube.com/watch?v=guKlOvVOUAQ
+# similarity_to_ep1: 0.8247
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Why so many mirrors on a scooter? Fashion instinct. Letters in tweed, feathers in leather. Tied doesn't pick sides.

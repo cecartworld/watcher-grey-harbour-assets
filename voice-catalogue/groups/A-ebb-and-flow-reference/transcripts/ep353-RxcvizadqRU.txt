@@ -1,0 +1,8 @@
+# ep353 | A Hungry Ocean
+# id: RxcvizadqRU
+# url: https://www.youtube.com/watch?v=RxcvizadqRU
+# similarity_to_ep1: 0.8235
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+Evening. I need a large claim and Kelp pie extra weight delivered to the bottom of the bay. Just pass the anchor chain You've got a hungry ocean friend

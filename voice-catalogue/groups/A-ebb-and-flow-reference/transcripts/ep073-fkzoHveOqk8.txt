@@ -1,0 +1,8 @@
+# ep073 | “Let It Swirl”
+# id: fkzoHveOqk8
+# url: https://www.youtube.com/watch?v=fkzoHveOqk8
+# similarity_to_ep1: 0.8268
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The air in here smells of varnish and stubborn luck. Lane's long as rain slick docks and pins weight like gulls on a rail, white and restless, time to send the tide their way, let it swirl, let it speak, even drift.

@@ -1,0 +1,8 @@
+# ep406 | The Watcher of Grey Harbour-“Their Own Council”.
+# id: lMmrBV8mTAk
+# url: https://www.youtube.com/watch?v=lMmrBV8mTAk
+# similarity_to_ep1: 0.8413
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+fish keep to their own counsel. They move as one like smoking the deep, gall circle hoping for a slip. I just watch.

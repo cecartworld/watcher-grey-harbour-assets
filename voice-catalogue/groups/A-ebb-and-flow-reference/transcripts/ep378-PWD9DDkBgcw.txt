@@ -1,0 +1,8 @@
+# ep378 | The Watcher of Grey Harbour- “Across The Clouds”.
+# id: PWD9DDkBgcw
+# url: https://www.youtube.com/watch?v=PWD9DDkBgcw
+# similarity_to_ep1: 0.8393
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+At light, it keeps secrets. 47 degrees, 52 north, three degrees, O4 west, coordinates carved across the clouds.

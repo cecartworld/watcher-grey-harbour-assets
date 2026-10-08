@@ -1,0 +1,8 @@
+# ep172 | “Kindness Ripples”
+# id: QeZclKYan0A
+# url: https://www.youtube.com/watch?v=QeZclKYan0A
+# similarity_to_ep1: 0.6230
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+That's quite a barnacle.

@@ -1,0 +1,8 @@
+# ep434 | “Faces In The Wind”.
+# id: pjeteDMYp2s
+# url: https://www.youtube.com/watch?v=pjeteDMYp2s
+# similarity_to_ep1: 0.8110
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+with the sky remembers, tonight it's speaking. Look at it. Faces at the sea of the wind, they rise out at the storm like old ghosts. Whatever they are, they keep watching same as me.

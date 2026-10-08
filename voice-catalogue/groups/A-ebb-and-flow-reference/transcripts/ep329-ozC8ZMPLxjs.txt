@@ -1,0 +1,8 @@
+# ep329 | The Watcher of Grey Harbour- “Dry and Steady”
+# id: ozC8ZMPLxjs
+# url: https://www.youtube.com/watch?v=ozC8ZMPLxjs
+# similarity_to_ep1: 0.8434
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+San gives way to planks each board a chapter of storms. You lay new skin on an old spine friend. Better than letting it splinter keeps folks dry and steady. Rod is honest.

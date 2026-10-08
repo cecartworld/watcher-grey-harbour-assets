@@ -1,0 +1,8 @@
+# ep024 | “Inventing Spectacles”
+# id: XjDxuZBo4a8
+# url: https://www.youtube.com/watch?v=XjDxuZBo4a8
+# similarity_to_ep1: 0.8404
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+the pier keeps inventing spectacles the tidal loam what swear to. A pelican on a tower of paper squeezing an accordion like its ringing rain from a sail. Every spy in reads the same prophecy folding the fog, but the...

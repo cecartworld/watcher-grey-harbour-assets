@@ -1,0 +1,8 @@
+# ep104 | “Sponge Anchor”
+# id: hFCahJL6lqM
+# url: https://www.youtube.com/watch?v=hFCahJL6lqM
+# similarity_to_ep1: 0.7749
+# group: B-other-or-unassigned
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+You used to bite the seabed. Now, Ha, you're gone soft like Inner Shank. How you hold a hull with belly like Sponje. Sponje anchor scrubs the sea spine.

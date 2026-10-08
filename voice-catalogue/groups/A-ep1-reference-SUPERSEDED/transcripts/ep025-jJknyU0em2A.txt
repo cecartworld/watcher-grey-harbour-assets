@@ -1,0 +1,8 @@
+# ep025 | “Psy-Corp Testing”
+# id: jJknyU0em2A
+# url: https://www.youtube.com/watch?v=jJknyU0em2A
+# similarity_to_ep1: 0.8634
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+You better morphify me again. Those psychorps scientists must be testing something.

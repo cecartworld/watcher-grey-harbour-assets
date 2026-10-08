@@ -1,0 +1,8 @@
+# ep290 | The Watcher of Grey Harbour- “Borrowed Daylight”
+# id: B3oSdktLulU
+# url: https://www.youtube.com/watch?v=B3oSdktLulU
+# similarity_to_ep1: 0.8389
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+like the tide brought something different. A hush lay on the pier, faces drawn tight around a freckled child with cornfield curls, three little branches to each hand, nursing a globe of borrowed daylight.

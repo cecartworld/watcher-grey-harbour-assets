@@ -1,0 +1,8 @@
+# ep372 | The Watcher of Grey Harbour- “Try To Forget”.
+# id: oAOpFcj5o8c
+# url: https://www.youtube.com/watch?v=oAOpFcj5o8c
+# similarity_to_ep1: 0.8638
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+The water remembers what they try to forget. Her laugh on a clear harbor morning and the night the sea tried to take us. But the tide keeps its secrets.

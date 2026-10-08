@@ -1,0 +1,8 @@
+# ep244 | “In The Margin”
+# id: 2dBH1qr1HPw
+# url: https://www.youtube.com/watch?v=2dBH1qr1HPw
+# similarity_to_ep1: 0.8563
+# group: A-ep1-reference
+# ASR: faster-whisper/base (auto; not speaker-diarized)
+
+that the tide brings more than holes and ropes. Something stirs beneath the pier like a footnote wriggling in the margin. Scalop wears a hundred eyes along its fringe, yet never blinked.
