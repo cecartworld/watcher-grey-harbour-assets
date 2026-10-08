@@ -1,0 +1,21 @@
+{
+ "job": "walk_pockets_B",
+ "segments": [
+  [
+   3.0,
+   "A person walks forward slowly and puts both hands into the pockets."
+  ],
+  [
+   4.0,
+   "A person keeps walking slowly with both hands deep in the pockets, slouching."
+  ]
+ ],
+ "t_start": "13:54:42",
+ "calib": {
+  "x0": 92.0,
+  "pxf": 3.327
+ },
+ "ui_total_duration": "7.0",
+ "gen_seconds": 7.8,
+ "t_end": "13:55:59"
+}

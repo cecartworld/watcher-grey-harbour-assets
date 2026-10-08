@@ -1,0 +1,39 @@
+Kimodo
+Documentation
+Project Page
+Github
+Kimodo
+Generate
+Visualize
+Instructions
+Model Selection
+
+Model
+
+Model: Kimodo-SOMA-RP-v1
+
+Load model
+Examples
+
+Example
+
+Load Example
+Generate
+
+Total duration: 6.0 (sec)
+
+SOMA layer
+
+Model Parameters
+Post Processing
+Generate
+Constraints
+Exports
+Welcome to Kimodo Demo
+Welcome to Kimodo Demo
+
+You have been granted a 5-minute demo session. Your session timer has started.
+
+Click the button below to begin!
+
+Start Demo

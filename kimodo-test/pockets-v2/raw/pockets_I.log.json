@@ -1,0 +1,17 @@
+{
+ "job": "pockets_I",
+ "segments": [
+  [
+   5.0,
+   "a person stands with their arms relaxed at their sides, then slowly puts both hands in their pockets and slouches."
+  ]
+ ],
+ "t_start": "14:31:13",
+ "calib": {
+  "x0": 92.0,
+  "pxf": 4.567
+ },
+ "ui_total_duration": "5.0",
+ "gen_seconds": 5.6,
+ "t_end": "14:32:07"
+}

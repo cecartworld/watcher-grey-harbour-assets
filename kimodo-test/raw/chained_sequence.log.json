@@ -1,0 +1,33 @@
+{
+ "job": "chained_sequence",
+ "segments": [
+  [
+   2.0,
+   "A person jogs forward stiffly and slows to a stop."
+  ],
+  [
+   2.0,
+   "A person slides both hands into the coat pockets."
+  ],
+  [
+   2.0,
+   "A person warily looks to the left and then to the right."
+  ],
+  [
+   2.0,
+   "A person suddenly flinches back, startled."
+  ],
+  [
+   2.0,
+   "A person quickly sidesteps to the side, then walks forward."
+  ]
+ ],
+ "t_start": "12:57:42",
+ "calib": {
+  "x0": 92.0,
+  "pxf": 3.327
+ },
+ "ui_total_duration": "10.0",
+ "gen_seconds": 12.2,
+ "t_end": "12:59:19"
+}

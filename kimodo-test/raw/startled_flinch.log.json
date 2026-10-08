@@ -1,0 +1,13 @@
+{
+ "job": "startled_flinch",
+ "segments": [
+  [
+   4.0,
+   "A person stands still, then suddenly flinches back in fright, raising both arms to shield the face, then slowly lowers the arms and recovers."
+  ]
+ ],
+ "t_start": "12:47:06",
+ "ui_total_duration": "4.0",
+ "gen_seconds": 5.3,
+ "t_end": "12:48:13"
+}

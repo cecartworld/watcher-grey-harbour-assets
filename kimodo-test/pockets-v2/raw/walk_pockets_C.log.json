@@ -1,0 +1,17 @@
+{
+ "job": "walk_pockets_C",
+ "segments": [
+  [
+   6.0,
+   "A man walks slowly with his hands in his coat pockets."
+  ]
+ ],
+ "t_start": "13:57:36",
+ "calib": {
+  "x0": 92.0,
+  "pxf": 4.567
+ },
+ "ui_total_duration": "6.0",
+ "gen_seconds": 6.0,
+ "t_end": "13:58:21"
+}

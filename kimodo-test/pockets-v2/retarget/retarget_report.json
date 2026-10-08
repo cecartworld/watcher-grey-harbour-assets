@@ -1,0 +1,482 @@
+{
+ "pockets_J": {
+  "action": "Watcher_Kimodo_pockets_J",
+  "src_frames": 150,
+  "rest_offset_spread": 6.627938296550626e-08,
+  "dst_frames": 120,
+  "scale": 1.1034,
+  "heading": "facing",
+  "travel_m": 0.065,
+  "ground_shift": -0.0452,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 120,
+    "toe_contact_frames": 120,
+    "mean_abs_corr": 0.0014425406620527307,
+    "max_corr": 0.006212403066456318
+   },
+   "r": {
+    "heel_contact_frames": 120,
+    "toe_contact_frames": 120,
+    "mean_abs_corr": 0.001403709293420737,
+    "max_corr": 0.004892658907920122
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 120,
+    "mean_slide_mm_per_frame": 0.15,
+    "min_sole_z_mm": -0.1,
+    "heel_labelled_contact_slide_mm_per_frame": 0.15,
+    "toe_labelled_contact_slide_mm_per_frame": 0.15
+   },
+   "r": {
+    "planted_frames": 120,
+    "mean_slide_mm_per_frame": 0.12,
+    "min_sole_z_mm": -0.0,
+    "heel_labelled_contact_slide_mm_per_frame": 0.12,
+    "toe_labelled_contact_slide_mm_per_frame": 0.12
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.055
+  ],
+  "pelvis_end": [
+   -0.052,
+   -0.039,
+   1.058
+  ],
+  "head_pitch_src_deg": [
+   14.4,
+   31.1
+  ],
+  "pocket_ik": {
+   "l": {
+    "frames_in": 44,
+    "first_full": 76,
+    "elbow_deg": [
+     133.0,
+     140.4
+    ],
+    "wrist_depth_mm": [
+     39.6,
+     40.2
+    ],
+    "tip_depth_mm": [
+     104.6,
+     105.2
+    ],
+    "wrist_v_mm": [
+     48.0,
+     78.3
+    ]
+   },
+   "r": {
+    "frames_in": 69,
+    "first_full": 52,
+    "elbow_deg": [
+     134.3,
+     137.2
+    ],
+    "wrist_depth_mm": [
+     38.9,
+     39.3
+    ],
+    "tip_depth_mm": [
+     103.9,
+     104.3
+    ],
+    "wrist_v_mm": [
+     40.9,
+     60.6
+    ]
+   }
+  }
+ },
+ "pockets_G": {
+  "action": "Watcher_Kimodo_pockets_G",
+  "src_frames": 120,
+  "rest_offset_spread": 6.818411544837564e-08,
+  "dst_frames": 96,
+  "scale": 1.1034,
+  "heading": "facing",
+  "travel_m": 0.067,
+  "ground_shift": -0.0446,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 96,
+    "toe_contact_frames": 96,
+    "mean_abs_corr": 0.0026726159800697737,
+    "max_corr": 0.00782631803303957
+   },
+   "r": {
+    "heel_contact_frames": 96,
+    "toe_contact_frames": 96,
+    "mean_abs_corr": 0.0023730181710561737,
+    "max_corr": 0.006577000021934509
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 96,
+    "mean_slide_mm_per_frame": 0.14,
+    "min_sole_z_mm": -0.0,
+    "heel_labelled_contact_slide_mm_per_frame": 0.14,
+    "toe_labelled_contact_slide_mm_per_frame": 0.15
+   },
+   "r": {
+    "planted_frames": 96,
+    "mean_slide_mm_per_frame": 0.22,
+    "min_sole_z_mm": -0.1,
+    "heel_labelled_contact_slide_mm_per_frame": 0.22,
+    "toe_labelled_contact_slide_mm_per_frame": 0.21
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.052
+  ],
+  "pelvis_end": [
+   -0.035,
+   -0.058,
+   1.048
+  ],
+  "head_pitch_src_deg": [
+   -15.3,
+   26.0
+  ],
+  "pocket_ik": {
+   "r": {
+    "frames_in": 17,
+    "first_full": 73,
+    "elbow_deg": [
+     134.7,
+     139.0
+    ],
+    "wrist_depth_mm": [
+     38.9,
+     39.4
+    ],
+    "tip_depth_mm": [
+     103.9,
+     104.4
+    ],
+    "wrist_v_mm": [
+     46.0,
+     62.4
+    ]
+   },
+   "l": {
+    "frames_in": 24,
+    "first_full": 73,
+    "elbow_deg": [
+     133.8,
+     143.4
+    ],
+    "wrist_depth_mm": [
+     39.7,
+     40.1
+    ],
+    "tip_depth_mm": [
+     104.7,
+     105.1
+    ],
+    "wrist_v_mm": [
+     39.7,
+     57.1
+    ]
+   }
+  }
+ },
+ "pockets_F": {
+  "action": "Watcher_Kimodo_pockets_F",
+  "src_frames": 210,
+  "rest_offset_spread": 7.125738175580295e-08,
+  "dst_frames": 168,
+  "scale": 1.1034,
+  "heading": "facing",
+  "travel_m": 0.041,
+  "ground_shift": -0.041,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 168,
+    "toe_contact_frames": 168,
+    "mean_abs_corr": 0.0052753887142725515,
+    "max_corr": 0.015964582562446594
+   },
+   "r": {
+    "heel_contact_frames": 168,
+    "toe_contact_frames": 168,
+    "mean_abs_corr": 0.003688628517834115,
+    "max_corr": 0.0086344163864851
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 168,
+    "mean_slide_mm_per_frame": 0.21,
+    "min_sole_z_mm": -0.1,
+    "heel_labelled_contact_slide_mm_per_frame": 0.21,
+    "toe_labelled_contact_slide_mm_per_frame": 0.23
+   },
+   "r": {
+    "planted_frames": 168,
+    "mean_slide_mm_per_frame": 0.17,
+    "min_sole_z_mm": -0.1,
+    "heel_labelled_contact_slide_mm_per_frame": 0.17,
+    "toe_labelled_contact_slide_mm_per_frame": 0.18
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.052
+  ],
+  "pelvis_end": [
+   0.041,
+   -0.002,
+   1.056
+  ],
+  "head_pitch_src_deg": [
+   -23.8,
+   -4.1
+  ],
+  "pocket_ik": {
+   "l": {
+    "frames_in": 81,
+    "first_full": 88,
+    "elbow_deg": [
+     132.7,
+     144.1
+    ],
+    "wrist_depth_mm": [
+     38.0,
+     38.9
+    ],
+    "tip_depth_mm": [
+     103.0,
+     103.9
+    ],
+    "wrist_v_mm": [
+     26.2,
+     45.7
+    ]
+   },
+   "r": {
+    "frames_in": 70,
+    "first_full": 91,
+    "elbow_deg": [
+     134.5,
+     140.5
+    ],
+    "wrist_depth_mm": [
+     37.0,
+     37.7
+    ],
+    "tip_depth_mm": [
+     102.0,
+     102.7
+    ],
+    "wrist_v_mm": [
+     53.3,
+     62.4
+    ]
+   }
+  }
+ },
+ "pockets_A": {
+  "action": "Watcher_Kimodo_pockets_A",
+  "src_frames": 150,
+  "rest_offset_spread": 6.708627922097504e-08,
+  "dst_frames": 120,
+  "scale": 1.1034,
+  "heading": "facing",
+  "travel_m": 0.024,
+  "ground_shift": -0.0375,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 120,
+    "toe_contact_frames": 120,
+    "mean_abs_corr": 0.0018171555711887777,
+    "max_corr": 0.005155173595994711
+   },
+   "r": {
+    "heel_contact_frames": 120,
+    "toe_contact_frames": 120,
+    "mean_abs_corr": 0.0023742827548024555,
+    "max_corr": 0.008498668670654297
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 120,
+    "mean_slide_mm_per_frame": 0.16,
+    "min_sole_z_mm": -0.0,
+    "heel_labelled_contact_slide_mm_per_frame": 0.16,
+    "toe_labelled_contact_slide_mm_per_frame": 0.16
+   },
+   "r": {
+    "planted_frames": 120,
+    "mean_slide_mm_per_frame": 0.13,
+    "min_sole_z_mm": -0.0,
+    "heel_labelled_contact_slide_mm_per_frame": 0.13,
+    "toe_labelled_contact_slide_mm_per_frame": 0.13
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.057
+  ],
+  "pelvis_end": [
+   -0.013,
+   -0.02,
+   1.059
+  ],
+  "head_pitch_src_deg": [
+   -6.4,
+   11.0
+  ],
+  "pocket_ik": {
+   "l": {
+    "frames_in": 19,
+    "first_full": 102,
+    "elbow_deg": [
+     133.7,
+     142.2
+    ],
+    "wrist_depth_mm": [
+     38.3,
+     38.8
+    ],
+    "tip_depth_mm": [
+     103.3,
+     103.8
+    ],
+    "wrist_v_mm": [
+     46.1,
+     49.1
+    ]
+   },
+   "r": {
+    "frames_in": 17,
+    "first_full": 85,
+    "elbow_deg": [
+     133.4,
+     139.5
+    ],
+    "wrist_depth_mm": [
+     36.7,
+     37.2
+    ],
+    "tip_depth_mm": [
+     101.6,
+     102.2
+    ],
+    "wrist_v_mm": [
+     43.1,
+     48.1
+    ]
+   }
+  }
+ },
+ "walk_pockets_A": {
+  "action": "Watcher_Kimodo_walk_pockets_A",
+  "src_frames": 180,
+  "rest_offset_spread": 1.0900899147404227e-07,
+  "dst_frames": 144,
+  "scale": 1.1034,
+  "heading": "travel",
+  "travel_m": 5.101,
+  "ground_shift": -0.0485,
+  "contacts": {
+   "l": {
+    "heel_contact_frames": 64,
+    "toe_contact_frames": 75,
+    "mean_abs_corr": 0.002183145993277085,
+    "max_corr": 0.021929383277893066
+   },
+   "r": {
+    "heel_contact_frames": 61,
+    "toe_contact_frames": 75,
+    "mean_abs_corr": 0.001784883945085177,
+    "max_corr": 0.025017887353897095
+   }
+  },
+  "foot_check": {
+   "l": {
+    "planted_frames": 102,
+    "mean_slide_mm_per_frame": 23.79,
+    "min_sole_z_mm": -4.1,
+    "heel_labelled_contact_slide_mm_per_frame": 0.63,
+    "toe_labelled_contact_slide_mm_per_frame": 0.79
+   },
+   "r": {
+    "planted_frames": 103,
+    "mean_slide_mm_per_frame": 18.86,
+    "min_sole_z_mm": -3.3,
+    "heel_labelled_contact_slide_mm_per_frame": 0.38,
+    "toe_labelled_contact_slide_mm_per_frame": 0.88
+   }
+  },
+  "pelvis_start": [
+   0.0,
+   0.0,
+   1.027
+  ],
+  "pelvis_end": [
+   0.0,
+   -5.101,
+   1.018
+  ],
+  "head_pitch_src_deg": [
+   20.6,
+   32.3
+  ],
+  "pocket_ik": {
+   "l": {
+    "frames_in": 144,
+    "first_full": 1,
+    "elbow_deg": [
+     127.8,
+     142.2
+    ],
+    "wrist_depth_mm": [
+     38.3,
+     40.7
+    ],
+    "tip_depth_mm": [
+     103.3,
+     105.7
+    ],
+    "wrist_v_mm": [
+     46.9,
+     76.6
+    ]
+   },
+   "r": {
+    "frames_in": 138,
+    "first_full": 7,
+    "elbow_deg": [
+     128.9,
+     143.9
+    ],
+    "wrist_depth_mm": [
+     36.5,
+     39.6
+    ],
+    "tip_depth_mm": [
+     101.5,
+     104.6
+    ],
+    "wrist_v_mm": [
+     44.7,
+     77.1
+    ]
+   }
+  }
+ }
+}

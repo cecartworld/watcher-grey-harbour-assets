@@ -1,0 +1,227 @@
+{
+ "model": "nvidia/Kimodo-SOMA-RP-v1 (as served by the official NVIDIA HF Space nvidia/Kimodo, nvidia-kimodo.hf.space; driven headless with Playwright, no login, no GPU rental)",
+ "cost_usd": 0,
+ "settings": "demo defaults: 1 sample, seed 42, 100 diffusion steps, CFG on, post-processing (foot-skate cleanup) on, 30 fps source -> 24 fps retarget",
+ "best": {
+  "insertion": "pockets_J",
+  "walk": "walk_pockets_A"
+ },
+ "clips": {
+  "pockets_A": {
+   "segments_s_prompt": [
+    [
+     5.0,
+     "A man slowly slides both hands deep into his coat pockets and slouches."
+    ]
+   ],
+   "ui_total_duration_s": "5.0",
+   "verdict": "your phrasing; hands go near the hips at ~1 s, wander to the front (fidgeting), only settle at the very end; messy",
+   "in_final_blend": true,
+   "exported": false
+  },
+  "pockets_B": {
+   "segments_s_prompt": [
+    [
+     5.0,
+     "A person stands still, then slowly puts both hands into the front pockets of the coat, with the shoulders relaxed and slumped."
+    ]
+   ],
+   "ui_total_duration_s": "5.0",
+   "verdict": "hands go up/cross the chest before settling at the waist late; messy",
+   "in_final_blend": false,
+   "exported": false
+  },
+  "pockets_C": {
+   "segments_s_prompt": [
+    [
+     5.0,
+     "A person feels cold and tucks both hands deep into the pockets, hunching the shoulders forward."
+    ]
+   ],
+   "ui_total_duration_s": "5.0",
+   "verdict": "arms crossed hugging for the cold for ~3.5 s, pockets only at the end (hands also start near the pockets); usable only as a \"cold\" variant",
+   "in_final_blend": false,
+   "exported": false
+  },
+  "pockets_D": {
+   "segments_s_prompt": [
+    [
+     2.0,
+     "A man stands still with his arms relaxed at his sides."
+    ],
+    [
+     3.0,
+     "The man slowly slides both hands deep into the side pockets of his long coat and slouches."
+    ]
+   ],
+   "ui_total_duration_s": "5.0",
+   "verdict": "chained 2+3 s; insertion only reached on the last frames; rejected",
+   "in_final_blend": false,
+   "exported": false
+  },
+  "pockets_E": {
+   "segments_s_prompt": [
+    [
+     1.5,
+     "A man stands still with his arms relaxed at his sides."
+    ],
+    [
+     2.0,
+     "The man slowly puts both hands into his coat pockets."
+    ],
+    [
+     3.0,
+     "The man stands with both hands in his coat pockets, shoulders slumped."
+    ]
+   ],
+   "ui_total_duration_s": "13.9",
+   "verdict": "1.5 s first bar did not resize in the UI -> 13.9 s timeline with 6.6 m of travel; broken, rejected",
+   "in_final_blend": false,
+   "exported": false
+  },
+  "pockets_F": {
+   "segments_s_prompt": [
+    [
+     2.0,
+     "A man stands still with his arms relaxed at his sides."
+    ],
+    [
+     2.0,
+     "The man slowly puts both hands into his coat pockets."
+    ],
+    [
+     3.0,
+     "The man stands with both hands in his coat pockets, shoulders slumped."
+    ]
+   ],
+   "ui_total_duration_s": "7.0",
+   "verdict": "chained 2+2+3 s; clean stand -> insert -> 3 s hold, but the hands fumble at the belly/chest before going in (source settles hands-on-hips; IK puts them in the pockets); runner-up for a long hold",
+   "in_final_blend": true,
+   "exported": true
+  },
+  "pockets_G": {
+   "segments_s_prompt": [
+    [
+     4.0,
+     "a person puts both hands in their pockets."
+    ]
+   ],
+   "ui_total_duration_s": "4.0",
+   "verdict": "clean, monotonic approach and hold at real side-pocket height; starts with the arms raised oddly at frame 1; runner-up",
+   "in_final_blend": true,
+   "exported": true
+  },
+  "pockets_H": {
+   "segments_s_prompt": [
+    [
+     5.0,
+     "a person stands still, then slowly puts both hands into the front pockets of the coat and leans forward slightly."
+    ]
+   ],
+   "ui_total_duration_s": "5.0",
+   "verdict": "hands end clasped at the front waist, not pockets; rejected",
+   "in_final_blend": false,
+   "exported": false
+  },
+  "pockets_I": {
+   "segments_s_prompt": [
+    [
+     5.0,
+     "a person stands with their arms relaxed at their sides, then slowly puts both hands in their pockets and slouches."
+    ]
+   ],
+   "ui_total_duration_s": "5.0",
+   "verdict": "hands start hanging near the pocket and hover; IK weight never ramps cleanly; rejected",
+   "in_final_blend": false,
+   "exported": false
+  },
+  "pockets_J": {
+   "segments_s_prompt": [
+    [
+     5.0,
+     "a person slowly puts both hands deep in their pockets and slouches."
+    ]
+   ],
+   "ui_total_duration_s": "5.0",
+   "verdict": "BEST insertion: relaxed start, hands reach back/down then slide into side-pocket height at ~2-3 s, slouched hold to 5 s",
+   "in_final_blend": true,
+   "exported": true
+  },
+  "walk_pockets_A": {
+   "segments_s_prompt": [
+    [
+     6.0,
+     "A person walks forward slowly with both hands in the pockets, shoulders slumped and leaning slightly forward."
+    ]
+   ],
+   "ui_total_duration_s": "6.0",
+   "verdict": "BEST walk: hands in front pockets the whole 6 s, slow walk (5.1 m / 6 s = 0.85 m/s), slumped",
+   "in_final_blend": true,
+   "exported": true
+  },
+  "walk_pockets_B": {
+   "segments_s_prompt": [
+    [
+     3.0,
+     "A person walks forward slowly and puts both hands into the pockets."
+    ],
+    [
+     4.0,
+     "A person keeps walking slowly with both hands deep in the pockets, slouching."
+    ]
+   ],
+   "ui_total_duration_s": "7.0",
+   "verdict": "hands clasped behind the back while walking; rejected",
+   "in_final_blend": false,
+   "exported": false
+  },
+  "walk_pockets_C": {
+   "segments_s_prompt": [
+    [
+     6.0,
+     "A man walks slowly with his hands in his coat pockets."
+    ]
+   ],
+   "ui_total_duration_s": "6.0",
+   "verdict": "hands behind the back again (\"coat pockets\" read as behind); rejected",
+   "in_final_blend": false,
+   "exported": false
+  },
+  "walk_pockets_D": {
+   "segments_s_prompt": [
+    [
+     2.0,
+     "A man walks slowly with his arms swinging."
+    ],
+    [
+     5.0,
+     "The man keeps walking slowly, slides both hands into his side coat pockets and slouches."
+    ]
+   ],
+   "ui_total_duration_s": "7.0",
+   "verdict": "arms keep swinging, never settle; rejected",
+   "in_final_blend": false,
+   "exported": false
+  },
+  "walk_pockets_E": {
+   "segments_s_prompt": [
+    [
+     2.0,
+     "A man stands still with his arms relaxed at his sides."
+    ],
+    [
+     2.0,
+     "The man slowly puts both hands into his coat pockets."
+    ],
+    [
+     4.0,
+     "The man walks forward slowly with both hands in his coat pockets, slouching."
+    ]
+   ],
+   "ui_total_duration_s": "8.0",
+   "verdict": "chained stand/insert/walk; hands end at the waist and never settle in pockets; rejected",
+   "in_final_blend": false,
+   "exported": false
+  }
+ }
+}

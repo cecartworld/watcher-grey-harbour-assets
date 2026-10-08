@@ -1,0 +1,21 @@
+{
+ "job": "walk_pockets_D",
+ "segments": [
+  [
+   2.0,
+   "A man walks slowly with his arms swinging."
+  ],
+  [
+   5.0,
+   "The man keeps walking slowly, slides both hands into his side coat pockets and slouches."
+  ]
+ ],
+ "t_start": "13:58:21",
+ "calib": {
+  "x0": 92.0,
+  "pxf": 3.327
+ },
+ "ui_total_duration": "7.0",
+ "gen_seconds": 7.2,
+ "t_end": "13:59:16"
+}

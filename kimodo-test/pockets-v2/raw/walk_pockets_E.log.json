@@ -1,0 +1,25 @@
+{
+ "job": "walk_pockets_E",
+ "segments": [
+  [
+   2.0,
+   "A man stands still with his arms relaxed at his sides."
+  ],
+  [
+   2.0,
+   "The man slowly puts both hands into his coat pockets."
+  ],
+  [
+   4.0,
+   "The man walks forward slowly with both hands in his coat pockets, slouching."
+  ]
+ ],
+ "t_start": "14:22:41",
+ "calib": {
+  "x0": 92.0,
+  "pxf": 3.327
+ },
+ "ui_total_duration": "8.0",
+ "gen_seconds": 9.3,
+ "t_end": "14:24:28"
+}

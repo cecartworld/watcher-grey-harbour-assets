@@ -1,0 +1,118 @@
+{
+ "model": "nvidia/Kimodo-SOMA-RP-v1 (as served by the official NVIDIA HF Space nvidia/Kimodo)",
+ "settings": "demo defaults: 1 sample, seed 42, 100 diffusion steps, CFG on, post-processing (foot-skate cleanup) on, 30 fps",
+ "jobs": {
+  "chained_sequence": {
+   "segments": [
+    {
+     "seconds": 2.0,
+     "prompt": "A person jogs forward stiffly and slows to a stop."
+    },
+    {
+     "seconds": 2.0,
+     "prompt": "A person slides both hands into the coat pockets."
+    },
+    {
+     "seconds": 2.0,
+     "prompt": "A person warily looks to the left and then to the right."
+    },
+    {
+     "seconds": 2.0,
+     "prompt": "A person suddenly flinches back, startled."
+    },
+    {
+     "seconds": 2.0,
+     "prompt": "A person quickly sidesteps to the side, then walks forward."
+    }
+   ],
+   "ui_total_duration_s": "10.0",
+   "generate_seconds": 12.2
+  },
+  "chained_sequence_v2": {
+   "segments": [
+    {
+     "seconds": 2.0,
+     "prompt": "A person jogs forward stiffly, then slows down and stops."
+    },
+    {
+     "seconds": 2.0,
+     "prompt": "A person puts both hands into the coat pockets and looks to the left and to the right."
+    },
+    {
+     "seconds": 2.0,
+     "prompt": "A person is suddenly startled and jumps back with a big flinch, raising the arms."
+    },
+    {
+     "seconds": 2.0,
+     "prompt": "A person quickly sidesteps to the right to dodge."
+    },
+    {
+     "seconds": 2.0,
+     "prompt": "A person recovers and walks forward slowly."
+    }
+   ],
+   "ui_total_duration_s": "10.0",
+   "generate_seconds": 15.1
+  },
+  "hands_in_pockets": {
+   "segments": [
+    {
+     "seconds": 4.0,
+     "prompt": "A person stands still and slowly slides both hands into the front pockets of the coat, then stands relaxed."
+    }
+   ],
+   "ui_total_duration_s": "4.0",
+   "generate_seconds": 5.0
+  },
+  "pier_weary_walk": {
+   "segments": [
+    {
+     "seconds": 6.0,
+     "prompt": "A person walks forward slowly and wearily with heavy dragging steps, shoulders hunched and head slightly lowered."
+    }
+   ],
+   "ui_total_duration_s": "6.0",
+   "generate_seconds": 5.6
+  },
+  "sidestep_dodge": {
+   "segments": [
+    {
+     "seconds": 6.0,
+     "prompt": "A person walks forward, quickly sidesteps to the right to dodge something, then recovers and continues walking forward."
+    }
+   ],
+   "ui_total_duration_s": "6.0",
+   "generate_seconds": 5.8
+  },
+  "startled_flinch": {
+   "segments": [
+    {
+     "seconds": 4.0,
+     "prompt": "A person stands still, then suddenly flinches back in fright, raising both arms to shield the face, then slowly lowers the arms and recovers."
+    }
+   ],
+   "ui_total_duration_s": "4.0",
+   "generate_seconds": 5.3
+  },
+  "stiff_jog_stop": {
+   "segments": [
+    {
+     "seconds": 6.0,
+     "prompt": "A person jogs forward stiffly, then gradually slows down and comes to a stop."
+    }
+   ],
+   "ui_total_duration_s": "6.0",
+   "generate_seconds": 6.2
+  },
+  "wary_look": {
+   "segments": [
+    {
+     "seconds": 6.0,
+     "prompt": "A person stands still and warily looks to the left and then to the right up the street, turning the head and shoulders."
+    }
+   ],
+   "ui_total_duration_s": "6.0",
+   "generate_seconds": 5.9
+  }
+ }
+}

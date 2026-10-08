@@ -1,0 +1,32 @@
+{
+ "Watcher_Kimodo_pockets_J": {
+  "edges": 1305,
+  "max_stretch": 1.539,
+  "max_compress": 0.792,
+  "p99_stretch": 1.303,
+  "p1_compress": 0.87,
+  "slit_edges_5cm": 139,
+  "slit_max_stretch": 1.288,
+  "slit_max_compress": 0.929
+ },
+ "Watcher_Kimodo_walk_pockets_A": {
+  "edges": 1305,
+  "max_stretch": 1.709,
+  "max_compress": 0.374,
+  "p99_stretch": 1.411,
+  "p1_compress": 0.714,
+  "slit_edges_5cm": 139,
+  "slit_max_stretch": 1.447,
+  "slit_max_compress": 0.788
+ },
+ "Watcher_Kimodo_pockets_G": {
+  "edges": 1305,
+  "max_stretch": 1.506,
+  "max_compress": 0.773,
+  "p99_stretch": 1.334,
+  "p1_compress": 0.862,
+  "slit_edges_5cm": 139,
+  "slit_max_stretch": 1.267,
+  "slit_max_compress": 0.942
+ }
+}

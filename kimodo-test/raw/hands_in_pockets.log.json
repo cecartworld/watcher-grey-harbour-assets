@@ -1,0 +1,13 @@
+{
+ "job": "hands_in_pockets",
+ "segments": [
+  [
+   4.0,
+   "A person stands still and slowly slides both hands into the front pockets of the coat, then stands relaxed."
+  ]
+ ],
+ "t_start": "12:48:13",
+ "ui_total_duration": "4.0",
+ "gen_seconds": 5.0,
+ "t_end": "12:49:17"
+}

@@ -1,0 +1,17 @@
+{
+ "job": "pockets_G",
+ "segments": [
+  [
+   4.0,
+   "a person puts both hands in their pockets."
+  ]
+ ],
+ "t_start": "14:26:16",
+ "calib": {
+  "x0": 92.0,
+  "pxf": 4.567
+ },
+ "ui_total_duration": "4.0",
+ "gen_seconds": 5.4,
+ "t_end": "14:27:12"
+}

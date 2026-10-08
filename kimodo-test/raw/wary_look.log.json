@@ -1,0 +1,13 @@
+{
+ "job": "wary_look",
+ "segments": [
+  [
+   6.0,
+   "A person stands still and warily looks to the left and then to the right up the street, turning the head and shoulders."
+  ]
+ ],
+ "t_start": "12:49:17",
+ "ui_total_duration": "6.0",
+ "gen_seconds": 5.9,
+ "t_end": "12:50:22"
+}

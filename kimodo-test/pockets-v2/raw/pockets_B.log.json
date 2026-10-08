@@ -1,0 +1,17 @@
+{
+ "job": "pockets_B",
+ "segments": [
+  [
+   5.0,
+   "A person stands still, then slowly puts both hands into the front pockets of the coat, with the shoulders relaxed and slumped."
+  ]
+ ],
+ "t_start": "13:51:53",
+ "calib": {
+  "x0": 92.0,
+  "pxf": 4.567
+ },
+ "ui_total_duration": "5.0",
+ "gen_seconds": 5.0,
+ "t_end": "13:52:54"
+}

@@ -1,0 +1,17 @@
+{
+ "job": "walk_pockets_A",
+ "segments": [
+  [
+   6.0,
+   "A person walks forward slowly with both hands in the pockets, shoulders slumped and leaning slightly forward."
+  ]
+ ],
+ "t_start": "13:53:47",
+ "calib": {
+  "x0": 92.0,
+  "pxf": 4.567
+ },
+ "ui_total_duration": "6.0",
+ "gen_seconds": 8.8,
+ "t_end": "13:54:42"
+}

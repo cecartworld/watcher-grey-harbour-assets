@@ -1,0 +1,13 @@
+{
+ "job": "sidestep_dodge",
+ "segments": [
+  [
+   6.0,
+   "A person walks forward, quickly sidesteps to the right to dodge something, then recovers and continues walking forward."
+  ]
+ ],
+ "t_start": "12:51:25",
+ "ui_total_duration": "6.0",
+ "gen_seconds": 5.8,
+ "t_end": "12:52:29"
+}

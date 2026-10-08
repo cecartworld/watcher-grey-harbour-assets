@@ -1,0 +1,13 @@
+{
+ "job": "pier_weary_walk",
+ "segments": [
+  [
+   6.0,
+   "A person walks forward slowly and wearily with heavy dragging steps, shoulders hunched and head slightly lowered."
+  ]
+ ],
+ "t_start": "12:46:04",
+ "ui_total_duration": "6.0",
+ "gen_seconds": 5.6,
+ "t_end": "12:46:46"
+}
