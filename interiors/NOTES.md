@@ -51,13 +51,13 @@ See `../world-expansion-v6/NOTES.md`, section "Townsfolk v6.2".
 - Figure clips: Idle (4 s loop), Fortune (8 s, all-in-one), plus Sleep / Wake / Gaze / Speak / Dispense cut from the same poses. Godot import checked: 1 Skeleton3D (19 bones), 7 animations.
 - Not done: orchestrion, carousel, popcorn cart, whale, third skee-ball lane, NPC models, the door trigger in godot-pier (measured door centre x -15.215).
 
-## INT_ARCADE Balthazar (Ep52) - second fortune machine
-Separate GLBs. Not baked into `INT_ARCADE.glb`, so the existing 26/26 walker is unchanged.
-- Files: `glb/INT_ARCADE_Balthazar_Cabinet.glb` (1,724 tris), `glb/Balthazar_Figure_PLACEHOLDER.glb` (3,089 tris, 19 bones), `glb/Balthazar_plaque.png`, `glb/Balthazar_preview.png`, `dialogue/balthazar_fortune.ink` (+ compiled `.ink.json`), `glb/Balthazar_godot_report.json`. Blends in `blend/`. Scripts: `build_balthazar_cabinet.py`, `build_balthazar_figure.py`. Headless check: `godot_balthazar/`.
-- Same cabinet kit as Salvoltar, local space, origin on the floor, front = local +Z. Figure root on `INT_ARCADE_Balthazar_FigureMount` (0, 1.18, 0). Orb is `INT_ARCADE_Balthazar_Orb_Glow` at (0, 1.20, 0.24), radius 0.11, not part of the figure.
-- Look: purple suit and purple top hat, short curled moustache, chin beard, coin plate **1 GROTEN**, crest **BALTHAZAR**. Clips `Balthazar_Idle` (4 s), `Fortune` (8 s), `Sleep`, `Wake`, `Gaze`, `Speak`, `Dispense`. Same 19 bone names as Salvoltar.
-- Instance the cabinet at Godot (-14.10, 0, 33.60), yaw 180, so local +Z faces world -Z. Interaction `INT_ARCADE_IA_Balthazar` at (-14.10, 0, 32.55), facing +Z. Collider to add in the game, not in the room GLB: box x -14.66..-13.54, y 0..2.6, z 33.14..34.06. That sits east of Salvoltar's collider (ends x -14.655), west of the prize counter (starts x -13.6), and in front of the east pilaster (z 34.15).
-- Fortune (Ep52): "Hear hush, horizon seeker. The tide has been cruel, but its mercy ripens." / "A ship you thought swallowed by time makes for your harbour now, heavy with silver and sweet reunion." / "Keep watch." Pay is 1 Groten. Play Wake, Gaze, Speak, Dispense.
+## INT_ARCADE Salvoltar, 1 Groten cabinet (Ep52)
+The Ep52 fortune-teller is Salvoltar. Separate GLBs from the alcove machine, so `Salvoltar_Figure_PLACEHOLDER.glb` and `INT_ARCADE_Salvoltar_Cabinet.glb` stay as they are, and the 26/26 walker is unchanged.
+- Files: `glb/INT_ARCADE_Salvoltar_1Groten_Cabinet.glb`, `glb/Salvoltar_1Groten_Figure_PLACEHOLDER.glb`, `glb/Salvoltar_1Groten_plaque.png`, `glb/Salvoltar_1Groten_preview.png`, `dialogue/salvoltar_1groten_fortune.ink` (+ compiled `.ink.json`), `glb/Salvoltar_1Groten_godot_report.json`. Blends in `blend/`. Scripts: `build_salvoltar_1groten_cabinet.py`, `build_salvoltar_1groten_figure.py`. Headless check: `godot_salvoltar_1groten/`.
+- Same cabinet kit, local space, origin on the floor, front = local +Z. Figure root on `INT_ARCADE_Salvoltar_1Groten_FigureMount` (0, 1.18, 0). Orb is `INT_ARCADE_Salvoltar_1Groten_Orb_Glow` at (0, 1.20, 0.24), radius 0.11, not part of the figure.
+- Look: purple suit and purple top hat, short curled moustache, chin beard, coin plate **1 GROTEN**, crest **SALVOLTAR**. Clips `Salvoltar_Idle` (4 s), `Fortune` (8 s), `Sleep`, `Wake`, `Gaze`, `Speak`, `Dispense`. Same 19 bone names as the alcove figure.
+- Instance the cabinet at Godot (-14.10, 0, 33.60), yaw 180, so local +Z faces world -Z. Interaction `INT_ARCADE_IA_Salvoltar_1Groten` at (-14.10, 0, 32.55), facing +Z. Collider to add in the game, not in the room GLB: box x -14.66..-13.54, y 0..2.6, z 33.14..34.06. That sits east of the alcove collider (ends x -14.655), west of the prize counter (starts x -13.6), and in front of the east pilaster (z 34.15).
+- Fortune (Ep52), spoken by Salvoltar: "Hear hush, horizon seeker. The tide has been cruel, but its mercy ripens." / "A ship you thought swallowed by time makes for your harbour now, heavy with silver and sweet reunion." / "Keep watch." Pay is 1 Groten. Play Wake, Gaze, Speak, Dispense.
 - Godot 4.7 headless: FigureMount and Orb_Glow found, 1 skeleton, 19 bones, 7 clips, jaw 12 deg at Speak t=1 s, ink silver line present.
 
 

@@ -1,10 +1,11 @@
-"""Balthazar_Figure_PLACEHOLDER.glb - the sister fortune automaton (Ep52) for INT_ARCADE.
+"""Salvoltar_1Groten_Figure_PLACEHOLDER.glb - Salvoltar on the 1 Groten cabinet (Ep52).
 PLACEHOLDER look: waist-up gentleman in a purple suit and purple top hat, short curled moustache and a small chin beard.
-Distinct from Salvoltar (teal suit, no hat, Dali moustache). Same mount contract: root at the cabinet FigureMount, +Y up, faces +Z.
-The crystal ball stays on the cabinet (INT_ARCADE_Balthazar_Orb_Glow). Orb centre in this space: (0, 0.02, 0.24), radius 0.11.
-Rig matches Salvoltar so the same player can drive either figure: 19 bones, smooth joint skinning.
-Clips: Balthazar_Idle / Fortune / Sleep / Wake / Gaze / Speak / Dispense.
-blender -b --factory-startup -P build_balthazar_figure.py -> glb/Balthazar_Figure_PLACEHOLDER.glb"""
+The name is Salvoltar. This file stays separate from glb/Salvoltar_Figure_PLACEHOLDER.glb (the alcove figure).
+Same mount contract: root at the cabinet FigureMount, +Y up, faces +Z.
+The crystal ball stays on the cabinet (INT_ARCADE_Salvoltar_1Groten_Orb_Glow). Orb centre in this space: (0, 0.02, 0.24), radius 0.11.
+Rig matches the alcove figure so the same player can drive either: 19 bones, smooth joint skinning.
+Clips: Salvoltar_Idle / Fortune / Sleep / Wake / Gaze / Speak / Dispense.
+blender -b --factory-startup -P build_salvoltar_1groten_figure.py -> glb/Salvoltar_1Groten_Figure_PLACEHOLDER.glb"""
 import bpy, bmesh, math, json, os, sys
 from mathutils import Vector, Matrix, Euler, Quaternion
 from mathutils.bvhtree import BVHTree
@@ -16,7 +17,7 @@ sc = bpy.context.scene; sc.render.fps = 24
 C = dict(skin=(0.58, 0.54, 0.56), skind=(0.42, 0.36, 0.42), hair=(0.04, 0.03, 0.04), hat=(0.16, 0.05, 0.24), band=(0.08, 0.05, 0.10),
          suit=(0.22, 0.07, 0.32), suitd=(0.14, 0.04, 0.20), hairhi=(0.28, 0.16, 0.36), shirt=(0.62, 0.60, 0.64), tie=(0.45, 0.28, 0.10), vest=(0.10, 0.04, 0.14),
          eyew=(0.78, 0.76, 0.82), iris=(0.08, 0.02, 0.12), irisr=(0.28, 0.10, 0.22), brow=(0.06, 0.03, 0.07), lip=(0.22, 0.08, 0.12), mouth=(0.04, 0.01, 0.02))
-M = K.mat_vc('Balthazar_Figure_VC')
+M = K.mat_vc('Salvoltar_1Groten_Figure_VC')
 PARTS = []    # (object, bone)
 def part(bone, name, build, smooth=False):
     m = MB(); build(m); o = m.tomesh('BF_' + name, [M], smooth=smooth); PARTS.append((o, bone)); return o
@@ -121,7 +122,7 @@ for sgn, sd in ((1, 'L'), (-1, 'R')):
     part('fingers_%s_1' % sd, 'Fingers1_' + sd, lambda m, f=fingers: f(m, 1), smooth=True)
     part('fingers_%s_2' % sd, 'Fingers2_' + sd, lambda m, f=fingers: f(m, 2), smooth=True)
 # ---------------- armature ----------------
-arm_d = bpy.data.armatures.new('Balthazar_Rig'); arm = bpy.data.objects.new('Balthazar_Figure_PLACEHOLDER', arm_d); sc.collection.objects.link(arm)
+arm_d = bpy.data.armatures.new('Salvoltar_1Groten_Rig'); arm = bpy.data.objects.new('Salvoltar_1Groten_Figure_PLACEHOLDER', arm_d); sc.collection.objects.link(arm)
 bpy.context.view_layer.objects.active = arm; bpy.ops.object.mode_set(mode='EDIT')
 BONES = {}
 def bone(name, h, t, parent=None):
@@ -145,7 +146,7 @@ for o, bn in PARTS:
 for o in bpy.context.selected_objects: o.select_set(False)
 body = PARTS[0][0]
 for o, _ in PARTS: o.select_set(True)
-bpy.context.view_layer.objects.active = body; bpy.ops.object.join(); body.name = 'Balthazar_Figure'; body.data.name = 'Balthazar_Figure'
+bpy.context.view_layer.objects.active = body; bpy.ops.object.join(); body.name = 'Salvoltar_1Groten_Figure'; body.data.name = 'Salvoltar_1Groten_Figure'
 for bn in BONES:
     if bn not in body.vertex_groups: body.vertex_groups.new(name=bn)
 body.parent = arm; mod = body.modifiers.new('Armature', 'ARMATURE'); mod.object = arm
@@ -258,19 +259,19 @@ def make(name, n, fn, step=3):
         set_pose(fn(fr)); key_all(fr)
     act.use_fake_user = True
     return act
-A_IDLE = make('Balthazar_Idle', 96, lambda fr: idle_pose(fr / 96.0))
-A_FORT = make('Balthazar_Fortune', 192, fortune_pose)
+A_IDLE = make('Salvoltar_Idle', 96, lambda fr: idle_pose(fr / 96.0))
+A_FORT = make('Salvoltar_Fortune', 192, fortune_pose)
 def sleep_pose(u):        # slumped, eyes shut, slow breathing (2 s loop)
     b = S(2 * PI * u); P = {'spine': (2 + 1.0 * b, 0, 0), 'chest': (3 + 1.2 * b, 0, 0), 'neck': (8, 0, 0), 'head': (20 + 1.5 * b, 0, 4)}
     P.update(hover(0.0, 2.0, 0.0))
     for sd in 'LR': P['eyelid_' + sd] = (-80, 0, 0); P['fingers_%s_1' % sd] = (4, 0, 0); P['fingers_%s_2' % sd] = (5, 0, 0)
     return P
 # the Fortune sequence also as separate clips (DESIGN.md names), cut from the same poses so they chain: Sleep (loop) -> Wake -> Gaze -> Speak -> Dispense -> Idle
-A_SLEEP = make('Balthazar_Sleep', 48, lambda fr: sleep_pose(fr / 48.0))
-A_WAKE = make('Balthazar_Wake', 24, lambda fr: lerp_pose(sleep_pose(0.0), fortune_pose(24), ss(fr / 24)))
-A_GAZE = make('Balthazar_Gaze', 72, lambda fr: fortune_pose(24 + fr))
-A_SPEAK = make('Balthazar_Speak', 48, lambda fr: fortune_pose(96 + fr))
-A_DISP = make('Balthazar_Dispense', 48, lambda fr: fortune_pose(144 + fr))
+A_SLEEP = make('Salvoltar_Sleep', 48, lambda fr: sleep_pose(fr / 48.0))
+A_WAKE = make('Salvoltar_Wake', 24, lambda fr: lerp_pose(sleep_pose(0.0), fortune_pose(24), ss(fr / 24)))
+A_GAZE = make('Salvoltar_Gaze', 72, lambda fr: fortune_pose(24 + fr))
+A_SPEAK = make('Salvoltar_Speak', 48, lambda fr: fortune_pose(96 + fr))
+A_DISP = make('Salvoltar_Dispense', 48, lambda fr: fortune_pose(144 + fr))
 # NLA: one track per clip (exported as separate glTF animations), rest pose = idle frame 0
 ad = arm.animation_data; ad.action = None
 for act in (A_IDLE, A_FORT, A_SLEEP, A_WAKE, A_GAZE, A_SPEAK, A_DISP):
@@ -280,12 +281,12 @@ set_pose(idle_pose(0.0))
 for o in bpy.context.selected_objects: o.select_set(False)
 arm.select_set(True); body.select_set(True); bpy.context.view_layer.objects.active = arm
 os.makedirs(os.path.join(ROOT, 'blend'), exist_ok=True)
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, 'blend', 'Balthazar_Figure_PLACEHOLDER.blend'))
-bpy.ops.export_scene.gltf(filepath=os.path.join(ROOT, 'glb', 'Balthazar_Figure_PLACEHOLDER.glb'), export_format='GLB', use_selection=True, export_yup=True,
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, 'blend', 'Salvoltar_1Groten_Figure_PLACEHOLDER.blend'))
+bpy.ops.export_scene.gltf(filepath=os.path.join(ROOT, 'glb', 'Salvoltar_1Groten_Figure_PLACEHOLDER.glb'), export_format='GLB', use_selection=True, export_yup=True,
                           export_vertex_color='MATERIAL', export_animations=True, export_animation_mode='NLA_TRACKS', export_force_sampling=True,
                           export_def_bones=False, export_optimize_animation_size=True, export_lights=False, export_cameras=False, export_skins=True)
 tris = sum(len(p.vertices) - 2 for p in body.data.polygons)
-json.dump(dict(tris=tris, bones=list(BONES.keys()), clips={'Balthazar_Idle': dict(frames=96, seconds=4.0, loop=True), 'Balthazar_Fortune': dict(frames=192, seconds=8.0, loop=False, sections=dict(wake=[0, 24], gaze=[24, 96], speak=[96, 144], dispense=[144, 180], return_to_idle=[180, 192])), 'Balthazar_Sleep': dict(frames=48, seconds=2.0, loop=True), 'Balthazar_Wake': dict(frames=24, seconds=1.0, loop=False), 'Balthazar_Gaze': dict(frames=72, seconds=3.0, loop=False), 'Balthazar_Speak': dict(frames=48, seconds=2.0, loop=False, note='loop or extend while the voice line plays'), 'Balthazar_Dispense': dict(frames=48, seconds=2.0, loop=False, note='ends on the Idle frame-0 pose')},
+json.dump(dict(tris=tris, bones=list(BONES.keys()), clips={'Salvoltar_Idle': dict(frames=96, seconds=4.0, loop=True), 'Salvoltar_Fortune': dict(frames=192, seconds=8.0, loop=False, sections=dict(wake=[0, 24], gaze=[24, 96], speak=[96, 144], dispense=[144, 180], return_to_idle=[180, 192])), 'Salvoltar_Sleep': dict(frames=48, seconds=2.0, loop=True), 'Salvoltar_Wake': dict(frames=24, seconds=1.0, loop=False), 'Salvoltar_Gaze': dict(frames=72, seconds=3.0, loop=False), 'Salvoltar_Speak': dict(frames=48, seconds=2.0, loop=False, note='loop or extend while the voice line plays'), 'Salvoltar_Dispense': dict(frames=48, seconds=2.0, loop=False, note='ends on the Idle frame-0 pose')},
                orb_centre_local=[0, 0.02, 0.24], orb_radius=0.11, height_waist_to_hat_top=round(max((mw @ v.co).z for v in body.data.vertices), 3)),
-          open(os.path.join(HERE, 'balthazar_figure_build.json'), 'w'), indent=1)
+          open(os.path.join(HERE, 'salvoltar_1groten_figure_build.json'), 'w'), indent=1)
 print('FIGURE tris', tris, 'bones', len(BONES))

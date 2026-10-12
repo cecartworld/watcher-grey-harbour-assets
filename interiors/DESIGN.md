@@ -188,7 +188,7 @@ a clerestory band of small windows above 3.2 m (Ep61). Door: double doors 1.6 ×
  −Z (sea)                                                          x →
  z −7.8 +------------------------------------------------------------+
         |              (  arched alcove, gilt "Salvoltar" plaque  )      |
-        | [BALTHAZAR]        [  S A L V O L T A R  ]        [PRIZE      |
+        | [SALVOLTAR]        [  S A L V O L T A R  ]        [PRIZE      |
         |  1 GROTEN           cabinet 1.1x0.9x2.4           COUNTER   ] |
         |                    rope o----o  o----o             ships in   |
         | [SKEE-BALL A]      rope |    |  |    |             bottles    |
@@ -220,7 +220,7 @@ The velvet-rope queue runs down the aisle to Salvoltar; queue NPCs fill it.
 | Magic-lantern cabinets ×3 (wood uprights with a glowing glass "screen" playing a looping flip-book) | 0.7 × 0.7 × 1.8 each | must | the glowing cabinets in Ep61/90, made period |
 | Bagatelle table (pins, cups, spring plunger) | 1.4 × 0.6 × 0.9 | must | 1870s+ |
 | Early pinball (glass top, backglass "PSY-CORP JELLY JOY", bells) | 1.3 × 0.6 × 1.6 | must | late 1920s–1931 (period stretch, CEC asked) |
-| BALTHAZAR, the second fortune machine (purple suit + top hat, "1 GROTEN" plate) | 0.9 × 0.9 × 2.3 | nice (same cabinet kit) | Ep52 |
+| Salvoltar, the 1 Groten fortune machine (purple suit + top hat, crest "Salvoltar", "1 GROTEN" plate) | 0.9 × 0.9 × 2.3 | nice (same cabinet kit, own GLB) | Ep52 |
 | Red shell-slot "gold rain" (lever, 3 reels of golden shells, payout tray) | 0.5 × 0.5 × 1.4 | nice | Ep148 |
 | Ghost orchestrion / phonograph "jukebox" (green glow, plays sea shanties) | 1.2 × 0.7 × 2.0 | nice | Ep97 |
 | Seagull carousel kiddie ride (striped canopy, 5 gulls in shell-boats) | Ø 1.6 × 2.0 | nice | Ep107 |
@@ -247,7 +247,7 @@ The velvet-rope queue runs down the aisle to Salvoltar; queue NPCs fill it.
   ≤ 6k tris, its own small rig: root, spine, chest, neck, head, jaw, brow, eyelids, upperarm/forearm/hand L/R, 2-bone finger groups; clips `Salvoltar_Sleep`,
   `Salvoltar_Wake`, `Salvoltar_Gaze` (hands circle the orb), `Salvoltar_Speak` (jaw + head nods), `Salvoltar_Dispense` (one hand gestures to the slot),
   `Salvoltar_Idle`). The **orb is a separate mesh** (`INT_ARCADE_Salvoltar_Orb_Glow`) on the cabinet, not on the figure, so a new figure never touches it.
-  When CEC's reference arrives, only the figure GLB is replaced; mount, clips and names stay. Balthazar reuses the same cabinet with its own figure.
+  When CEC's reference arrives, only the figure GLB is replaced; mount, clips and names stay. The Ep52 cabinet is the same fortune-teller, Salvoltar, with its own figure and a 1 GROTEN plate (`INT_ARCADE_Salvoltar_1Groten_Cabinet.glb`).
 
 **Lighting:** warm string bulbs overhead (2400 K) as emissive + 2 omni lights; each machine's own glow (marquees, lantern screens, crane border) as emissive;
 Salvoltar's alcove is the hottest spot: one purple OmniLight (no shadow) pulsing with the orb, and the floor near it tinted purple (Ep61/Ep85). Clerestory
@@ -256,7 +256,7 @@ windows read grey by day, black by night. Mood: bright, noisy and kind of haunte
 **Lore tie-in (canon):** the **Grey Harbour Arcade** draws the town "like lantern fish to a haul" (Ep18); **Salvoltar** is the town's fortune authority:
 "It is all gonna change! Salvoltar says so!" (Ep18), "Salvoltar... always hits the target" (Ep61), "Salvoltar's prophecy was right... after all" (Ep39),
 fortunes for **two Groten** (Ep107), a fan club and long queues (Ep85, Ep90, Ep94), the cryptic tickets ("THE HIDDEN COVE", Ep85). Coin plates read
-**1 GROTEN** (Ep52); BALTHAZAR is the sister machine ("heavy with silver", Ep52); ghost shanties from the machine (Ep97); CLAWS R US ships-in-bottles (Ep5/87).
+**1 GROTEN** (Ep52); that machine is also Salvoltar ("heavy with silver", Ep52); ghost shanties from the machine (Ep97); CLAWS R US ships-in-bottles (Ep5/87).
 Mutoscope reels show **Selkie** and **Sirena**; the pinball backglass is a **PSY-CORP** Jelly Joy advert (Ep121), which the Watcher can be wry about.
 Spelling on all machine plates: "Salvoltar" (the canon form, `CANON.md`).
 
@@ -275,9 +275,9 @@ Spelling on all machine plates: "Salvoltar" (the canon form, `CANON.md`).
   set (lore-pdfs) and on episode lines ("Your path is fraught with perils untold... Laughter is the compass", Ep61). The queue lets the player cut in (comic beat) or wait.
 - Skee-ball, crane, bagatelle and pinball are **playable** as short one-touch mini-games (mobile-friendly: swipe to roll, tap to drop) or at least run
   attract loops (lights, sounds, idle animation) when no one plays. Mutoscopes and magic-lantern cabinets play short flip-book loops (texture atlas, 8–12 frames).
-- Prize counter: swap tickets for ships-in-bottles (collectibles). Balthazar gives the "heavy with silver" fortune (Ep52). Shell slot: rare gold-rain jackpot (Ep148).
+- Prize counter: swap tickets for ships-in-bottles (collectibles). Salvoltar's 1 Groten cabinet gives the "heavy with silver" fortune (Ep52). Shell slot: rare gold-rain jackpot (Ep148).
 
-**Triangle budget:** ≤ 60k (shell + trusses 8k, Salvoltar cabinet 4k + figure 6k, Balthazar figure 4k, skee-ball 3 × 2k, crane 3k, mutoscopes 3 × 1.2k shared,
+**Triangle budget:** ≤ 60k (shell + trusses 8k, Salvoltar cabinet 4k + figure 6k, Salvoltar 1 Groten figure 4k, skee-ball 3 × 2k, crane 3k, mutoscopes 3 × 1.2k shared,
 lantern cabinets 3 × 1.5k shared, bagatelle 1.5k, pinball 2.5k, booth 2.5k, carousel 4k, whale 2k, props/rope/bulbs 8k).
 
 **Music zone:** `int_arcade = [-18.0, 2.25, -1.0, 10.0, 4.5, 13.6, 3]` (room coordinates). Mood: whimsical nocturnal carnival, mechanical nostalgia, a bit

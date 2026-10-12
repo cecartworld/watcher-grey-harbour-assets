@@ -127,8 +127,7 @@ Confirmed new facts from episodes 26–50 only. Do not invent lore.
 Confirmed new facts from episodes 51–75 only. Do not invent lore.
 
 ### Characters
-- **Balthazar** fortune-machine animatronic (purple suit/top hat, purple crystal ball) — arcade machine sign **BALTHAZAR** (Ep52).
-- **Salvoltar** fortune-machine animatronic (purple suit/top hat, glowing purple orb) — plaque **“Salvoltar”**; VO “Salvoltar... always hits the target.” (Ep61). Keep spelling distinct from earlier Salvoltar / Salvoltar spoken forms.
+- **Salvoltar** fortune-machine animatronic. Ep52: purple suit, purple top hat, purple crystal ball, coin plate **1 GROTEN**, crest **Salvoltar**, prophecy of a ship “heavy with silver.” Ep61: purple suit, top hat, glowing purple orb, plaque **“Salvoltar”**, VO “Salvoltar... always hits the target.”
 - **Selkie (green-skinned / Atlantean)** returns on pier; cave is “Enough shelter” / “It’s perfect” (Ep68; cf. Ep27/Ep34).
 - **Meat Clown** as convention/mascot: banner **MEAT CLOWN CONVENTION** (Ep64); chef/meat-apron mascot selling **Angel Wings** for **10 Groten** at Grey Harbour Tavern (Ep71).
 - **Blue monkey** Polaroid photographer returns; photo shows older bearded version of grey-coat figure — aging/time Polaroid reprise (Ep75; cf. Ep3 blue monkey photographer). Also blue-monkey swarm with rainbow cassette packs (Ep53).
@@ -138,7 +137,7 @@ Confirmed new facts from episodes 51–75 only. Do not invent lore.
 ### Places / props / text
 - Building sign **GREY HARBOUR** (Ep55 raven flyover) — series-spelling confirmation on architecture.
 - Tavern sign **GREY HABOUR TAVERN** (missing first R in Harbour) (Ep64); commercial VO “Grey Harbour Tavern” (Ep71).
-- Arcade fortune machines: **BALTHAZAR** + coin plate **1 GROTEN** (Ep52); **Salvoltar** + skee-ball arcade (Ep61).
+- Arcade fortune machine **Salvoltar**: coin plate **1 GROTEN** (Ep52); skee-ball arcade plaque (Ep61).
 - **BUREAU OF SAND** sandcastle tower with **pigeon queue** and interior **crab typists** (Ep65; extends batch-01 Bureau continuity).
 - Phone-booth spellings this batch: **TELEHONE** (Ep58); **TELEPHONE** on buried green booth (Ep67).
 - Boat name **MARINERS FOLLU** (possibly FOLLY) (Ep70).
@@ -148,7 +147,7 @@ Confirmed new facts from episodes 51–75 only. Do not invent lore.
 
 ### Story threads / VO claims (source-only)
 - Currency form **Groten** reinforced on-screen: **1 GROTEN** (Ep52); “three Groten” (Ep57); **10 Groten!** (Ep71). Continues Ep48 Groten vs Ep2 Groten note — CEC canon spelling: **Groten**.
-- Fortune-machine cluster: Balthazar prophecy of a ship returning “heavy with silver” (Ep52); Salvoltar “always hits the target” (Ep61) — relation to spoken Salvoltar/Salvoltar unconfirmed; CEC canon: **Salvoltar**.
+- Fortune-machine cluster: Salvoltar’s prophecy of a ship returning “heavy with silver” (Ep52); Salvoltar “always hits the target” (Ep61). Canon name: **Salvoltar**.
 - VO Ep66: crab brings typewriter; “the sea gets first word”; typed paper blows away.
 - VO Ep67: answers phone; “Saltwater, straight from the throat of the ocean.”
 - VO Ep70: “I keep count, though the tide doesn’t… Every hull carries a secret…”

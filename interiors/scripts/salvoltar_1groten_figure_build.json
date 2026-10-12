@@ -22,12 +22,12 @@
   "fingers_R_2"
  ],
  "clips": {
-  "Balthazar_Idle": {
+  "Salvoltar_Idle": {
    "frames": 96,
    "seconds": 4.0,
    "loop": true
   },
-  "Balthazar_Fortune": {
+  "Salvoltar_Fortune": {
    "frames": 192,
    "seconds": 8.0,
    "loop": false,
@@ -54,28 +54,28 @@
     ]
    }
   },
-  "Balthazar_Sleep": {
+  "Salvoltar_Sleep": {
    "frames": 48,
    "seconds": 2.0,
    "loop": true
   },
-  "Balthazar_Wake": {
+  "Salvoltar_Wake": {
    "frames": 24,
    "seconds": 1.0,
    "loop": false
   },
-  "Balthazar_Gaze": {
+  "Salvoltar_Gaze": {
    "frames": 72,
    "seconds": 3.0,
    "loop": false
   },
-  "Balthazar_Speak": {
+  "Salvoltar_Speak": {
    "frames": 48,
    "seconds": 2.0,
    "loop": false,
    "note": "loop or extend while the voice line plays"
   },
-  "Balthazar_Dispense": {
+  "Salvoltar_Dispense": {
    "frames": 48,
    "seconds": 2.0,
    "loop": false,

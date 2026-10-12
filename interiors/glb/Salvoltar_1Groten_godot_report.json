@@ -1,0 +1,28 @@
+{
+	"animation_players": 1,
+	"animations": [
+		"Salvoltar_Dispense",
+		"Salvoltar_Fortune",
+		"Salvoltar_Gaze",
+		"Salvoltar_Idle",
+		"Salvoltar_Sleep",
+		"Salvoltar_Speak",
+		"Salvoltar_Wake"
+	],
+	"bones": 19,
+	"figure_mount_found": true,
+	"ink_has_keep_watch": true,
+	"ink_has_silver_line": true,
+	"ink_names_balthazar": false,
+	"ink_speaker_is_salvoltar": true,
+	"jaw_rot_deg_at_speak_1s": 12.0,
+	"len_Salvoltar_Dispense": 2.0,
+	"len_Salvoltar_Fortune": 8.0,
+	"len_Salvoltar_Gaze": 3.0,
+	"len_Salvoltar_Idle": 4.0,
+	"len_Salvoltar_Sleep": 2.0,
+	"len_Salvoltar_Speak": 2.0,
+	"len_Salvoltar_Wake": 1.0,
+	"orb_glow_found": true,
+	"skeletons": 1
+}

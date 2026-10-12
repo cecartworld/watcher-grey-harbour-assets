@@ -36,9 +36,8 @@
 - Walkers unchanged: tavern 13+13, arcade 26/26, times 20/20.
 - godot-pier untouched. TTS untouched.
 
-## Oct 12 2026 — Balthazar (Ep52), the next arcade machine
-- Separate from INT_ARCADE.glb (walker 26/26 left alone). Cabinet 1,724 tris + figure 3,089 tris / 19 bones / 7 clips.
-- Mount Godot (-14.10, 0, 33.60) yaw 180. IA at (-14.10, 0, 32.55). Collider documented, not baked: x -14.66..-13.54, y 0..2.6, z 33.14..34.06.
-- Plaque BALTHAZAR, coin plate 1 GROTEN. Ink `dialogue/balthazar_fortune.ink` (heavy with silver / Keep watch).
-- Godot 4.7 headless: mount + orb found, jaw 12 deg at Balthazar_Speak 1 s. Preview `glb/Balthazar_preview.png`.
+## Oct 12 2026 — Salvoltar's 1 Groten cabinet (Ep52)
+- The Ep52 machine is Salvoltar. Files are `INT_ARCADE_Salvoltar_1Groten_*` so the alcove Salvoltar GLBs stay put. Room GLB untouched (walker 26/26).
+- Mount Godot (-14.10, 0, 33.60) yaw 180. IA `INT_ARCADE_IA_Salvoltar_1Groten` at (-14.10, 0, 32.55). Collider documented, not baked: x -14.66..-13.54, y 0..2.6, z 33.14..34.06.
+- Crest SALVOLTAR, coin plate 1 GROTEN. Ink `dialogue/salvoltar_1groten_fortune.ink` (heavy with silver / Keep watch). Clips `Salvoltar_*`.
 - Still open: orchestrion, carousel, popcorn cart, hanging whale, third skee-ball lane, NPC models, door trigger at x -15.215.

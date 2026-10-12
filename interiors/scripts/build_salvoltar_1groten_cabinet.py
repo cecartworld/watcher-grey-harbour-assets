@@ -1,21 +1,21 @@
-"""INT_ARCADE_Balthazar_Cabinet.glb - Ep52's sister fortune machine.
+"""INT_ARCADE_Salvoltar_1Groten_Cabinet.glb - Salvoltar's 1 Groten cabinet (Ep52).
 
-Same local-space contract as Salvoltar's cabinet: origin on the floor, front = local +Z,
-FigureMount at (0, 1.18, 0), orb at (0, 1.20, 0.24) r 0.11. The crest reads BALTHAZAR
-and the coin plate reads 1 GROTEN (Ep52), not Salvoltar / INSERT GROTEN.
+Same local-space contract as the alcove cabinet: origin on the floor, front = local +Z,
+FigureMount at (0, 1.18, 0), orb at (0, 1.20, 0.24) r 0.11. The crest reads SALVOLTAR
+and the coin plate reads 1 GROTEN (Ep52). The alcove machine keeps INSERT GROTEN.
 
-The room GLB is not rebuilt. Instance this GLB at the mount in balthazar_cabinet_build.json.
-That spot sits just east of Salvoltar and clear of the existing walker legs.
+The room GLB is not rebuilt. Instance this GLB at the mount in salvotar_1groten_cabinet_build.json.
+That spot sits just east of the alcove Salvoltar and clear of the existing walker legs.
 
-blender -b --factory-startup -P build_balthazar_cabinet.py
+blender -b --factory-startup -P build_salvoltar_1groten_cabinet.py
 """
 import json, math, os, subprocess, sys
 from mathutils import Vector, Matrix
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
 
 # Blender's Python has no Pillow. The plaque is painted with the system interpreter.
-atlas_path = os.path.join(ROOT, 'glb', 'Balthazar_plaque.png')
-rects_path = os.path.join(HERE, 'balthazar_plaque_rects.json')
+atlas_path = os.path.join(ROOT, 'glb', 'Salvoltar_1Groten_plaque.png')
+rects_path = os.path.join(HERE, 'salvoltar_1groten_plaque_rects.json')
 subprocess.check_call(['python3', '-c', r'''
 import json, os
 from PIL import Image, ImageDraw, ImageFont
@@ -32,10 +32,10 @@ R = {}
 def rect(name, x, y, w, h):
     R[name] = [x / W, y / H, (x + w) / W, (y + h) / H]
     return (x, y, x + w, y + h)
-b = rect("balth_plaque", 0, 0, 700, 150)
+b = rect("salvoltar_plaque", 0, 0, 700, 150)
 d.rounded_rectangle(b, 28, fill=CREAM, outline=GILTD, width=8)
 d.rounded_rectangle((16, 14, 684, 136), 20, outline=GILT, width=3)
-ctext(b, 74, "BALTHAZAR", font(78), INK)
+ctext(b, 74, "SALVOLTAR", font(78), INK)
 b = rect("one_groten", 0, 160, 420, 90)
 d.rounded_rectangle(b, 10, fill=BRASS, outline=GILTD, width=6)
 ctext(b, 204, "1 GROTEN", font(48), INK)
@@ -57,13 +57,13 @@ C = dict(oak=(0.23, 0.18, 0.19), oakd=(0.115, 0.09, 0.10), oakl=(0.30, 0.24, 0.2
          brass=(0.44, 0.37, 0.22), gilt=(0.50, 0.40, 0.18), purple=(0.22, 0.07, 0.32),
          purpled=(0.12, 0.04, 0.18), paper=(0.62, 0.60, 0.55), void=(0.01, 0.01, 0.012))
 LOOK = dict(gain=3.6, bake_saturation=0.6)
-M_VC = K.mat_vc('INT_ARCADE_Balthazar_VC')
-M_SIGN = K.mat_vc('INT_ARCADE_Balthazar_Signs', atlas_path)
-M_GL = K.mat_glass('INT_ARCADE_Balthazar_Glass')
-M_PUR = K.mat_glow('INT_ARCADE_Balthazar_Backlight_Glow', (0.48, 0.16, 0.72), 1.4)
-M_ORB = K.mat_glow('INT_ARCADE_Balthazar_Orb_Glow', (0.55, 0.22, 0.85), 2.2)
+M_VC = K.mat_vc('INT_ARCADE_Salvoltar_1Groten_VC')
+M_SIGN = K.mat_vc('INT_ARCADE_Salvoltar_1Groten_Signs', atlas_path)
+M_GL = K.mat_glass('INT_ARCADE_Salvoltar_1Groten_Glass')
+M_PUR = K.mat_glow('INT_ARCADE_Salvoltar_1Groten_Backlight_Glow', (0.48, 0.16, 0.72), 1.4)
+M_ORB = K.mat_glow('INT_ARCADE_Salvoltar_1Groten_Orb_Glow', (0.55, 0.22, 0.85), 2.2)
 
-cab_root = bpy.data.objects.new('INT_ARCADE_Balthazar_Cabinet', None)
+cab_root = bpy.data.objects.new('INT_ARCADE_Salvoltar_1Groten_Cabinet', None)
 sc.collection.objects.link(cab_root); cab_root.empty_display_type = 'PLAIN_AXES'
 CK = dict(MOUNT=(0.0, 1.18, 0.0), ORB=(0.0, 1.20, 0.24), ORB_R=0.11)
 CAB_OBJS = []
@@ -102,26 +102,26 @@ cb.cylg((0, 1.075, 0.24), (0, 1.1, 0.24), 0.075, 0.08, 12, C['brass'], caps=Fals
 cb.cylg((0, 2.23, 0.0), (0, 2.27, 0.0), 0.05, 0.03, 10, C['brass'])
 cb.sphereg((0, 2.3, 0.0), (0.035, 0.035, 0.035), C['brass'], 8, 5)
 cb.cylg((0, 1.04, 0.0), (0, 1.08, 0.0), 0.385, 0.385, 20, C['brass'], caps=False)
-body = cb.tomesh('INT_ARCADE_Balthazar_Cabinet_Body', [M_VC], parent=cab_root); CAB_OBJS.append(body)
+body = cb.tomesh('INT_ARCADE_Salvoltar_1Groten_Cabinet_Body', [M_VC], parent=cab_root); CAB_OBJS.append(body)
 cs = MB(uv=True)
-cs.sign('balth_plaque', (0, 2.6, 0.436), 0.62, 0.16, (0, 0, 1))
+cs.sign('salvoltar_plaque', (0, 2.6, 0.436), 0.62, 0.16, (0, 0, 1))
 cs.sign('one_groten', (-0.27, 0.82, 0.409), 0.28, 0.08, (0, 0, 1))
 cs.sign('fortune', (0.27, 0.45, 0.401), 0.2, 0.086, (0, 0, 1))
-signs = cs.tomesh('INT_ARCADE_Balthazar_Cabinet_Signs', [M_SIGN], parent=cab_root); CAB_OBJS.append(signs)
+signs = cs.tomesh('INT_ARCADE_Salvoltar_1Groten_Cabinet_Signs', [M_SIGN], parent=cab_root); CAB_OBJS.append(signs)
 cg = MB()
 cg.quadg([(-0.465, 1.0, 0.415), (0.465, 1.0, 0.415), (0.465, 2.36, 0.415), (-0.465, 2.36, 0.415)], (1, 1, 1))
 for xx in (-0.505, 0.505):
     cg.quadg([(xx, 1.0, -0.375), (xx, 1.0, 0.375), (xx, 2.36, 0.375), (xx, 2.36, -0.375)][::(1 if xx > 0 else -1)], (1, 1, 1))
 cg.cylg((0, 1.04, 0.0), (0, 1.85, 0.0), 0.38, 0.38, 20, (1, 1, 1), caps=False)
 cg.sphereg((0, 1.85, 0.0), (0.38, 0.38, 0.38), (1, 1, 1), 20, 10, keep=lambda p: p.y > 0.02)
-glass = cg.tomesh('INT_ARCADE_Balthazar_Cabinet_Glass', [M_GL], parent=cab_root); CAB_OBJS.append(glass)
+glass = cg.tomesh('INT_ARCADE_Salvoltar_1Groten_Cabinet_Glass', [M_GL], parent=cab_root); CAB_OBJS.append(glass)
 cp = MB(); cp.quadg([(-0.45, 1.1, -0.395), (0.45, 1.1, -0.395), (0.45, 2.3, -0.395), (-0.45, 2.3, -0.395)], (1, 1, 1))
-back = cp.tomesh('INT_ARCADE_Balthazar_Backlight_Glow', [M_PUR], parent=cab_root); CAB_OBJS.append(back)
+back = cp.tomesh('INT_ARCADE_Salvoltar_1Groten_Backlight_Glow', [M_PUR], parent=cab_root); CAB_OBJS.append(back)
 co = MB(); co.sphereg(CK['ORB'], (CK['ORB_R'],) * 3, (1, 1, 1), 16, 10)
-orb = co.tomesh('INT_ARCADE_Balthazar_Orb_Glow', [M_ORB], origin_g=CK['ORB'], parent=cab_root); CAB_OBJS.append(orb)
-fm = bpy.data.objects.new('INT_ARCADE_Balthazar_FigureMount', None); sc.collection.objects.link(fm)
+orb = co.tomesh('INT_ARCADE_Salvoltar_1Groten_Orb_Glow', [M_ORB], origin_g=CK['ORB'], parent=cab_root); CAB_OBJS.append(orb)
+fm = bpy.data.objects.new('INT_ARCADE_Salvoltar_1Groten_FigureMount', None); sc.collection.objects.link(fm)
 fm.parent = cab_root; fm.location = g(*CK['MOUNT']); fm.empty_display_size = 0.2; CAB_OBJS.append(fm)
-lo = bpy.data.objects.new('INT_ARCADE_Balthazar_Light_Orb', None); sc.collection.objects.link(lo)
+lo = bpy.data.objects.new('INT_ARCADE_Salvoltar_1Groten_Light_Orb', None); sc.collection.objects.link(lo)
 lo.parent = cab_root; lo.location = g(*CK['ORB']); lo.empty_display_size = 0.1; CAB_OBJS.append(lo)
 
 # Vertex-colour bake so the oak reads in the same ink range as the room, without rebuilding INT_ARCADE.
@@ -148,23 +148,23 @@ for o in (body, signs):
 
 # East of Salvoltar (cabinet x ends -14.655), west of the prize counter (x -13.6),
 # in front of the east alcove pilaster (z 34.15). Front faces -Z, toward the aisle.
-MOUNT = dict(name='INT_ARCADE_Balthazar_CabinetMount', godot=[-14.10, 0.0, 33.60], yaw_deg=180,
-             note='instance INT_ARCADE_Balthazar_Cabinet.glb here with identity after a 180 degree yaw: local +Z then faces world -Z',
-             ia=dict(name='INT_ARCADE_IA_Balthazar', godot=[-14.10, 0.0, 32.55], facing='+Z toward the machine'),
-             collider='COL_INT_ARCADE_Balthazar-convcolonly box x -14.66..-13.54, y 0..2.6, z 33.14..34.06. Not baked into INT_ARCADE.glb, so the existing 26/26 walker is unchanged.',
+MOUNT = dict(name='INT_ARCADE_Salvoltar_1Groten_CabinetMount', godot=[-14.10, 0.0, 33.60], yaw_deg=180,
+             note='instance INT_ARCADE_Salvoltar_1Groten_Cabinet.glb here with identity after a 180 degree yaw: local +Z then faces world -Z',
+             ia=dict(name='INT_ARCADE_IA_Salvoltar_1Groten', godot=[-14.10, 0.0, 32.55], facing='+Z toward the machine'),
+             collider='COL_INT_ARCADE_Salvoltar_1Groten-convcolonly box x -14.66..-13.54, y 0..2.6, z 33.14..34.06. Not baked into INT_ARCADE.glb, so the existing 26/26 walker is unchanged.',
              clear_of='Salvoltar collider ends x -14.655; prize counter starts x -13.6; pilaster front is z 34.15; prize-to-Salvoltar walk leg is around z 33.0')
 
 for o in bpy.context.selected_objects: o.select_set(False)
 for o in [cab_root] + CAB_OBJS: o.select_set(True)
 bpy.context.view_layer.objects.active = cab_root
 os.makedirs(os.path.join(ROOT, 'blend'), exist_ok=True)
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, 'blend', 'INT_ARCADE_Balthazar_Cabinet.blend'))
-bpy.ops.export_scene.gltf(filepath=os.path.join(ROOT, 'glb', 'INT_ARCADE_Balthazar_Cabinet.glb'), export_format='GLB', use_selection=True, export_yup=True, export_apply=True,
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, 'blend', 'INT_ARCADE_Salvoltar_1Groten_Cabinet.blend'))
+bpy.ops.export_scene.gltf(filepath=os.path.join(ROOT, 'glb', 'INT_ARCADE_Salvoltar_1Groten_Cabinet.glb'), export_format='GLB', use_selection=True, export_yup=True, export_apply=True,
                           export_vertex_color='MATERIAL', export_lights=False, export_cameras=False, export_animations=False, export_extras=False)
 
 # Preview: parent the figure on the mount and shoot the front.
 pre = set(bpy.data.objects)
-fig_path = os.path.join(ROOT, 'glb', 'Balthazar_Figure_PLACEHOLDER.glb')
+fig_path = os.path.join(ROOT, 'glb', 'Salvoltar_1Groten_Figure_PLACEHOLDER.glb')
 if os.path.exists(fig_path):
     bpy.ops.import_scene.gltf(filepath=fig_path)
     FIG = [o for o in bpy.data.objects if o not in pre]
@@ -173,7 +173,7 @@ if os.path.exists(fig_path):
     ftop.parent = fm; ftop.matrix_parent_inverse = Matrix.Identity(4)
     ftop.location = (0, 0, 0); ftop.rotation_euler = (0, 0, 0)
     if FIG:
-        act = next((a for a in bpy.data.actions if a.name == 'Balthazar_Speak'), None)
+        act = next((a for a in bpy.data.actions if a.name == 'Salvoltar_Speak'), None)
         if act and farm.animation_data:
             farm.animation_data.action = act
             sc.frame_set(24)
@@ -202,12 +202,12 @@ try:
 except Exception:
     pass
 sc.render.resolution_x = 800; sc.render.resolution_y = 1100
-sc.render.filepath = os.path.join(ROOT, 'glb', 'Balthazar_preview.png')
+sc.render.filepath = os.path.join(ROOT, 'glb', 'Salvoltar_1Groten_preview.png')
 bpy.ops.render.render(write_still=True)
 
 def tri(o): return sum(len(p.vertices) - 2 for p in o.data.polygons) if o.type == 'MESH' else 0
 report = dict(tris={o.name: tri(o) for o in CAB_OBJS if o.type == 'MESH'}, total=sum(tri(o) for o in CAB_OBJS),
               mount_local=list(CK['MOUNT']), orb_local=list(CK['ORB']), orb_radius=CK['ORB_R'], placement=MOUNT,
               nodes=[o.name for o in [cab_root] + CAB_OBJS])
-json.dump(report, open(os.path.join(HERE, 'balthazar_cabinet_build.json'), 'w'), indent=1)
+json.dump(report, open(os.path.join(HERE, 'salvoltar_1groten_cabinet_build.json'), 'w'), indent=1)
 print('CABINET tris', report['total'], 'nodes', len(report['nodes']))
