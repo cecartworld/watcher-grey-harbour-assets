@@ -1,0 +1,124 @@
+{
+ "coin_glb": "glb/Groten_Coin.glb",
+ "slip_glb": "glb/Salvoltar_Fortune_Slip.glb",
+ "how": "Instance one coin or one slip mesh with identity. Interior coordinates are room space (add POCKET). Beach and pier coordinates are world space. The coin slot on the machine is INT_ARCADE_Salvoltar_1Groten_CoinSlot and the alcove INSERT GROTEN plate. Paying plays Salvoltar_Wake, Gaze, Speak (audio from the Speaker empty), then Dispense, and shows the slip from the TicketSlot.",
+ "coins": [
+  {
+   "name": "GROTEN_BeachSand",
+   "space": "world",
+   "godot": [
+    20.5,
+    -1.52,
+    18.4
+   ],
+   "note": "on the beach sand near the flyer spots"
+  },
+  {
+   "name": "GROTEN_PierMain",
+   "space": "world",
+   "godot": [
+    0.35,
+    0.02,
+    2.0
+   ],
+   "note": "on PierMain deck (root 0,0,16 end 0,0,-46)"
+  },
+  {
+   "name": "GROTEN_TelephoneBooth",
+   "space": "parent TelephoneBooth",
+   "godot_local": [
+    0.7,
+    0.02,
+    0.9
+   ],
+   "note": "on the ground beside the booth; parent to the TelephoneBooth empty"
+  },
+  {
+   "name": "GROTEN_ArcadeAisle",
+   "space": "INT_ARCADE",
+   "godot": [
+    -16.2,
+    0.02,
+    29.4
+   ],
+   "note": "checker aisle, clear of the queue ropes"
+  },
+  {
+   "name": "GROTEN_ArcadeEast",
+   "space": "INT_ARCADE",
+   "godot": [
+    -12.2,
+    0.02,
+    30.6
+   ],
+   "note": "floor by the pinballs"
+  },
+  {
+   "name": "GROTEN_ArcadeAlcove",
+   "space": "INT_ARCADE",
+   "godot": [
+    -14.4,
+    0.02,
+    32.2
+   ],
+   "note": "in front of the 1 Groten cabinet, not inside its collider"
+  },
+  {
+   "name": "GROTEN_TavernFloor",
+   "space": "INT_TAVERN",
+   "godot": [
+    1.4,
+    0.02,
+    38.2
+   ],
+   "note": "open floor inside the tavern"
+  }
+ ],
+ "fortunes": [
+  {
+   "name": "FORTUNE_Beach_HiddenCove",
+   "mesh": "Salvoltar_Fortune_slip_cove",
+   "space": "world",
+   "godot": [
+    28.0,
+    -1.5,
+    16.5
+   ],
+   "clue": "THE HIDDEN COVE"
+  },
+  {
+   "name": "FORTUNE_Pier_Silver",
+   "mesh": "Salvoltar_Fortune_slip_silver",
+   "space": "world",
+   "godot": [
+    -0.4,
+    0.02,
+    -6.0
+   ],
+   "clue": "HEAVY WITH SILVER"
+  },
+  {
+   "name": "FORTUNE_Arcade_Tide",
+   "mesh": "Salvoltar_Fortune_slip_tide",
+   "space": "INT_ARCADE",
+   "godot": [
+    -11.2,
+    0.85,
+    28.6
+   ],
+   "clue": "THE TIDE TURNS AT MIDNIGHT",
+   "note": "on the prize-counter ledge height, not the walkway"
+  },
+  {
+   "name": "FORTUNE_Tavern_Watch",
+   "mesh": "Salvoltar_Fortune_slip_watch",
+   "space": "INT_TAVERN",
+   "godot": [
+    -2.2,
+    0.02,
+    39.4
+   ],
+   "clue": "KEEP WATCH"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 """Salvoltar_Figure_PLACEHOLDER.glb - the swappable fortune-teller automaton for INT_ARCADE's Salvoltar cabinet.
 PLACEHOLDER look (CEC will send the real reference): waist-up gentleman automaton with a Salvador Dali face - long waxed moustache
-whose tips sweep straight up past the cheeks, wide intense staring eyes under heavy arched brows, slicked dark hair (v2: no bowler, glossy, combed straight back),
+whose tips sweep straight up past the cheeks, wide intense staring eyes under heavy arched brows, black bowler over slicked dark hair,
 teal suit, white shirt, gold tie, long pale hands hovering over the crystal ball (the ball is NOT part of the figure: it is
 INT_ARCADE_Salvoltar_Orb_Glow on the cabinet).
 Local space (Godot): root = the cabinet's INT_ARCADE_Salvoltar_FigureMount (waist pivot) at the origin, +Y up, figure faces +Z,
@@ -76,17 +76,15 @@ def head(m):
         m.cylg((sgn * 0.034, 0.665, 0.1046), (sgn * 0.034, 0.665, 0.1052), 0.0046, 0.0044, 10, C['iris'])
         m.sphereg((sgn * 0.034, 0.665, 0.084), (0.025, 0.0235, 0.0205), C['skind'], 10, 6, keep=lambda p: p.y < -0.62)   # thin lower lid only
 part('head', 'Head', head, smooth=True)
-def hair(m):    # v3: slicked back, no bowler; back shell only where p.z < -0.35 (no side ring)
-    m.sphereg((HC[0], HC[1] + 0.006, HC[2] - 0.008), (HR[0] * 1.07, HR[1] * 1.05, HR[2] * 1.08), C['hair'], 18, 12,
-              keep=lambda p: (p.y > 0.42 and not (p.z > 0.62 and p.y < 0.72 and abs(p.x) > 0.12)) or (p.y > -0.3 and p.z < -0.35))
-    for k in range(5):   # comb lines / shine streaks running front to back over the crown
-        xo = (k - 2) * 0.022; pts = []
-        for j in range(9):
-            a = math.radians(-35 + j * 22); yy = HC[1] + 0.006 + HR[1] * 1.055 * math.cos(a) ; zz = HC[2] - 0.008 + HR[2] * 1.085 * math.sin(-a) + 0.0
-            sx = math.sqrt(max(0.0, 1 - (xo / (HR[0] * 1.07)) ** 2)); pts.append((xo, HC[1] + 0.006 + (yy - HC[1] - 0.006) * sx, HC[2] - 0.008 + (zz - HC[2] + 0.008) * sx))
-        m.tubeg(pts, [0.0026] * len(pts), 4, C['hairhi'])
-    for sgn in (1, -1): m.boxg(sgn * 0.084 - 0.006, sgn * 0.084 + 0.006, 0.625, 0.685, 0.012, 0.04, C['hair'])   # slick sideburns
-part('head', 'Hair', hair, smooth=True)
+def bowler(m):    # bowler like the Ep82 jar: low dome, short brim, hair only under the brim
+    m.sphereg((HC[0], HC[1] - 0.01, HC[2] - 0.02), (HR[0] * 1.02, HR[1] * 0.72, HR[2] * 1.0), C['hair'], 14, 8,
+              keep=lambda p: p.y < 0.55 and p.z < 0.45)
+    for sgn in (1, -1): m.boxg(sgn * 0.078 - 0.006, sgn * 0.078 + 0.006, 0.60, 0.66, 0.02, 0.045, C['hair'])
+    m.sphereg((0, 0.748, -0.012), (0.090, 0.048, 0.094), C['hat'], 16, 8, keep=lambda p: p.y > -0.15)
+    m.cylg((0, 0.712, -0.010), (0, 0.728, -0.010), 0.102, 0.116, 18, C['hat'])
+    m.cylg((0, 0.724, -0.010), (0, 0.734, -0.010), 0.116, 0.108, 18, C['hat'])
+    m.cylg((0, 0.708, -0.008), (0, 0.722, -0.008), 0.078, 0.082, 14, C['band'], caps=False)
+part('head', 'Bowler', bowler, smooth=True)
 part('jaw', 'Jaw', lambda m: (m.sphereg((0, 0.553, 0.05), (0.045, 0.026, 0.045), C['skin'], 10, 6, keep=lambda p: not (p.z > 0.55 and p.y > 0.2)),   # v2b: drop the front-top so the moustache is not swallowed
  m.quadg([(0.018, 0.567, 0.093), (-0.018, 0.567, 0.093), (-0.016, 0.571, 0.095), (0.016, 0.571, 0.095)][::-1], C['lip']),
                                  m.boxg(-0.005, 0.005, 0.54, 0.556, 0.084, 0.094, C['brow'])), smooth=True)   # chin, lower lip, chin strip

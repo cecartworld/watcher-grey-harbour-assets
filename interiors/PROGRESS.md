@@ -40,4 +40,5 @@
 - The Ep52 machine is Salvoltar. Files are `INT_ARCADE_Salvoltar_1Groten_*` so the alcove Salvoltar GLBs stay put. Room GLB untouched (walker 26/26).
 - Mount Godot (-14.10, 0, 33.60) yaw 180. IA `INT_ARCADE_IA_Salvoltar_1Groten` at (-14.10, 0, 32.55). Collider documented, not baked: x -14.66..-13.54, y 0..2.6, z 33.14..34.06.
 - Crest SALVOLTAR, coin plate 1 GROTEN. Ink `dialogue/salvoltar_1groten_fortune.ink` (heavy with silver / Keep watch). Clips `Salvoltar_*`.
+- Bowler, Dali moustache, teal suit, closed warm jar back, clock and eye murals, neon purple orb. Alcove cabinet dressed the same way without rebuilding INT_ARCADE.glb. Groten coins and four fortune slips: glb/Groten_and_fortunes.json.
 - Still open: orchestrion, carousel, popcorn cart, hanging whale, third skee-ball lane, NPC models, door trigger at x -15.215.

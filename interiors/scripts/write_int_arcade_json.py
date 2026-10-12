@@ -18,7 +18,7 @@ J = dict(
  files=dict(glb='glb/INT_ARCADE.glb (room; cabinet and figure NOT included)', cabinet_glb='glb/INT_ARCADE_Salvoltar_Cabinet.glb (cabinet, glass, bell jar, plaque, slots, orb stand, orb, FigureMount; local space, front = +Z)',
             figure_glb='glb/Salvoltar_Figure_PLACEHOLDER.glb (figure only, root = mount/waist, 19-bone rig, 7 clips)', atlas='glb/INT_ARCADE_atlas.png (2048x1024; embedded in both GLBs too)',
             salvotar_1groten_cabinet_glb='glb/INT_ARCADE_Salvoltar_1Groten_Cabinet.glb (Ep52 Salvoltar, crest SALVOLTAR, 1 GROTEN plate; local space, front = +Z; NOT inside INT_ARCADE.glb)',
-            salvotar_1groten_figure_glb='glb/Salvoltar_1Groten_Figure_PLACEHOLDER.glb (purple suit + top hat, 19-bone rig, 7 Salvoltar_* clips)',
+            salvotar_1groten_figure_glb='glb/Salvoltar_1Groten_Figure_PLACEHOLDER.glb (teal suit, bowler, Dali moustache, 19-bone rig, 7 Salvoltar_* clips)',
             salvotar_1groten_plaque='glb/Salvoltar_1Groten_plaque.png', salvotar_1groten_preview='glb/Salvoltar_1Groten_preview.png',
             salvotar_1groten_ink='dialogue/salvoltar_1groten_fortune.ink', salvotar_1groten_report='glb/Salvoltar_1Groten_godot_report.json',
             blend=['blend/INT_ARCADE.blend (room + cabinet in place + figure on the mount, for previews)', 'blend/Salvoltar_Figure_PLACEHOLDER.blend'],

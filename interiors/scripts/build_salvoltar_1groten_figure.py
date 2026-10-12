@@ -1,5 +1,5 @@
 """Salvoltar_1Groten_Figure_PLACEHOLDER.glb - Salvoltar on the 1 Groten cabinet (Ep52).
-PLACEHOLDER look: waist-up gentleman in a purple suit and purple top hat, short curled moustache and a small chin beard.
+PLACEHOLDER look: waist-up automaton in a teal suit and black bowler, Salvador Dali face, long thin moustache curled up past the cheeks.
 The name is Salvoltar. This file stays separate from glb/Salvoltar_Figure_PLACEHOLDER.glb (the alcove figure).
 Same mount contract: root at the cabinet FigureMount, +Y up, faces +Z.
 The crystal ball stays on the cabinet (INT_ARCADE_Salvoltar_1Groten_Orb_Glow). Orb centre in this space: (0, 0.02, 0.24), radius 0.11.
@@ -14,9 +14,9 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 import arcade_kit as K
 from arcade_kit import MB, g
 sc = bpy.context.scene; sc.render.fps = 24
-C = dict(skin=(0.58, 0.54, 0.56), skind=(0.42, 0.36, 0.42), hair=(0.04, 0.03, 0.04), hat=(0.16, 0.05, 0.24), band=(0.08, 0.05, 0.10),
-         suit=(0.22, 0.07, 0.32), suitd=(0.14, 0.04, 0.20), hairhi=(0.28, 0.16, 0.36), shirt=(0.62, 0.60, 0.64), tie=(0.45, 0.28, 0.10), vest=(0.10, 0.04, 0.14),
-         eyew=(0.78, 0.76, 0.82), iris=(0.08, 0.02, 0.12), irisr=(0.28, 0.10, 0.22), brow=(0.06, 0.03, 0.07), lip=(0.22, 0.08, 0.12), mouth=(0.04, 0.01, 0.02))
+C = dict(skin=(0.56, 0.545, 0.53), skind=(0.42, 0.40, 0.39), hair=(0.03, 0.027, 0.03), hat=(0.026, 0.025, 0.03), band=(0.075, 0.065, 0.075),
+         suit=(0.075, 0.40, 0.40), suitd=(0.05, 0.28, 0.29), hairhi=(0.13, 0.12, 0.13), shirt=(0.62, 0.62, 0.60), tie=(0.56, 0.38, 0.07), vest=(0.07, 0.065, 0.075),
+         eyew=(0.80, 0.80, 0.78), iris=(0.016, 0.014, 0.018), irisr=(0.10, 0.07, 0.04), brow=(0.025, 0.022, 0.025), lip=(0.16, 0.07, 0.07), mouth=(0.03, 0.01, 0.012))
 M = K.mat_vc('Salvoltar_1Groten_Figure_VC')
 PARTS = []    # (object, bone)
 def part(bone, name, build, smooth=False):
@@ -58,28 +58,29 @@ def head(m):
     for sgn in (1, -1):
         m.sphereg((sgn * 0.083, 0.645, 0.0), (0.012, 0.028, 0.02), C['skind'], 8, 6)                   # ears
     m.quadg([(0.02, 0.572, 0.096), (-0.02, 0.572, 0.096), (-0.02, 0.578, 0.096), (0.02, 0.578, 0.096)][::-1], C['mouth'])   # mouth slit
-    for sgn in (1, -1):   # v2 Dali moustache: long, thin, waxed - out under the nose, straight up past the cheeks, tips curling in toward the eyes
-        Q = [(0.004, 0.590), (0.018, 0.586), (0.034, 0.588), (0.048, 0.598), (0.056, 0.612), (0.050, 0.626)]
-        P = [(sgn * x, y, max(surf_z(x, y) + 0.012, 0.0)) for (x, y) in Q]
-        P = [(x, y, max(z + 0.010, 0.0)) for (x, y, z) in P]
-        P[0] = (sgn * 0.004, 0.590, 0.118); P[1] = (sgn * 0.018, 0.586, max(P[1][2], 0.116))
-        m.tubeg(P, [0.0064, 0.0056, 0.0046, 0.0036, 0.0026, 0.0016], 6, C['brow'])
+    for sgn in (1, -1):   # Dali: long, thin, waxed, tips curling up past the cheeks toward the eyes
+        Q = [(0.003, 0.593), (0.020, 0.589), (0.038, 0.589), (0.053, 0.596), (0.064, 0.611), (0.071, 0.630), (0.074, 0.652), (0.073, 0.674),
+             (0.068, 0.694), (0.061, 0.708), (0.054, 0.715)]
+        P = [(sgn * x, y, max(surf_z(x, y) + 0.011, 0.0)) for (x, y) in Q]
+        P = [(x, y, max(z + 0.012, 0.0)) for (x, y, z) in P]
+        P[0] = (sgn * 0.003, 0.593, 0.122); P[1] = (sgn * 0.020, 0.589, max(P[1][2], 0.120))
+        m.tubeg(P, [0.0068, 0.0062, 0.0052, 0.0043, 0.0036, 0.003, 0.0025, 0.002, 0.0016, 0.0012, 0.0007], 6, C['brow'])
     for sgn in (1, -1):   # v2 wide, staring, intense: bigger whites, small dark iris with a brown ring, white all round it
         m.sphereg((sgn * 0.034, 0.665, 0.086), (0.0215, 0.0215, 0.0185), C['eyew'], 12, 8)
         m.cylg((sgn * 0.034, 0.665, 0.1022), (sgn * 0.034, 0.665, 0.1046), 0.0074, 0.0072, 12, C['irisr'])
         m.cylg((sgn * 0.034, 0.665, 0.1046), (sgn * 0.034, 0.665, 0.1052), 0.0046, 0.0044, 10, C['iris'])
         m.sphereg((sgn * 0.034, 0.665, 0.084), (0.025, 0.0235, 0.0205), C['skind'], 10, 6, keep=lambda p: p.y < -0.62)   # thin lower lid only
 part('head', 'Head', head, smooth=True)
-def hat(m):    # Ep52: purple top hat. Brim, crown, silk band. A little hair shows under the brim.
-    m.cylg((0, 0.728, -0.006), (0, 0.744, -0.006), 0.122, 0.122, 18, C['hat'])
-    m.cylg((0, 0.744, -0.008), (0, 0.93, -0.010), 0.074, 0.068, 16, C['hat'], caps=False)
-    m.cylg((0, 0.912, -0.010), (0, 0.936, -0.010), 0.070, 0.070, 16, C['hat'])
-    m.cylg((0, 0.748, -0.006), (0, 0.782, -0.006), 0.078, 0.078, 16, C['band'], caps=False)
-    m.sphereg((0, 0.70, -0.04), (0.07, 0.02, 0.05), C['hair'], 8, 4, keep=lambda p: p.z < 0.2)
-part('head', 'Hat', hat, smooth=True)
+def bowler(m):    # bowler, as in the jar episodes. Hair only under the brim.
+    m.sphereg((0.0, 0.63, -0.02), (0.084, 0.07, 0.09), C['hair'], 12, 8, keep=lambda p: p.y < 0.45 and p.z < 0.4)
+    m.sphereg((0, 0.748, -0.012), (0.090, 0.048, 0.094), C['hat'], 16, 8, keep=lambda p: p.y > -0.15)
+    m.cylg((0, 0.712, -0.010), (0, 0.728, -0.010), 0.102, 0.116, 18, C['hat'])
+    m.cylg((0, 0.724, -0.010), (0, 0.734, -0.010), 0.116, 0.108, 18, C['hat'])
+    m.cylg((0, 0.708, -0.008), (0, 0.722, -0.008), 0.078, 0.082, 14, C['band'], caps=False)
+part('head', 'Bowler', bowler, smooth=True)
 part('jaw', 'Jaw', lambda m: (m.sphereg((0, 0.553, 0.05), (0.045, 0.026, 0.045), C['skin'], 10, 6, keep=lambda p: not (p.z > 0.55 and p.y > 0.2)),   # v2b: drop the front-top so the moustache is not swallowed
  m.quadg([(0.018, 0.567, 0.093), (-0.018, 0.567, 0.093), (-0.016, 0.571, 0.095), (0.016, 0.571, 0.095)][::-1], C['lip']),
-                                 m.boxg(-0.018, 0.018, 0.532, 0.558, 0.078, 0.096, C['brow'])), smooth=True)   # chin beard, not Salvoltar's thin strip
+                                 m.boxg(-0.005, 0.005, 0.54, 0.556, 0.084, 0.094, C['brow'])), smooth=True)   # thin chin strip under the Dali moustache
 def brows(m):    # v2: high, sharply arched - the startled Dali stare
     for sgn in (1, -1):
         m.beamg((sgn * 0.012, 0.692, 0.1), (sgn * 0.034, 0.712, 0.098), 0.009, C['brow'], 0.006)

@@ -1,5 +1,5 @@
 {
- "tris": 3507,
+ "tris": 3407,
  "bones": [
   "root",
   "spine",
@@ -88,5 +88,5 @@
   0.24
  ],
  "orb_radius": 0.11,
- "height_waist_to_hat_top": 0.766
+ "height_waist_to_hat_top": 0.796
 }

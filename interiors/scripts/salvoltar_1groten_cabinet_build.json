@@ -2,11 +2,12 @@
  "tris": {
   "INT_ARCADE_Salvoltar_1Groten_Cabinet_Body": 1202,
   "INT_ARCADE_Salvoltar_1Groten_Cabinet_Signs": 6,
+  "INT_ARCADE_Salvoltar_1Groten_Murals": 6,
   "INT_ARCADE_Salvoltar_1Groten_Cabinet_Glass": 226,
   "INT_ARCADE_Salvoltar_1Groten_Backlight_Glow": 2,
   "INT_ARCADE_Salvoltar_1Groten_Orb_Glow": 288
  },
- "total": 1724,
+ "total": 1730,
  "mount_local": [
   0.0,
   1.18,
@@ -43,10 +44,14 @@
   "INT_ARCADE_Salvoltar_1Groten_Cabinet",
   "INT_ARCADE_Salvoltar_1Groten_Cabinet_Body",
   "INT_ARCADE_Salvoltar_1Groten_Cabinet_Signs",
+  "INT_ARCADE_Salvoltar_1Groten_Murals",
   "INT_ARCADE_Salvoltar_1Groten_Cabinet_Glass",
   "INT_ARCADE_Salvoltar_1Groten_Backlight_Glow",
   "INT_ARCADE_Salvoltar_1Groten_Orb_Glow",
   "INT_ARCADE_Salvoltar_1Groten_FigureMount",
-  "INT_ARCADE_Salvoltar_1Groten_Light_Orb"
+  "INT_ARCADE_Salvoltar_1Groten_Light_Orb",
+  "INT_ARCADE_Salvoltar_1Groten_Speaker",
+  "INT_ARCADE_Salvoltar_1Groten_TicketSlot",
+  "INT_ARCADE_Salvoltar_1Groten_CoinSlot"
  ]
 }
