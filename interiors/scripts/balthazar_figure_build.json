@@ -1,0 +1,92 @@
+{
+ "tris": 3089,
+ "bones": [
+  "root",
+  "spine",
+  "chest",
+  "neck",
+  "head",
+  "jaw",
+  "brow",
+  "eyelid_L",
+  "upperarm_L",
+  "forearm_L",
+  "hand_L",
+  "fingers_L_1",
+  "fingers_L_2",
+  "eyelid_R",
+  "upperarm_R",
+  "forearm_R",
+  "hand_R",
+  "fingers_R_1",
+  "fingers_R_2"
+ ],
+ "clips": {
+  "Balthazar_Idle": {
+   "frames": 96,
+   "seconds": 4.0,
+   "loop": true
+  },
+  "Balthazar_Fortune": {
+   "frames": 192,
+   "seconds": 8.0,
+   "loop": false,
+   "sections": {
+    "wake": [
+     0,
+     24
+    ],
+    "gaze": [
+     24,
+     96
+    ],
+    "speak": [
+     96,
+     144
+    ],
+    "dispense": [
+     144,
+     180
+    ],
+    "return_to_idle": [
+     180,
+     192
+    ]
+   }
+  },
+  "Balthazar_Sleep": {
+   "frames": 48,
+   "seconds": 2.0,
+   "loop": true
+  },
+  "Balthazar_Wake": {
+   "frames": 24,
+   "seconds": 1.0,
+   "loop": false
+  },
+  "Balthazar_Gaze": {
+   "frames": 72,
+   "seconds": 3.0,
+   "loop": false
+  },
+  "Balthazar_Speak": {
+   "frames": 48,
+   "seconds": 2.0,
+   "loop": false,
+   "note": "loop or extend while the voice line plays"
+  },
+  "Balthazar_Dispense": {
+   "frames": 48,
+   "seconds": 2.0,
+   "loop": false,
+   "note": "ends on the Idle frame-0 pose"
+  }
+ },
+ "orb_centre_local": [
+  0,
+  0.02,
+  0.24
+ ],
+ "orb_radius": 0.11,
+ "height_waist_to_hat_top": 0.936
+}

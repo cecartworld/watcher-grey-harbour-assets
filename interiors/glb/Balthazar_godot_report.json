@@ -1,0 +1,26 @@
+{
+	"animation_players": 1,
+	"animations": [
+		"Balthazar_Dispense",
+		"Balthazar_Fortune",
+		"Balthazar_Gaze",
+		"Balthazar_Idle",
+		"Balthazar_Sleep",
+		"Balthazar_Speak",
+		"Balthazar_Wake"
+	],
+	"bones": 19,
+	"figure_mount_found": true,
+	"ink_has_keep_watch": true,
+	"ink_has_silver_line": true,
+	"jaw_rot_deg_at_speak_1s": 12.0,
+	"len_Balthazar_Dispense": 2.0,
+	"len_Balthazar_Fortune": 8.0,
+	"len_Balthazar_Gaze": 3.0,
+	"len_Balthazar_Idle": 4.0,
+	"len_Balthazar_Sleep": 2.0,
+	"len_Balthazar_Speak": 2.0,
+	"len_Balthazar_Wake": 1.0,
+	"orb_glow_found": true,
+	"skeletons": 1
+}

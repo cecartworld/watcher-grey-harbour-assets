@@ -35,3 +35,10 @@
 - Playfields atlas lift v3 (pin mean ~181/192/206, bag ~162/182/156) + VC white; arcade rebuilt.
 - Walkers unchanged: tavern 13+13, arcade 26/26, times 20/20.
 - godot-pier untouched. TTS untouched.
+
+## Oct 12 2026 — Balthazar (Ep52), the next arcade machine
+- Separate from INT_ARCADE.glb (walker 26/26 left alone). Cabinet 1,724 tris + figure 3,089 tris / 19 bones / 7 clips.
+- Mount Godot (-14.10, 0, 33.60) yaw 180. IA at (-14.10, 0, 32.55). Collider documented, not baked: x -14.66..-13.54, y 0..2.6, z 33.14..34.06.
+- Plaque BALTHAZAR, coin plate 1 GROTEN. Ink `dialogue/balthazar_fortune.ink` (heavy with silver / Keep watch).
+- Godot 4.7 headless: mount + orb found, jaw 12 deg at Balthazar_Speak 1 s. Preview `glb/Balthazar_preview.png`.
+- Still open: orchestrion, carousel, popcorn cart, hanging whale, third skee-ball lane, NPC models, door trigger at x -15.215.
