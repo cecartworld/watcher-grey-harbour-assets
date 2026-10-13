@@ -55,6 +55,20 @@ The plaza building is the **only** Grey Harbour Tavern. The quay building is the
 - **Previews:** `preview-v6-pier-shack.png` (the gulls-pier camera; the gangway is mostly behind the rope posts from there) and `preview-v6-pier-shack-close.png`.
 - ⚠ **godot-pier already builds a runtime `PierShed`** (`scripts/pier_shed.gd`, created in `main.gd`): a landing, a door, a lantern OmniLight and a rope cut in the same gap. **Remove or disable PierShed when you load v6.1**, or the two will overlap. The west-rail colliders in `main.gd` already leave the gap at z −27..−24, which matches.
 
+### Polyfork dock and shore props
+`scripts/build_polyfork_props.py`. Instance `polyfork/harbour-polyfork-props.glb` at the world origin (7,451 tris, 15 props). It is not merged into `harbour-world-v6.glb`. Gulls, the whale, the bureau crabs and the eight townsfolk are already in the world, so this pass only adds what was missing: dock gear and a few shore creatures.
+
+Colours are shifted off Polyfork's reef palette toward mauve-brown wood and slate. The harbour fish is the free Royal Gramma mesh, scaled to about half a metre and retinted silver-grey. The marker buoy keeps a muted red so it still reads on the water.
+
+Placement (Godot metres; water y −1.7, deck y 0, sand y −1.55):
+- Pier cargo on the landward deck edges, z about 10–14, outside the centre walk (|x| > 0.5) and inside the plank edge (|x| < 1.32): barrel with a hooded lantern on the lid, crate, sack, bucket, mooring post, dock lantern.
+- Buoy in the water east of the pier, base y −2.45, float about 1.1 m above the surface. Fish just under the surface beside it.
+- East beach, clear of the Groten coin (20.5, 18.4), the fortune slip (28, 16.5) and the flyer spots: anchor, drying net, nav beacon, shells, starfish, seaweed.
+
+Nothing new sits on the shack gangway (Godot z −26.88..−24.62). `polyfork/harbour-polyfork-props.json` has every AABB. Godot headless import: `godot_polyfork_check/` → `polyfork/harbour-polyfork-godot.json`.
+
+Polyfork free assets (https://polyfork.dev): commercial use, no attribution, do not resell the raw meshes. Sources are in `polyfork/src/`. No free pelican, seal, octopus, lighthouse, rowboat or sailor was available, and paid animals were not downloaded. Previews: `polyfork/preview-polyfork-deck.png`, `polyfork/preview-polyfork-shore.png`.
+
 ### PSY-CORP rig (`psycorp/`)
 `psycorp_rig_v6.glb` + `.json` + `.blend` (`scripts/build_psycorp_v61.py`, `psycorp_place_v61.py`). Helper: `godot/psycorp_rig.gd`. Preview: `preview-v6-psycorp.png`, taken from the beach at Godot (46, 1.75, 24).
 - **2,850 tris, 5 draw calls.** `PSYCORP_Rig` (2,414, vertex colour) has 4 legs with bracing, a deck, an accommodation block, a helideck, a derrick, a crane, a flare boom, tanks and a boat landing. `PSYCORP_Rig_Glow` (436) has 4 emissive surfaces: 21 lit windows, the **PSY-CORP** letters, the flare and the derrick beacon. No lights.
@@ -111,6 +125,7 @@ v6.1 GLBs, blends and JSON are backed up in `work/tf61_backup/`. Close-ups are `
 | `gulls/gull_food_v6.glb` | Food scraps: `Food_FishBit`, `Food_FishHead`, `Food_BreadCrust`, `Food_BreadCrustSmall`; 88 tris |
 | `gull_spots.json` | 56 landing spots, 8 food spots, sky spawn points, fly-through paths, circles and behaviour params |
 | `whale/whale_v6.glb` | Humpback whale, 14.4 m: clips **Surface, Blow, FlukeDive, Breach**; 496 tris |
+| `polyfork/harbour-polyfork-props.glb` | Free Polyfork dock and shore props, retinted and placed. Instance at the world origin. Not merged into the world GLB. 7,451 tris |
 | `whale_band.json` | Where a whale may appear (far out, clear of piers, berths and lanes), plus suggested sequences |
 | `godot/seagull_controller.gd`, `godot/gull_manager.gd` | The landing-gull **add-on** to godot-pier's `scripts/gulls.gd` |
 | `godot/whale_controller.gd` | **Optional, a suggestion only.** Watcher places and times the whale. |
