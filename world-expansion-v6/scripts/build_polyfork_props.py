@@ -39,6 +39,14 @@ PLACEMENTS = [
     ("PF_Seaweed", "seaweed-drift-line-6566c3", "weed", (25.2, -1.54, 16.0), 20, 1.0),
     ("PF_Buoy", "dive-marker-buoy-21beb7", "buoy", (5.4, -2.45, 2.5), 8, 0.62),
     ("PF_HarbourFish", "royal-gramma-6c21fe", "fish", (3.8, -2.05, 5.5), 180, 6.0),
+    ("PF_Driftwood", "driftwood-log-90340b", "wood", (22.2, -1.55, 16.0), 40, 1.0),
+    ("PF_BeachGrass", "beach-grass-tuft-0e699f", "weed", (21.8, -1.55, 22.2), 12, 1.0),
+    ("PF_Cattails", "cattail-reed-6abbb3", "weed", (14.6, -1.58, 14.2), -20, 1.0),
+    ("PF_Bottle", "bottle-ca0f79", "shell", (26.9, -1.53, 18.8), 25, 1.0),
+    ("PF_Wheelbarrow", "wheelbarrow-0f8406", "wood", (27.8, -1.55, 19.6), 80, 1.0),
+    ("PF_Firewood", "firewood-stack-810f49", "wood", (36.4, -1.55, 16.8), 18, 1.0),
+    ("PF_Boulder", "large-coastal-boulder-a2cab1", "stone", (12.4, -1.55, 13.2), 20, 1.0),
+    ("PF_Trough", "water-trough-df3ced", "wood", (29.4, -1.55, 15.0), -8, 1.0),
 ]
 
 DECK_NAMES = {
@@ -67,6 +75,7 @@ TARGETS = {
     "buoy": (0.32, 0.34, 0.37),
     "beacon": (0.32, 0.30, 0.32),
     "lantern": (0.28, 0.25, 0.24),
+    "stone": (0.38, 0.36, 0.38),
 }
 
 
@@ -413,7 +422,7 @@ def main():
 
     # High and seaward, so the buoy float, the fish and the deck cargo are all in frame.
     shot(PREV_DECK, (10.0, 6.0, -4.0), (3.0, 0.0, 12.0), (6.0, 5.0, 2.0), 20)
-    shot(PREV_SHORE, (42.0, 6.8, 26.5), (26.5, 0.2, 17.2), (34.0, 7.5, 21.0), 32)
+    shot(PREV_SHORE, (46.0, 8.5, 30.0), (24.0, 0.0, 17.0), (32.0, 8.0, 20.0), 22)
 
     for o in list(bpy.data.objects):
         o.select_set(False)

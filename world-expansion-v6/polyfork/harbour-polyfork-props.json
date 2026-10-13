@@ -19,7 +19,7 @@
  "water_y": -1.7,
  "deck_y": 0.0,
  "sand_y": -1.55,
- "tris": 7451,
+ "tris": 10737,
  "placements": [
   {
    "name": "PF_Barrel",
@@ -349,6 +349,182 @@
     5.725
    ],
    "tris": 560,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Driftwood",
+   "polyfork_id": "driftwood-log-90340b",
+   "retint": "wood",
+   "godot": [
+    22.2,
+    -1.55,
+    16.0
+   ],
+   "yaw_deg": 40,
+   "scale": 1.0,
+   "aabb_godot": [
+    21.167,
+    23.233,
+    -1.55,
+    -0.735,
+    15.042,
+    16.958
+   ],
+   "tris": 522,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_BeachGrass",
+   "polyfork_id": "beach-grass-tuft-0e699f",
+   "retint": "weed",
+   "godot": [
+    21.8,
+    -1.55,
+    22.2
+   ],
+   "yaw_deg": 12,
+   "scale": 1.0,
+   "aabb_godot": [
+    21.534,
+    22.066,
+    -1.55,
+    -1.05,
+    21.946,
+    22.454
+   ],
+   "tris": 494,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Cattails",
+   "polyfork_id": "cattail-reed-6abbb3",
+   "retint": "weed",
+   "godot": [
+    14.6,
+    -1.58,
+    14.2
+   ],
+   "yaw_deg": -20,
+   "scale": 1.0,
+   "aabb_godot": [
+    14.37,
+    14.83,
+    -1.58,
+    -0.38,
+    13.999,
+    14.401
+   ],
+   "tris": 388,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Bottle",
+   "polyfork_id": "bottle-ca0f79",
+   "retint": "shell",
+   "godot": [
+    26.9,
+    -1.53,
+    18.8
+   ],
+   "yaw_deg": 25,
+   "scale": 1.0,
+   "aabb_godot": [
+    26.844,
+    26.956,
+    -1.53,
+    -1.248,
+    18.743,
+    18.857
+   ],
+   "tris": 180,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Wheelbarrow",
+   "polyfork_id": "wheelbarrow-0f8406",
+   "retint": "wood",
+   "godot": [
+    27.8,
+    -1.55,
+    19.6
+   ],
+   "yaw_deg": 80,
+   "scale": 1.0,
+   "aabb_godot": [
+    27.226,
+    28.562,
+    -1.55,
+    -0.801,
+    19.242,
+    19.985
+   ],
+   "tris": 556,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Firewood",
+   "polyfork_id": "firewood-stack-810f49",
+   "retint": "wood",
+   "godot": [
+    36.4,
+    -1.55,
+    16.8
+   ],
+   "yaw_deg": 18,
+   "scale": 1.0,
+   "aabb_godot": [
+    35.296,
+    37.504,
+    -1.55,
+    -0.449,
+    16.024,
+    17.576
+   ],
+   "tris": 580,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Boulder",
+   "polyfork_id": "large-coastal-boulder-a2cab1",
+   "retint": "stone",
+   "godot": [
+    12.4,
+    -1.55,
+    13.2
+   ],
+   "yaw_deg": 20,
+   "scale": 1.0,
+   "aabb_godot": [
+    10.974,
+    13.826,
+    -1.55,
+    -0.008,
+    11.975,
+    14.425
+   ],
+   "tris": 190,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Trough",
+   "polyfork_id": "water-trough-df3ced",
+   "retint": "wood",
+   "godot": [
+    29.4,
+    -1.55,
+    15.0
+   ],
+   "yaw_deg": -8,
+   "scale": 1.0,
+   "aabb_godot": [
+    28.566,
+    30.234,
+    -1.55,
+    -1.05,
+    14.592,
+    15.408
+   ],
+   "tris": 376,
    "clearance_flags": []
   }
  ],
