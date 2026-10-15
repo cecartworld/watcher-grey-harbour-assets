@@ -1,5 +1,5 @@
 ## Applies the Grey Harbour cel look at runtime via surface material overrides.
-## Source GLBs are never modified. Palette from world-expansion-v6/AESTHETIC_REFERENCE.md.
+## Source GLBs are never modified. Palette: desaturated grey-brown-blue murk (CEC, Oct 15), from world-expansion-v6/AESTHETIC_REFERENCE.md.
 class_name GHCel
 extends RefCounted
 
@@ -8,21 +8,21 @@ const HULL := preload("res://shaders/outline_hull.gdshader")
 
 # First keyword match wins.
 const PALETTE := [
-	[["signtext", "_text", "emblem"], Color("#1b1a1f"), 0.0],
-	[["glow", "bulb", "lamproom", "lanternpost"], Color("#e9b46a"), 0.6],
-	[["sail"], Color("#c3c0b8"), 0.0],
-	[["lhband"], Color("#7e3b36"), 0.0],
-	[["lhtower", "lhgallery", "lhcap"], Color("#b9b6b0"), 0.0],
-	[["roof", "turret"], Color("#3d3843"), 0.0],
-	[["grass", "moss", "leaves", "vine"], Color("#5b6152"), 0.0],
-	[["land", "shingle", "seabed", "berm", "sand", "lunchspot"], Color("#7d7486"), 0.0],
-	[["seawall", "retainingwall", "cliff", "boulder", "stack", "spire", "headland", "stone", "plinth", "flag", "sett", "stair", "waterstep", "trough", "anchor"], Color("#6c6e77"), 0.0],
-	[["bureau", "booth_box", "telephonebooth"], Color("#6f6a5e"), 0.0],
-	[["rope", "rigging", "net", "wire", "strap", "sack"], Color("#77706a"), 0.0],
-	[["buoy"], Color("#8a4a3e"), 0.0],
+	[["signtext", "_text", "emblem"], Color("#1a1b1d"), 0.0],
+	[["glow", "bulb", "lamproom", "lanternpost"], Color("#d9a865"), 0.6],
+	[["sail"], Color("#b4b3ad"), 0.0],
+	[["lhband"], Color("#6e4640"), 0.0],
+	[["lhtower", "lhgallery", "lhcap"], Color("#a9aaa6"), 0.0],
+	[["roof", "turret"], Color("#34383d"), 0.0],
+	[["grass", "moss", "leaves", "vine"], Color("#545a50"), 0.0],
+	[["land", "shingle", "seabed", "berm", "sand", "lunchspot"], Color("#5f5b56"), 0.0],
+	[["seawall", "retainingwall", "cliff", "boulder", "stack", "spire", "headland", "stone", "plinth", "flag", "sett", "stair", "waterstep", "trough", "anchor"], Color("#556069"), 0.0],
+	[["bureau", "booth_box", "telephonebooth"], Color("#615c53"), 0.0],
+	[["rope", "rigging", "net", "wire", "strap", "sack"], Color("#6a6560"), 0.0],
+	[["buoy"], Color("#74493f"), 0.0],
 ]
-const WOOD := Color("#4d4349")
-const DEFAULT := Color("#77777e")
+const WOOD := Color("#3e3833")
+const DEFAULT := Color("#686c70")
 
 static func color_for(n: String) -> Array:
 	n = n.to_lower()
@@ -64,7 +64,7 @@ static func apply_world(root: Node) -> void:
 			mi.set_surface_override_material(i, mat)
 
 ## Hero objects: keep their own albedo (if any) + inverted-hull ink.
-static func apply_hero(root: Node, fallback: Color, outline := 0.012) -> void:
+static func apply_hero(root: Node, fallback: Color, outline := 0.012, force := false) -> void:
 	var meshes: Array = root.find_children("*", "MeshInstance3D", true, false)
 	if root is MeshInstance3D: meshes.append(root)
 	for mi: MeshInstance3D in meshes:
@@ -72,7 +72,7 @@ static func apply_hero(root: Node, fallback: Color, outline := 0.012) -> void:
 			var src := mi.get_active_material(i)
 			var c := fallback
 			var tex: Texture2D = null
-			if src is BaseMaterial3D:
+			if src is BaseMaterial3D and not force:
 				tex = src.albedo_texture
 				if src.albedo_color != Color.WHITE or tex: c = src.albedo_color
 			var m := toon(c, 0.0, tex).duplicate()

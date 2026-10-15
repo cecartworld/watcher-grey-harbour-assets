@@ -7,6 +7,8 @@ extends Area3D
 @export_multiline var use_text := ""
 @export var look_only := true
 @export var walk_to := Vector3.ZERO
+## false = look-only scenery the player can't walk out to (e.g. piers 2 and 4).
+@export var reachable := true
 
 signal picked(hotspot)
 

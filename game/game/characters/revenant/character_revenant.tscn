@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bhbr6gfl86dj"]
+
+[ext_resource type="Script" path="res://game/characters/revenant/character_revenant.gd" id="1_1kive"]
+
+[node name="CharacterRevenant" type="Area2D" unique_id=327293228]
+script = ExtResource("1_1kive")
+script_name = "Revenant"
+description = "Revenant"
+cursor = 8
+interaction_polygon = PackedVector2Array()
+
+[node name="ScalingPolygon" type="CollisionPolygon2D" parent="." unique_id=1515101735]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1337199606]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=573775748]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=647252607]
+visible = false
+polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1610963908]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

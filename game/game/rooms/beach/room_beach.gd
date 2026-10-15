@@ -3,7 +3,7 @@ extends PopochiuRoom
 ## Beach (Act 1 opening). Popochiu 2D room whose background is the 3D beach
 ## (res://rooms/beach/beach.tscn) rendered in a SubViewport. Clicks on the
 ## background are raycast into the 3D camera and routed through Popochiu's
-## 9-verb commands; the Popochiu PC "Watcher" is kept glued to the 3D Watcher's
+## 9-verb commands; the Popochiu PC (Revenant; Watcher in Act 3) is kept glued to the 3D player body's
 ## head so overhead dialogue, inventory and saves stay Popochiu-native.
 
 const Data := preload('room_beach_state.gd')
@@ -37,9 +37,17 @@ func _on_room_entered() -> void:
 	if state.journal_taken:
 		beach3d.take_journal()
 	svc.gui_input.connect(_on_bg_input)
+	Globals.act_changed.connect(_on_act_changed)
+	_on_act_changed(Globals.act)
+
+
+## Acts 1-2: player = THE REVENANT, the Watcher is an NPC on the middle pier.
+## Act 3: player = THE WATCHER (Globals.set_act(3) swaps the Popochiu PC; this swaps the 3D body).
+func _on_act_changed(act: int) -> void:
+	beach3d.set_player_body(act >= 3)
 	if C.player:
 		C.player.can_move = false   # walking happens in 3D
-		C.player.modulate.a = 0.0   # 2D sprite hidden; 3D model is the visual
+		C.player.modulate.a = 0.0   # 2D sprite hidden; the 3D model is the visual
 
 
 func _on_room_transition_finished() -> void:
@@ -88,6 +96,11 @@ func _on_bg_input(ev: InputEvent) -> void:
 	if ev.button_index == MOUSE_BUTTON_RIGHT:
 		cmd = V.LOOK_AT if hs else V.WALK_TO  # 9-verb "suggested command"
 	if hs == null or cmd == V.WALK_TO:
+		if hs and not hs.reachable:
+			_busy = true
+			await C.player.say("I can't get out there from here.")
+			_busy = false
+			return
 		beach3d.walk_to(hit.position if hs == null else hs.walk_to)
 		return
 	_busy = true
@@ -111,6 +124,10 @@ func _run_verb(hs, cmd: int) -> void:
 				await I.Journal.add()
 				await C.player.say(hs.use_text)
 		V.TALK_TO:
-			await C.player.say("It doesn't answer. Not in daylight, anyway.")
+			if hs.name == "The_Watcher":
+				await C.player.say("Hello? ...Hello!")
+				await G.show_system_text("The Watcher doesn't turn around. His eyes stay on the lighthouse.")
+			else:
+				await C.player.say("It doesn't answer. Not in daylight, anyway.")
 		_:
 			await C.player.say("I don't think that would help.")

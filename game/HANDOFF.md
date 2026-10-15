@@ -11,7 +11,7 @@
 ## Priority order
 1. ~~SubViewport integration~~ (done Oct 15)
 2. ~~Cel-shading / ink pass~~ (done Oct 15, see "Cel look" below)
-3. **Kimodo walk swap (`walk_natural_A`, v5). Next.**
+3. **Kimodo walk swap (`walk_natural_A`, v5). Next.** Apply it to the Revenant stand-in and the Watcher.
 4. Journal inventory: first Watcher's Journal entry/page UI (the pickup itself already adds the Popochiu item)
 5. Binoculars: lighthouse look
 
@@ -27,6 +27,35 @@
 - **Inventory item:** `game/inventory_items/journal/`, "Watcher's Journal", placeholder 64 px icon.
 - The 3D scene still runs standalone (open `rooms/beach/beach.tscn`) with its own simple click UI.
 - The landscape GLBs are untouched.
+
+## Oct 15 (pm): Revenant, map check, scope, palette
+- **Player is THE REVENANT** (Popochiu character `Revenant`, `game/characters/revenant/`, set as PC in `popochiu_data.cfg`).
+  - **3D stand-in:** the Watcher rig tinted pale drowned blue-grey (`RevenantBody`). **Needs a real design/model.**
+- **The Watcher is an NPC:** `WatcherBody` stands on the middle pier at (0.4, 0, −22), facing the lighthouse.
+  - Hotspot "The Watcher": Look at, and Talk to (he doesn't turn around).
+  - He's small in frame from the beach camera. A close-up comes when the pier is a room.
+- **Act switch:** `Globals.act` (saved automatically) and `Globals.set_act(n)` in `game/popochiu_globals.gd`.
+  - **Acts 1–2:** the PC is Revenant. **Act 3:** the PC is Watcher.
+  - `set_act` swaps `C.player`, re-enters the current room so Popochiu places the new PC, and emits `act_changed`.
+  - On `act_changed`, `room_beach.gd` swaps the 3D body: in Act 3 the Watcher is controlled and the Revenant body is hidden.
+- **Scope:** see `SCOPE.md`.
+  - Accessible piers: **1, 3, 5** (first encounter, middle/Octopus Librarian, farthest/booth). Piers 2 and 4 are look-only and answer "I can't get out there from here."
+  - The SCOPE.md table also lists which buildings are enterable and which are look-only.
+- **Palette:** pushed toward desaturated grey-brown-blue murk. Mauve/lavender removed from sand, wood, shadow tint, mid tint and fog.
+- **Journal:** moved next to the *built* beach bench `GH_PF_BeachBench` (36.5, 0, 30.6). The extra Polyfork bench I'd added was removed. The lighthouse hotspot now sits on the built `GH_LHTower`.
+
+### Map check vs CEC sketch (`reference/maps/grey-harbour-rudimentary.jpg`)
+| Sketch | Built v6 / game | Mismatch? |
+|---|---|---|
+| 5 piers along the shore | Only **1** pier built (PierMain), plus 3 reserved slots | **Yes.** Piers 1/2/4/5 are hotspots on slot positions. Build piers 1 and 5 later as layered scenes. |
+| Lighthouse to the north | `GH_LHTower` at (−12.5, −47), north-west across the harbour | OK |
+| Buoy in the harbour | `GH_PF_Buoy` (3.4, −5) plus 3 harbour buoys | OK |
+| Bureau of Sand **west** | Bureau at the **east** end of the beach (46.8, 32.6) | Kept east (CEC decision). A plaza "Bureau of Sand kiosk" also sits west at (7.4, 29.2). |
+| Old telephone booth + big tree, south/centre of the beach | Booth with dead tree at (39.5, 25.5), mid-beach | OK |
+| Old wooden bench **east** of the booth | Built bench at (36.5, 30.6) is slightly **west** of the booth | Minor. Journal stays at the built bench. |
+| Octopus Librarian under the **middle** pier | Under PierMain (the only built pier) | OK (Library is not built yet) |
+| "Another old telephone booth" on the **farthest** pier | The built pier booth is on the **middle** pier (−0.9, −1.6) | **Yes.** Either treat the middle-pier booth as it, or add one on pier 5. |
+| Ships and boats | Galleon, sloops, rowboats | OK |
 
 ## Cel look (Oct 15)
 Everything happens at runtime. **No GLB is modified.**

@@ -41,7 +41,7 @@ enabled=PackedStringArray("res://addons/popochiu/editor/gizmos/plugin.cfg", "res
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://game/rooms/beach/room_beach.gd", "res://game/characters/watcher/character_watcher.gd", "res://game/inventory_items/journal/inventory_item_journal.gd")
+locale/translations_pot_files=PackedStringArray("res://game/rooms/beach/room_beach.gd", "res://game/characters/watcher/character_watcher.gd", "res://game/inventory_items/journal/inventory_item_journal.gd", "res://game/characters/revenant/character_revenant.gd")
 
 [rendering]
 

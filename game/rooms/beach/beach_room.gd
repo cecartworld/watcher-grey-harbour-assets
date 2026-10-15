@@ -5,11 +5,14 @@ extends Node3D
 const WORLD := preload("res://assets/world/harbour-world-v6.glb")
 const COLLIDERS := preload("res://assets/world/harbour-world-v6-colliders.glb")
 const WATCHER := preload("res://assets/characters/watcher-walk-anim-v2.glb")
-const BENCH := preload("res://assets/props/wooden-bench-02e2c8.glb")
 const Hotspot := preload("res://scripts/hotspot.gd")
 
 const SPEED := 1.6
-var watcher: Node3D
+var watcher: Node3D  # the body the player currently controls
+var revenant_body: Node3D
+var watcher_body: Node3D
+const WATCHER_NPC_POS := Vector3(0.4, 0.0, -22.0)
+const LIGHTHOUSE_POS := Vector3(-12.5, 14.8, -47.0)
 var anim: AnimationPlayer
 var target := Vector3.INF
 var label: Label
@@ -39,7 +42,7 @@ func _ready() -> void:
 	var env := WorldEnvironment.new()
 	var e := Environment.new()
 	e.background_mode = Environment.BG_COLOR
-	e.background_color = Color("#a3a6b0")
+	e.background_color = Color("#9a9fa3")
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	e.ambient_light_color = Color("#c9ccd4")
 	e.ambient_light_energy = 0.0
@@ -54,29 +57,36 @@ func _ready() -> void:
 	sun.light_energy = 1.0
 	add_child(sun)
 
-	# Old wooden bench, east end of the beach, journal half-buried beside it.
-	var bench := BENCH.instantiate()
-	bench.position = Vector3(43.5, _ground_y(43.5, 37.0), 37.0)
-	bench.rotation_degrees.y = -90
-	add_child(bench)
-	GHCel.apply_hero(bench, Color("#4d4349"))
+	# Journal half-buried beside the built old wooden bench.
+	# Built bench GH_PF_BeachBench (36.5, 0.1, 30.6) is reused; it gets the hero ink outline.
+	var built_bench := world.find_child("GH_PF_BeachBench*", true, false)
+	if built_bench: GHCel.apply_hero(built_bench, Color("#3e3833"))
 	journal = MeshInstance3D.new()
 	var bm := BoxMesh.new(); bm.size = Vector3(0.22, 0.05, 0.3)
 	var mat := StandardMaterial3D.new(); mat.albedo_color = Color("#5a3b26")
 	bm.material = mat
 	journal.mesh = bm
-	journal.position = Vector3(43.0, _ground_y(43.0, 36.0) + 0.01, 36.0)
+	journal.position = Vector3(37.7, 0.03, 31.5)
 	journal.rotation_degrees = Vector3(18, 35, 0)  # tilted, half in the sand
 	add_child(journal)
 	GHCel.apply_hero(journal, Color("#5a3b26"), 0.008)
 
 	_add_hotspots()
 
-	watcher = WATCHER.instantiate()
-	watcher.position = Vector3(30, _ground_y(30, 28), 28)
-	add_child(watcher)
-	GHCel.apply_hero(watcher, Color("#5e5e5e"), 0.015)
-	anim = watcher.find_child("AnimationPlayer", true, false)
+	# The Revenant (player, Acts 1-2). STAND-IN: Watcher rig tinted pale drowned blue-grey; needs its own design.
+	revenant_body = WATCHER.instantiate()
+	revenant_body.name = "RevenantBody"
+	revenant_body.position = Vector3(30, 0, 28)
+	add_child(revenant_body)
+	GHCel.apply_hero(revenant_body, Color("#9aa7ab"), 0.015, true)
+	# The Watcher (NPC in Acts 1-2, player in Act 3): on the middle pier, looking north at the lighthouse.
+	watcher_body = WATCHER.instantiate()
+	watcher_body.name = "WatcherBody"
+	watcher_body.position = WATCHER_NPC_POS
+	add_child(watcher_body)
+	watcher_body.look_at(watcher_body.global_position + (watcher_body.global_position - LIGHTHOUSE_POS) * Vector3(1, 0, 1), Vector3.UP)  # model faces +Z
+	GHCel.apply_hero(watcher_body, Color("#4f4f52"), 0.015)
+	set_player_body(false)
 
 	cam = Camera3D.new()
 	cam.fov = 55
@@ -106,25 +116,51 @@ func _ready() -> void:
 	if OS.get_cmdline_user_args().has("--screenshot"):
 		_screenshot()
 
+## [name, pos, size, look, use, look_only, reachable]
+## Pier scope (CEC can change): ACCESSIBLE = 1 (first Watcher encounter), 3 (middle, Octopus Librarian),
+## 5 (farthest, other telephone booth). 2 and 4 are look-only. Only pier 3 (PierMain) is built in v6;
+## 1/5 map to the reserved PIER_SLOT_E1/W2, 2 to the godot-pier Market pier footprint, 4 to PIER_SLOT_W1.
+const HOTSPOTS := [
+	["Watcher's Journal", Vector3(37.7, 0.2, 31.5), Vector3(0.8, 0.6, 0.8),
+		"A leather journal, half-buried in the sand by the old bench. The pages flutter, though there is no wind.",
+		"You dig it out and brush off the sand. The Watcher's Journal.", false, true],
+	["Old wooden bench", Vector3(36.5, 0.5, 30.6), Vector3(2.0, 1.2, 1.0),
+		"An old wooden bench, salt-grey. Someone sat here a long time, watching.", "", true, true],
+	["The Watcher", WATCHER_NPC_POS + Vector3(0, 1, 0), Vector3(1.0, 2.0, 1.0),
+		"A tall figure in a long coat on the middle pier, staring at the lighthouse. He hasn't moved since you woke.", "", true, true],
+	["First pier", Vector3(15.5, 0.5, 6.0), Vector3(3.5, 2.0, 20.0),
+		"The first pier. The Watcher was first seen out here, back when there was still someone to see him.", "", true, true],
+	["Market pier", Vector3(7.5, 0.5, 6.0), Vector3(12.0, 2.0, 7.0),
+		"The second pier, stalls shuttered. Nothing for you there today.", "", true, false],
+	["Middle pier", Vector3(0.0, 0.5, -15.0), Vector3(3.5, 2.0, 62.0),
+		"The middle pier, longest of the five. Something with too many arms keeps books underneath it.", "", true, true],
+	["Fourth pier", Vector3(-18.0, 0.5, 4.0), Vector3(3.5, 2.0, 24.0),
+		"The fourth pier. Its boards are gone in places. Best admired from here.", "", true, false],
+	["Farthest pier", Vector3(-33.5, 0.5, 11.5), Vector3(3.5, 2.0, 10.0),
+		"The farthest pier. There's another old telephone booth out there, if you squint.", "", true, true],
+	["Lighthouse", LIGHTHOUSE_POS, Vector3(6, 16, 6),
+		"North, the lighthouse. Its lamp turns, though no keeper has been seen in years.", "", true, false],
+	["Beach telephone booth", Vector3(39.5, 1.2, 25.5), Vector3(2.5, 3.2, 3.0),
+		"A telephone booth on the sand, tangled in dead tree limbs. It rings only at night.", "", true, true],
+	["Bureau of Sand", Vector3(46.8, 0.5, 32.6), Vector3(3, 2, 3),
+		"The Bureau of Sand. Tiny crabs in tiny ties stamp tiny forms. Closed for lunch.", "", true, true],
+]
+
 func _add_hotspots() -> void:
-	var h := [
-		["Watcher's Journal", Vector3(43.0, 0.2, 36.0), Vector3(0.8, 0.6, 0.8),
-			"A leather journal, half-buried in the sand by the old bench. The pages flutter, though there is no wind.",
-			"You dig it out and brush off the sand. The Watcher's Journal.", false],
-		["Old wooden bench", Vector3(43.5, 0.5, 37.0), Vector3(2.0, 1.2, 1.0),
-			"An old wooden bench, salt-grey. Someone sat here a long time, watching.", "", true],
-		["The piers", Vector3(5, 1, -10), Vector3(30, 4, 60),
-			"Five piers reach into the fog. Something waits at the end of each one.", "", true],
-		["Lighthouse", Vector3(20, 15, -150), Vector3(30, 40, 30),
-			"Far to the north, the lighthouse. Its lamp turns, though no keeper has been seen in years.", "", true],
-		["Beach telephone booth", Vector3(40, 1.5, 25.5), Vector3(4, 3.5, 4),
-			"A telephone booth on the sand, tangled in dead tree limbs. It rings only at night.", "", true],
-		["Bureau of Sand", Vector3(46.8, 1, 32.6), Vector3(6, 3, 6),
-			"The Bureau of Sand. Tiny crabs in tiny ties stamp tiny forms. Closed for lunch.", "", true],
-	]
-	for d in h:
+	for d in HOTSPOTS:
 		var hs := Hotspot.new()
 		add_child(hs.setup(d[0], d[1], d[2], d[3], d[4], d[5]))
+		hs.reachable = d[6]
+
+## Act switch: false = Revenant is the player body (Acts 1-2), true = Watcher (Act 3).
+func set_player_body(is_watcher: bool) -> void:
+	if anim: anim.stop()
+	target = Vector3.INF
+	watcher = watcher_body if is_watcher else revenant_body
+	anim = watcher.find_child("AnimationPlayer", true, false)
+	revenant_body.visible = not is_watcher  # in Act 3 the Revenant is gone from the beach
+	var npc_hs := get_node_or_null("The_Watcher")
+	if npc_hs: npc_hs.input_ray_pickable = not is_watcher
 
 func _make_ground(root: Node) -> void:
 	for m in root.find_children("*", "MeshInstance3D", true, false):
@@ -198,7 +234,7 @@ func walk_to(pos: Vector3) -> void:
 func is_walking() -> bool:
 	return target != Vector3.INF
 
-## Viewport-space point above the Watcher's head (for Popochiu overhead dialogue).
+## Viewport-space point above the player body's head (for Popochiu overhead dialogue).
 func watcher_head_screen() -> Vector2:
 	return cam.unproject_position(watcher.global_position + Vector3.UP * 1.9)
 
