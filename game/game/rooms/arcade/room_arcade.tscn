@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://joasjx68eicb"]
+
+[ext_resource type="Script" path="res://game/rooms/arcade/room_arcade.gd" id="1_n8q0l"]
+
+[node name="RoomArcade" type="Node2D" unique_id=1734070424]
+script = ExtResource("1_n8q0l")
+script_name = "Arcade"
+width = 1920
+height = 1080
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=1685015478]
+
+[node name="Props" type="Node2D" parent="." unique_id=1027944937]
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=229923480]
+
+[node name="Regions" type="Node2D" parent="." unique_id=1113502438]
+
+[node name="Markers" type="Node2D" parent="." unique_id=512595722]
+
+[node name="Characters" type="Node2D" parent="." unique_id=1648468000]

@@ -1,0 +1,3016 @@
+{
+ "format": "grey-harbour-routes/5",
+ "units": "metres",
+ "coords": "Godot world (x, y_up, z) = Blender (x, z, -y); points_blender kept alongside",
+ "facing": "each GLB faces +Z (glTF); the controller turns the model so +Z points along the travel direction",
+ "ground": "point y is the collider ground height from the v4 walk map; the controller snaps to the floor with gravity",
+ "reserved_spots_rule": "routes may pass through the 8 reserved character spots of v4 NOTES.md but never pause or meet inside one",
+ "rules": {
+  "max_wait_s": 22.0,
+  "turn_s": [
+   3.5,
+   6.0
+  ],
+  "cooldown_s": 30.0,
+  "align_max_extra_pause_s": 45.0,
+  "arrive_radius_m": 0.35,
+  "face_turn_deg_per_s": 220.0,
+  "separation": {
+   "radius_m": 1.6,
+   "player_radius_m": 2.0,
+   "weight": 1.4,
+   "keep_side": "right",
+   "head_on_dot": -0.6,
+   "sidestep_m": 0.55,
+   "yield_s": 1.2,
+   "stuck_s": 4.0
+  },
+  "capsule": {
+   "radius_m": 0.28,
+   "height_m": "height_m - 0.05"
+  },
+  "collision_layer_bit": 6,
+  "collision_mask_bits": [
+   1,
+   6
+  ],
+  "notes": [
+   "NPCs collide with the world (layer 1) and each other (layer 6); the player (layer 1 in godot-pier) is avoided by steering and collision.",
+   "A pairing chats only when both partners stand on their meeting points; whoever arrives first waits up to max_wait_s, playing Idle, facing the partner's point.",
+   "Pacing: when an NPC starts an idle pause it compares its ETA at the meeting point with its partner's and lengthens the pause (up to align_max_extra_pause_s, playing idle variants) so both arrive together.",
+   "During a chat the speaker plays <Name>_Talk and shows one personalities.json line; the listener plays <Name>_Listen; roles swap every turn_s."
+  ]
+ },
+ "npcs": [
+  {
+   "name": "FishermanOilskin",
+   "display_name": "Abel Crane",
+   "glb": "townsfolk/FishermanOilskin.glb",
+   "root_node": "FishermanOilskin.rig",
+   "height_m": 1.733,
+   "tris": 16542,
+   "anims": {
+    "walk": "FishermanOilskin_Walk",
+    "idle": "FishermanOilskin_Idle",
+    "talk": "FishermanOilskin_Talk",
+    "listen": "FishermanOilskin_Listen",
+    "idle_variants": [
+     "FishermanOilskin_Idle_Pipe",
+     "FishermanOilskin_Idle_Sea"
+    ]
+   },
+   "walk_cycle_s": 1.667,
+   "walk_ground_speed_mps": 0.421,
+   "move_speed_mps": 0.421,
+   "gait": "steady",
+   "walk_style": "weary, heavy old-man trudge: slow 40-frame cycle, short shuffling steps, bent back, small stiff arm swing, side-to-side weight shift",
+   "route": "beach_bench",
+   "start": {
+    "index": 12,
+    "dir": 1,
+    "offset_m": 0.312
+   }
+  },
+  {
+   "name": "FishermanKnit",
+   "display_name": "Tobias Wren",
+   "glb": "townsfolk/FishermanKnit.glb",
+   "root_node": "FishermanKnit.rig",
+   "height_m": 1.748,
+   "tris": 16495,
+   "anims": {
+    "walk": "FishermanKnit_Walk",
+    "idle": "FishermanKnit_Idle",
+    "talk": "FishermanKnit_Talk",
+    "listen": "FishermanKnit_Listen",
+    "idle_variants": [
+     "FishermanKnit_Idle_Sea",
+     "FishermanKnit_Idle_Stamp"
+    ]
+   },
+   "walk_cycle_s": 1.417,
+   "walk_ground_speed_mps": 0.63,
+   "move_speed_mps": 0.63,
+   "gait": "steady",
+   "walk_style": "steady plod with both hands deep in the pea-coat pockets, shoulders hunched against the cold, chin tucked",
+   "route": "pier_knit",
+   "start": {
+    "index": 22,
+    "dir": 1,
+    "offset_m": 1.032
+   }
+  },
+  {
+   "name": "SailorStriped",
+   "display_name": "Jack Marlow",
+   "glb": "townsfolk/SailorStriped.glb",
+   "root_node": "SailorStriped.rig",
+   "height_m": 1.641,
+   "tris": 16494,
+   "anims": {
+    "walk": "SailorStriped_Walk",
+    "idle": "SailorStriped_Idle",
+    "talk": "SailorStriped_Talk",
+    "listen": "SailorStriped_Listen",
+    "idle_variants": [
+     "SailorStriped_Idle_Hitch",
+     "SailorStriped_Idle_Sea"
+    ]
+   },
+   "walk_cycle_s": 1.417,
+   "walk_ground_speed_mps": 0.631,
+   "move_speed_mps": 0.631,
+   "gait": "steady",
+   "walk_style": "rolling sea-legs gait: wide stance, big side-to-side weight roll of the upper body, arms swinging out from the sides",
+   "route": "tavern_cliff",
+   "start": {
+    "index": 6,
+    "dir": -1,
+    "offset_m": 1.802
+   }
+  },
+  {
+   "name": "DockWorker",
+   "display_name": "Ned Harrow",
+   "glb": "townsfolk/DockWorker.glb",
+   "root_node": "DockWorker.rig",
+   "height_m": 1.701,
+   "tris": 16575,
+   "anims": {
+    "walk": "DockWorker_Walk",
+    "idle": "DockWorker_Idle",
+    "talk": "DockWorker_Talk",
+    "listen": "DockWorker_Listen",
+    "idle_variants": [
+     "DockWorker_Idle_Shrug"
+    ]
+   },
+   "walk_cycle_s": 1.583,
+   "walk_ground_speed_mps": 0.433,
+   "move_speed_mps": 0.433,
+   "gait": "steady",
+   "walk_style": "bent forward under a sack on the right shoulder (right hand steadying it), short heavy knee-bent steps, head tilted away from the load",
+   "route": "boathouse_jetty",
+   "start": {
+    "index": 4,
+    "dir": -1,
+    "offset_m": 1.942
+   }
+  },
+  {
+   "name": "GentlemanTopHat",
+   "display_name": "Mr Josiah Thorne",
+   "glb": "townsfolk/GentlemanTopHat.glb",
+   "root_node": "GentlemanTopHat.rig",
+   "height_m": 1.781,
+   "tris": 16562,
+   "anims": {
+    "walk": "GentlemanTopHat_Walk",
+    "idle": "GentlemanTopHat_Idle",
+    "talk": "GentlemanTopHat_Talk",
+    "listen": "GentlemanTopHat_Listen",
+    "idle_variants": [
+     "GentlemanTopHat_Idle_Survey",
+     "GentlemanTopHat_Idle_Watch"
+    ]
+   },
+   "walk_cycle_s": 1.417,
+   "walk_ground_speed_mps": 0.801,
+   "move_speed_mps": 0.801,
+   "gait": "steady",
+   "walk_style": "stiff and upright: long straight-kneed strides, chest out, chin up, left hand behind the back, right arm swinging a walking cane stiffly from the shoulder",
+   "route": "quay_front",
+   "start": {
+    "index": 13,
+    "dir": 1,
+    "offset_m": 0.632
+   }
+  },
+  {
+   "name": "WomanBonnet",
+   "display_name": "Mrs Martha Pell",
+   "glb": "townsfolk/WomanBonnet.glb",
+   "root_node": "WomanBonnet.rig",
+   "height_m": 1.497,
+   "tris": 16497,
+   "anims": {
+    "walk": "WomanBonnet_Walk",
+    "idle": "WomanBonnet_Idle",
+    "talk": "WomanBonnet_Talk",
+    "listen": "WomanBonnet_Listen",
+    "idle_variants": [
+     "WomanBonnet_Idle_Shawl"
+    ]
+   },
+   "walk_cycle_s": 0.917,
+   "walk_ground_speed_mps": 0.584,
+   "move_speed_mps": 0.584,
+   "gait": "steady",
+   "walk_style": "brisk, quick short steps (22-frame cycle) with a little hip sway, both hands holding the shawl closed at the breast",
+   "route": "quay_beach_bench",
+   "start": {
+    "index": 35,
+    "dir": 1,
+    "offset_m": 1.263
+   }
+  },
+  {
+   "name": "GirlPinafore",
+   "display_name": "Elsie Pell",
+   "glb": "townsfolk/GirlPinafore.glb",
+   "root_node": "GirlPinafore.rig",
+   "height_m": 1.169,
+   "tris": 16496,
+   "anims": {
+    "walk": "GirlPinafore_Walk",
+    "idle": "GirlPinafore_Idle",
+    "talk": "GirlPinafore_Talk",
+    "listen": "GirlPinafore_Listen",
+    "idle_variants": [
+     "GirlPinafore_Idle_Fidget"
+    ]
+   },
+   "walk_cycle_s": 0.917,
+   "walk_ground_speed_mps": 0.61,
+   "move_speed_mps": 0.61,
+   "gait": "skip",
+   "walk_style": "skipping: a step-hop on each foot (both feet leave the ground), lifted knees (kept inside the dress), big bent-arm swing",
+   "route": "beach_children",
+   "start": {
+    "index": 4,
+    "dir": 1,
+    "offset_m": 0.004
+   }
+  },
+  {
+   "name": "BoyCap",
+   "display_name": "Pip Doyle",
+   "glb": "townsfolk/BoyCap.glb",
+   "root_node": "BoyCap.rig",
+   "height_m": 1.302,
+   "tris": 16496,
+   "anims": {
+    "walk": "BoyCap_Walk",
+    "idle": "BoyCap_Idle",
+    "talk": "BoyCap_Talk",
+    "listen": "BoyCap_Listen",
+    "idle_variants": [
+     "BoyCap_Idle_Fidget"
+    ]
+   },
+   "walk_cycle_s": 0.833,
+   "walk_ground_speed_mps": 0.964,
+   "move_speed_mps": 0.964,
+   "gait": "dart",
+   "walk_style": "darting: fast 20-frame cycle, long low strides, forward lean, pumping bent arms (the controller adds stop-look-dart bursts)",
+   "route": "beach_errand",
+   "start": {
+    "index": 5,
+    "dir": -1,
+    "offset_m": 0.0
+   }
+  }
+ ],
+ "routes": [
+  {
+   "id": "beach_bench",
+   "npc": "FishermanOilskin",
+   "mode": "pingpong",
+   "kind": "beach",
+   "note": "east beach: top of the tide line round the big net store to the bench (meets Martha); keeps east of the children",
+   "length_m": 18.8,
+   "points": [
+    [
+     37.5,
+     -1.22,
+     22.75
+    ],
+    [
+     38.25,
+     -1.24,
+     23.0
+    ],
+    [
+     40.25,
+     -1.22,
+     23.25
+    ],
+    [
+     42.25,
+     -1.17,
+     23.5
+    ],
+    [
+     44.25,
+     -1.12,
+     23.75
+    ],
+    [
+     45.25,
+     -1.05,
+     24.75
+    ],
+    [
+     45.25,
+     -1.05,
+     25.0
+    ],
+    [
+     45.25,
+     -1.05,
+     25.25
+    ],
+    [
+     45.25,
+     -0.98,
+     25.5
+    ],
+    [
+     45.25,
+     -0.91,
+     25.75
+    ],
+    [
+     45.25,
+     -0.91,
+     26.0
+    ],
+    [
+     45.25,
+     -0.91,
+     26.25
+    ],
+    [
+     45.5,
+     -0.85,
+     26.5
+    ],
+    [
+     45.5,
+     -0.74,
+     27.5
+    ],
+    [
+     45.25,
+     -0.68,
+     27.75
+    ],
+    [
+     45.25,
+     -0.68,
+     28.0
+    ],
+    [
+     45.25,
+     -0.68,
+     28.25
+    ],
+    [
+     45.25,
+     -0.62,
+     28.5
+    ],
+    [
+     45.25,
+     -0.57,
+     28.75
+    ],
+    [
+     45.25,
+     -0.57,
+     29.0
+    ],
+    [
+     45.25,
+     -0.57,
+     29.25
+    ],
+    [
+     45.0,
+     -0.52,
+     29.5
+    ],
+    [
+     44.5,
+     -0.52,
+     29.5
+    ],
+    [
+     42.83,
+     -0.51,
+     29.67
+    ],
+    [
+     41.17,
+     -0.45,
+     29.83
+    ],
+    [
+     39.5,
+     -0.49,
+     30.0
+    ]
+   ],
+   "points_blender": [
+    [
+     37.5,
+     -22.75,
+     -1.22
+    ],
+    [
+     38.25,
+     -23.0,
+     -1.24
+    ],
+    [
+     40.25,
+     -23.25,
+     -1.22
+    ],
+    [
+     42.25,
+     -23.5,
+     -1.17
+    ],
+    [
+     44.25,
+     -23.75,
+     -1.12
+    ],
+    [
+     45.25,
+     -24.75,
+     -1.05
+    ],
+    [
+     45.25,
+     -25.0,
+     -1.05
+    ],
+    [
+     45.25,
+     -25.25,
+     -1.05
+    ],
+    [
+     45.25,
+     -25.5,
+     -0.98
+    ],
+    [
+     45.25,
+     -25.75,
+     -0.91
+    ],
+    [
+     45.25,
+     -26.0,
+     -0.91
+    ],
+    [
+     45.25,
+     -26.25,
+     -0.91
+    ],
+    [
+     45.5,
+     -26.5,
+     -0.85
+    ],
+    [
+     45.5,
+     -27.5,
+     -0.74
+    ],
+    [
+     45.25,
+     -27.75,
+     -0.68
+    ],
+    [
+     45.25,
+     -28.0,
+     -0.68
+    ],
+    [
+     45.25,
+     -28.25,
+     -0.68
+    ],
+    [
+     45.25,
+     -28.5,
+     -0.62
+    ],
+    [
+     45.25,
+     -28.75,
+     -0.57
+    ],
+    [
+     45.25,
+     -29.0,
+     -0.57
+    ],
+    [
+     45.25,
+     -29.25,
+     -0.57
+    ],
+    [
+     45.0,
+     -29.5,
+     -0.52
+    ],
+    [
+     44.5,
+     -29.5,
+     -0.52
+    ],
+    [
+     42.83,
+     -29.67,
+     -0.51
+    ],
+    [
+     41.17,
+     -29.83,
+     -0.45
+    ],
+    [
+     39.5,
+     -30.0,
+     -0.49
+    ]
+   ],
+   "pauses": [
+    {
+     "index": 0,
+     "seconds": 6.0,
+     "clip": "FishermanOilskin_Idle_Sea"
+    },
+    {
+     "index": 13,
+     "seconds": 5.0,
+     "clip": "FishermanOilskin_Idle_Pipe"
+    }
+   ],
+   "meet_index": 25,
+   "passes_reserved": []
+  },
+  {
+   "id": "pier_knit",
+   "npc": "FishermanKnit",
+   "mode": "pingpong",
+   "kind": "pier+quay",
+   "note": "pier deck (stops 4 m short of the pier end) -> pier mouth -> east quay (meets Mr Thorne)",
+   "length_m": 42.7,
+   "points": [
+    [
+     0.2,
+     0.0,
+     -17.0
+    ],
+    [
+     0.17,
+     0.0,
+     -15.33
+    ],
+    [
+     0.13,
+     0.0,
+     -13.67
+    ],
+    [
+     0.1,
+     0.0,
+     -12.0
+    ],
+    [
+     0.17,
+     0.0,
+     -10.5
+    ],
+    [
+     0.25,
+     0.0,
+     -9.0
+    ],
+    [
+     0.17,
+     0.0,
+     -7.75
+    ],
+    [
+     0.1,
+     0.0,
+     -6.5
+    ],
+    [
+     0.22,
+     0.0,
+     -4.5
+    ],
+    [
+     0.22,
+     0.0,
+     -2.75
+    ],
+    [
+     0.22,
+     0.0,
+     -1.0
+    ],
+    [
+     0.22,
+     0.0,
+     0.6
+    ],
+    [
+     -0.3,
+     0.0,
+     3.0
+    ],
+    [
+     -0.3,
+     0.0,
+     4.3
+    ],
+    [
+     -0.3,
+     0.0,
+     5.6
+    ],
+    [
+     -0.1,
+     0.0,
+     6.6
+    ],
+    [
+     0.05,
+     0.0,
+     9.0
+    ],
+    [
+     0.03,
+     0.0,
+     11.0
+    ],
+    [
+     0.02,
+     0.0,
+     13.0
+    ],
+    [
+     0.0,
+     0.0,
+     15.0
+    ],
+    [
+     0.05,
+     0.0,
+     16.3
+    ],
+    [
+     0.1,
+     0.0,
+     17.6
+    ],
+    [
+     1.5,
+     -0.0,
+     18.88
+    ],
+    [
+     3.0,
+     0.0,
+     20.25
+    ],
+    [
+     3.75,
+     0.0,
+     20.5
+    ],
+    [
+     5.25,
+     0.0,
+     21.12
+    ],
+    [
+     6.75,
+     0.0,
+     21.75
+    ]
+   ],
+   "points_blender": [
+    [
+     0.2,
+     17.0,
+     0.0
+    ],
+    [
+     0.17,
+     15.33,
+     0.0
+    ],
+    [
+     0.13,
+     13.67,
+     0.0
+    ],
+    [
+     0.1,
+     12.0,
+     0.0
+    ],
+    [
+     0.17,
+     10.5,
+     0.0
+    ],
+    [
+     0.25,
+     9.0,
+     0.0
+    ],
+    [
+     0.17,
+     7.75,
+     0.0
+    ],
+    [
+     0.1,
+     6.5,
+     0.0
+    ],
+    [
+     0.22,
+     4.5,
+     0.0
+    ],
+    [
+     0.22,
+     2.75,
+     0.0
+    ],
+    [
+     0.22,
+     1.0,
+     0.0
+    ],
+    [
+     0.22,
+     -0.6,
+     0.0
+    ],
+    [
+     -0.3,
+     -3.0,
+     0.0
+    ],
+    [
+     -0.3,
+     -4.3,
+     0.0
+    ],
+    [
+     -0.3,
+     -5.6,
+     0.0
+    ],
+    [
+     -0.1,
+     -6.6,
+     0.0
+    ],
+    [
+     0.05,
+     -9.0,
+     0.0
+    ],
+    [
+     0.03,
+     -11.0,
+     0.0
+    ],
+    [
+     0.02,
+     -13.0,
+     0.0
+    ],
+    [
+     0.0,
+     -15.0,
+     0.0
+    ],
+    [
+     0.05,
+     -16.3,
+     0.0
+    ],
+    [
+     0.1,
+     -17.6,
+     0.0
+    ],
+    [
+     1.5,
+     -18.88,
+     -0.0
+    ],
+    [
+     3.0,
+     -20.25,
+     0.0
+    ],
+    [
+     3.75,
+     -20.5,
+     0.0
+    ],
+    [
+     5.25,
+     -21.12,
+     0.0
+    ],
+    [
+     6.75,
+     -21.75,
+     0.0
+    ]
+   ],
+   "pauses": [
+    {
+     "index": 0,
+     "seconds": 6.0,
+     "clip": "FishermanKnit_Idle_Sea"
+    },
+    {
+     "index": 4,
+     "seconds": 3.0,
+     "clip": "FishermanKnit_Idle_Stamp"
+    }
+   ],
+   "meet_index": 26,
+   "passes_reserved": [
+    "plaza"
+   ]
+  },
+  {
+   "id": "tavern_cliff",
+   "npc": "SailorStriped",
+   "mode": "pingpong",
+   "kind": "quay+stairs",
+   "note": "sea-side lane opposite the tavern -> Stair Alley -> cliff stairs -> cliff top; UNVERIFIED in Godot until the headless test",
+   "length_m": 64.5,
+   "points": [
+    [
+     -12.5,
+     0.0,
+     19.75
+    ],
+    [
+     -10.5,
+     0.0,
+     19.94
+    ],
+    [
+     -8.5,
+     -0.0,
+     20.12
+    ],
+    [
+     -6.5,
+     -0.0,
+     20.31
+    ],
+    [
+     -4.5,
+     0.0,
+     20.5
+    ],
+    [
+     -4.25,
+     0.0,
+     22.42
+    ],
+    [
+     -4.0,
+     -0.0,
+     24.33
+    ],
+    [
+     -3.75,
+     0.0,
+     26.25
+    ],
+    [
+     -3.75,
+     0.0,
+     27.75
+    ],
+    [
+     -4.0,
+     0.0,
+     28.0
+    ],
+    [
+     -4.25,
+     0.0,
+     28.25
+    ],
+    [
+     -4.88,
+     0.0,
+     29.62
+    ],
+    [
+     -5.5,
+     0.0,
+     31.0
+    ],
+    [
+     -6.67,
+     -0.04,
+     32.42
+    ],
+    [
+     -7.83,
+     -0.04,
+     33.83
+    ],
+    [
+     -9.0,
+     -0.04,
+     35.25
+    ],
+    [
+     -10.33,
+     -0.04,
+     37.25
+    ],
+    [
+     -11.67,
+     -0.04,
+     39.25
+    ],
+    [
+     -13.0,
+     -0.04,
+     41.25
+    ],
+    [
+     -13.25,
+     -0.04,
+     41.5
+    ],
+    [
+     -13.5,
+     -0.04,
+     41.75
+    ],
+    [
+     -13.5,
+     -0.04,
+     43.25
+    ],
+    [
+     -12.4,
+     0.51,
+     43.18
+    ],
+    [
+     -11.0,
+     1.68,
+     43.18
+    ],
+    [
+     -9.6,
+     2.84,
+     43.18
+    ],
+    [
+     -8.3,
+     3.61,
+     43.18
+    ],
+    [
+     -7.3,
+     4.0,
+     43.2
+    ],
+    [
+     -6.48,
+     4.0,
+     43.3
+    ],
+    [
+     -6.48,
+     4.0,
+     44.48
+    ],
+    [
+     -7.4,
+     4.54,
+     44.48
+    ],
+    [
+     -8.8,
+     5.7,
+     44.48
+    ],
+    [
+     -10.2,
+     6.47,
+     44.48
+    ],
+    [
+     -11.7,
+     7.63,
+     44.48
+    ],
+    [
+     -12.7,
+     8.0,
+     44.48
+    ],
+    [
+     -13.5,
+     8.0,
+     44.6
+    ],
+    [
+     -13.5,
+     8.0,
+     45.78
+    ],
+    [
+     -12.6,
+     8.54,
+     45.78
+    ],
+    [
+     -11.2,
+     9.7,
+     45.78
+    ],
+    [
+     -9.8,
+     10.47,
+     45.78
+    ],
+    [
+     -8.4,
+     11.63,
+     45.78
+    ],
+    [
+     -7.1,
+     12.0,
+     45.9
+    ],
+    [
+     -7.1,
+     12.0,
+     47.4
+    ],
+    [
+     -7.1,
+     12.0,
+     48.4
+    ],
+    [
+     -7.1,
+     12.46,
+     49.6
+    ],
+    [
+     -7.1,
+     13.16,
+     50.8
+    ],
+    [
+     -7.1,
+     13.16,
+     51.7
+    ],
+    [
+     -6.4,
+     12.8,
+     52.5
+    ],
+    [
+     -5.6,
+     12.75,
+     52.8
+    ]
+   ],
+   "points_blender": [
+    [
+     -12.5,
+     -19.75,
+     0.0
+    ],
+    [
+     -10.5,
+     -19.94,
+     0.0
+    ],
+    [
+     -8.5,
+     -20.12,
+     -0.0
+    ],
+    [
+     -6.5,
+     -20.31,
+     -0.0
+    ],
+    [
+     -4.5,
+     -20.5,
+     0.0
+    ],
+    [
+     -4.25,
+     -22.42,
+     0.0
+    ],
+    [
+     -4.0,
+     -24.33,
+     -0.0
+    ],
+    [
+     -3.75,
+     -26.25,
+     0.0
+    ],
+    [
+     -3.75,
+     -27.75,
+     0.0
+    ],
+    [
+     -4.0,
+     -28.0,
+     0.0
+    ],
+    [
+     -4.25,
+     -28.25,
+     0.0
+    ],
+    [
+     -4.88,
+     -29.62,
+     0.0
+    ],
+    [
+     -5.5,
+     -31.0,
+     0.0
+    ],
+    [
+     -6.67,
+     -32.42,
+     -0.04
+    ],
+    [
+     -7.83,
+     -33.83,
+     -0.04
+    ],
+    [
+     -9.0,
+     -35.25,
+     -0.04
+    ],
+    [
+     -10.33,
+     -37.25,
+     -0.04
+    ],
+    [
+     -11.67,
+     -39.25,
+     -0.04
+    ],
+    [
+     -13.0,
+     -41.25,
+     -0.04
+    ],
+    [
+     -13.25,
+     -41.5,
+     -0.04
+    ],
+    [
+     -13.5,
+     -41.75,
+     -0.04
+    ],
+    [
+     -13.5,
+     -43.25,
+     -0.04
+    ],
+    [
+     -12.4,
+     -43.18,
+     0.51
+    ],
+    [
+     -11.0,
+     -43.18,
+     1.68
+    ],
+    [
+     -9.6,
+     -43.18,
+     2.84
+    ],
+    [
+     -8.3,
+     -43.18,
+     3.61
+    ],
+    [
+     -7.3,
+     -43.2,
+     4.0
+    ],
+    [
+     -6.48,
+     -43.3,
+     4.0
+    ],
+    [
+     -6.48,
+     -44.48,
+     4.0
+    ],
+    [
+     -7.4,
+     -44.48,
+     4.54
+    ],
+    [
+     -8.8,
+     -44.48,
+     5.7
+    ],
+    [
+     -10.2,
+     -44.48,
+     6.47
+    ],
+    [
+     -11.7,
+     -44.48,
+     7.63
+    ],
+    [
+     -12.7,
+     -44.48,
+     8.0
+    ],
+    [
+     -13.5,
+     -44.6,
+     8.0
+    ],
+    [
+     -13.5,
+     -45.78,
+     8.0
+    ],
+    [
+     -12.6,
+     -45.78,
+     8.54
+    ],
+    [
+     -11.2,
+     -45.78,
+     9.7
+    ],
+    [
+     -9.8,
+     -45.78,
+     10.47
+    ],
+    [
+     -8.4,
+     -45.78,
+     11.63
+    ],
+    [
+     -7.1,
+     -45.9,
+     12.0
+    ],
+    [
+     -7.1,
+     -47.4,
+     12.0
+    ],
+    [
+     -7.1,
+     -48.4,
+     12.0
+    ],
+    [
+     -7.1,
+     -49.6,
+     12.46
+    ],
+    [
+     -7.1,
+     -50.8,
+     13.16
+    ],
+    [
+     -7.1,
+     -51.7,
+     13.16
+    ],
+    [
+     -6.4,
+     -52.5,
+     12.8
+    ],
+    [
+     -5.6,
+     -52.8,
+     12.75
+    ]
+   ],
+   "pauses": [
+    {
+     "index": 47,
+     "seconds": 6.0,
+     "clip": "SailorStriped_Idle_Sea"
+    },
+    {
+     "index": 0,
+     "seconds": 3.0,
+     "clip": "SailorStriped_Idle_Hitch"
+    }
+   ],
+   "meet_index": 0,
+   "passes_reserved": [
+    "plaza",
+    "stair_alley"
+   ]
+  },
+  {
+   "id": "boathouse_jetty",
+   "npc": "DockWorker",
+   "mode": "pingpong",
+   "kind": "quay+jetty",
+   "note": "sea-side lane opposite the tavern -> west quay -> boathouse jetty and back",
+   "length_m": 45.5,
+   "points": [
+    [
+     -13.75,
+     0.0,
+     19.75
+    ],
+    [
+     -15.96,
+     0.0,
+     19.86
+    ],
+    [
+     -18.18,
+     0.0,
+     19.96
+    ],
+    [
+     -20.39,
+     0.0,
+     20.07
+    ],
+    [
+     -22.61,
+     0.0,
+     20.18
+    ],
+    [
+     -24.82,
+     0.0,
+     20.29
+    ],
+    [
+     -27.04,
+     0.0,
+     20.39
+    ],
+    [
+     -29.25,
+     0.0,
+     20.5
+    ],
+    [
+     -29.5,
+     0.0,
+     20.5
+    ],
+    [
+     -29.75,
+     0.0,
+     20.5
+    ],
+    [
+     -30.0,
+     0.0,
+     20.5
+    ],
+    [
+     -30.25,
+     0.0,
+     20.5
+    ],
+    [
+     -30.5,
+     0.0,
+     20.5
+    ],
+    [
+     -30.75,
+     0.0,
+     20.5
+    ],
+    [
+     -31.0,
+     0.0,
+     20.5
+    ],
+    [
+     -31.25,
+     0.0,
+     20.5
+    ],
+    [
+     -31.5,
+     0.0,
+     20.5
+    ],
+    [
+     -31.75,
+     0.0,
+     20.5
+    ],
+    [
+     -33.25,
+     0.0,
+     20.25
+    ],
+    [
+     -34.75,
+     0.0,
+     20.0
+    ],
+    [
+     -35.0,
+     0.0,
+     19.75
+    ],
+    [
+     -35.25,
+     0.0,
+     19.5
+    ],
+    [
+     -37.0,
+     -0.04,
+     19.33
+    ],
+    [
+     -38.75,
+     -0.04,
+     19.17
+    ],
+    [
+     -40.5,
+     -0.04,
+     19.0
+    ],
+    [
+     -40.75,
+     -0.04,
+     18.75
+    ],
+    [
+     -41.0,
+     -0.04,
+     18.5
+    ],
+    [
+     -42.0,
+     -0.04,
+     18.5
+    ],
+    [
+     -42.25,
+     -0.04,
+     18.75
+    ],
+    [
+     -42.5,
+     -0.04,
+     19.0
+    ],
+    [
+     -43.0,
+     -0.04,
+     19.5
+    ],
+    [
+     -43.5,
+     -0.04,
+     18.75
+    ],
+    [
+     -43.75,
+     -0.04,
+     18.5
+    ],
+    [
+     -43.75,
+     -0.04,
+     18.25
+    ],
+    [
+     -43.75,
+     -0.04,
+     18.0
+    ],
+    [
+     -43.75,
+     -0.04,
+     17.75
+    ],
+    [
+     -43.75,
+     -0.04,
+     17.5
+    ],
+    [
+     -45.0,
+     0.02,
+     15.5
+    ],
+    [
+     -45.0,
+     0.02,
+     13.35
+    ],
+    [
+     -45.0,
+     0.02,
+     11.2
+    ],
+    [
+     -45.0,
+     0.02,
+     9.05
+    ],
+    [
+     -45.0,
+     0.02,
+     6.9
+    ],
+    [
+     -45.0,
+     0.02,
+     4.75
+    ]
+   ],
+   "points_blender": [
+    [
+     -13.75,
+     -19.75,
+     0.0
+    ],
+    [
+     -15.96,
+     -19.86,
+     0.0
+    ],
+    [
+     -18.18,
+     -19.96,
+     0.0
+    ],
+    [
+     -20.39,
+     -20.07,
+     0.0
+    ],
+    [
+     -22.61,
+     -20.18,
+     0.0
+    ],
+    [
+     -24.82,
+     -20.29,
+     0.0
+    ],
+    [
+     -27.04,
+     -20.39,
+     0.0
+    ],
+    [
+     -29.25,
+     -20.5,
+     0.0
+    ],
+    [
+     -29.5,
+     -20.5,
+     0.0
+    ],
+    [
+     -29.75,
+     -20.5,
+     0.0
+    ],
+    [
+     -30.0,
+     -20.5,
+     0.0
+    ],
+    [
+     -30.25,
+     -20.5,
+     0.0
+    ],
+    [
+     -30.5,
+     -20.5,
+     0.0
+    ],
+    [
+     -30.75,
+     -20.5,
+     0.0
+    ],
+    [
+     -31.0,
+     -20.5,
+     0.0
+    ],
+    [
+     -31.25,
+     -20.5,
+     0.0
+    ],
+    [
+     -31.5,
+     -20.5,
+     0.0
+    ],
+    [
+     -31.75,
+     -20.5,
+     0.0
+    ],
+    [
+     -33.25,
+     -20.25,
+     0.0
+    ],
+    [
+     -34.75,
+     -20.0,
+     0.0
+    ],
+    [
+     -35.0,
+     -19.75,
+     0.0
+    ],
+    [
+     -35.25,
+     -19.5,
+     0.0
+    ],
+    [
+     -37.0,
+     -19.33,
+     -0.04
+    ],
+    [
+     -38.75,
+     -19.17,
+     -0.04
+    ],
+    [
+     -40.5,
+     -19.0,
+     -0.04
+    ],
+    [
+     -40.75,
+     -18.75,
+     -0.04
+    ],
+    [
+     -41.0,
+     -18.5,
+     -0.04
+    ],
+    [
+     -42.0,
+     -18.5,
+     -0.04
+    ],
+    [
+     -42.25,
+     -18.75,
+     -0.04
+    ],
+    [
+     -42.5,
+     -19.0,
+     -0.04
+    ],
+    [
+     -43.0,
+     -19.5,
+     -0.04
+    ],
+    [
+     -43.5,
+     -18.75,
+     -0.04
+    ],
+    [
+     -43.75,
+     -18.5,
+     -0.04
+    ],
+    [
+     -43.75,
+     -18.25,
+     -0.04
+    ],
+    [
+     -43.75,
+     -18.0,
+     -0.04
+    ],
+    [
+     -43.75,
+     -17.75,
+     -0.04
+    ],
+    [
+     -43.75,
+     -17.5,
+     -0.04
+    ],
+    [
+     -45.0,
+     -15.5,
+     0.02
+    ],
+    [
+     -45.0,
+     -13.35,
+     0.02
+    ],
+    [
+     -45.0,
+     -11.2,
+     0.02
+    ],
+    [
+     -45.0,
+     -9.05,
+     0.02
+    ],
+    [
+     -45.0,
+     -6.9,
+     0.02
+    ],
+    [
+     -45.0,
+     -4.75,
+     0.02
+    ]
+   ],
+   "pauses": [
+    {
+     "index": 10,
+     "seconds": 4.0,
+     "clip": "DockWorker_Idle_Shrug"
+    }
+   ],
+   "meet_index": 0,
+   "passes_reserved": []
+  },
+  {
+   "id": "quay_front",
+   "npc": "GentlemanTopHat",
+   "mode": "pingpong",
+   "kind": "quay",
+   "note": "inland lane of the quay street (y ~ -23.2), 3.5 m from the sea-side lane; crosses the plaza edge only in passing",
+   "length_m": 42.0,
+   "points": [
+    [
+     -31.0,
+     0.0,
+     23.25
+    ],
+    [
+     -28.58,
+     0.0,
+     23.08
+    ],
+    [
+     -26.17,
+     0.0,
+     22.92
+    ],
+    [
+     -23.75,
+     0.0,
+     22.75
+    ],
+    [
+     -21.4,
+     -0.0,
+     22.75
+    ],
+    [
+     -19.06,
+     -0.0,
+     22.75
+    ],
+    [
+     -16.71,
+     -0.0,
+     22.75
+    ],
+    [
+     -14.37,
+     0.0,
+     22.75
+    ],
+    [
+     -12.02,
+     0.0,
+     22.75
+    ],
+    [
+     -9.67,
+     0.0,
+     22.75
+    ],
+    [
+     -7.33,
+     0.0,
+     22.75
+    ],
+    [
+     -4.98,
+     0.0,
+     22.75
+    ],
+    [
+     -2.63,
+     0.0,
+     22.75
+    ],
+    [
+     -0.29,
+     0.0,
+     22.75
+    ],
+    [
+     2.06,
+     0.0,
+     22.75
+    ],
+    [
+     4.4,
+     0.0,
+     22.75
+    ],
+    [
+     6.75,
+     0.0,
+     22.75
+    ],
+    [
+     8.88,
+     0.0,
+     23.0
+    ],
+    [
+     11.0,
+     0.0,
+     23.25
+    ]
+   ],
+   "points_blender": [
+    [
+     -31.0,
+     -23.25,
+     0.0
+    ],
+    [
+     -28.58,
+     -23.08,
+     0.0
+    ],
+    [
+     -26.17,
+     -22.92,
+     0.0
+    ],
+    [
+     -23.75,
+     -22.75,
+     0.0
+    ],
+    [
+     -21.4,
+     -22.75,
+     -0.0
+    ],
+    [
+     -19.06,
+     -22.75,
+     -0.0
+    ],
+    [
+     -16.71,
+     -22.75,
+     -0.0
+    ],
+    [
+     -14.37,
+     -22.75,
+     0.0
+    ],
+    [
+     -12.02,
+     -22.75,
+     0.0
+    ],
+    [
+     -9.67,
+     -22.75,
+     0.0
+    ],
+    [
+     -7.33,
+     -22.75,
+     0.0
+    ],
+    [
+     -4.98,
+     -22.75,
+     0.0
+    ],
+    [
+     -2.63,
+     -22.75,
+     0.0
+    ],
+    [
+     -0.29,
+     -22.75,
+     0.0
+    ],
+    [
+     2.06,
+     -22.75,
+     0.0
+    ],
+    [
+     4.4,
+     -22.75,
+     0.0
+    ],
+    [
+     6.75,
+     -22.75,
+     0.0
+    ],
+    [
+     8.88,
+     -23.0,
+     0.0
+    ],
+    [
+     11.0,
+     -23.25,
+     0.0
+    ]
+   ],
+   "pauses": [
+    {
+     "index": 0,
+     "seconds": 5.0,
+     "clip": "GentlemanTopHat_Idle_Survey"
+    },
+    {
+     "index": 18,
+     "seconds": 4.0,
+     "clip": "GentlemanTopHat_Idle_Watch"
+    }
+   ],
+   "meet_index": 16,
+   "passes_reserved": [
+    "plaza"
+   ]
+  },
+  {
+   "id": "quay_beach_bench",
+   "npc": "WomanBonnet",
+   "mode": "pingpong",
+   "kind": "quay+beach",
+   "note": "east quay -> beach step-bridge -> boardwalk -> beside the bench (meets Abel)",
+   "length_m": 35.6,
+   "points": [
+    [
+     14.5,
+     0.0,
+     20.5
+    ],
+    [
+     15.58,
+     0.0,
+     22.0
+    ],
+    [
+     16.67,
+     0.0,
+     23.5
+    ],
+    [
+     17.75,
+     0.0,
+     25.0
+    ],
+    [
+     18.0,
+     -0.04,
+     26.0
+    ],
+    [
+     18.0,
+     -0.04,
+     26.25
+    ],
+    [
+     18.0,
+     -0.04,
+     26.5
+    ],
+    [
+     18.0,
+     -0.04,
+     26.75
+    ],
+    [
+     18.0,
+     -0.04,
+     27.0
+    ],
+    [
+     18.0,
+     -0.04,
+     27.25
+    ],
+    [
+     18.0,
+     -0.04,
+     27.5
+    ],
+    [
+     18.0,
+     -0.04,
+     27.75
+    ],
+    [
+     18.0,
+     -0.04,
+     28.0
+    ],
+    [
+     18.0,
+     -0.04,
+     28.25
+    ],
+    [
+     18.0,
+     -0.04,
+     28.5
+    ],
+    [
+     18.0,
+     -0.04,
+     28.75
+    ],
+    [
+     18.0,
+     -0.04,
+     29.0
+    ],
+    [
+     18.0,
+     -0.04,
+     29.25
+    ],
+    [
+     18.0,
+     -0.04,
+     29.5
+    ],
+    [
+     18.0,
+     -0.04,
+     29.75
+    ],
+    [
+     18.0,
+     -0.04,
+     30.0
+    ],
+    [
+     18.0,
+     -0.04,
+     30.25
+    ],
+    [
+     18.0,
+     -0.04,
+     30.5
+    ],
+    [
+     18.0,
+     -0.04,
+     30.75
+    ],
+    [
+     18.0,
+     -0.04,
+     31.0
+    ],
+    [
+     18.0,
+     -0.04,
+     31.25
+    ],
+    [
+     18.0,
+     -0.04,
+     31.5
+    ],
+    [
+     18.0,
+     -0.04,
+     31.75
+    ],
+    [
+     18.0,
+     -0.04,
+     32.0
+    ],
+    [
+     18.0,
+     -0.04,
+     32.25
+    ],
+    [
+     18.25,
+     -0.04,
+     32.5
+    ],
+    [
+     18.25,
+     -0.04,
+     33.25
+    ],
+    [
+     20.62,
+     -0.1,
+     33.12
+    ],
+    [
+     23.0,
+     -0.12,
+     33.0
+    ],
+    [
+     24.0,
+     -0.1,
+     31.5
+    ],
+    [
+     26.2,
+     -0.35,
+     31.7
+    ],
+    [
+     28.4,
+     -0.2,
+     31.9
+    ],
+    [
+     30.6,
+     -0.27,
+     32.1
+    ],
+    [
+     32.8,
+     -0.27,
+     32.3
+    ],
+    [
+     35.0,
+     -0.26,
+     32.5
+    ],
+    [
+     36.25,
+     -0.28,
+     32.0
+    ],
+    [
+     37.5,
+     -0.32,
+     31.5
+    ],
+    [
+     38.5,
+     -0.44,
+     30.5
+    ]
+   ],
+   "points_blender": [
+    [
+     14.5,
+     -20.5,
+     0.0
+    ],
+    [
+     15.58,
+     -22.0,
+     0.0
+    ],
+    [
+     16.67,
+     -23.5,
+     0.0
+    ],
+    [
+     17.75,
+     -25.0,
+     0.0
+    ],
+    [
+     18.0,
+     -26.0,
+     -0.04
+    ],
+    [
+     18.0,
+     -26.25,
+     -0.04
+    ],
+    [
+     18.0,
+     -26.5,
+     -0.04
+    ],
+    [
+     18.0,
+     -26.75,
+     -0.04
+    ],
+    [
+     18.0,
+     -27.0,
+     -0.04
+    ],
+    [
+     18.0,
+     -27.25,
+     -0.04
+    ],
+    [
+     18.0,
+     -27.5,
+     -0.04
+    ],
+    [
+     18.0,
+     -27.75,
+     -0.04
+    ],
+    [
+     18.0,
+     -28.0,
+     -0.04
+    ],
+    [
+     18.0,
+     -28.25,
+     -0.04
+    ],
+    [
+     18.0,
+     -28.5,
+     -0.04
+    ],
+    [
+     18.0,
+     -28.75,
+     -0.04
+    ],
+    [
+     18.0,
+     -29.0,
+     -0.04
+    ],
+    [
+     18.0,
+     -29.25,
+     -0.04
+    ],
+    [
+     18.0,
+     -29.5,
+     -0.04
+    ],
+    [
+     18.0,
+     -29.75,
+     -0.04
+    ],
+    [
+     18.0,
+     -30.0,
+     -0.04
+    ],
+    [
+     18.0,
+     -30.25,
+     -0.04
+    ],
+    [
+     18.0,
+     -30.5,
+     -0.04
+    ],
+    [
+     18.0,
+     -30.75,
+     -0.04
+    ],
+    [
+     18.0,
+     -31.0,
+     -0.04
+    ],
+    [
+     18.0,
+     -31.25,
+     -0.04
+    ],
+    [
+     18.0,
+     -31.5,
+     -0.04
+    ],
+    [
+     18.0,
+     -31.75,
+     -0.04
+    ],
+    [
+     18.0,
+     -32.0,
+     -0.04
+    ],
+    [
+     18.0,
+     -32.25,
+     -0.04
+    ],
+    [
+     18.25,
+     -32.5,
+     -0.04
+    ],
+    [
+     18.25,
+     -33.25,
+     -0.04
+    ],
+    [
+     20.62,
+     -33.12,
+     -0.1
+    ],
+    [
+     23.0,
+     -33.0,
+     -0.12
+    ],
+    [
+     24.0,
+     -31.5,
+     -0.1
+    ],
+    [
+     26.2,
+     -31.7,
+     -0.35
+    ],
+    [
+     28.4,
+     -31.9,
+     -0.2
+    ],
+    [
+     30.6,
+     -32.1,
+     -0.27
+    ],
+    [
+     32.8,
+     -32.3,
+     -0.27
+    ],
+    [
+     35.0,
+     -32.5,
+     -0.26
+    ],
+    [
+     36.25,
+     -32.0,
+     -0.28
+    ],
+    [
+     37.5,
+     -31.5,
+     -0.32
+    ],
+    [
+     38.5,
+     -30.5,
+     -0.44
+    ]
+   ],
+   "pauses": [
+    {
+     "index": 0,
+     "seconds": 4.0,
+     "clip": "WomanBonnet_Idle_Shawl"
+    }
+   ],
+   "meet_index": 42,
+   "passes_reserved": []
+  },
+  {
+   "id": "beach_children",
+   "npc": "GirlPinafore",
+   "mode": "loop",
+   "kind": "beach",
+   "note": "v4 children loop, now the girl alone; meets Pip at its south-west corner",
+   "length_m": 15.8,
+   "points": [
+    [
+     29.5,
+     -1.25,
+     22.5
+    ],
+    [
+     31.17,
+     -1.28,
+     22.33
+    ],
+    [
+     32.83,
+     -1.36,
+     22.17
+    ],
+    [
+     34.5,
+     -1.33,
+     22.0
+    ],
+    [
+     35.25,
+     -1.1,
+     24.25
+    ],
+    [
+     35.5,
+     -1.03,
+     24.5
+    ],
+    [
+     35.5,
+     -0.97,
+     24.75
+    ],
+    [
+     35.25,
+     -0.97,
+     24.75
+    ],
+    [
+     33.5,
+     -0.99,
+     24.75
+    ],
+    [
+     31.75,
+     -1.0,
+     24.75
+    ],
+    [
+     30.0,
+     -0.99,
+     24.75
+    ]
+   ],
+   "points_blender": [
+    [
+     29.5,
+     -22.5,
+     -1.25
+    ],
+    [
+     31.17,
+     -22.33,
+     -1.28
+    ],
+    [
+     32.83,
+     -22.17,
+     -1.36
+    ],
+    [
+     34.5,
+     -22.0,
+     -1.33
+    ],
+    [
+     35.25,
+     -24.25,
+     -1.1
+    ],
+    [
+     35.5,
+     -24.5,
+     -1.03
+    ],
+    [
+     35.5,
+     -24.75,
+     -0.97
+    ],
+    [
+     35.25,
+     -24.75,
+     -0.97
+    ],
+    [
+     33.5,
+     -24.75,
+     -0.99
+    ],
+    [
+     31.75,
+     -24.75,
+     -1.0
+    ],
+    [
+     30.0,
+     -24.75,
+     -0.99
+    ]
+   ],
+   "pauses": [
+    {
+     "index": 3,
+     "seconds": 4.0,
+     "clip": "GirlPinafore_Idle_Fidget"
+    }
+   ],
+   "meet_index": 10,
+   "passes_reserved": []
+  },
+  {
+   "id": "beach_errand",
+   "npc": "BoyCap",
+   "mode": "pingpong",
+   "kind": "beach",
+   "note": "through the gap between the net sheds and back; stops 1.1 m south of the girl's loop to talk",
+   "length_m": 8.3,
+   "points": [
+    [
+     30.0,
+     -0.88,
+     25.75
+    ],
+    [
+     29.92,
+     -0.46,
+     27.26
+    ],
+    [
+     29.75,
+     -0.46,
+     28.5
+    ],
+    [
+     29.25,
+     -0.44,
+     30.25
+    ],
+    [
+     27.38,
+     -0.48,
+     30.25
+    ],
+    [
+     25.5,
+     -0.23,
+     30.25
+    ]
+   ],
+   "points_blender": [
+    [
+     30.0,
+     -25.75,
+     -0.88
+    ],
+    [
+     29.92,
+     -27.26,
+     -0.46
+    ],
+    [
+     29.75,
+     -28.5,
+     -0.46
+    ],
+    [
+     29.25,
+     -30.25,
+     -0.44
+    ],
+    [
+     27.38,
+     -30.25,
+     -0.48
+    ],
+    [
+     25.5,
+     -30.25,
+     -0.23
+    ]
+   ],
+   "pauses": [
+    {
+     "index": 5,
+     "seconds": 3.0,
+     "clip": "BoyCap_Idle_Fidget"
+    }
+   ],
+   "meet_index": 0,
+   "passes_reserved": []
+  }
+ ],
+ "meeting_spots": [
+  {
+   "id": "east_quay",
+   "center": [
+    6.75,
+    0.0,
+    22.25
+   ],
+   "center_blender": [
+    6.75,
+    -22.25,
+    0.0
+   ],
+   "gap_m": 1.0,
+   "stands": {
+    "GentlemanTopHat": {
+     "route_index": 16,
+     "point": [
+      6.75,
+      0.0,
+      22.75
+     ]
+    },
+    "FishermanKnit": {
+     "route_index": 26,
+     "point": [
+      6.75,
+      0.0,
+      21.75
+     ]
+    }
+   }
+  },
+  {
+   "id": "tavern_quay",
+   "center": [
+    -13.125,
+    0.0,
+    19.75
+   ],
+   "center_blender": [
+    -13.125,
+    -19.75,
+    0.0
+   ],
+   "gap_m": 1.25,
+   "stands": {
+    "SailorStriped": {
+     "route_index": 0,
+     "point": [
+      -12.5,
+      0.0,
+      19.75
+     ]
+    },
+    "DockWorker": {
+     "route_index": 0,
+     "point": [
+      -13.75,
+      0.0,
+      19.75
+     ]
+    }
+   }
+  },
+  {
+   "id": "bench",
+   "center": [
+    39.0,
+    -0.465,
+    30.25
+   ],
+   "center_blender": [
+    39.0,
+    -30.25,
+    -0.465
+   ],
+   "gap_m": 1.12,
+   "stands": {
+    "FishermanOilskin": {
+     "route_index": 25,
+     "point": [
+      39.5,
+      -0.49,
+      30.0
+     ]
+    },
+    "WomanBonnet": {
+     "route_index": 42,
+     "point": [
+      38.5,
+      -0.44,
+      30.5
+     ]
+    }
+   }
+  },
+  {
+   "id": "net_sheds",
+   "center": [
+    30.0,
+    -0.935,
+    25.25
+   ],
+   "center_blender": [
+    30.0,
+    -25.25,
+    -0.935
+   ],
+   "gap_m": 1.0,
+   "stands": {
+    "GirlPinafore": {
+     "route_index": 10,
+     "point": [
+      30.0,
+      -0.99,
+      24.75
+     ]
+    },
+    "BoyCap": {
+     "route_index": 0,
+     "point": [
+      30.0,
+      -0.88,
+      25.75
+     ]
+    }
+   }
+  }
+ ],
+ "pairings": [
+  {
+   "id": "east_quay",
+   "spot": "east_quay",
+   "members": [
+    "GentlemanTopHat",
+    "FishermanKnit"
+   ],
+   "first_speaker": "FishermanKnit",
+   "chat_s": 18.0,
+   "note": "Mr Thorne buys his supper fish from Tobias at the pier mouth corner of the east quay",
+   "lines_from": "personalities.json characters[].dialogue.talk / listen"
+  },
+  {
+   "id": "tavern_quay",
+   "spot": "tavern_quay",
+   "members": [
+    "SailorStriped",
+    "DockWorker"
+   ],
+   "first_speaker": "SailorStriped",
+   "chat_s": 20.0,
+   "note": "Jack and Ned on the sea-side lane opposite the tavern",
+   "lines_from": "personalities.json characters[].dialogue.talk / listen"
+  },
+  {
+   "id": "bench",
+   "spot": "bench",
+   "members": [
+    "FishermanOilskin",
+    "WomanBonnet"
+   ],
+   "first_speaker": "WomanBonnet",
+   "chat_s": 20.0,
+   "note": "Abel and Martha beside the beach bench",
+   "lines_from": "personalities.json characters[].dialogue.talk / listen"
+  },
+  {
+   "id": "net_sheds",
+   "spot": "net_sheds",
+   "members": [
+    "GirlPinafore",
+    "BoyCap"
+   ],
+   "first_speaker": "GirlPinafore",
+   "chat_s": 14.0,
+   "note": "Elsie and Pip between the net sheds",
+   "lines_from": "personalities.json characters[].dialogue.talk / listen"
+  }
+ ],
+ "kinematic_check": {
+  "note": "python 2-D check of the meeting schedule along the planned lanes, NO steering (scripts/make_routes_v5.py); the Godot test is authoritative",
+  "meetings": {
+   "east_quay": [
+    8.1,
+    209.7,
+    411.3
+   ],
+   "tavern_quay": [
+    16.2,
+    259.1,
+    502.0
+   ],
+   "bench": [
+    25.3,
+    176.3,
+    327.3,
+    478.3
+   ],
+   "net_sheds": [
+    10.2,
+    54.7,
+    99.2,
+    143.7,
+    188.2,
+    232.7,
+    277.2,
+    321.7,
+    366.2,
+    410.7,
+    455.2,
+    499.7,
+    544.2,
+    588.7
+   ]
+  },
+  "closest_120s": {
+   "FishermanOilskin-FishermanKnit": [
+    33.77,
+    25.3
+   ],
+   "FishermanOilskin-SailorStriped": [
+    46.5,
+    49.0
+   ],
+   "FishermanOilskin-DockWorker": [
+    54.23,
+    36.2
+   ],
+   "FishermanOilskin-GentlemanTopHat": [
+    29.29,
+    45.3
+   ],
+   "FishermanOilskin-GirlPinafore": [
+    6.28,
+    120.0
+   ],
+   "FishermanOilskin-BoyCap": [
+    9.1,
+    113.5
+   ],
+   "FishermanKnit-SailorStriped": [
+    7.15,
+    0.0
+   ],
+   "FishermanKnit-DockWorker": [
+    15.19,
+    37.2
+   ],
+   "FishermanKnit-WomanBonnet": [
+    27.44,
+    7.9
+   ],
+   "FishermanKnit-GirlPinafore": [
+    23.07,
+    26.2
+   ],
+   "FishermanKnit-BoyCap": [
+    23.59,
+    8.7
+   ],
+   "SailorStriped-GentlemanTopHat": [
+    4.67,
+    0.0
+   ],
+   "SailorStriped-WomanBonnet": [
+    30.32,
+    82.8
+   ],
+   "SailorStriped-GirlPinafore": [
+    33.78,
+    58.3
+   ],
+   "SailorStriped-BoyCap": [
+    30.83,
+    0.0
+   ],
+   "DockWorker-GentlemanTopHat": [
+    20.72,
+    26.2
+   ],
+   "DockWorker-WomanBonnet": [
+    49.55,
+    0.0
+   ],
+   "DockWorker-GirlPinafore": [
+    43.34,
+    28.1
+   ],
+   "DockWorker-BoyCap": [
+    40.63,
+    33.1
+   ],
+   "GentlemanTopHat-WomanBonnet": [
+    8.23,
+    108.0
+   ],
+   "GentlemanTopHat-GirlPinafore": [
+    18.52,
+    72.6
+   ],
+   "GentlemanTopHat-BoyCap": [
+    16.1,
+    33.1
+   ],
+   "WomanBonnet-GirlPinafore": [
+    6.51,
+    45.4
+   ],
+   "WomanBonnet-BoyCap": [
+    1.83,
+    3.8
+   ]
+  }
+ }
+}

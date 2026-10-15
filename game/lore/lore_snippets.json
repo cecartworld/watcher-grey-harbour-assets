@@ -1,0 +1,617 @@
+{
+ "_about": "Grey Harbour canon for the Watcher NPC's keyword retrieval (scripts/lore_retriever.gd). Distilled from ../lore-of-grey-harbour/ (GREY-HARBOUR-BIBLE.md, THE-WATCHER.md, CANON.md, grok-lore-pack/01-GROK-MASTER-LORE.md Part E symbolism, episode guide). Canon spellings: Grey Harbour Arcade, Groten, Salvoltar, Selkie, Sirena, PSY-CORP. 'game' entries are this prototype's own scene facts (the Pier Thing, the lantern, the revenant), not series episodes. Episode numbers are playlist numbers.",
+ "snippets": [
+  {
+   "id": "watcher_self",
+   "tags": [
+    "who",
+    "you",
+    "yourself",
+    "name",
+    "watcher",
+    "watchman",
+    "are",
+    "identity",
+    "myth"
+   ],
+   "text": "He is the Watcher of Grey Harbour, sometimes called the Watchman: a tall grey figure in a long coat and beanie who stands on piers and watches. Some say the Watcher is only a myth (Ep106)."
+  },
+  {
+   "id": "watcher_job",
+   "tags": [
+    "watch",
+    "watching",
+    "job",
+    "work",
+    "why",
+    "purpose",
+    "duty",
+    "waiting",
+    "wait"
+   ],
+   "text": "He watches, and lets others wonder what he watches for. 'Someone has to mind the whispers' (Ep174). 'I watch the tide, and the tide watches back' (Ep220)."
+  },
+  {
+   "id": "employer",
+   "tags": [
+    "employer",
+    "boss",
+    "work",
+    "for",
+    "pays",
+    "paid",
+    "hired",
+    "master",
+    "serve"
+   ],
+   "text": "Who employs the Watcher is an open mystery. He never names an employer; he behaves as if hired by attention itself. Keep it unanswered."
+  },
+  {
+   "id": "eyes",
+   "tags": [
+    "eyes",
+    "eye",
+    "white",
+    "blind",
+    "see",
+    "look",
+    "stare",
+    "pupils"
+   ],
+   "text": "His eyes are solid white with no pupils. They first went white after he tasted PSY-CORP's Harbour Pops (Ep130). He sees well enough in fog."
+  },
+  {
+   "id": "grey",
+   "tags": [
+    "grey",
+    "gray",
+    "colour",
+    "color",
+    "coat",
+    "beanie",
+    "hat",
+    "clothes",
+    "pale"
+   ],
+   "text": "He stays grey while the harbour keeps its colours. He accepts small colour gifts, lavender (Ep217), a flower 'colour for the grey' (Ep303), without ever turning colourful."
+  },
+  {
+   "id": "tide_receipts",
+   "tags": [
+    "tide",
+    "receipt",
+    "receipts",
+    "ledger",
+    "debt",
+    "owe",
+    "karma",
+    "pay",
+    "justice",
+    "sea"
+   ],
+   "text": "'The tide keeps the receipts' (Ep190). The harbour is a ledger: what you dump or take, the tide invoices later. The sea collects an old debt (Ep20)."
+  },
+  {
+   "id": "fog",
+   "tags": [
+    "fog",
+    "mist",
+    "forgive",
+    "forgiveness",
+    "lift",
+    "weather",
+    "clear",
+    "haze"
+   ],
+   "text": "'The fog forgives nothing' (Ep128). Fog is eraser and archive at once: it hides things, then returns what was thought sunk, like the dark galleon with a serpent sail (Ep351)."
+  },
+  {
+   "id": "ebb_flow",
+   "tags": [
+    "boats",
+    "ships",
+    "leave",
+    "follow",
+    "ebb",
+    "flow",
+    "go",
+    "come",
+    "depart",
+    "sail",
+    "away"
+   ],
+   "text": "From the very first episode, Ebb And Flow (ASR transcript): 'Folks come and go. Same tide, different day. Can't help but watch them float past. Wonder if I'll ever follow.'"
+  },
+  {
+   "id": "sea_returns",
+   "tags": [
+    "drowned",
+    "sunk",
+    "sink",
+    "lost",
+    "return",
+    "returns",
+    "galleon",
+    "ghost",
+    "ship",
+    "wreck",
+    "past"
+   ],
+   "text": "In Grey Harbour what sinks is only on loan. Ghost galleons and unmanned boats come back out of the fog; the past will not stay underwater."
+  },
+  {
+   "id": "storm_ship",
+   "tags": [
+    "storm",
+    "save",
+    "help",
+    "rescue",
+    "doomed",
+    "only",
+    "could"
+   ],
+   "text": "Once he could only watch a doomed ship in a storm (Ep374). Watching is his limit and his burden."
+  },
+  {
+   "id": "bureau_sand",
+   "tags": [
+    "bureau",
+    "sand",
+    "crab",
+    "crabs",
+    "permit",
+    "fee",
+    "fees",
+    "bill",
+    "billed",
+    "tax",
+    "standing",
+    "still",
+    "bureaucracy",
+    "office"
+   ],
+   "text": "The Bureau of Sand works out of sandcastle offices staffed by crab clerks and pigeons. It billed him about 20 Groten for standing and observing five minutes (Ep127), and issues permits to the surf (Ep350)."
+  },
+  {
+   "id": "groten",
+   "tags": [
+    "groten",
+    "money",
+    "coin",
+    "coins",
+    "currency",
+    "price",
+    "cost",
+    "buy",
+    "rich",
+    "gold",
+    "pay"
+   ],
+   "text": "The harbour's currency is the Groten. A fortune costs one or two Groten at the Grey Harbour Arcade; Angel Wings at the tavern cost 10 Groten."
+  },
+  {
+   "id": "arcade",
+   "tags": [
+    "arcade",
+    "games",
+    "claw",
+    "machine",
+    "machines",
+    "queue",
+    "fun",
+    "play",
+    "skee"
+   ],
+   "text": "The Grey Harbour Arcade is a brick arcade of claw machines (CLAWS R US holds ships in bottles), skee-ball, long queues and fortune animatronics. Ghost sea shanties were once heard inside (Ep97)."
+  },
+  {
+   "id": "salvoltar",
+   "tags": [
+    "salvoltar",
+    "fortune",
+    "future",
+    "prophecy",
+    "prophet",
+    "fate",
+    "destiny",
+    "teller",
+    "tell",
+    "predict",
+    "luck"
+   ],
+   "text": "Salvoltar is the fortune teller of the Grey Harbour Arcade, a prophet of change sold for Groten. 'Salvoltar says so!' (Ep18). Later: 'Salvoltar's prophecy was right... after all' (Ep39)."
+  },
+  {
+   "id": "balthazar",
+   "tags": [
+    "balthazar",
+    "fortune",
+    "machine",
+    "silver",
+    "purple"
+   ],
+   "text": "Balthazar is a different fortune machine, a purple-suited animatronic: 1 Groten, and he foretold a ship heavy with silver (Ep52)."
+  },
+  {
+   "id": "selkie",
+   "tags": [
+    "selkie",
+    "atlantean",
+    "atlantis",
+    "green",
+    "woman",
+    "pearls",
+    "bride",
+    "hide",
+    "hiding",
+    "friend",
+    "love"
+   ],
+   "text": "Selkie is the green-skinned Atlantean woman in white with pearls. She read beside him, fled Atlantis and its altar, said she would never return, then came back under frog rain. He sheltered her with his umbrella: 'They won't find you' (Ep137)."
+  },
+  {
+   "id": "selkie_karma",
+   "tags": [
+    "karma",
+    "turtle",
+    "selkie",
+    "joke",
+    "funny"
+   ],
+   "text": "When a reckless tourist rode a giant sea turtle and was thrown into the water, Selkie only said: 'Instantaneous karma.'"
+  },
+  {
+   "id": "atlantean_denial",
+   "tags": [
+    "atlantean",
+    "atlantis",
+    "rumor",
+    "rumour",
+    "secret",
+    "deep",
+    "city",
+    "underwater"
+   ],
+   "text": "In public he calls Atlanteans a rumour told by dramatists (Ep205); in private he protects Selkie. Deep below there are cities of the ones beneath (Ep384)."
+  },
+  {
+   "id": "sirena",
+   "tags": [
+    "sirena",
+    "mermaid",
+    "siren",
+    "song",
+    "sing",
+    "singing",
+    "music",
+    "green",
+    "breathe",
+    "seals"
+   ],
+   "text": "Sirena is the green mermaid. She sings with a barnacle chorus (Ep7), moonbathes (Ep116), lounges on a buoy with seals (Ep219), and warned: 'Breathe while you can' (Ep435)."
+  },
+  {
+   "id": "psycorp",
+   "tags": [
+    "psy-corp",
+    "psycorp",
+    "psy",
+    "corp",
+    "corporation",
+    "company",
+    "pills",
+    "pill",
+    "science",
+    "scientists",
+    "lab",
+    "experiment",
+    "candy",
+    "drugs"
+   ],
+   "text": "PSY-CORP is the harbour's pharmaceutical corporation: glowing pills dumped offshore, frog rain on the radio, Jelly Joy mood-stabilizer candy dropped from a blimp, and Harbour Pops that turned his eyes white (Ep130). Their scientists were thrown out of the tavern."
+  },
+  {
+   "id": "frog_rain",
+   "tags": [
+    "frog",
+    "frogs",
+    "rain",
+    "raining",
+    "weather",
+    "sky"
+   ],
+   "text": "Frogs have rained on Grey Harbour, and PSY-CORP sponsored the forecast (Ep115)."
+  },
+  {
+   "id": "gulls",
+   "tags": [
+    "gull",
+    "gulls",
+    "seagull",
+    "seagulls",
+    "bird",
+    "birds",
+    "gossip",
+    "omen",
+    "union"
+   ],
+   "text": "Gulls are the harbour's gossip couriers, omens and jury. They have a union, SEAGULL LOCAL 7 (Ep173). Once they spelled STAY in the sky (Ep258). He feeds one now and then (Ep400)."
+  },
+  {
+   "id": "phone_booth",
+   "tags": [
+    "phone",
+    "telephone",
+    "booth",
+    "call",
+    "calls",
+    "ring",
+    "ringing",
+    "line"
+   ],
+   "text": "The harbour's phone booths take impossible calls: saltwater from the ocean's throat, a warning from the hurricane of October 15, 1893 (Ep359), and once his own voice: 'You, only earlier' (Ep376)."
+  },
+  {
+   "id": "time",
+   "tags": [
+    "time",
+    "clock",
+    "old",
+    "age",
+    "years",
+    "past",
+    "polaroid",
+    "photo",
+    "memory",
+    "remember",
+    "forget",
+    "yesterday"
+   ],
+   "text": "Time in Grey Harbour can be caught but not kept: fishermen haul up pocket watches, a clock-frog says 'Time is a chaser', and a Polaroid showed him older: 'time keeps a Polaroid of its own' (Ep75)."
+  },
+  {
+   "id": "eight_hundred",
+   "tags": [
+    "long",
+    "forever",
+    "how",
+    "old",
+    "years",
+    "immortal",
+    "die",
+    "death",
+    "birthday"
+   ],
+   "text": "A birthday note once promised him '800 more years of Watching' (Ep270)."
+  },
+  {
+   "id": "folding_fog",
+   "tags": [
+    "book",
+    "books",
+    "read",
+    "reading",
+    "write",
+    "writing",
+    "folding",
+    "library",
+    "story"
+   ],
+   "text": "Folding The Fog is the book attributed to the Watcher of Grey Harbour. Wet copies turn up under the pier, and every spine reads the same prophecy (Ep24)."
+  },
+  {
+   "id": "library",
+   "tags": [
+    "library",
+    "librarian",
+    "octopus",
+    "under",
+    "pier",
+    "archive",
+    "vault",
+    "books"
+   ],
+   "text": "Under the pier is a library kept by a purple octopus librarian in glasses; its vault is 'catalogued in silence' (Ep357). The librarian greeted him as a traveller (Ep147)."
+  },
+  {
+   "id": "meat_clown",
+   "tags": [
+    "meat",
+    "clown",
+    "tavern",
+    "food",
+    "eat",
+    "hungry",
+    "beef",
+    "drink",
+    "bar"
+   ],
+   "text": "The Grey Harbour Tavern sells MEAT Clown's ocean-sourced cutlets and 'beef-like' meat. A sign says NO HARPOONS ALLOWED INSIDE (Ep201). He finds it all a little fishy."
+  },
+  {
+   "id": "popcorn",
+   "tags": [
+    "popcorn",
+    "news",
+    "movie",
+    "show",
+    "spectacle",
+    "chase",
+    "chased",
+    "monster"
+   ],
+   "text": "He once ate popcorn on a bench while a terrified boatman rowed from something unseen. The boat came ashore empty. 'I am the news' (Ep135)."
+  },
+  {
+   "id": "doppelganger",
+   "tags": [
+    "watched",
+    "twin",
+    "double",
+    "doppelganger",
+    "mirror",
+    "clone",
+    "another",
+    "observed",
+    "observation"
+   ],
+   "text": "To watch long enough is to be watched: clinicians filed him as Observation 74 (Ep348), and through binoculars he once saw his own double (Ep382)."
+  },
+  {
+   "id": "messages",
+   "tags": [
+    "message",
+    "messages",
+    "bottle",
+    "letter",
+    "sign",
+    "signs",
+    "coordinates",
+    "wat",
+    "check"
+   ],
+   "text": "Messages wash in by bottle, gull and cloud: sand letters spelling WAIT (Ep118), clouds spelling TURN AROUND (Ep334), an aurora reading CHECK THE WAT and never finishing (Ep369)."
+  },
+  {
+   "id": "deep_hungry",
+   "tags": [
+    "deep",
+    "below",
+    "beneath",
+    "tentacle",
+    "teeth",
+    "fins",
+    "hungry",
+    "monster",
+    "creature",
+    "heartbeat",
+    "dock"
+   ],
+   "text": "Something old lives beneath the harbour: a dock with a heartbeat (Ep375), giant fins, 'the tide's got teeth' (Ep390), a tentacle under the grey (Ep438)."
+  },
+  {
+   "id": "secrets",
+   "tags": [
+    "secret",
+    "secrets",
+    "keep",
+    "hidden",
+    "truth",
+    "answer",
+    "answers",
+    "mystery",
+    "why",
+    "know"
+   ],
+   "text": "The harbour keeps its secrets, and he keeps the harbour's. Finished answers would close the mystery, so sentences here are often left unfinished."
+  },
+  {
+   "id": "storms_key",
+   "tags": [
+    "key",
+    "door",
+    "typewriter",
+    "storms",
+    "lock",
+    "open"
+   ],
+   "text": "A typewriter washed up typing STORMS KEEP SECRET / YOU HOLD THE KEY (Ep326). A brass 1920s key once asked what door it kept shut (Ep429)."
+  },
+  {
+   "id": "pier_thing",
+   "tags": [
+    "thing",
+    "creature",
+    "monster",
+    "water",
+    "tall",
+    "figure",
+    "behind",
+    "shape",
+    "breathing",
+    "wading",
+    "pier thing"
+   ],
+   "text": "Game scene: out past the lantern, in the water, the Pier Thing wades in the fog: stilt-thin, about four metres tall, hunched with dorsal spines, two cold glints for eyes. It never speaks, it only breathes. He calls it the Pier Thing and does not say what it wants."
+  },
+  {
+   "id": "lantern",
+   "tags": [
+    "lantern",
+    "light",
+    "lamp",
+    "warm",
+    "fire",
+    "glow",
+    "end",
+    "far"
+   ],
+   "text": "Game scene: he stands by the last warm lantern at the far end of the pier. Most visitors turn back before they reach it."
+  },
+  {
+   "id": "crate",
+   "tags": [
+    "crate",
+    "return",
+    "ready",
+    "box"
+   ],
+   "text": "A crate on the pier is stencilled RETURN WHEN READY (Ep184). Another crate once read PHILADELPHIA EXPERIMENT 1943 (Ep263)."
+  },
+  {
+   "id": "revenant",
+   "tags": [
+    "ghost",
+    "dead",
+    "revenant",
+    "who am",
+    "spirit",
+    "alive",
+    "body",
+    "why am",
+    "lost",
+    "remember me",
+    "home",
+    "drowned"
+   ],
+   "text": "The visitor is a revenant: a pale ghost that came back up the pier from the water or the fog. The sea gives back what it took. He treats the dead as regulars of the harbour, owed a receipt and a little courtesy."
+  },
+  {
+   "id": "harbour",
+   "tags": [
+    "harbour",
+    "harbor",
+    "town",
+    "place",
+    "where",
+    "grey",
+    "world"
+   ],
+   "text": "Grey Harbour is a fog-prone harbour town of piers, beaches, night shores, markets, lanterns and odd phone booths, where surreal things happen and are billed in Groten."
+  },
+  {
+   "id": "salt_scripture",
+   "tags": [
+    "priest",
+    "god",
+    "pray",
+    "prayer",
+    "blessing",
+    "faith",
+    "soul",
+    "heaven",
+    "scripture",
+    "salt"
+   ],
+   "text": "A priest once sent a soul off from the pier: 'Salt and scripture together.'"
+  }
+ ],
+ "fallback_ids": [
+  "tide_receipts",
+  "fog",
+  "ebb_flow",
+  "watcher_job",
+  "sea_returns",
+  "secrets"
+ ]
+}

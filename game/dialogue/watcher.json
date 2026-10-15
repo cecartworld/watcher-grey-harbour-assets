@@ -1,0 +1,2955 @@
+{
+ "format": "grey-harbour-dialogue",
+ "version": 1,
+ "_about": "The Watcher's preset branching dialogue (see dialogue/README.md). Lines map 1:1 to pre-rendered voice files (voice = res://audio/voice/watcher/<id>.ogg); dialogue/lines.json is the speakable export for Cornelius. Canon: ../lore-of-grey-harbour/ (CANON.md spellings). Numbers are written as words so text and voice match.",
+ "npc": "watcher",
+ "speaker_name": "The Watcher",
+ "voice_path": "res://audio/voice/watcher/{id}.ogg",
+ "entry": {
+  "first_meeting": "w_intro_001",
+  "return": "w_greet"
+ },
+ "barks": {
+  "approach": [
+   "w_bark_appr_001",
+   "w_bark_appr_002",
+   "w_bark_appr_003",
+   "w_bark_appr_004",
+   "w_bark_appr_005"
+  ],
+  "idle": [
+   "w_bark_idle_001",
+   "w_bark_idle_002",
+   "w_bark_idle_003",
+   "w_bark_idle_004",
+   "w_bark_idle_005",
+   "w_bark_idle_006",
+   "w_bark_idle_007",
+   "w_bark_idle_008"
+  ],
+  "ambient": [
+   "w_bark_amb_001",
+   "w_bark_amb_002",
+   "w_bark_amb_003",
+   "w_bark_amb_004",
+   "w_bark_amb_005",
+   "w_bark_amb_006",
+   "w_bark_amb_007",
+   "w_bark_amb_008",
+   "w_bark_amb_009",
+   "w_bark_amb_010",
+   "w_bark_amb_011"
+  ]
+ },
+ "visit_flags": [
+  {
+   "flag": "visited_market",
+   "boxes": [
+    [
+     7.55,
+     2.0,
+     6.0,
+     12.3,
+     6.0,
+     6.6
+    ]
+   ],
+   "note": "Market pier (market_pier music box)"
+  },
+  {
+   "flag": "visited_charms",
+   "points": [
+    [
+     7.6,
+     0.0,
+     7.0,
+     1.7
+    ]
+   ],
+   "note": "in the aisle in front of PIER WITCHES' CHARMS (x 7.6, north row; scripts/market_pier.gd)"
+  },
+  {
+   "flag": "met_salvoltar",
+   "note": "at the Grey Harbour Arcade, the quay building facing the sea (the 'tavern' music box; it used to carry a TAVERN sign). Salvoltar is ONLY here (CEC, 2 Oct 2026)",
+   "boxes": [
+    [
+     -13.9,
+     2.0,
+     23.75,
+     9.4,
+     8.0,
+     5.5
+    ]
+   ]
+  },
+  {
+   "flag": "visited_shed",
+   "points": [
+    [
+     -1.9,
+     0.0,
+     -25.6,
+     1.6
+    ]
+   ],
+   "note": "on the shed landing at the red door (scripts/pier_shed.gd DOOR_Z)"
+  },
+  {
+   "flag": "visited_telephone",
+   "boxes": [
+    [
+     39.7,
+     0.5,
+     25.3,
+     5.0,
+     5.0,
+     5.0
+    ]
+   ],
+   "nodes": [
+    {
+     "name": "GH_TelephoneBooth",
+     "radius": 2.2
+    }
+   ],
+   "note": "the drowned beach booth (phone_booth box) or the pier booth"
+  },
+  {
+   "flag": "visited_bureau",
+   "boxes": [
+    [
+     46.4,
+     0.5,
+     32.7,
+     5.0,
+     3.0,
+     5.0
+    ],
+    [
+     7.2,
+     2.0,
+     29.25,
+     4.4,
+     6.0,
+     5.0
+    ]
+   ],
+   "note": "the sandcastle on the shingle or the plaza kiosk"
+  },
+  {
+   "flag": "visited_tavern",
+   "boxes": [
+    [
+     0.0,
+     2.0,
+     32.0,
+     10.0,
+     8.0,
+     4.0
+    ]
+   ],
+   "note": "the Grey Harbour Tavern on the plaza (ship_chandler box). The quay building is the Arcade now"
+  },
+  {
+   "flag": "visited_times",
+   "boxes": [
+    [
+     12.9,
+     2.0,
+     23.75,
+     9.4,
+     8.0,
+     5.5
+    ]
+   ],
+   "note": "in front of the Grey Harbour Times"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "w_intro_001",
+   "topic": "intro",
+   "speaker": "watcher",
+   "text": "Another revenant, come up out of the fog.\nMost turn back at the lantern, little ghost.\nYou did not.",
+   "voice": "res://audio/voice/watcher/w_intro_001.ogg",
+   "choices": [
+    {
+     "text": "Who are you?",
+     "next": "w_intro_002"
+    },
+    {
+     "text": "Where am I?",
+     "next": "w_intro_005"
+    },
+    {
+     "text": "Say nothing.",
+     "next": "w_intro_008"
+    }
+   ]
+  },
+  {
+   "id": "w_intro_002",
+   "topic": "intro",
+   "speaker": "watcher",
+   "text": "They call me the Watcher of Grey Harbour.\nSome say Watchman. Some say myth.\nI answer to all three, when the tide allows.",
+   "voice": "res://audio/voice/watcher/w_intro_002.ogg",
+   "next": "w_intro_003"
+  },
+  {
+   "id": "w_intro_003",
+   "topic": "intro",
+   "speaker": "watcher",
+   "text": "I stand at the end of the pier and keep count.\nHulls, gulls, ghosts.\nTonight the count went up by one.",
+   "voice": "res://audio/voice/watcher/w_intro_003.ogg",
+   "choices": [
+    {
+     "text": "Am I one of your ghosts?",
+     "next": "w_intro_004"
+    },
+    {
+     "text": "What do you count them for?",
+     "next": "w_intro_011"
+    }
+   ]
+  },
+  {
+   "id": "w_intro_004",
+   "topic": "intro",
+   "speaker": "watcher",
+   "text": "Mine? No, pale one. You belong to the sea.\nIt lends its dead back to the harbour now and then.\nAlways on loan. Never as a gift.",
+   "voice": "res://audio/voice/watcher/w_intro_004.ogg",
+   "next": "w_intro_009"
+  },
+  {
+   "id": "w_intro_005",
+   "topic": "intro",
+   "speaker": "watcher",
+   "text": "Grey Harbour. The end of its longest pier.\nBehind you, the town and its lamps.\nIn front of you, the fog, and what wades in it.",
+   "voice": "res://audio/voice/watcher/w_intro_005.ogg",
+   "choices": [
+    {
+     "text": "What wades in it?",
+     "next": "w_intro_006"
+    },
+    {
+     "text": "How did I get here?",
+     "next": "w_intro_007"
+    }
+   ]
+  },
+  {
+   "id": "w_intro_006",
+   "topic": "intro",
+   "speaker": "watcher",
+   "text": "The Pier Thing. It breathes, it waits, it does not speak.\nDo not stare too long, little ghost.\nIt is a poor host, and a patient one.",
+   "voice": "res://audio/voice/watcher/w_intro_006.ogg",
+   "next": "w_intro_009"
+  },
+  {
+   "id": "w_intro_007",
+   "topic": "intro",
+   "speaker": "watcher",
+   "text": "Up out of the water, like the rest of them.\nThe tide keeps the receipts, revenant.\nYours says only, return when ready.",
+   "voice": "res://audio/voice/watcher/w_intro_007.ogg",
+   "next": "w_intro_009"
+  },
+  {
+   "id": "w_intro_008",
+   "topic": "intro",
+   "speaker": "watcher",
+   "text": "Silence. Good.\nThe fog does most of the talking out here.\nIt has had more practice than either of us.",
+   "voice": "res://audio/voice/watcher/w_intro_008.ogg",
+   "next": "w_intro_002"
+  },
+  {
+   "id": "w_intro_011",
+   "topic": "intro",
+   "speaker": "watcher",
+   "text": "Someone has to mind the whispers, little ghost.\nWho asks me to, and why,\nis a page the fog keeps folded.",
+   "voice": "res://audio/voice/watcher/w_intro_011.ogg",
+   "next": "w_intro_009"
+  },
+  {
+   "id": "w_intro_009",
+   "topic": "intro",
+   "speaker": "watcher",
+   "text": "Stay as long as you like. The lantern asks nothing.\nWalk the town, if you wish. Mind the Bureau of Sand.\nThey bill for standing still.",
+   "voice": "res://audio/voice/watcher/w_intro_009.ogg",
+   "set_flag": "met_watcher",
+   "choices": [
+    {
+     "text": "I have more questions.",
+     "next": "w_hub"
+    },
+    {
+     "text": "I will walk the town.",
+     "next": "w_intro_012"
+    }
+   ]
+  },
+  {
+   "id": "w_intro_012",
+   "topic": "intro",
+   "speaker": "watcher",
+   "text": "Go on, then, pale one.\nThe town will look straight through you. Let it.\nCome back when the fog tells you to.",
+   "voice": "res://audio/voice/watcher/w_intro_012.ogg",
+   "end": true
+  },
+  {
+   "id": "w_greet",
+   "topic": "greeting",
+   "type": "branch",
+   "speaker": "none",
+   "branches": [
+    {
+     "require_flag": [
+      "met_salvoltar",
+      "!greeted_salvoltar"
+     ],
+     "next": "w_greet_arcade"
+    },
+    {
+     "require_flag": [
+      "visited_charms",
+      "!greeted_charms"
+     ],
+     "next": "w_greet_charms"
+    },
+    {
+     "require_flag": [
+      "visited_market",
+      "!greeted_market"
+     ],
+     "next": "w_greet_market_002"
+    },
+    {
+     "require_flag": [
+      "visited_shed",
+      "!greeted_shed"
+     ],
+     "next": "w_greet_shed"
+    },
+    {
+     "require_flag": [
+      "visited_telephone",
+      "!greeted_telephone"
+     ],
+     "next": "w_greet_phone"
+    },
+    {
+     "require_flag": [
+      "visited_bureau",
+      "!greeted_bureau"
+     ],
+     "next": "w_greet_bureau_002"
+    },
+    {
+     "require_flag": [
+      "visited_tavern",
+      "!greeted_tavern"
+     ],
+     "next": "w_greet_tavern"
+    },
+    {
+     "require_flag": [
+      "visited_times",
+      "!greeted_times"
+     ],
+     "next": "w_greet_times_002"
+    },
+    {
+     "time": [
+      "morning"
+     ],
+     "next": "w_greet_morning"
+    },
+    {
+     "time": [
+      "noon"
+     ],
+     "next": "w_greet_noon"
+    },
+    {
+     "time": [
+      "dark"
+     ],
+     "next": "w_greet_dark"
+    }
+   ],
+   "next": "w_greet_twilight"
+  },
+  {
+   "id": "w_greet_morning",
+   "topic": "greeting",
+   "type": "branch",
+   "speaker": "none",
+   "random": true,
+   "branches": [
+    {
+     "next": "w_greet_morn_001"
+    },
+    {
+     "next": "w_greet_morn_002"
+    },
+    {
+     "next": "w_greet_morn_003"
+    }
+   ],
+   "next": "w_greet_morn_001"
+  },
+  {
+   "id": "w_greet_noon",
+   "topic": "greeting",
+   "type": "branch",
+   "speaker": "none",
+   "random": true,
+   "branches": [
+    {
+     "next": "w_greet_noon_001"
+    },
+    {
+     "next": "w_greet_noon_002"
+    },
+    {
+     "next": "w_greet_noon_003"
+    }
+   ],
+   "next": "w_greet_noon_001"
+  },
+  {
+   "id": "w_greet_twilight",
+   "topic": "greeting",
+   "type": "branch",
+   "speaker": "none",
+   "random": true,
+   "branches": [
+    {
+     "next": "w_greet_twi_004"
+    },
+    {
+     "next": "w_greet_twi_002"
+    },
+    {
+     "next": "w_greet_twi_003"
+    }
+   ],
+   "next": "w_greet_twi_004"
+  },
+  {
+   "id": "w_greet_dark",
+   "topic": "greeting",
+   "type": "branch",
+   "speaker": "none",
+   "random": true,
+   "branches": [
+    {
+     "next": "w_greet_dark_001"
+    },
+    {
+     "next": "w_greet_dark_002"
+    },
+    {
+     "next": "w_greet_dark_003"
+    },
+    {
+     "next": "w_greet_dark_004"
+    }
+   ],
+   "next": "w_greet_dark_001"
+  },
+  {
+   "id": "w_greet_morn_001",
+   "topic": "greeting",
+   "speaker": "watcher",
+   "text": "Morning, little ghost. The fog came in at four and has not left.\nNeither have I.",
+   "voice": "res://audio/voice/watcher/w_greet_morn_001.ogg",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_greet_morn_002",
+   "topic": "greeting",
+   "speaker": "watcher",
+   "text": "You are up early, revenant. Or you never went down.\nThe gulls are already gossiping about you.",
+   "voice": "res://audio/voice/watcher/w_greet_morn_002.ogg",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_greet_morn_003",
+   "topic": "greeting",
+   "speaker": "watcher",
+   "text": "Morning. The sun keeps its own schedule.\nIt hangs over the deep like a lantern someone forgot to put out.",
+   "voice": "res://audio/voice/watcher/w_greet_morn_003.ogg",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_greet_noon_001",
+   "topic": "greeting",
+   "speaker": "watcher",
+   "text": "Noon, pale one. The fog has thinned so the town can see itself.\nIt rarely likes what it sees.",
+   "voice": "res://audio/voice/watcher/w_greet_noon_001.ogg",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_greet_noon_002",
+   "topic": "greeting",
+   "speaker": "watcher",
+   "text": "Back at noon. The Market is busy and the Bureau is at lunch.\nYou picked the quiet end of the pier. Wise.",
+   "voice": "res://audio/voice/watcher/w_greet_noon_002.ogg",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_greet_noon_003",
+   "topic": "greeting",
+   "speaker": "watcher",
+   "text": "Ah. The revenant, in broad daylight.\nYou look almost solid at noon.\nDo not let it go to your head.",
+   "voice": "res://audio/voice/watcher/w_greet_noon_003.ogg",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_greet_twi_004",
+   "topic": "greeting",
+   "speaker": "watcher",
+   "text": "Twilight again, little ghost. The lamps are coming on.\nThe town lights every one, and still looks straight through you.",
+   "voice": "res://audio/voice/watcher/w_greet_twi_004.ogg",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_greet_twi_002",
+   "topic": "greeting",
+   "speaker": "watcher",
+   "text": "There you are. The fog brings visitors at this hour.\nIt rarely takes them home.",
+   "voice": "res://audio/voice/watcher/w_greet_twi_002.ogg",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_greet_twi_003",
+   "topic": "greeting",
+   "speaker": "watcher",
+   "text": "Back at the lantern, revenant.\nThe tide is turning. So, it seems, are you.",
+   "voice": "res://audio/voice/watcher/w_greet_twi_003.ogg",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_greet_dark_001",
+   "topic": "greeting",
+   "speaker": "watcher",
+   "text": "Dark, and you came anyway, pale one.\nThe sea is close tonight. I can hear it counting.",
+   "voice": "res://audio/voice/watcher/w_greet_dark_001.ogg",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_greet_dark_002",
+   "topic": "greeting",
+   "speaker": "watcher",
+   "text": "Little ghost. Stand in the lantern light.\nOut here after dark, it is good to know which shapes are friends.",
+   "voice": "res://audio/voice/watcher/w_greet_dark_002.ogg",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_greet_dark_003",
+   "topic": "greeting",
+   "speaker": "watcher",
+   "text": "The town sleeps. The telephone does not.\nAnd you, revenant, never needed to.",
+   "voice": "res://audio/voice/watcher/w_greet_dark_003.ogg",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_greet_dark_004",
+   "topic": "greeting",
+   "speaker": "watcher",
+   "text": "Little ghost. Look past the Arcade roof. The rig is lit again.\nEvery window burning, all night long.\nI do not trust anything that keeps my hours.",
+   "voice": "res://audio/voice/watcher/w_greet_dark_004.ogg",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_greet_arcade",
+   "topic": "greeting",
+   "speaker": "watcher",
+   "text": "You have been to the Grey Harbour Arcade, little ghost.\nThere is purple light still on your hood. Salvoltar's ball does that.\nDo not tell me your fortune. I prefer to find out late, like everyone else.",
+   "voice": "res://audio/voice/watcher/w_greet_arcade.ogg",
+   "set_flag": "greeted_salvoltar",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_greet_charms",
+   "topic": "greeting",
+   "speaker": "watcher",
+   "text": "You stood at the witches' charm booth, pale one.\nHerbs hung upside down, candles, jars of salt. Not one fortune among them.\nThe witches leave fortunes to the Arcade, and the Arcade to Salvoltar.",
+   "voice": "res://audio/voice/watcher/w_greet_charms.ogg",
+   "set_flag": [
+    "greeted_charms",
+    "greeted_market"
+   ],
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_greet_market_002",
+   "topic": "greeting",
+   "speaker": "watcher",
+   "text": "You have been to the Market pier, little ghost.\nYou smell of lamp oil and bottled fog.\nNot one merchant called to you, I expect. They only sell to the seen.",
+   "voice": "res://audio/voice/watcher/w_greet_market_002.ogg",
+   "set_flag": "greeted_market",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_greet_shed",
+   "topic": "greeting",
+   "speaker": "watcher",
+   "text": "You stood at the red door.\nYou did not knock, and that was wise.\nOr you knocked and nothing answered. That was also wise.",
+   "voice": "res://audio/voice/watcher/w_greet_shed.ogg",
+   "set_flag": "greeted_shed",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_greet_phone",
+   "topic": "greeting",
+   "speaker": "watcher",
+   "text": "You found a telephone booth, little ghost. I can tell.\nYou keep listening for a ring.\nIt will come. They always call collect.",
+   "voice": "res://audio/voice/watcher/w_greet_phone.ogg",
+   "set_flag": "greeted_telephone",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_greet_bureau_002",
+   "topic": "greeting",
+   "speaker": "watcher",
+   "text": "Back from the Bureau of Sand, revenant?\nCarapace cannot see you. He billed the spot where you stood instead.\nIn triplicate.",
+   "voice": "res://audio/voice/watcher/w_greet_bureau_002.ogg",
+   "set_flag": "greeted_bureau",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_greet_tavern",
+   "topic": "greeting",
+   "speaker": "watcher",
+   "text": "You have been to the Tavern. The MEAT Clown is on the air.\nOcean-sourced, they say. Beef-like.\nThe sea has never once sent me a cow.",
+   "voice": "res://audio/voice/watcher/w_greet_tavern.ogg",
+   "set_flag": "greeted_tavern",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_greet_times_002",
+   "topic": "greeting",
+   "speaker": "watcher",
+   "text": "Pip Doyle shouted the Grey Harbour Times straight through you, I expect.\nDo not believe the front page.\nI am the news, little ghost. The paper only catches up.",
+   "voice": "res://audio/voice/watcher/w_greet_times_002.ogg",
+   "set_flag": "greeted_times",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_hub",
+   "topic": "hub",
+   "type": "branch",
+   "speaker": "none",
+   "random": true,
+   "branches": [
+    {
+     "next": "w_hub_001"
+    },
+    {
+     "next": "w_hub_002"
+    },
+    {
+     "next": "w_hub_003"
+    },
+    {
+     "next": "w_hub_004"
+    },
+    {
+     "next": "w_hub_005"
+    }
+   ],
+   "next": "w_hub_001"
+  },
+  {
+   "id": "w_hub_001",
+   "topic": "hub",
+   "speaker": "watcher",
+   "text": "What else, little ghost?",
+   "voice": "res://audio/voice/watcher/w_hub_001.ogg",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_hub_002",
+   "topic": "hub",
+   "speaker": "watcher",
+   "text": "Ask. The fog is in no hurry,\nand neither am I.",
+   "voice": "res://audio/voice/watcher/w_hub_002.ogg",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_hub_003",
+   "topic": "hub",
+   "speaker": "watcher",
+   "text": "Go on, pale one. The lantern has oil enough.",
+   "voice": "res://audio/voice/watcher/w_hub_003.ogg",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_hub_004",
+   "topic": "hub",
+   "speaker": "watcher",
+   "text": "Another question. The tide approves of questions.\nIt collects them.",
+   "voice": "res://audio/voice/watcher/w_hub_004.ogg",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_hub_005",
+   "topic": "hub",
+   "speaker": "watcher",
+   "text": "Ask what you like, revenant.\nI will answer what I can, and fold the rest.",
+   "voice": "res://audio/voice/watcher/w_hub_005.ogg",
+   "next": "w_menu_1"
+  },
+  {
+   "id": "w_menu_1",
+   "topic": "hub",
+   "type": "menu",
+   "speaker": "none",
+   "choices": [
+    {
+     "text": "Who are you?",
+     "next": "w_who_001"
+    },
+    {
+     "text": "What am I?",
+     "next": "w_what_001"
+    },
+    {
+     "text": "Tell me about the fog.",
+     "next": "w_fog_001"
+    },
+    {
+     "text": "What is out there in the water?",
+     "next": "w_sea_001"
+    },
+    {
+     "text": "Tell me about the town and its people.",
+     "next": "w_town_001"
+    },
+    {
+     "text": "I have other questions.",
+     "next": "w_menu_2"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_menu_2",
+   "topic": "hub",
+   "type": "menu",
+   "speaker": "none",
+   "choices": [
+    {
+     "text": "The Grey Harbour Arcade, and Salvoltar.",
+     "next": "w_arcade_001"
+    },
+    {
+     "text": "The Market, and Groten.",
+     "next": "w_market"
+    },
+    {
+     "text": "Selkie and Sirena.",
+     "next": "w_selkie_001"
+    },
+    {
+     "text": "PSY-CORP.",
+     "next": "w_psy_001"
+    },
+    {
+     "text": "Still more questions.",
+     "next": "w_menu_3"
+    },
+    {
+     "text": "Back.",
+     "next": "w_menu_1"
+    }
+   ]
+  },
+  {
+   "id": "w_menu_3",
+   "topic": "hub",
+   "type": "menu",
+   "speaker": "none",
+   "choices": [
+    {
+     "text": "The Bureau of Sand.",
+     "next": "w_bureau"
+    },
+    {
+     "text": "The telephone.",
+     "next": "w_phone_001"
+    },
+    {
+     "text": "The shed with the red door.",
+     "next": "w_shed_001"
+    },
+    {
+     "text": "The time of day.",
+     "next": "w_time"
+    },
+    {
+     "text": "Back.",
+     "next": "w_menu_1"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_who_001",
+   "topic": "who",
+   "speaker": "watcher",
+   "text": "The Watcher of Grey Harbour, little ghost.\nA grey coat, a beanie, and a lantern I keep lit for no one in particular.\nThe rest is weather.",
+   "voice": "res://audio/voice/watcher/w_who_001.ogg",
+   "choices": [
+    {
+     "text": "What do you watch for?",
+     "next": "w_who_002"
+    },
+    {
+     "text": "Who do you work for?",
+     "next": "w_who_004"
+    },
+    {
+     "text": "How long have you been here?",
+     "next": "w_who_006"
+    }
+   ]
+  },
+  {
+   "id": "w_who_002",
+   "topic": "who",
+   "speaker": "watcher",
+   "text": "For? You ask it like the papers do.\nI watch the tide, and the tide watches back.\nWhat either of us is waiting for, neither will say.",
+   "voice": "res://audio/voice/watcher/w_who_002.ogg",
+   "choices": [
+    {
+     "text": "That is not an answer.",
+     "next": "w_who_003"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_who_003",
+   "topic": "who",
+   "speaker": "watcher",
+   "text": "No. Answers close things, revenant.\nGrey Harbour prefers its doors ajar\nand its sentences unfinished.",
+   "voice": "res://audio/voice/watcher/w_who_003.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_who_004",
+   "topic": "who",
+   "speaker": "watcher",
+   "text": "Employer. A dry word for a wet place.\nI am paid in fog and gulls and the odd receipt.\nWho signs them, the ink has never said.",
+   "voice": "res://audio/voice/watcher/w_who_004.ogg",
+   "choices": [
+    {
+     "text": "Does anyone watch you?",
+     "next": "w_who_005"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_who_005",
+   "topic": "who",
+   "speaker": "watcher",
+   "text": "Oh, yes. Clinicians once filed me as Observation Seventy-Four.\nI have seen my own double through binoculars.\nWatch long enough, pale one, and you become the view.",
+   "voice": "res://audio/voice/watcher/w_who_005.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_who_006",
+   "topic": "who",
+   "speaker": "watcher",
+   "text": "Long enough to see the boats come and go.\nSame tide, different day.\nSomeone once wished me eight hundred more years of watching. I am still deciding if it was kind.",
+   "voice": "res://audio/voice/watcher/w_who_006.ogg",
+   "choices": [
+    {
+     "text": "Do you ever leave?",
+     "next": "w_who_007"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_who_007",
+   "topic": "who",
+   "speaker": "watcher",
+   "text": "The boats leave. I watch them float past.\nSome evenings I wonder if I will ever follow.\nNot tonight, little ghost. Tonight there is you.",
+   "voice": "res://audio/voice/watcher/w_who_007.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_what_001",
+   "topic": "what",
+   "speaker": "watcher",
+   "text": "A revenant, pale one. The sea took you once.\nNow it has given you back, the way it gives back everything.\nLate, salt-scuffed, and without a note.",
+   "voice": "res://audio/voice/watcher/w_what_001.ogg",
+   "choices": [
+    {
+     "text": "Am I dead?",
+     "next": "w_what_007"
+    },
+    {
+     "text": "Why can't I remember?",
+     "next": "w_what_004"
+    },
+    {
+     "text": "Why do I wear this hood?",
+     "next": "w_what_006"
+    },
+    {
+     "text": "Why does no one else see me?",
+     "next": "w_what_008"
+    }
+   ]
+  },
+  {
+   "id": "w_what_007",
+   "topic": "what",
+   "speaker": "watcher",
+   "text": "Dead is a word the living use to keep things tidy.\nYou walk, you listen, you leave no footprints on my boards.\nThe town looks straight through you. I call you a regular.",
+   "voice": "res://audio/voice/watcher/w_what_007.ogg",
+   "choices": [
+    {
+     "text": "Will I stay like this?",
+     "next": "w_what_003"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_what_003",
+   "topic": "what",
+   "speaker": "watcher",
+   "text": "Nothing stays, little ghost. Not even the fog.\nBut a crate washed up here once, stencilled, return when ready.\nI think of it often. Perhaps you should too.",
+   "voice": "res://audio/voice/watcher/w_what_003.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_what_004",
+   "topic": "what",
+   "speaker": "watcher",
+   "text": "The fog keeps what you have forgotten.\nIt is not hiding it, revenant. It is folding it.\nOne day it may unfold. Fog is patient with its paper.",
+   "voice": "res://audio/voice/watcher/w_what_004.ogg",
+   "choices": [
+    {
+     "text": "Can you tell me who I was?",
+     "next": "w_what_005"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_what_005",
+   "topic": "what",
+   "speaker": "watcher",
+   "text": "If I knew, I would not be the one to say.\nSome debts the tide collects itself.\nAsk the telephone, if you are brave. It remembers earlier.",
+   "voice": "res://audio/voice/watcher/w_what_005.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_what_006",
+   "topic": "what",
+   "speaker": "watcher",
+   "text": "Hoods like yours walk the harbour now and then.\nEchoes, mostly. They never say whose grave they left.\nYours suits you. It keeps the rain off nothing at all.",
+   "voice": "res://audio/voice/watcher/w_what_006.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_what_008",
+   "topic": "what",
+   "speaker": "watcher",
+   "text": "Most of the town looks straight through you, little ghost.\nThey are busy being alive. It takes up the whole eye.\nI am not so busy.",
+   "voice": "res://audio/voice/watcher/w_what_008.ogg",
+   "choices": [
+    {
+     "text": "Will anyone else ever see me?",
+     "next": "w_what_009"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_what_009",
+   "topic": "what",
+   "speaker": "watcher",
+   "text": "The witches at the Pier Market, perhaps. They read candle smoke for a living.\nAnd a certain green lady I have never met. She has seen stranger things than you.\nOne day, pale one. Not today.",
+   "voice": "res://audio/voice/watcher/w_what_009.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_fog_001",
+   "topic": "fog",
+   "speaker": "watcher",
+   "text": "The fog is a ledger, little ghost.\nIt remembers debts, and sighs.",
+   "voice": "res://audio/voice/watcher/w_fog_001.ogg",
+   "choices": [
+    {
+     "text": "Will it ever lift?",
+     "next": "w_fog_002"
+    },
+    {
+     "text": "What does it hide?",
+     "next": "w_fog_003"
+    },
+    {
+     "text": "Someone at the Market sells it in bottles.",
+     "next": "w_fog_005",
+     "require_flag": "visited_market"
+    },
+    {
+     "text": "Why is it so cold?",
+     "next": "w_fog_006",
+     "require_flag": "!visited_market"
+    }
+   ]
+  },
+  {
+   "id": "w_fog_002",
+   "topic": "fog",
+   "speaker": "watcher",
+   "text": "It thins at noon, out of politeness. It never lifts.\nThe fog forgives nothing,\nand it has a great deal left to forgive.",
+   "voice": "res://audio/voice/watcher/w_fog_002.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_fog_003",
+   "topic": "fog",
+   "speaker": "watcher",
+   "text": "It hides nothing. It folds.\nThe ships it took come back folded out of it.\nI watched a dark galleon return once, a serpent on its sail.",
+   "voice": "res://audio/voice/watcher/w_fog_003.ogg",
+   "choices": [
+    {
+     "text": "Who was aboard?",
+     "next": "w_fog_004"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_fog_004",
+   "topic": "fog",
+   "speaker": "watcher",
+   "text": "No one I could count.\nThe fog does not return crews, revenant. Only hulls.\nCrews it returns one at a time. Like you.",
+   "voice": "res://audio/voice/watcher/w_fog_004.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_fog_005",
+   "topic": "fog",
+   "speaker": "watcher",
+   "text": "Fog, Bottled. Yes, I know the booth.\nThey cork it at dawn and sell it by evening.\nUncork one far from the sea, and it will try to walk home.",
+   "voice": "res://audio/voice/watcher/w_fog_005.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_fog_006",
+   "topic": "fog",
+   "speaker": "watcher",
+   "text": "Cold is what the sea lends the dead, revenant.\nStand by my lantern a while.\nIt asks nothing back.",
+   "voice": "res://audio/voice/watcher/w_fog_006.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_sea_001",
+   "topic": "sea",
+   "speaker": "watcher",
+   "text": "The tide keeps the receipts, little ghost.\nWhat the harbour dumps, the sea invoices later.\nAnd out there in the shallows, something reads them.",
+   "voice": "res://audio/voice/watcher/w_sea_001.ogg",
+   "choices": [
+    {
+     "text": "What is the Pier Thing?",
+     "next": "w_sea_002"
+    },
+    {
+     "text": "Does it want something?",
+     "next": "w_sea_004"
+    },
+    {
+     "text": "What lives deeper down?",
+     "next": "w_sea_005"
+    },
+    {
+     "text": "And the lights out on the water?",
+     "next": "w_sea_007"
+    }
+   ]
+  },
+  {
+   "id": "w_sea_002",
+   "topic": "sea",
+   "speaker": "watcher",
+   "text": "I call it the Pier Thing. It has never offered a better name.\nTall as two doors, thin as a wet rope.\nIt breathes. That is all it has ever done in front of me.",
+   "voice": "res://audio/voice/watcher/w_sea_002.ogg",
+   "choices": [
+    {
+     "text": "Is it dangerous?",
+     "next": "w_sea_003"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_sea_003",
+   "topic": "sea",
+   "speaker": "watcher",
+   "text": "Everything in the sea is dangerous, revenant.\nThe tide's got teeth. The Pier Thing only has patience.\nI have found patience is worse.",
+   "voice": "res://audio/voice/watcher/w_sea_003.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_sea_004",
+   "topic": "sea",
+   "speaker": "watcher",
+   "text": "Want? I have watched it a long while.\nIt has never asked me for anything.\nThat is what worries me, pale one.",
+   "voice": "res://audio/voice/watcher/w_sea_004.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_sea_005",
+   "topic": "sea",
+   "speaker": "watcher",
+   "text": "Older things. Lie on the boards at night and you will hear the dock's heartbeat.\nFins as wide as the Market pier. A tentacle, once, under the grey.\nThe deep is a long sentence, little ghost. We are a comma in it.",
+   "voice": "res://audio/voice/watcher/w_sea_005.ogg",
+   "choices": [
+    {
+     "text": "And Atlantis?",
+     "next": "w_sea_006"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_sea_006",
+   "topic": "sea",
+   "speaker": "watcher",
+   "text": "Atlantis is a rumour told by dramatists.\nThat is what I tell the tourists, and the papers.\nYou are neither. So I will say nothing, more carefully.",
+   "voice": "res://audio/voice/watcher/w_sea_006.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_sea_007",
+   "topic": "sea",
+   "speaker": "watcher",
+   "text": "That is no fish, pale one. That is the PSY-CORP rig, out past the Arcade.\nIron legs in the water and a crown of lamps.\nThe sea did not invite it. The sea is too polite to say so.",
+   "voice": "res://audio/voice/watcher/w_sea_007.ogg",
+   "choices": [
+    {
+     "text": "Tell me about PSY-CORP.",
+     "next": "w_psy_001"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_town_001",
+   "topic": "town",
+   "speaker": "watcher",
+   "text": "Grey Harbour. Lamps, nets, wet cobbles and gossip.\nThe gulls hear everything first. The town hears it second, and louder.\nWhom would you like to know about?",
+   "voice": "res://audio/voice/watcher/w_town_001.ogg",
+   "choices": [
+    {
+     "text": "The fishermen.",
+     "next": "w_town_012"
+    },
+    {
+     "text": "The Pells, and the paper boy.",
+     "next": "w_town_004"
+    },
+    {
+     "text": "The Tavern.",
+     "next": "w_town_010"
+    }
+   ]
+  },
+  {
+   "id": "w_town_012",
+   "topic": "town",
+   "speaker": "watcher",
+   "text": "Abel Crane mends nets on the east beach and counts the tide by the posts.\nYoung Tobias Wren works a line off the pier, and catches mostly cold.\nBoth swear the fog gives back what it takes. Mostly.",
+   "voice": "res://audio/voice/watcher/w_town_012.ogg",
+   "choices": [
+    {
+     "text": "And the others on the quay?",
+     "next": "w_town_003"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_town_003",
+   "topic": "town",
+   "speaker": "watcher",
+   "text": "Mr Thorne checks his watch as if time owed him money.\nJack Marlow tells tall tales and sways on dry land.\nNed Harrow carries one more sack, always one more, and curses the Bureau.",
+   "voice": "res://audio/voice/watcher/w_town_003.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_town_004",
+   "topic": "town",
+   "speaker": "watcher",
+   "text": "Martha Pell sells fish, and knows everything a day early.\nElsie, her girl, collects shells that hum.\nPip Doyle shouts the Times and bets Groten he does not have.",
+   "voice": "res://audio/voice/watcher/w_town_004.ogg",
+   "choices": [
+    {
+     "text": "Can they see me?",
+     "next": "w_town_009"
+    },
+    {
+     "text": "Is the Times worth reading?",
+     "next": "w_town_008"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_town_009",
+   "topic": "town",
+   "speaker": "watcher",
+   "text": "No, little ghost. They look straight through you, and walk on.\nGrown or small, it is all the same to them.\nFor now, I am the only one who sees you.",
+   "voice": "res://audio/voice/watcher/w_town_009.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_town_008",
+   "topic": "town",
+   "speaker": "watcher",
+   "text": "The Grey Harbour Times prints yesterday with great confidence.\nI am the news, little ghost. The paper only catches up.\nIt wraps a fine mackerel, though.",
+   "voice": "res://audio/voice/watcher/w_town_008.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_town_010",
+   "topic": "town",
+   "speaker": "watcher",
+   "text": "The Grey Harbour Tavern, on the plaza. Ales and supper.\nIt allows no harpoons inside. I have never needed to ask why.\nThe brick house on the quay, facing the sea, is the Arcade. A different thirst.",
+   "voice": "res://audio/voice/watcher/w_town_010.ogg",
+   "choices": [
+    {
+     "text": "What do they serve?",
+     "next": "w_town_007"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_town_007",
+   "topic": "town",
+   "speaker": "watcher",
+   "text": "MEAT Clown's ocean-sourced cutlets. Beef-like, they say.\nAngel Wings, ten Groten.\nIt all sounds a little fishy, pale one. Then again, so do I.",
+   "voice": "res://audio/voice/watcher/w_town_007.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_arcade_001",
+   "topic": "arcade",
+   "speaker": "watcher",
+   "text": "The Grey Harbour Arcade. Brick, neon and long queues.\nClaw machines full of ships in bottles.\nAnd fortunes, sold by the coin.",
+   "voice": "res://audio/voice/watcher/w_arcade_001.ogg",
+   "choices": [
+    {
+     "text": "Who is Salvoltar?",
+     "next": "w_arcade_009"
+    },
+    {
+     "text": "Are the fortunes true?",
+     "next": "w_arcade_004"
+    },
+    {
+     "text": "Where is the Arcade?",
+     "next": "w_arcade_011"
+    }
+   ]
+  },
+  {
+   "id": "w_arcade_009",
+   "topic": "arcade",
+   "speaker": "watcher",
+   "text": "Salvoltar. An automaton in a glass case, his moustache waxed up to the heavens.\nBefore him, a crystal ball that glows purple, day and night.\nSalvoltar says so, the queue shouts. And so it is.",
+   "voice": "res://audio/voice/watcher/w_arcade_009.ogg",
+   "choices": [
+    {
+     "text": "Is he only a machine?",
+     "next": "w_arcade_003"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_arcade_003",
+   "topic": "arcade",
+   "speaker": "watcher",
+   "text": "I have stood in front of him a long time, little ghost.\nI could not tell you which of us was watching.\nThat is not the kind of thing I usually admit.",
+   "voice": "res://audio/voice/watcher/w_arcade_003.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_arcade_004",
+   "topic": "arcade",
+   "speaker": "watcher",
+   "text": "Salvoltar always hits the target, they say.\nI once heard a woman say his prophecy was right, after all.\nThe after all is what costs you, revenant. Not the coin.",
+   "voice": "res://audio/voice/watcher/w_arcade_004.ogg",
+   "choices": [
+    {
+     "text": "Have you had your fortune told?",
+     "next": "w_arcade_005"
+    },
+    {
+     "text": "I stood before his glass case.",
+     "next": "w_arcade_010",
+     "require_flag": "met_salvoltar"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_arcade_005",
+   "topic": "arcade",
+   "speaker": "watcher",
+   "text": "Once, by Balthazar, the purple one. One Groten.\nHe promised a ship heavy with silver.\nIt has not come in yet. The sea is slow with silver.",
+   "voice": "res://audio/voice/watcher/w_arcade_005.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_arcade_011",
+   "topic": "arcade",
+   "speaker": "watcher",
+   "text": "On the quay, little ghost. The brick house that faces the sea.\nFollow the coins and the shanties. Ghosts sing them in there some nights.\nAt dusk, look past its roof. You will see the rig's lights come on.",
+   "voice": "res://audio/voice/watcher/w_arcade_011.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_arcade_010",
+   "topic": "arcade",
+   "speaker": "watcher",
+   "text": "His glass case, then, and that ball glowing purple whether anyone pays or not.\nHe glows for no one in particular. Like my lantern.\nFortunes are like fog, little ghost. They spoil in the open.",
+   "voice": "res://audio/voice/watcher/w_arcade_010.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_market",
+   "topic": "market",
+   "type": "branch",
+   "speaker": "none",
+   "branches": [
+    {
+     "require_flag": "visited_market",
+     "next": "w_market_008"
+    }
+   ],
+   "next": "w_market_001"
+  },
+  {
+   "id": "w_market_001",
+   "topic": "market",
+   "speaker": "watcher",
+   "text": "The Market pier, off the east side, where the strange merchants keep their booths.\nSpecimen jars, odd shells, lamps and lanterns.\nGo by day. After dark, only the lanterns stay to trade.",
+   "voice": "res://audio/voice/watcher/w_market_001.ogg",
+   "next": "w_market_menu"
+  },
+  {
+   "id": "w_market_008",
+   "topic": "market",
+   "speaker": "watcher",
+   "text": "You have walked the Market pier already, little ghost.\nThe strange merchants smiled past you, at customers with pockets.\nBe glad of it. Whoever they see, they sell to.",
+   "voice": "res://audio/voice/watcher/w_market_008.ogg",
+   "next": "w_market_menu"
+  },
+  {
+   "id": "w_market_menu",
+   "topic": "market",
+   "type": "menu",
+   "speaker": "none",
+   "choices": [
+    {
+     "text": "What are Groten?",
+     "next": "w_market_009"
+    },
+    {
+     "text": "Which booth should I visit?",
+     "next": "w_market_005"
+    },
+    {
+     "text": "Who are the merchants?",
+     "next": "w_market_007"
+    },
+    {
+     "text": "Who keeps the charm booth?",
+     "next": "w_market_010"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_market_009",
+   "topic": "market",
+   "speaker": "watcher",
+   "text": "Groten. The harbour's coin. Copper and stubbornness.\nA fortune at the Arcade costs two. Angel Wings, ten.\nStanding still at the Bureau of Sand, about twenty.",
+   "voice": "res://audio/voice/watcher/w_market_009.ogg",
+   "choices": [
+    {
+     "text": "Where do I get Groten?",
+     "next": "w_market_004"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_market_004",
+   "topic": "market",
+   "speaker": "watcher",
+   "text": "The Groten Exchange, on the Market pier.\nShells, mostly, on a slow day a good story.\nWhat they give a ghost in return, I have never seen. Count it twice.",
+   "voice": "res://audio/voice/watcher/w_market_004.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_market_005",
+   "topic": "market",
+   "speaker": "watcher",
+   "text": "Fog, Bottled, at the far end, if you are homesick for the sea.\nSelkie and Sirena Curios, if you are homesick for someone.\nSpecimen Jars, if you are not easily homesick at all.",
+   "voice": "res://audio/voice/watcher/w_market_005.ogg",
+   "choices": [
+    {
+     "text": "What is in the jars?",
+     "next": "w_market_006"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_market_006",
+   "topic": "market",
+   "speaker": "watcher",
+   "text": "Things the tide forgot to name.\nThey float, they look back, they keep very still.\nDo not tap the glass, little ghost. They tap back.",
+   "voice": "res://audio/voice/watcher/w_market_006.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_market_007",
+   "topic": "market",
+   "speaker": "watcher",
+   "text": "The Strange Merchants. They come in with the fog and pack up with it.\nI have watched them for years. They have watched me back.\nWe have an understanding. Neither of us buys.",
+   "voice": "res://audio/voice/watcher/w_market_007.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_market_010",
+   "topic": "market",
+   "speaker": "watcher",
+   "text": "The Pier Market witches. Dried herbs, candles, little bones on strings.\nCharms against the fog, and charms against the charms.\nThey squint at the empty air sometimes, little ghost. As if it might squint back.",
+   "voice": "res://audio/voice/watcher/w_market_010.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_selkie_001",
+   "topic": "selkie",
+   "speaker": "watcher",
+   "text": "Sirena sings out past the buoy, with the seals and a barnacle chorus.\nOn clear nights she bathes in the moon.\nAs for Selkie, I do not know whom you mean.",
+   "voice": "res://audio/voice/watcher/w_selkie_001.ogg",
+   "choices": [
+    {
+     "text": "Tell me about Sirena.",
+     "next": "w_selkie_002"
+    },
+    {
+     "text": "The green lady. Selkie.",
+     "next": "w_selkie_004"
+    },
+    {
+     "text": "There is a booth that sells their curios.",
+     "next": "w_selkie_007",
+     "require_flag": "visited_market"
+    }
+   ]
+  },
+  {
+   "id": "w_selkie_002",
+   "topic": "selkie",
+   "speaker": "watcher",
+   "text": "She trades in favours and songs, and keeps both.\nShe told the harbour once, breathe while you can.\nI have not decided whom she meant.",
+   "voice": "res://audio/voice/watcher/w_selkie_002.ogg",
+   "choices": [
+    {
+     "text": "Is her song dangerous?",
+     "next": "w_selkie_003"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_selkie_003",
+   "topic": "selkie",
+   "speaker": "watcher",
+   "text": "Only to those who would follow it under.\nYou have already been under, revenant.\nListen all you like.",
+   "voice": "res://audio/voice/watcher/w_selkie_003.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_selkie_004",
+   "topic": "selkie",
+   "speaker": "watcher",
+   "text": "Atlanteans are a rumour told by dramatists.\nThat is what I tell tourists, reporters, and men with nets.\nYou are none of those. Still, the answer stays the same.",
+   "voice": "res://audio/voice/watcher/w_selkie_004.ogg",
+   "choices": [
+    {
+     "text": "Is she hiding?",
+     "next": "w_selkie_005"
+    },
+    {
+     "text": "Could she see me?",
+     "next": "w_selkie_008"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_selkie_005",
+   "topic": "selkie",
+   "speaker": "watcher",
+   "text": "If a woman in white with pearls were hiding,\nthe kindest thing anyone could do is not find her.\nThey won't find her, little ghost. I have said so before.",
+   "voice": "res://audio/voice/watcher/w_selkie_005.ogg",
+   "choices": [
+    {
+     "text": "Who is looking for her?",
+     "next": "w_selkie_006"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_selkie_006",
+   "topic": "selkie",
+   "speaker": "watcher",
+   "text": "People from very deep, with long memories and wedding plans.\nShe left an altar once. Altars do not like being left.\nThat is all the tide will tell you, and more than I should.",
+   "voice": "res://audio/voice/watcher/w_selkie_006.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_selkie_007",
+   "topic": "selkie",
+   "speaker": "watcher",
+   "text": "Selkie and Sirena Curios. A comb, a mirror, glass scales, a folded skin.\nWhose they were, the merchants will not say, and I will not ask.\nIf you buy, buy nothing that still smells of the sea.",
+   "voice": "res://audio/voice/watcher/w_selkie_007.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_selkie_008",
+   "topic": "selkie",
+   "speaker": "watcher",
+   "text": "If there were such a woman, come up from very deep,\nshe would know a revenant when one stood on the boards.\nHypothetically, pale one. She might even nod.",
+   "voice": "res://audio/voice/watcher/w_selkie_008.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_psy_001",
+   "topic": "psycorp",
+   "speaker": "watcher",
+   "text": "PSY-CORP. Pills that glow, candy dropped from blimps,\nand frog rain, brought to you by their weather report.\nThey sell calm, little ghost. The harbour has never been less calm.",
+   "voice": "res://audio/voice/watcher/w_psy_001.ogg",
+   "choices": [
+    {
+     "text": "What happened to your eyes?",
+     "next": "w_psy_007"
+    },
+    {
+     "text": "Where are they?",
+     "next": "w_psy_008"
+    },
+    {
+     "text": "What do they want?",
+     "next": "w_psy_005"
+    }
+   ]
+  },
+  {
+   "id": "w_psy_007",
+   "topic": "psycorp",
+   "speaker": "watcher",
+   "text": "My eyes? White as the fog, little ghost. No pupils. They have always been so.\nNot a sweet, not a pill, not a passing weather.\nThey do not wear off. Nothing out here does.",
+   "voice": "res://audio/voice/watcher/w_psy_007.ogg",
+   "choices": [
+    {
+     "text": "Can you still see?",
+     "next": "w_psy_010"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_psy_010",
+   "topic": "psycorp",
+   "speaker": "watcher",
+   "text": "Better in fog than out of it.\nI see you well enough, pale one, and no one else in town does.\nPerhaps that is what white eyes are for.",
+   "voice": "res://audio/voice/watcher/w_psy_010.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_psy_008",
+   "topic": "psycorp",
+   "speaker": "watcher",
+   "text": "They never quite came ashore, little ghost. They anchored.\nAn iron rig out past the Arcade, lit all night like a second town.\nThe Tavern threw their scientists out once. The Tavern remembers.",
+   "voice": "res://audio/voice/watcher/w_psy_008.ogg",
+   "choices": [
+    {
+     "text": "What do they do out there?",
+     "next": "w_psy_011"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_psy_005",
+   "topic": "psycorp",
+   "speaker": "watcher",
+   "text": "To stabilise moods, they say. Jelly Joy, for the jittery.\nThey dumped glowing barrels offshore, and a gull ate a pill.\nI will not tell you what it did next. The gulls still talk about it.",
+   "voice": "res://audio/voice/watcher/w_psy_005.ogg",
+   "choices": [
+    {
+     "text": "Should I be afraid of them?",
+     "next": "w_psy_006"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_psy_006",
+   "topic": "psycorp",
+   "speaker": "watcher",
+   "text": "Be curious, little ghost. That frightens them more.\nThey prefer to do the watching.",
+   "voice": "res://audio/voice/watcher/w_psy_006.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_psy_011",
+   "topic": "psycorp",
+   "speaker": "watcher",
+   "text": "Experiments. Grey Harbour is the dish they grow them in.\nFolk go to bed ordinary and wake up a little odd.\nA day missing. A new accent. A sudden fear of spoons.",
+   "voice": "res://audio/voice/watcher/w_psy_011.ogg",
+   "choices": [
+    {
+     "text": "And the telephone booths?",
+     "next": "w_psy_012"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_psy_012",
+   "topic": "psycorp",
+   "speaker": "watcher",
+   "text": "Those booths are older than the wires that feed them.\nSome of the wires run to town, pale one. Some run out to sea.\nAsk PSY-CORP who listens in. They will say no one, very promptly.",
+   "voice": "res://audio/voice/watcher/w_psy_012.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_bureau",
+   "topic": "bureau",
+   "type": "branch",
+   "speaker": "none",
+   "branches": [
+    {
+     "require_flag": "visited_bureau",
+     "next": "w_bureau_002"
+    }
+   ],
+   "next": "w_bureau_001"
+  },
+  {
+   "id": "w_bureau_001",
+   "topic": "bureau",
+   "speaker": "watcher",
+   "text": "The Bureau of Sand. A sandcastle office down on the shingle.\nCrab clerks, pigeons, and permits for the surf.\nThey once billed me twenty Groten for standing and observing five minutes.",
+   "voice": "res://audio/voice/watcher/w_bureau_001.ogg",
+   "next": "w_bureau_menu"
+  },
+  {
+   "id": "w_bureau_002",
+   "topic": "bureau",
+   "speaker": "watcher",
+   "text": "You have seen the Bureau for yourself, then.\nFive clerks in a castle the tide could take any evening.\nIt never does. I think it is afraid of the paperwork.",
+   "voice": "res://audio/voice/watcher/w_bureau_002.ogg",
+   "next": "w_bureau_menu"
+  },
+  {
+   "id": "w_bureau_menu",
+   "topic": "bureau",
+   "type": "menu",
+   "speaker": "none",
+   "choices": [
+    {
+     "text": "Who are the clerks?",
+     "next": "w_bureau_003"
+    },
+    {
+     "text": "Why bill for standing still?",
+     "next": "w_bureau_005"
+    },
+    {
+     "text": "Do the dead need a permit?",
+     "next": "w_bureau_006"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_bureau_003",
+   "topic": "bureau",
+   "speaker": "watcher",
+   "text": "Carapace, the senior clerk, types in triplicate.\nPinchley types the rest. Scuttle answers the telephone.\nHermitage keeps the archive, and Nipper files whatever is left over.",
+   "voice": "res://audio/voice/watcher/w_bureau_003.ogg",
+   "choices": [
+    {
+     "text": "Do they ever rest?",
+     "next": "w_bureau_004"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_bureau_004",
+   "topic": "bureau",
+   "speaker": "watcher",
+   "text": "Lunch. Nipper goes out to the little table first. Pinchley follows, never too close.\nThe office stays open. Nobody is quite sure who minds it.\nI suspect the sand.",
+   "voice": "res://audio/voice/watcher/w_bureau_004.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_bureau_005",
+   "topic": "bureau",
+   "speaker": "watcher",
+   "text": "Because looking is labour, little ghost, and labour can be itemised.\nSand keeps ledgers the way the tide keeps receipts.\nSofter. Slower. Just as sure.",
+   "voice": "res://audio/voice/watcher/w_bureau_005.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_bureau_006",
+   "topic": "bureau",
+   "speaker": "watcher",
+   "text": "Everyone needs a permit. Even the surf has one.\nThe dead fill in a shorter form. One box. They leave it empty.\nI have never seen it rejected.",
+   "voice": "res://audio/voice/watcher/w_bureau_006.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_phone_001",
+   "topic": "telephone",
+   "speaker": "watcher",
+   "text": "There is a booth on this pier, and another drowning on the beach.\nThe wires run back to the town, and then, I think, a good deal further.\nThey ring when they please.",
+   "voice": "res://audio/voice/watcher/w_phone_001.ogg",
+   "choices": [
+    {
+     "text": "Who calls?",
+     "next": "w_phone_002"
+    },
+    {
+     "text": "Should I answer?",
+     "next": "w_phone_004"
+    },
+    {
+     "text": "I picked up the receiver on the beach.",
+     "next": "w_phone_006",
+     "require_flag": "visited_telephone"
+    },
+    {
+     "text": "Why are the booths so old?",
+     "next": "w_phone_007"
+    }
+   ]
+  },
+  {
+   "id": "w_phone_002",
+   "topic": "telephone",
+   "speaker": "watcher",
+   "text": "The ocean, from its own throat, with saltwater on the line.\nA man in eighteen ninety-three, warning of a hurricane, cut off mid-word.\nOnce, my own voice. You, only earlier, it said.",
+   "voice": "res://audio/voice/watcher/w_phone_002.ogg",
+   "choices": [
+    {
+     "text": "What did you say to yourself?",
+     "next": "w_phone_003"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_phone_003",
+   "topic": "telephone",
+   "speaker": "watcher",
+   "text": "I listened. That is what I do.\nI think I was trying to warn me. Or to apologise.\nThe line went to the tide before I found out which.",
+   "voice": "res://audio/voice/watcher/w_phone_003.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_phone_004",
+   "topic": "telephone",
+   "speaker": "watcher",
+   "text": "Answer if you are ready to be remembered.\nThe telephone keeps what you say, the way the fog keeps ships.\nAnd it always, always calls collect.",
+   "voice": "res://audio/voice/watcher/w_phone_004.ogg",
+   "choices": [
+    {
+     "text": "What if I am the one calling?",
+     "next": "w_phone_005"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_phone_005",
+   "topic": "telephone",
+   "speaker": "watcher",
+   "text": "Then ask for nineteen twelve, if you dare. Something was left there.\nA pigeon carried the reply,\nand the pigeon is not talking.",
+   "voice": "res://audio/voice/watcher/w_phone_005.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_phone_006",
+   "topic": "telephone",
+   "speaker": "watcher",
+   "text": "And what did the line say, little ghost?\nNo. Keep it. That booth speaks to one ear at a time.\nIt is half wood and half memory. Mind the half that is memory.",
+   "voice": "res://audio/voice/watcher/w_phone_006.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_phone_007",
+   "topic": "telephone",
+   "speaker": "watcher",
+   "text": "Nobody remembers them going in, little ghost. Not the council, not the Times.\nThey looked old the first morning anyone saw them.\nWhen the rig lights blink at night, both booths ring. I no longer call it chance.",
+   "voice": "res://audio/voice/watcher/w_phone_007.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_shed_001",
+   "topic": "shed",
+   "speaker": "watcher",
+   "text": "The storehouse halfway down the pier. The red door, and its lantern.\nSomeone keeps that lantern lit.\nI have never caught them at it.",
+   "voice": "res://audio/voice/watcher/w_shed_001.ogg",
+   "choices": [
+    {
+     "text": "What is behind the door?",
+     "next": "w_shed_007"
+    },
+    {
+     "text": "Is it locked?",
+     "next": "w_shed_008"
+    },
+    {
+     "text": "I stood at that door.",
+     "next": "w_shed_006",
+     "require_flag": "visited_shed"
+    }
+   ]
+  },
+  {
+   "id": "w_shed_007",
+   "topic": "shed",
+   "speaker": "watcher",
+   "text": "Rope and oil, the tally board says. The tally board is a liar.\nOn still nights I hear keys behind that door. Typewriter keys.\nSomething in there is writing to someone, revenant.",
+   "voice": "res://audio/voice/watcher/w_shed_007.ogg",
+   "choices": [
+    {
+     "text": "Have you looked inside?",
+     "next": "w_shed_003"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_shed_003",
+   "topic": "shed",
+   "speaker": "watcher",
+   "text": "Some doors are shut to keep things in. Some to keep things out.\nI have watched that one a long time\nand still not decided which kind it is.",
+   "voice": "res://audio/voice/watcher/w_shed_003.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_shed_008",
+   "topic": "shed",
+   "speaker": "watcher",
+   "text": "Locked, pale one. And the brass key hangs on the inside, on a nail.\nIt washed up in a storm. Someone carried it in and kept it.\nWho, I could not tell you. Who lights the lantern, neither.",
+   "voice": "res://audio/voice/watcher/w_shed_008.ogg",
+   "choices": [
+    {
+     "text": "Who holds the key?",
+     "next": "w_shed_009"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_shed_009",
+   "topic": "shed",
+   "speaker": "watcher",
+   "text": "Ask the typewriter in there. It came ashore typing by itself.\nStorms keep secret, it typed. You hold the key.\nIt never said to whom. Some nights I think it meant you.",
+   "voice": "res://audio/voice/watcher/w_shed_009.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_shed_006",
+   "topic": "shed",
+   "speaker": "watcher",
+   "text": "You stood at the red door, and it did not open.\nThat is not a refusal, little ghost. Doors here are slow to decide.\nReturn when ready.",
+   "voice": "res://audio/voice/watcher/w_shed_006.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_time",
+   "topic": "time",
+   "type": "branch",
+   "speaker": "none",
+   "branches": [
+    {
+     "time": [
+      "morning"
+     ],
+     "next": "w_time_001"
+    },
+    {
+     "time": [
+      "noon"
+     ],
+     "next": "w_time_002"
+    },
+    {
+     "time": [
+      "dark"
+     ],
+     "next": "w_time_004"
+    }
+   ],
+   "next": "w_time_003"
+  },
+  {
+   "id": "w_time_001",
+   "topic": "time",
+   "speaker": "watcher",
+   "text": "Morning, by the fog. It has gone the colour of milk.\nThe Market is unpacking. Abel Crane is already on the beach.\nThe dead keep early hours too, it seems.",
+   "voice": "res://audio/voice/watcher/w_time_001.ogg",
+   "next": "w_time_menu"
+  },
+  {
+   "id": "w_time_002",
+   "topic": "time",
+   "speaker": "watcher",
+   "text": "Noon. The fog thins out of politeness, and the town comes out to stare.\nThe Bureau of Sand is at lunch, or pretending to be.\nNot even the gulls hurry at noon.",
+   "voice": "res://audio/voice/watcher/w_time_002.ogg",
+   "next": "w_time_menu"
+  },
+  {
+   "id": "w_time_003",
+   "topic": "time",
+   "speaker": "watcher",
+   "text": "Twilight. My favourite hour, if I am allowed one.\nThe lamps come on, the booths pack away,\nand everything grey gets a little more honest.",
+   "voice": "res://audio/voice/watcher/w_time_003.ogg",
+   "next": "w_time_menu"
+  },
+  {
+   "id": "w_time_004",
+   "topic": "time",
+   "speaker": "watcher",
+   "text": "Dark. The lanterns are doing all the work now.\nThe Market's counters are bare. The telephone gets talkative.\nThis is when the sea comes closest to the boards.",
+   "voice": "res://audio/voice/watcher/w_time_004.ogg",
+   "next": "w_time_menu"
+  },
+  {
+   "id": "w_time_menu",
+   "topic": "time",
+   "type": "menu",
+   "speaker": "none",
+   "choices": [
+    {
+     "text": "What time is it, really?",
+     "next": "w_time_008"
+    },
+    {
+     "text": "Does time pass for me?",
+     "next": "w_time_006"
+    },
+    {
+     "text": "Why do the nets bring up watches?",
+     "next": "w_time_007"
+    },
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_time_008",
+   "topic": "time",
+   "speaker": "watcher",
+   "text": "Mr Thorne would say seven minutes past, and that the bell is slow.\nAsk me, and I will tell you the tide is in, or out.\nIt is the only clock that has never lied to me.",
+   "voice": "res://audio/voice/watcher/w_time_008.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_time_006",
+   "topic": "time",
+   "speaker": "watcher",
+   "text": "Time is a chaser, little ghost. It chases the living.\nYou, it only follows, at a polite distance.\nOne day it will tap you on the shoulder. Try not to jump.",
+   "voice": "res://audio/voice/watcher/w_time_006.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_time_007",
+   "topic": "time",
+   "speaker": "watcher",
+   "text": "The nets came up full of pocket watches once. Not a fish among them.\nTime keeps a Polaroid of its own, revenant.\nI have seen mine. I looked older. I looked like someone still waiting.",
+   "voice": "res://audio/voice/watcher/w_time_007.ogg",
+   "choices": [
+    {
+     "text": "Ask something else.",
+     "next": "w_hub"
+    },
+    {
+     "text": "Farewell.",
+     "next": "w_bye"
+    }
+   ]
+  },
+  {
+   "id": "w_bye",
+   "topic": "farewell",
+   "type": "branch",
+   "speaker": "none",
+   "random": true,
+   "branches": [
+    {
+     "next": "w_bye_001"
+    },
+    {
+     "next": "w_bye_002"
+    },
+    {
+     "time": [
+      "dark"
+     ],
+     "next": "w_bye_003"
+    },
+    {
+     "time": [
+      "morning",
+      "noon"
+     ],
+     "next": "w_bye_004"
+    },
+    {
+     "time": [
+      "twilight"
+     ],
+     "next": "w_bye_005"
+    },
+    {
+     "next": "w_bye_006"
+    }
+   ],
+   "next": "w_bye_001"
+  },
+  {
+   "id": "w_bye_001",
+   "topic": "farewell",
+   "speaker": "watcher",
+   "text": "Go on, little ghost. The fog will keep your place.\nIt keeps everything else.",
+   "voice": "res://audio/voice/watcher/w_bye_001.ogg",
+   "end": true
+  },
+  {
+   "id": "w_bye_002",
+   "topic": "farewell",
+   "speaker": "watcher",
+   "text": "Boats come and go. Same tide, different day.\nCome back when the tide brings you.",
+   "voice": "res://audio/voice/watcher/w_bye_002.ogg",
+   "end": true
+  },
+  {
+   "id": "w_bye_003",
+   "topic": "farewell",
+   "speaker": "watcher",
+   "text": "Mind the boards in the dark, pale one.\nThey remember every step, and the sea remembers every board.",
+   "voice": "res://audio/voice/watcher/w_bye_003.ogg",
+   "end": true
+  },
+  {
+   "id": "w_bye_004",
+   "topic": "farewell",
+   "speaker": "watcher",
+   "text": "Go and see the town while the fog is thin, revenant.\nI will be here. I am always here. It is something of a reputation.",
+   "voice": "res://audio/voice/watcher/w_bye_004.ogg",
+   "end": true
+  },
+  {
+   "id": "w_bye_005",
+   "topic": "farewell",
+   "speaker": "watcher",
+   "text": "The lamps are lit. Follow them back, little ghost.\nIf one goes out as you pass, do not take it personally.",
+   "voice": "res://audio/voice/watcher/w_bye_005.ogg",
+   "end": true
+  },
+  {
+   "id": "w_bye_006",
+   "topic": "farewell",
+   "speaker": "watcher",
+   "text": "Walk soft, revenant. The gulls are taking notes.\nThey will tell me everything, and most of it wrong.",
+   "voice": "res://audio/voice/watcher/w_bye_006.ogg",
+   "end": true
+  },
+  {
+   "id": "w_bark_appr_001",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "Little ghost.",
+   "voice": "res://audio/voice/watcher/w_bark_appr_001.ogg",
+   "require_flag": "met_watcher",
+   "bark": "approach"
+  },
+  {
+   "id": "w_bark_appr_002",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "Back again, pale one.",
+   "voice": "res://audio/voice/watcher/w_bark_appr_002.ogg",
+   "require_flag": "met_watcher",
+   "bark": "approach"
+  },
+  {
+   "id": "w_bark_appr_003",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "The lantern saw you first.",
+   "voice": "res://audio/voice/watcher/w_bark_appr_003.ogg",
+   "bark": "approach"
+  },
+  {
+   "id": "w_bark_appr_004",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "Mind the edge, revenant. The boards are wet.",
+   "voice": "res://audio/voice/watcher/w_bark_appr_004.ogg",
+   "time": [
+    "dark",
+    "twilight"
+   ],
+   "bark": "approach"
+  },
+  {
+   "id": "w_bark_appr_005",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "Closer, little ghost. I do not bite. The fog does.",
+   "voice": "res://audio/voice/watcher/w_bark_appr_005.ogg",
+   "require_flag": "!met_watcher",
+   "bark": "approach"
+  },
+  {
+   "id": "w_bark_idle_001",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "The tide keeps the receipts. Yours is not due yet.",
+   "voice": "res://audio/voice/watcher/w_bark_idle_001.ogg",
+   "bark": "idle"
+  },
+  {
+   "id": "w_bark_idle_002",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "I count hulls, not answers.",
+   "voice": "res://audio/voice/watcher/w_bark_idle_002.ogg",
+   "bark": "idle"
+  },
+  {
+   "id": "w_bark_idle_003",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "Elsie Pell says I never fish. She is right.\nI have never once been that hungry.",
+   "voice": "res://audio/voice/watcher/w_bark_idle_003.ogg",
+   "bark": "idle"
+  },
+  {
+   "id": "w_bark_idle_004",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "Fog came in at four. It took the horizon with it.",
+   "voice": "res://audio/voice/watcher/w_bark_idle_004.ogg",
+   "bark": "idle"
+  },
+  {
+   "id": "w_bark_idle_005",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "Stand still long enough, and the Bureau of Sand will bill you for it.",
+   "voice": "res://audio/voice/watcher/w_bark_idle_005.ogg",
+   "bark": "idle"
+  },
+  {
+   "id": "w_bark_idle_006",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "Hm. The Pier Thing has moved. Or the fog has.",
+   "voice": "res://audio/voice/watcher/w_bark_idle_006.ogg",
+   "bark": "idle"
+  },
+  {
+   "id": "w_bark_idle_007",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "Even the gulls go quiet when it breathes.",
+   "voice": "res://audio/voice/watcher/w_bark_idle_007.ogg",
+   "bark": "idle"
+  },
+  {
+   "id": "w_bark_idle_008",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "Half the town walked past you today, pale one. Not one of them looked. I did.",
+   "voice": "res://audio/voice/watcher/w_bark_idle_008.ogg",
+   "require_flag": "met_watcher",
+   "bark": "idle"
+  },
+  {
+   "id": "w_bark_amb_001",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "Same tide, different day.",
+   "voice": "res://audio/voice/watcher/w_bark_amb_001.ogg",
+   "bark": "ambient"
+  },
+  {
+   "id": "w_bark_amb_002",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "Someone has to mind the whispers.",
+   "voice": "res://audio/voice/watcher/w_bark_amb_002.ogg",
+   "bark": "ambient"
+  },
+  {
+   "id": "w_bark_amb_003",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "Boats come and go. I keep count.",
+   "voice": "res://audio/voice/watcher/w_bark_amb_003.ogg",
+   "bark": "ambient"
+  },
+  {
+   "id": "w_bark_amb_004",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "Morning fog. Thick as an unpaid bill.",
+   "voice": "res://audio/voice/watcher/w_bark_amb_004.ogg",
+   "time": [
+    "morning"
+   ],
+   "bark": "ambient"
+  },
+  {
+   "id": "w_bark_amb_005",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "The gulls are on their lunch break. Local Seven insists.",
+   "voice": "res://audio/voice/watcher/w_bark_amb_005.ogg",
+   "time": [
+    "noon"
+   ],
+   "bark": "ambient"
+  },
+  {
+   "id": "w_bark_amb_006",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "Lamps lit. Now the harbour starts telling the truth.",
+   "voice": "res://audio/voice/watcher/w_bark_amb_006.ogg",
+   "time": [
+    "twilight"
+   ],
+   "bark": "ambient"
+  },
+  {
+   "id": "w_bark_amb_007",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "The dock has a heartbeat tonight. Slow. Steady. Not mine.",
+   "voice": "res://audio/voice/watcher/w_bark_amb_007.ogg",
+   "time": [
+    "dark"
+   ],
+   "bark": "ambient"
+  },
+  {
+   "id": "w_bark_amb_008",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "Somewhere a telephone is ringing for you, little ghost. Let it.",
+   "voice": "res://audio/voice/watcher/w_bark_amb_008.ogg",
+   "require_flag": "visited_telephone",
+   "bark": "ambient"
+  },
+  {
+   "id": "w_bark_amb_009",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "The strange merchants are calling their wares. Even the jars are listening.",
+   "voice": "res://audio/voice/watcher/w_bark_amb_009.ogg",
+   "time": [
+    "morning",
+    "noon"
+   ],
+   "require_flag": "visited_market",
+   "bark": "ambient"
+  },
+  {
+   "id": "w_bark_amb_010",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "Rig lights on the water. Someone out there is taking notes on us.",
+   "voice": "res://audio/voice/watcher/w_bark_amb_010.ogg",
+   "time": [
+    "dark"
+   ],
+   "bark": "ambient"
+  },
+  {
+   "id": "w_bark_amb_011",
+   "topic": "bark",
+   "speaker": "watcher",
+   "text": "There go the rig lights. The town calls them a new star. The town is wrong.",
+   "voice": "res://audio/voice/watcher/w_bark_amb_011.ogg",
+   "time": [
+    "twilight"
+   ],
+   "bark": "ambient"
+  }
+ ]
+}

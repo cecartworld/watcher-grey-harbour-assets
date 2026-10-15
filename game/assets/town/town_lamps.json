@@ -1,0 +1,210 @@
+{
+ "_about": "lamp heads + cliff-stair flights of the town (Godot coords), written by tools/blender/build_town.py",
+ "lamps": [
+  {
+   "name": "GH_PF_StreetLamp_0",
+   "kind": "StreetLamp",
+   "pos": [
+    -29.996,
+    2.628,
+    25.199
+   ],
+   "height": 3.1
+  },
+  {
+   "name": "GH_PF_StreetLamp_1",
+   "kind": "StreetLamp",
+   "pos": [
+    -21.496,
+    2.619,
+    25.197
+   ],
+   "height": 3.11
+  },
+  {
+   "name": "GH_PF_StreetLamp_2",
+   "kind": "StreetLamp",
+   "pos": [
+    -6.365,
+    2.59,
+    25.269
+   ],
+   "height": 3.08
+  },
+  {
+   "name": "GH_PF_StreetLamp_3",
+   "kind": "StreetLamp",
+   "pos": [
+    8.885,
+    2.631,
+    25.19
+   ],
+   "height": 3.11
+  },
+  {
+   "name": "GH_PF_StreetLamp_4",
+   "kind": "StreetLamp",
+   "pos": [
+    16.927,
+    2.627,
+    25.16
+   ],
+   "height": 3.12
+  },
+  {
+   "name": "GH_PF_PierHeadLamp_Dead_0",
+   "kind": "PierHeadLamp",
+   "pos": [
+    -2.744,
+    2.29,
+    18.003
+   ],
+   "height": 2.6
+  },
+  {
+   "name": "GH_PF_PierHeadLamp_Dead_1",
+   "kind": "PierHeadLamp",
+   "pos": [
+    2.617,
+    2.294,
+    18.033
+   ],
+   "height": 2.63
+  },
+  {
+   "name": "GH_PF_LanternPost_Dead_0",
+   "kind": "LanternPost",
+   "pos": [
+    -12.89,
+    2.06,
+    42.388
+   ],
+   "height": 2.41
+  },
+  {
+   "name": "GH_PF_LanternPost_Dead_1",
+   "kind": "LanternPost",
+   "pos": [
+    21.291,
+    1.821,
+    31.773
+   ],
+   "height": 2.43
+  },
+  {
+   "name": "GH_PF_LanternPost_Dead_2",
+   "kind": "LanternPost",
+   "pos": [
+    -37.653,
+    2.069,
+    17.244
+   ],
+   "height": 2.41
+  },
+  {
+   "name": "GH_PF_CliffLamp_Dead_0",
+   "kind": "CliffLamp",
+   "pos": [
+    -5.553,
+    16.372,
+    51.145
+   ],
+   "height": 3.99
+  },
+  {
+   "name": "GH_PF_CliffLamp_Dead_1",
+   "kind": "CliffLamp",
+   "pos": [
+    8.9,
+    16.204,
+    50.819
+   ],
+   "height": 3.99
+  }
+ ],
+ "stairs": [
+  {
+   "name": "GH_PF_CliffStair_1",
+   "low": [
+    -12.005,
+    0.0,
+    43.183
+   ],
+   "high": [
+    -7.997,
+    3.73,
+    43.183
+   ],
+   "width": 1.304
+  },
+  {
+   "name": "GH_PF_CliffStair_2",
+   "low": [
+    -7.996,
+    3.73,
+    44.481
+   ],
+   "high": [
+    -12.003,
+    7.73,
+    44.481
+   ],
+   "width": 1.302
+  },
+  {
+   "name": "GH_PF_CliffStair_3",
+   "low": [
+    -12.005,
+    7.73,
+    45.786
+   ],
+   "high": [
+    -7.998,
+    11.73,
+    45.786
+   ],
+   "width": 1.292
+  }
+ ],
+ "landings": [
+  {
+   "name": "GH_PF_StairLanding_1",
+   "center": [
+    -7.099,
+    3.73,
+    43.849
+   ],
+   "size": [
+    1.837,
+    2.63
+   ]
+  },
+  {
+   "name": "GH_PF_StairLanding_2",
+   "center": [
+    -12.899,
+    7.73,
+    45.15
+   ],
+   "size": [
+    1.811,
+    2.611
+   ]
+  },
+  {
+   "name": "GH_PF_StairLanding_Top",
+   "center": [
+    -7.101,
+    11.73,
+    48.202
+   ],
+   "size": [
+    1.824,
+    6.012
+   ]
+  }
+ ],
+ "version": "v4",
+ "colliders": "res://assets/town/town_colliders_v6.glb",
+ "world": "v6"
+}

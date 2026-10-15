@@ -1,0 +1,22 @@
+{
+  "status": "DRAFT pending CEC approval",
+  "note": "Placeholder fortunes for Salvoltar's cabinet in the Grey Harbour Arcade (INT_ARCADE). Written by the integration pass (v6.2), not canon until CEC approves. Text only: shown on the fortune card, no voice.",
+  "speaker": "Salvoltar",
+  "voice": null,
+  "voice_note": "no voice for now (no TTS lines rendered; do not send to Cornelius until approved)",
+  "cost_groten": 2,
+  "card_header": "SALVOLTAR SEES ALL",
+  "card_footer": "Keep this card. Salvoltar remembers.",
+  "fortunes": [
+    {"id": "fog_door", "tags": ["fog"], "text": "Salvoltar sees fog... and in the fog, a door you have not opened yet. Do not knock twice."},
+    {"id": "sea_borrows", "tags": ["sea", "groten"], "text": "The sea keeps what it borrows. Count your Groten before the tide does!"},
+    {"id": "booth_midnight", "tags": ["telephone booths"], "text": "A telephone booth will ring for you at midnight. Answer it, or let it ring forever. Salvoltar cannot say which is worse!"},
+    {"id": "rig_blinks", "tags": ["psy-corp", "rig"], "text": "Out on PSY-CORP's rig a little light is blinking. Look closer, friend. It is blinking back at you."},
+    {"id": "watcher_steps", "tags": ["watcher"], "text": "The Watcher has watched you all along. He says you walk too loudly on the boards."},
+    {"id": "pier_planks", "tags": ["pier thing"], "text": "Beneath the pier, the Pier Thing is counting planks. It has not reached yours... yet."},
+    {"id": "groten_wisely", "tags": ["groten"], "text": "Two Groten for a fortune, one for the ferryman, none for the gull who stole your chips. Spend wisely!"},
+    {"id": "fog_lamplight", "tags": ["fog", "sea"], "text": "When the fog comes in thick as chowder, follow the lamplight. Never follow the singing."},
+    {"id": "all_change", "tags": ["salvoltar"], "text": "It is all gonna change! Salvoltar says so! ...Except the weather. The weather stays grey."},
+    {"id": "bottle_message", "tags": ["sea", "pier thing"], "text": "The tide will bring you a message in a bottle. Do not read it aloud near the water. Something down there is listening."}
+  ]
+}

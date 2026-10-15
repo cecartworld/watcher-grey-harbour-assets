@@ -1,0 +1,642 @@
+[
+ {
+  "id": "w_intro_001",
+  "text": "Another revenant, come up out of the fog. Most turn back at the lantern, little ghost. You did not."
+ },
+ {
+  "id": "w_intro_002",
+  "text": "They call me the Watcher of Grey Harbour. Some say Watchman. Some say myth. I answer to all three, when the tide allows."
+ },
+ {
+  "id": "w_intro_003",
+  "text": "I stand at the end of the pier and keep count. Hulls, gulls, ghosts. Tonight the count went up by one."
+ },
+ {
+  "id": "w_intro_004",
+  "text": "Mine? No, pale one. You belong to the sea. It lends its dead back to the harbour now and then. Always on loan. Never as a gift."
+ },
+ {
+  "id": "w_intro_005",
+  "text": "Grey Harbour. The end of its longest pier. Behind you, the town and its lamps. In front of you, the fog, and what wades in it."
+ },
+ {
+  "id": "w_intro_006",
+  "text": "The Pier Thing. It breathes, it waits, it does not speak. Do not stare too long, little ghost. It is a poor host, and a patient one."
+ },
+ {
+  "id": "w_intro_007",
+  "text": "Up out of the water, like the rest of them. The tide keeps the receipts, revenant. Yours says only, return when ready."
+ },
+ {
+  "id": "w_intro_008",
+  "text": "Silence. Good. The fog does most of the talking out here. It has had more practice than either of us."
+ },
+ {
+  "id": "w_intro_011",
+  "text": "Someone has to mind the whispers, little ghost. Who asks me to, and why, is a page the fog keeps folded."
+ },
+ {
+  "id": "w_intro_009",
+  "text": "Stay as long as you like. The lantern asks nothing. Walk the town, if you wish. Mind the Bureau of Sand. They bill for standing still."
+ },
+ {
+  "id": "w_intro_012",
+  "text": "Go on, then, pale one. The town will look straight through you. Let it. Come back when the fog tells you to."
+ },
+ {
+  "id": "w_greet_morn_001",
+  "text": "Morning, little ghost. The fog came in at four and has not left. Neither have I."
+ },
+ {
+  "id": "w_greet_morn_002",
+  "text": "You are up early, revenant. Or you never went down. The gulls are already gossiping about you."
+ },
+ {
+  "id": "w_greet_morn_003",
+  "text": "Morning. The sun keeps its own schedule. It hangs over the deep like a lantern someone forgot to put out."
+ },
+ {
+  "id": "w_greet_noon_001",
+  "text": "Noon, pale one. The fog has thinned so the town can see itself. It rarely likes what it sees."
+ },
+ {
+  "id": "w_greet_noon_002",
+  "text": "Back at noon. The Market is busy and the Bureau is at lunch. You picked the quiet end of the pier. Wise."
+ },
+ {
+  "id": "w_greet_noon_003",
+  "text": "Ah. The revenant, in broad daylight. You look almost solid at noon. Do not let it go to your head."
+ },
+ {
+  "id": "w_greet_twi_004",
+  "text": "Twilight again, little ghost. The lamps are coming on. The town lights every one, and still looks straight through you."
+ },
+ {
+  "id": "w_greet_twi_002",
+  "text": "There you are. The fog brings visitors at this hour. It rarely takes them home."
+ },
+ {
+  "id": "w_greet_twi_003",
+  "text": "Back at the lantern, revenant. The tide is turning. So, it seems, are you."
+ },
+ {
+  "id": "w_greet_dark_001",
+  "text": "Dark, and you came anyway, pale one. The sea is close tonight. I can hear it counting."
+ },
+ {
+  "id": "w_greet_dark_002",
+  "text": "Little ghost. Stand in the lantern light. Out here after dark, it is good to know which shapes are friends."
+ },
+ {
+  "id": "w_greet_dark_003",
+  "text": "The town sleeps. The telephone does not. And you, revenant, never needed to."
+ },
+ {
+  "id": "w_greet_dark_004",
+  "text": "Little ghost. Look past the Arcade roof. The rig is lit again. Every window burning, all night long. I do not trust anything that keeps my hours."
+ },
+ {
+  "id": "w_greet_arcade",
+  "text": "You have been to the Grey Harbour Arcade, little ghost. There is purple light still on your hood. Salvoltar's ball does that. Do not tell me your fortune. I prefer to find out late, like everyone else."
+ },
+ {
+  "id": "w_greet_charms",
+  "text": "You stood at the witches' charm booth, pale one. Herbs hung upside down, candles, jars of salt. Not one fortune among them. The witches leave fortunes to the Arcade, and the Arcade to Salvoltar."
+ },
+ {
+  "id": "w_greet_market_002",
+  "text": "You have been to the Market pier, little ghost. You smell of lamp oil and bottled fog. Not one merchant called to you, I expect. They only sell to the seen."
+ },
+ {
+  "id": "w_greet_shed",
+  "text": "You stood at the red door. You did not knock, and that was wise. Or you knocked and nothing answered. That was also wise."
+ },
+ {
+  "id": "w_greet_phone",
+  "text": "You found a telephone booth, little ghost. I can tell. You keep listening for a ring. It will come. They always call collect."
+ },
+ {
+  "id": "w_greet_bureau_002",
+  "text": "Back from the Bureau of Sand, revenant? Carapace cannot see you. He billed the spot where you stood instead. In triplicate."
+ },
+ {
+  "id": "w_greet_tavern",
+  "text": "You have been to the Tavern. The MEAT Clown is on the air. Ocean-sourced, they say. Beef-like. The sea has never once sent me a cow."
+ },
+ {
+  "id": "w_greet_times_002",
+  "text": "Pip Doyle shouted the Grey Harbour Times straight through you, I expect. Do not believe the front page. I am the news, little ghost. The paper only catches up."
+ },
+ {
+  "id": "w_hub_001",
+  "text": "What else, little ghost?"
+ },
+ {
+  "id": "w_hub_002",
+  "text": "Ask. The fog is in no hurry, and neither am I."
+ },
+ {
+  "id": "w_hub_003",
+  "text": "Go on, pale one. The lantern has oil enough."
+ },
+ {
+  "id": "w_hub_004",
+  "text": "Another question. The tide approves of questions. It collects them."
+ },
+ {
+  "id": "w_hub_005",
+  "text": "Ask what you like, revenant. I will answer what I can, and fold the rest."
+ },
+ {
+  "id": "w_who_001",
+  "text": "The Watcher of Grey Harbour, little ghost. A grey coat, a beanie, and a lantern I keep lit for no one in particular. The rest is weather."
+ },
+ {
+  "id": "w_who_002",
+  "text": "For? You ask it like the papers do. I watch the tide, and the tide watches back. What either of us is waiting for, neither will say."
+ },
+ {
+  "id": "w_who_003",
+  "text": "No. Answers close things, revenant. Grey Harbour prefers its doors ajar, and its sentences unfinished."
+ },
+ {
+  "id": "w_who_004",
+  "text": "Employer. A dry word for a wet place. I am paid in fog and gulls and the odd receipt. Who signs them, the ink has never said."
+ },
+ {
+  "id": "w_who_005",
+  "text": "Oh, yes. Clinicians once filed me as Observation Seventy-Four. I have seen my own double through binoculars. Watch long enough, pale one, and you become the view."
+ },
+ {
+  "id": "w_who_006",
+  "text": "Long enough to see the boats come and go. Same tide, different day. Someone once wished me eight hundred more years of watching. I am still deciding if it was kind."
+ },
+ {
+  "id": "w_who_007",
+  "text": "The boats leave. I watch them float past. Some evenings I wonder if I will ever follow. Not tonight, little ghost. Tonight there is you."
+ },
+ {
+  "id": "w_what_001",
+  "text": "A revenant, pale one. The sea took you once. Now it has given you back, the way it gives back everything. Late, salt-scuffed, and without a note."
+ },
+ {
+  "id": "w_what_007",
+  "text": "Dead is a word the living use to keep things tidy. You walk, you listen, you leave no footprints on my boards. The town looks straight through you. I call you a regular."
+ },
+ {
+  "id": "w_what_003",
+  "text": "Nothing stays, little ghost. Not even the fog. But a crate washed up here once, stencilled, return when ready. I think of it often. Perhaps you should too."
+ },
+ {
+  "id": "w_what_004",
+  "text": "The fog keeps what you have forgotten. It is not hiding it, revenant. It is folding it. One day it may unfold. Fog is patient with its paper."
+ },
+ {
+  "id": "w_what_005",
+  "text": "If I knew, I would not be the one to say. Some debts the tide collects itself. Ask the telephone, if you are brave. It remembers earlier."
+ },
+ {
+  "id": "w_what_006",
+  "text": "Hoods like yours walk the harbour now and then. Echoes, mostly. They never say whose grave they left. Yours suits you. It keeps the rain off nothing at all."
+ },
+ {
+  "id": "w_what_008",
+  "text": "Most of the town looks straight through you, little ghost. They are busy being alive. It takes up the whole eye. I am not so busy."
+ },
+ {
+  "id": "w_what_009",
+  "text": "The witches at the Pier Market, perhaps. They read candle smoke for a living. And a certain green lady I have never met. She has seen stranger things than you. One day, pale one. Not today."
+ },
+ {
+  "id": "w_fog_001",
+  "text": "The fog is a ledger, little ghost. It remembers debts, and sighs."
+ },
+ {
+  "id": "w_fog_002",
+  "text": "It thins at noon, out of politeness. It never lifts. The fog forgives nothing, and it has a great deal left to forgive."
+ },
+ {
+  "id": "w_fog_003",
+  "text": "It hides nothing. It folds. The ships it took come back folded out of it. I watched a dark galleon return once, a serpent on its sail."
+ },
+ {
+  "id": "w_fog_004",
+  "text": "No one I could count. The fog does not return crews, revenant. Only hulls. Crews it returns one at a time. Like you."
+ },
+ {
+  "id": "w_fog_005",
+  "text": "Fog, Bottled. Yes, I know the booth. They cork it at dawn and sell it by evening. Uncork one far from the sea, and it will try to walk home."
+ },
+ {
+  "id": "w_fog_006",
+  "text": "Cold is what the sea lends the dead, revenant. Stand by my lantern a while. It asks nothing back."
+ },
+ {
+  "id": "w_sea_001",
+  "text": "The tide keeps the receipts, little ghost. What the harbour dumps, the sea invoices later. And out there in the shallows, something reads them."
+ },
+ {
+  "id": "w_sea_002",
+  "text": "I call it the Pier Thing. It has never offered a better name. Tall as two doors, thin as a wet rope. It breathes. That is all it has ever done in front of me."
+ },
+ {
+  "id": "w_sea_003",
+  "text": "Everything in the sea is dangerous, revenant. The tide's got teeth. The Pier Thing only has patience. I have found patience is worse."
+ },
+ {
+  "id": "w_sea_004",
+  "text": "Want? I have watched it a long while. It has never asked me for anything. That is what worries me, pale one."
+ },
+ {
+  "id": "w_sea_005",
+  "text": "Older things. Lie on the boards at night and you will hear the dock's heartbeat. Fins as wide as the Market pier. A tentacle, once, under the grey. The deep is a long sentence, little ghost. We are a comma in it."
+ },
+ {
+  "id": "w_sea_006",
+  "text": "Atlantis is a rumour told by dramatists. That is what I tell the tourists, and the papers. You are neither. So I will say nothing, more carefully."
+ },
+ {
+  "id": "w_sea_007",
+  "text": "That is no fish, pale one. That is the PSY-CORP rig, out past the Arcade. Iron legs in the water and a crown of lamps. The sea did not invite it. The sea is too polite to say so."
+ },
+ {
+  "id": "w_town_001",
+  "text": "Grey Harbour. Lamps, nets, wet cobbles and gossip. The gulls hear everything first. The town hears it second, and louder. Whom would you like to know about?"
+ },
+ {
+  "id": "w_town_012",
+  "text": "Abel Crane mends nets on the east beach and counts the tide by the posts. Young Tobias Wren works a line off the pier, and catches mostly cold. Both swear the fog gives back what it takes. Mostly."
+ },
+ {
+  "id": "w_town_003",
+  "text": "Mr Thorne checks his watch as if time owed him money. Jack Marlow tells tall tales and sways on dry land. Ned Harrow carries one more sack, always one more, and curses the Bureau."
+ },
+ {
+  "id": "w_town_004",
+  "text": "Martha Pell sells fish, and knows everything a day early. Elsie, her girl, collects shells that hum. Pip Doyle shouts the Times and bets Groten he does not have."
+ },
+ {
+  "id": "w_town_009",
+  "text": "No, little ghost. They look straight through you, and walk on. Grown or small, it is all the same to them. For now, I am the only one who sees you."
+ },
+ {
+  "id": "w_town_008",
+  "text": "The Grey Harbour Times prints yesterday with great confidence. I am the news, little ghost. The paper only catches up. It wraps a fine mackerel, though."
+ },
+ {
+  "id": "w_town_010",
+  "text": "The Grey Harbour Tavern, on the plaza. Ales and supper. It allows no harpoons inside. I have never needed to ask why. The brick house on the quay, facing the sea, is the Arcade. A different thirst."
+ },
+ {
+  "id": "w_town_007",
+  "text": "MEAT Clown's ocean-sourced cutlets. Beef-like, they say. Angel Wings, ten Groten. It all sounds a little fishy, pale one. Then again, so do I."
+ },
+ {
+  "id": "w_arcade_001",
+  "text": "The Grey Harbour Arcade. Brick, neon and long queues. Claw machines full of ships in bottles. And fortunes, sold by the coin."
+ },
+ {
+  "id": "w_arcade_009",
+  "text": "Salvoltar. An automaton in a glass case, his moustache waxed up to the heavens. Before him, a crystal ball that glows purple, day and night. Salvoltar says so, the queue shouts. And so it is."
+ },
+ {
+  "id": "w_arcade_003",
+  "text": "I have stood in front of him a long time, little ghost. I could not tell you which of us was watching. That is not the kind of thing I usually admit."
+ },
+ {
+  "id": "w_arcade_004",
+  "text": "Salvoltar always hits the target, they say. I once heard a woman say his prophecy was right, after all. The after all is what costs you, revenant. Not the coin."
+ },
+ {
+  "id": "w_arcade_005",
+  "text": "Once, by Balthazar, the purple one. One Groten. He promised a ship heavy with silver. It has not come in yet. The sea is slow with silver."
+ },
+ {
+  "id": "w_arcade_011",
+  "text": "On the quay, little ghost. The brick house that faces the sea. Follow the coins and the shanties. Ghosts sing them in there some nights. At dusk, look past its roof. You will see the rig's lights come on."
+ },
+ {
+  "id": "w_arcade_010",
+  "text": "His glass case, then, and that ball glowing purple whether anyone pays or not. He glows for no one in particular. Like my lantern. Fortunes are like fog, little ghost. They spoil in the open."
+ },
+ {
+  "id": "w_market_001",
+  "text": "The Market pier, off the east side, where the strange merchants keep their booths. Specimen jars, odd shells, lamps and lanterns. Go by day. After dark, only the lanterns stay to trade."
+ },
+ {
+  "id": "w_market_008",
+  "text": "You have walked the Market pier already, little ghost. The strange merchants smiled past you, at customers with pockets. Be glad of it. Whoever they see, they sell to."
+ },
+ {
+  "id": "w_market_009",
+  "text": "Groten. The harbour's coin. Copper and stubbornness. A fortune at the Arcade costs two. Angel Wings, ten. Standing still at the Bureau of Sand, about twenty."
+ },
+ {
+  "id": "w_market_004",
+  "text": "The Groten Exchange, on the Market pier. Shells, mostly, on a slow day a good story. What they give a ghost in return, I have never seen. Count it twice."
+ },
+ {
+  "id": "w_market_005",
+  "text": "Fog, Bottled, at the far end, if you are homesick for the sea. Selkie and Sirena Curios, if you are homesick for someone. Specimen Jars, if you are not easily homesick at all."
+ },
+ {
+  "id": "w_market_006",
+  "text": "Things the tide forgot to name. They float, they look back, they keep very still. Do not tap the glass, little ghost. They tap back."
+ },
+ {
+  "id": "w_market_007",
+  "text": "The Strange Merchants. They come in with the fog and pack up with it. I have watched them for years. They have watched me back. We have an understanding. Neither of us buys."
+ },
+ {
+  "id": "w_market_010",
+  "text": "The Pier Market witches. Dried herbs, candles, little bones on strings. Charms against the fog, and charms against the charms. They squint at the empty air sometimes, little ghost. As if it might squint back."
+ },
+ {
+  "id": "w_selkie_001",
+  "text": "Sirena sings out past the buoy, with the seals and a barnacle chorus. On clear nights she bathes in the moon. As for Selkie, I do not know whom you mean."
+ },
+ {
+  "id": "w_selkie_002",
+  "text": "She trades in favours and songs, and keeps both. She told the harbour once, breathe while you can. I have not decided whom she meant."
+ },
+ {
+  "id": "w_selkie_003",
+  "text": "Only to those who would follow it under. You have already been under, revenant. Listen all you like."
+ },
+ {
+  "id": "w_selkie_004",
+  "text": "Atlanteans are a rumour told by dramatists. That is what I tell tourists, reporters, and men with nets. You are none of those. Still, the answer stays the same."
+ },
+ {
+  "id": "w_selkie_005",
+  "text": "If a woman in white with pearls were hiding, the kindest thing anyone could do is not find her. They won't find her, little ghost. I have said so before."
+ },
+ {
+  "id": "w_selkie_006",
+  "text": "People from very deep, with long memories and wedding plans. She left an altar once. Altars do not like being left. That is all the tide will tell you, and more than I should."
+ },
+ {
+  "id": "w_selkie_007",
+  "text": "Selkie and Sirena Curios. A comb, a mirror, glass scales, a folded skin. Whose they were, the merchants will not say, and I will not ask. If you buy, buy nothing that still smells of the sea."
+ },
+ {
+  "id": "w_selkie_008",
+  "text": "If there were such a woman, come up from very deep, she would know a revenant when one stood on the boards. Hypothetically, pale one. She might even nod."
+ },
+ {
+  "id": "w_psy_001",
+  "text": "PSY-CORP. Pills that glow, candy dropped from blimps, and frog rain, brought to you by their weather report. They sell calm, little ghost. The harbour has never been less calm."
+ },
+ {
+  "id": "w_psy_007",
+  "text": "My eyes? White as the fog, little ghost. No pupils. They have always been so. Not a sweet, not a pill, not a passing weather. They do not wear off. Nothing out here does."
+ },
+ {
+  "id": "w_psy_010",
+  "text": "Better in fog than out of it. I see you well enough, pale one, and no one else in town does. Perhaps that is what white eyes are for."
+ },
+ {
+  "id": "w_psy_008",
+  "text": "They never quite came ashore, little ghost. They anchored. An iron rig out past the Arcade, lit all night like a second town. The Tavern threw their scientists out once. The Tavern remembers."
+ },
+ {
+  "id": "w_psy_005",
+  "text": "To stabilise moods, they say. Jelly Joy, for the jittery. They dumped glowing barrels offshore, and a gull ate a pill. I will not tell you what it did next. The gulls still talk about it."
+ },
+ {
+  "id": "w_psy_006",
+  "text": "Be curious, little ghost. That frightens them more. They prefer to do the watching."
+ },
+ {
+  "id": "w_psy_011",
+  "text": "Experiments. Grey Harbour is the dish they grow them in. Folk go to bed ordinary and wake up a little odd. A day missing. A new accent. A sudden fear of spoons."
+ },
+ {
+  "id": "w_psy_012",
+  "text": "Those booths are older than the wires that feed them. Some of the wires run to town, pale one. Some run out to sea. Ask PSY-CORP who listens in. They will say no one, very promptly."
+ },
+ {
+  "id": "w_bureau_001",
+  "text": "The Bureau of Sand. A sandcastle office down on the shingle. Crab clerks, pigeons, and permits for the surf. They once billed me twenty Groten for standing and observing five minutes."
+ },
+ {
+  "id": "w_bureau_002",
+  "text": "You have seen the Bureau for yourself, then. Five clerks in a castle the tide could take any evening. It never does. I think it is afraid of the paperwork."
+ },
+ {
+  "id": "w_bureau_003",
+  "text": "Carapace, the senior clerk, types in triplicate. Pinchley types the rest. Scuttle answers the telephone. Hermitage keeps the archive, and Nipper files whatever is left over."
+ },
+ {
+  "id": "w_bureau_004",
+  "text": "Lunch. Nipper goes out to the little table first. Pinchley follows, never too close. The office stays open. Nobody is quite sure who minds it. I suspect the sand."
+ },
+ {
+  "id": "w_bureau_005",
+  "text": "Because looking is labour, little ghost, and labour can be itemised. Sand keeps ledgers the way the tide keeps receipts. Softer. Slower. Just as sure."
+ },
+ {
+  "id": "w_bureau_006",
+  "text": "Everyone needs a permit. Even the surf has one. The dead fill in a shorter form. One box. They leave it empty. I have never seen it rejected."
+ },
+ {
+  "id": "w_phone_001",
+  "text": "There is a booth on this pier, and another drowning on the beach. The wires run back to the town, and then, I think, a good deal further. They ring when they please."
+ },
+ {
+  "id": "w_phone_002",
+  "text": "The ocean, from its own throat, with saltwater on the line. A man in eighteen ninety-three, warning of a hurricane, cut off mid-word. Once, my own voice. You, only earlier, it said."
+ },
+ {
+  "id": "w_phone_003",
+  "text": "I listened. That is what I do. I think I was trying to warn me. Or to apologise. The line went to the tide before I found out which."
+ },
+ {
+  "id": "w_phone_004",
+  "text": "Answer if you are ready to be remembered. The telephone keeps what you say, the way the fog keeps ships. And it always, always calls collect."
+ },
+ {
+  "id": "w_phone_005",
+  "text": "Then ask for nineteen twelve, if you dare. Something was left there. A pigeon carried the reply, and the pigeon is not talking."
+ },
+ {
+  "id": "w_phone_006",
+  "text": "And what did the line say, little ghost? No. Keep it. That booth speaks to one ear at a time. It is half wood and half memory. Mind the half that is memory."
+ },
+ {
+  "id": "w_phone_007",
+  "text": "Nobody remembers them going in, little ghost. Not the council, not the Times. They looked old the first morning anyone saw them. When the rig lights blink at night, both booths ring. I no longer call it chance."
+ },
+ {
+  "id": "w_shed_001",
+  "text": "The storehouse halfway down the pier. The red door, and its lantern. Someone keeps that lantern lit. I have never caught them at it."
+ },
+ {
+  "id": "w_shed_007",
+  "text": "Rope and oil, the tally board says. The tally board is a liar. On still nights I hear keys behind that door. Typewriter keys. Something in there is writing to someone, revenant."
+ },
+ {
+  "id": "w_shed_003",
+  "text": "Some doors are shut to keep things in. Some to keep things out. I have watched that one a long time, and still not decided which kind it is."
+ },
+ {
+  "id": "w_shed_008",
+  "text": "Locked, pale one. And the brass key hangs on the inside, on a nail. It washed up in a storm. Someone carried it in and kept it. Who, I could not tell you. Who lights the lantern, neither."
+ },
+ {
+  "id": "w_shed_009",
+  "text": "Ask the typewriter in there. It came ashore typing by itself. Storms keep secret, it typed. You hold the key. It never said to whom. Some nights I think it meant you."
+ },
+ {
+  "id": "w_shed_006",
+  "text": "You stood at the red door, and it did not open. That is not a refusal, little ghost. Doors here are slow to decide. Return when ready."
+ },
+ {
+  "id": "w_time_001",
+  "text": "Morning, by the fog. It has gone the colour of milk. The Market is unpacking. Abel Crane is already on the beach. The dead keep early hours too, it seems."
+ },
+ {
+  "id": "w_time_002",
+  "text": "Noon. The fog thins out of politeness, and the town comes out to stare. The Bureau of Sand is at lunch, or pretending to be. Not even the gulls hurry at noon."
+ },
+ {
+  "id": "w_time_003",
+  "text": "Twilight. My favourite hour, if I am allowed one. The lamps come on, the booths pack away, and everything grey gets a little more honest."
+ },
+ {
+  "id": "w_time_004",
+  "text": "Dark. The lanterns are doing all the work now. The Market's counters are bare. The telephone gets talkative. This is when the sea comes closest to the boards."
+ },
+ {
+  "id": "w_time_008",
+  "text": "Mr Thorne would say seven minutes past, and that the bell is slow. Ask me, and I will tell you the tide is in, or out. It is the only clock that has never lied to me."
+ },
+ {
+  "id": "w_time_006",
+  "text": "Time is a chaser, little ghost. It chases the living. You, it only follows, at a polite distance. One day it will tap you on the shoulder. Try not to jump."
+ },
+ {
+  "id": "w_time_007",
+  "text": "The nets came up full of pocket watches once. Not a fish among them. Time keeps a Polaroid of its own, revenant. I have seen mine. I looked older. I looked like someone still waiting."
+ },
+ {
+  "id": "w_bye_001",
+  "text": "Go on, little ghost. The fog will keep your place. It keeps everything else."
+ },
+ {
+  "id": "w_bye_002",
+  "text": "Boats come and go. Same tide, different day. Come back when the tide brings you."
+ },
+ {
+  "id": "w_bye_003",
+  "text": "Mind the boards in the dark, pale one. They remember every step, and the sea remembers every board."
+ },
+ {
+  "id": "w_bye_004",
+  "text": "Go and see the town while the fog is thin, revenant. I will be here. I am always here. It is something of a reputation."
+ },
+ {
+  "id": "w_bye_005",
+  "text": "The lamps are lit. Follow them back, little ghost. If one goes out as you pass, do not take it personally."
+ },
+ {
+  "id": "w_bye_006",
+  "text": "Walk soft, revenant. The gulls are taking notes. They will tell me everything, and most of it wrong."
+ },
+ {
+  "id": "w_bark_appr_001",
+  "text": "Little ghost."
+ },
+ {
+  "id": "w_bark_appr_002",
+  "text": "Back again, pale one."
+ },
+ {
+  "id": "w_bark_appr_003",
+  "text": "The lantern saw you first."
+ },
+ {
+  "id": "w_bark_appr_004",
+  "text": "Mind the edge, revenant. The boards are wet."
+ },
+ {
+  "id": "w_bark_appr_005",
+  "text": "Closer, little ghost. I do not bite. The fog does."
+ },
+ {
+  "id": "w_bark_idle_001",
+  "text": "The tide keeps the receipts. Yours is not due yet."
+ },
+ {
+  "id": "w_bark_idle_002",
+  "text": "I count hulls, not answers."
+ },
+ {
+  "id": "w_bark_idle_003",
+  "text": "Elsie Pell says I never fish. She is right. I have never once been that hungry."
+ },
+ {
+  "id": "w_bark_idle_004",
+  "text": "Fog came in at four. It took the horizon with it."
+ },
+ {
+  "id": "w_bark_idle_005",
+  "text": "Stand still long enough, and the Bureau of Sand will bill you for it."
+ },
+ {
+  "id": "w_bark_idle_006",
+  "text": "Hm. The Pier Thing has moved. Or the fog has."
+ },
+ {
+  "id": "w_bark_idle_007",
+  "text": "Even the gulls go quiet when it breathes."
+ },
+ {
+  "id": "w_bark_idle_008",
+  "text": "Half the town walked past you today, pale one. Not one of them looked. I did."
+ },
+ {
+  "id": "w_bark_amb_001",
+  "text": "Same tide, different day."
+ },
+ {
+  "id": "w_bark_amb_002",
+  "text": "Someone has to mind the whispers."
+ },
+ {
+  "id": "w_bark_amb_003",
+  "text": "Boats come and go. I keep count."
+ },
+ {
+  "id": "w_bark_amb_004",
+  "text": "Morning fog. Thick as an unpaid bill."
+ },
+ {
+  "id": "w_bark_amb_005",
+  "text": "The gulls are on their lunch break. Local Seven insists."
+ },
+ {
+  "id": "w_bark_amb_006",
+  "text": "Lamps lit. Now the harbour starts telling the truth."
+ },
+ {
+  "id": "w_bark_amb_007",
+  "text": "The dock has a heartbeat tonight. Slow. Steady. Not mine."
+ },
+ {
+  "id": "w_bark_amb_008",
+  "text": "Somewhere a telephone is ringing for you, little ghost. Let it."
+ },
+ {
+  "id": "w_bark_amb_009",
+  "text": "The strange merchants are calling their wares. Even the jars are listening."
+ },
+ {
+  "id": "w_bark_amb_010",
+  "text": "Rig lights on the water. Someone out there is taking notes on us."
+ },
+ {
+  "id": "w_bark_amb_011",
+  "text": "There go the rig lights. The town calls them a new star. The town is wrong."
+ }
+]

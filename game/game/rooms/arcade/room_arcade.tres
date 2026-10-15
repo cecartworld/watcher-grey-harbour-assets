@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://bjmctm1cy3wcv"]
+
+[ext_resource type="Script" path="res://game/rooms/arcade/room_arcade_state.gd" id="1_3d6cb"]
+
+[resource]
+resource_name = "Arcade"
+script = ExtResource("1_3d6cb")
+script_name = "Arcade"
+scene = "res://game/rooms/arcade/room_arcade.tscn"

@@ -1,6 +1,4 @@
 extends Node3D
-## Ported from the retired godot-pier prototype (scripts/revenant.gd, round 5 / v5, 2 Oct 2026).
-## Ghost shaders write depth, so the beach ink post-pass outlines the Revenant like everything else.
 ## The player's ghostly revenant (assets/revenant/revenant.glb, built by tools/blender/build_revenant.py).
 ## Swaps the GLB's placeholder materials for the ghost shader, hovers and bobs, crossfades between the
 ## glide (float-walk: carried, not stepping) and the float idle, and trails a little cold mist.

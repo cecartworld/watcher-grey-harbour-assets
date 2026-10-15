@@ -1,51 +1,68 @@
-// Full-screen ink pass: depth-edge outlines, shadow hatching, paper grain, sea-fog tint.
-shader_type spatial;
-render_mode unshaded, cull_disabled, depth_test_disabled, depth_draw_never, fog_disabled;
-uniform sampler2D screen_tex : hint_screen_texture, filter_linear;
-uniform sampler2D depth_tex : hint_depth_texture, filter_nearest;
-uniform vec4 ink : source_color = vec4(0.07, 0.07, 0.08, 1.0);
-uniform vec4 fog_col : source_color = vec4(0.62, 0.64, 0.66, 1.0);
-uniform float edge_strength = 6.0;
-uniform float fog_start = 25.0;
-uniform float fog_end = 140.0;
-uniform float hatch_density = 140.0;
+shader_type canvas_item;
+// Cheap "ink drawing" pass over the finished 3D frame (works in the Compatibility renderer):
+// luminance Sobel edges -> dark ink lines, slight posterise, cold desaturated grade,
+// paper grain and a soft vignette. Edges weaken in flat foggy areas by themselves.
 
-void vertex() { POSITION = vec4(VERTEX.xy * 2.0, 1.0, 1.0); }
+uniform sampler2D screen_tex : hint_screen_texture, filter_linear_mipmap;
+uniform float line_strength : hint_range(0.0, 2.0) = 0.45;
+uniform float line_threshold : hint_range(0.0, 0.5) = 0.13;
+// Soft mask over the Watcher's face (set every frame by main.gd from his head bone), so the Sobel pass
+// doesn't draw heavy ink across his eye sockets and cheeks up close. face_radius is in screen-height units.
+uniform vec2 face_uv = vec2(-10.0, -10.0);
+uniform float face_radius = 0.0;
+uniform float face_ink = 0.12;     // ink multiplier at the centre of the face mask
+// Second soft mask, an upright ellipse over the revenant's head and chest (set by main.gd), so the ghost's
+// overlapping shroud layers don't pick up hard ink bands across the chest/face. Radii in screen-height units.
+uniform vec2 ghost_uv = vec2(-10.0, -10.0);
+uniform vec2 ghost_radius = vec2(0.0, 0.0);
+uniform float ghost_ink = 0.3;
+uniform float desaturate : hint_range(0.0, 1.0) = 0.35;
+uniform vec3 tint = vec3(0.93, 0.97, 1.04);
+uniform float grain : hint_range(0.0, 0.2) = 0.045;
+uniform float vignette : hint_range(0.0, 1.0) = 0.45;
+uniform float posterize_steps = 24.0;
 
-float lin_depth(vec2 uv, mat4 inv_proj) {
-	float d = texture(depth_tex, uv).r;
-#if CURRENT_RENDERER == RENDERER_COMPATIBILITY
-	vec3 ndc = vec3(uv, d) * 2.0 - 1.0;
-#else
-	vec3 ndc = vec3(uv * 2.0 - 1.0, d);
-#endif
-	vec4 v = inv_proj * vec4(ndc, 1.0);
-	return -v.z / v.w;
-}
+float lum(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 
 void fragment() {
-	vec2 uv = SCREEN_UV;
-	vec2 px = 1.0 / VIEWPORT_SIZE;
-	vec3 col = texture(screen_tex, uv).rgb;
-	float d = lin_depth(uv, INV_PROJECTION_MATRIX);
-	float dl = lin_depth(uv - vec2(px.x, 0), INV_PROJECTION_MATRIX);
-	float dr = lin_depth(uv + vec2(px.x, 0), INV_PROJECTION_MATRIX);
-	float du = lin_depth(uv - vec2(0, px.y), INV_PROJECTION_MATRIX);
-	float dd = lin_depth(uv + vec2(0, px.y), INV_PROJECTION_MATRIX);
-	float lap = abs(dl + dr + du + dd - 4.0 * d) / max(d, 0.001);
-	float edge = smoothstep(0.02, 0.06, lap * edge_strength);
-	float fade = 1.0 - smoothstep(fog_start, fog_end, d); // lighter ink in the distance
-	float lum = dot(col, vec3(0.299, 0.587, 0.114));
-	vec2 sp = FRAGCOORD.xy / hatch_density * 40.0;
-	float h1 = step(0.75, fract((sp.x + sp.y) * 0.5));
-	float h2 = step(0.75, fract((sp.x - sp.y) * 0.5));
-	float hatch = (lum < 0.42 ? h1 : 0.0) + (lum < 0.26 ? h2 : 0.0);
-	col = mix(col, ink.rgb, clamp(hatch, 0.0, 1.0) * 0.35 * fade);
-	col = mix(col, ink.rgb, edge * mix(0.35, 1.0, fade));
-	float sky = step(0.9999, texture(depth_tex, uv).r);
-	col = mix(col, fog_col.rgb, smoothstep(fog_start, fog_end * 2.0, d) * 0.65 * (1.0 - sky));
-	col *= 0.94 + 0.06 * hash(floor(FRAGCOORD.xy));
-	ALBEDO = col;
+	vec2 px = SCREEN_PIXEL_SIZE * 1.1;
+	vec3 c = texture(screen_tex, SCREEN_UV).rgb;
+	float tl = lum(texture(screen_tex, SCREEN_UV + px * vec2(-1, -1)).rgb);
+	float tc = lum(texture(screen_tex, SCREEN_UV + px * vec2(0, -1)).rgb);
+	float tr = lum(texture(screen_tex, SCREEN_UV + px * vec2(1, -1)).rgb);
+	float ml = lum(texture(screen_tex, SCREEN_UV + px * vec2(-1, 0)).rgb);
+	float mr = lum(texture(screen_tex, SCREEN_UV + px * vec2(1, 0)).rgb);
+	float bl = lum(texture(screen_tex, SCREEN_UV + px * vec2(-1, 1)).rgb);
+	float bc = lum(texture(screen_tex, SCREEN_UV + px * vec2(0, 1)).rgb);
+	float br = lum(texture(screen_tex, SCREEN_UV + px * vec2(1, 1)).rgb);
+	float gx = (tr + 2.0 * mr + br) - (tl + 2.0 * ml + bl);
+	float gy = (bl + 2.0 * bc + br) - (tl + 2.0 * tc + tr);
+	float edge = sqrt(gx * gx + gy * gy);
+	// relative to local brightness so dark areas still get lines
+	float l = lum(c);
+	edge = edge / (0.45 + l);
+	float ink = smoothstep(line_threshold, line_threshold * 3.0, edge) * line_strength;
+	if (face_radius > 0.0) {
+		vec2 d = (SCREEN_UV - face_uv) * vec2(SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x, 1.0);
+		d.y *= 0.8;   // a little taller than wide
+		float m = smoothstep(face_radius, face_radius * 0.55, length(d));
+		ink *= mix(1.0, face_ink, m);
+	}
+	if (ghost_radius.x > 0.0) {
+		vec2 d = (SCREEN_UV - ghost_uv) * vec2(SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x, 1.0) / ghost_radius;
+		float m = smoothstep(1.0, 0.55, length(d));
+		ink *= mix(1.0, ghost_ink, m);
+	}
+
+	vec3 g = mix(c, vec3(l), desaturate) * tint;
+	g = floor(g * posterize_steps + 0.5) / posterize_steps * 0.35 + g * 0.65;
+	g *= 1.0 - clamp(ink, 0.0, 0.85);
+
+	float n = hash(floor(FRAGCOORD.xy) + vec2(floor(TIME * 12.0) * 17.0, 0.0)) - 0.5;
+	g += n * grain;
+	vec2 v = SCREEN_UV - 0.5;
+	g *= 1.0 - vignette * dot(v, v) * 1.6;
+	COLOR = vec4(g, 1.0);
 }

@@ -1,0 +1,35 @@
+{
+  "item": "MeatClown_Flyer_Beach",
+  "spelling": "MEAT Clown",
+  "files": {
+    "glb": "glb/MeatClown_Flyer_Beach.glb",
+    "inspect": "glb/MeatClown_Flyer_inspect.png",
+    "world": "glb/MeatClown_Flyer_world.png",
+    "preview": "glb/MeatClown_Flyer_Beach_preview.png"
+  },
+  "tris": 320,
+  "spots_godot": {
+    "FLYER_Spot_A": [
+      23.0,
+      -1.56,
+      20.0
+    ],
+    "FLYER_Spot_B": [
+      34.0,
+      -1.65,
+      19.0
+    ],
+    "FLYER_Spot_C": [
+      46.0,
+      -1.56,
+      19.0
+    ]
+  },
+  "interact": "FLYER_Interact",
+  "flags": {
+    "found": "meat_clown_flyer_found",
+    "event_active": "meat_clown_event_active",
+    "event_seen": "meat_clown_event_seen"
+  },
+  "note": "instance at the origin (the spot empties carry the world positions) or parent the mesh under one FLYER_Spot_*"
+}

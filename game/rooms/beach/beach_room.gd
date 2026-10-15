@@ -109,7 +109,7 @@ func _ready() -> void:
 	var q := QuadMesh.new(); q.size = Vector2(2, 2); q.flip_faces = true
 	post.mesh = q
 	post.extra_cull_margin = 16384
-	var pmat := ShaderMaterial.new(); pmat.shader = preload("res://shaders/ink_post.gdshader")
+	var pmat := ShaderMaterial.new(); pmat.shader = preload("res://shaders/ink_post_gh.gdshader")
 	post.material_override = pmat
 	cam.add_child(post)
 

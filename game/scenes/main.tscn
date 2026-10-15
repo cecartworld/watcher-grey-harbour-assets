@@ -1,0 +1,201 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://assets/harbour/harbour-set-v6.glb" id="2_harbour"]
+[ext_resource type="PackedScene" path="res://assets/watcher/watcher-game.glb" id="3_watcher"]
+[ext_resource type="Script" path="res://scripts/watcher_npc.gd" id="4_npc"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="5_player"]
+[ext_resource type="Script" path="res://scripts/view.gd" id="6_view"]
+[ext_resource type="Script" path="res://scripts/dialogue_ui.gd" id="7_ui"]
+[ext_resource type="Script" path="res://scripts/llm_client.gd" id="8_llm"]
+[ext_resource type="Shader" path="res://shaders/ink_post.gdshader" id="9_ink"]
+[ext_resource type="Shader" path="res://shaders/water.gdshader" id="10_water"]
+[ext_resource type="AudioStream" path="res://assets/sounds/kenney_walking.ogg" id="11_steps"]
+[ext_resource type="PackedScene" path="res://assets/creature/pier-thing.glb" id="12_thing"]
+[ext_resource type="Script" path="res://scripts/pier_thing.gd" id="13_thing"]
+[ext_resource type="PackedScene" path="res://assets/revenant/revenant.glb" id="14_revenant"]
+[ext_resource type="Script" path="res://scripts/revenant.gd" id="15_revenant"]
+[ext_resource type="PackedScene" path="res://assets/town/town.glb" id="16_town"]
+[ext_resource type="Script" path="res://scripts/gulls.gd" id="17_gulls"]
+[ext_resource type="Script" path="res://scripts/town_props.gd" id="18_props"]
+[ext_resource type="Script" path="res://scripts/townsfolk_manager.gd" id="19_folk"]
+[ext_resource type="Script" path="res://scripts/gull_manager_v6.gd" id="20_gullmgr"]
+[ext_resource type="PackedScene" path="res://assets/gulls/seagull_v6.glb" id="21_gull"]
+[ext_resource type="PackedScene" path="res://assets/gulls/gull_food_v6.glb" id="22_food"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.43, 0.47, 0.52, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.56, 0.64, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 2
+tonemap_exposure = 1.05
+glow_enabled = true
+glow_intensity = 0.7
+glow_bloom = 0.04
+glow_hdr_threshold = 0.85
+fog_enabled = true
+fog_light_color = Color(0.47, 0.51, 0.56, 1)
+fog_light_energy = 1.0
+fog_density = 0.042
+fog_sky_affect = 1.0
+fog_height = -0.6
+fog_height_density = 0.12
+
+[sub_resource type="ShaderMaterial" id="WaterMat"]
+render_priority = 0
+shader = ExtResource("10_water")
+
+[sub_resource type="PlaneMesh" id="WaterMesh"]
+material = SubResource("WaterMat")
+size = Vector2(260, 260)
+subdivide_width = 128
+subdivide_depth = 128
+
+[sub_resource type="SphereShape3D" id="TalkShape"]
+radius = 2.6
+
+[sub_resource type="CapsuleShape3D" id="WatcherBodyShape"]
+radius = 0.32
+height = 1.85
+
+[sub_resource type="CapsuleShape3D" id="PlayerShape"]
+radius = 0.28
+height = 1.72
+
+[sub_resource type="ShaderMaterial" id="InkMat"]
+shader = ExtResource("9_ink")
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+light_color = Color(0.72, 0.8, 0.93, 1)
+light_energy = 0.55
+shadow_enabled = true
+directional_shadow_max_distance = 40.0
+
+[node name="Harbour" parent="." instance=ExtResource("2_harbour")]
+
+[node name="Town" parent="." instance=ExtResource("16_town")]
+
+[node name="TownProps" type="Node3D" parent="."]
+script = ExtResource("18_props")
+
+[node name="Townsfolk" type="Node3D" parent="."]
+script = ExtResource("19_folk")
+data_dir = "res://assets/townsfolk_v6"
+routes_file = "routes_v6.json"
+player_path = NodePath("../Player")
+
+[node name="Water" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.7, -15)
+cast_shadow = 0
+mesh = SubResource("WaterMesh")
+
+[node name="Lantern" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 1.93, -42.6)
+light_color = Color(1, 0.55, 0.22, 1)
+light_energy = 1.6
+light_volumetric_fog_energy = 2.0
+omni_range = 9.0
+omni_attenuation = 1.3
+
+[node name="Watcher" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0, -43.6)
+script = ExtResource("4_npc")
+
+[node name="Model" parent="Watcher" instance=ExtResource("3_watcher")]
+
+[node name="TalkZone" type="Area3D" parent="Watcher"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1.2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Watcher/TalkZone"]
+shape = SubResource("TalkShape")
+
+[node name="Body" type="StaticBody3D" parent="Watcher"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Watcher/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.93, 0)
+shape = SubResource("WatcherBodyShape")
+
+[node name="EyeLight" type="SpotLight3D" parent="Watcher"]
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.259, 0, -0.259, 0.966, 0, 2.1, 1.6)
+light_color = Color(0.8, 0.86, 0.96, 1)
+light_energy = 2.4
+spot_range = 4.0
+spot_angle = 16.0
+
+[node name="PierThing" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, -2.3, -61.0)
+script = ExtResource("13_thing")
+
+[node name="Model" parent="PierThing" instance=ExtResource("12_thing")]
+
+[node name="Player" type="CharacterBody3D" parent="." node_paths=PackedStringArray("view") groups=["player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 24)
+script = ExtResource("5_player")
+view = NodePath("../View")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+shape = SubResource("PlayerShape")
+
+[node name="Figure" parent="Player" instance=ExtResource("14_revenant")]
+script = ExtResource("15_revenant")
+
+[node name="GhostLight" type="OmniLight3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.25)
+light_color = Color(0.62, 0.78, 1, 1)
+light_energy = 0.55
+omni_range = 3.2
+omni_attenuation = 1.6
+
+[node name="Footsteps" type="AudioStreamPlayer3D" parent="Player"]
+stream = ExtResource("11_steps")
+volume_db = -8.0
+
+[node name="Gulls" type="Node3D" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("17_gulls")
+target = NodePath("../Player")
+
+[node name="GullManager" type="Node3D" parent="."]
+script = ExtResource("20_gullmgr")
+spots_path = "res://assets/gulls/gull_spots.json"
+gull_scene = ExtResource("21_gull")
+food_scene = ExtResource("22_food")
+player_path = NodePath("../Player")
+flock_source = NodePath("../Gulls")
+standalone_count = 3
+
+[node name="View" type="Node3D" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("6_view")
+target = NodePath("../Player")
+
+[node name="Camera" type="Camera3D" parent="View"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.2)
+current = true
+fov = 60.0
+far = 360.0
+
+[node name="Ink" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="Post" type="ColorRect" parent="Ink"]
+material = SubResource("InkMat")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DialogueUI" type="CanvasLayer" parent="."]
+script = ExtResource("7_ui")
+
+[node name="LLM" type="Node" parent="."]
+script = ExtResource("8_llm")

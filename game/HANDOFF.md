@@ -1,4 +1,34 @@
-# Game handoff: Beach room (Act 1 opening)
+# Game handoff
+
+## CANON RULE (CEC, Oct 15): the godot-pier demo wins
+`../godot-pier/` (frozen backup in this repo) is canon for the landscape, models, designs and look. Popochiu rooms are **fast-travel views/angles** onto that world (like Return to Monkey Island's map). Anything older below that contradicts the demo is superseded.
+
+## Current architecture (Oct 15, late)
+- **Demo copy:** `game/` contains a verbatim copy of the demo's `assets/ audio/ dialogue/ lore/ voice/ scenes/ shaders/ scripts/ npc_config.cfg` at the same `res://` paths (no .blend or .import files).
+  - Autoloads `WatcherVoice` and `HarbourAudio` are added, plus the demo's input map and physics (Jolt).
+- **`rooms/demo/demo_world.gd`:** instances the demo's `scenes/main.tscn` unchanged inside a Popochiu room SubViewport.
+  - **Camera:** freezes the orbit camera and pins it to the room's preset.
+  - **Player:** drives the demo Player (the Revenant, its own revenant.gd) toward clicked points through `autopilot_input`.
+  - **Hotspots:** adds Area3D hotspots on layer 2.
+  - **Kept from the demo:** the full look (town_period, ink_v6, sky_v6, water, day/night), gulls, townsfolk, the Watcher NPC at the pier end, the interiors, and **HarbourAudio music zones** (zone music and ambience work: verified in the log).
+- **`rooms/demo/demo_room.gd` (`GHDemoRoom`):** shared PopochiuRoom bridge.
+  - Clicks are raycast into 3D, then routed to walking or the 9-verb commands. Hover text.
+  - Overhead dialogue is glued to the 3D player.
+  - Screenshot hook: `-- --screenshot [--then-arcade] out.png`.
+- **`rooms/demo/fast_travel.gd`:** a **Map** button (top-left) lists destinations (`DESTINATIONS`) and calls `R.goto_room`. Add rooms there.
+- **Rooms:**
+  - **Beach** (`game/rooms/beach/room_beach.gd`): fixed beach angle. Journal pickup goes to `I.Journal` and is saved in room state. Pier/scenery hotspots come from `rooms/beach/beach_room.gd` HOTSPOTS. The Watcher hotspot is at the demo Watcher (pier end, −0.35, −43.6).
+  - **Arcade** (`game/rooms/arcade/room_arcade.gd`): enters through the demo's own Arcade door (`arcade_door.enter()`, interior pocket 800, 0, 0); the camera is pinned inside. Hotspot **Salvoltar**: Use/Talk to → walk up → `interior_arcade.interact()` (wake → gaze → fortune card → ticket). **Arcade door** → back to Beach.
+- **Superseded / legacy:** `rooms/beach/beach.tscn` + `beach_room.gd` (my v6-GLB rebuild, now used only for its HOTSPOTS data), `scripts/cel_shader.gd`, `shaders/toon.gdshader`, `ink_post_gh.gdshader`, `assets/world|characters|props`. Kept so nothing breaks; delete when convenient.
+- **Act switch:** `Globals.set_act(3)` still swaps the Popochiu PC to Watcher, but the demo-world 3D body swap is **not ported yet** (the demo's Revenant stays the 3D player).
+
+## Next
+1. Click-test Beach → Map → Arcade → Salvoltar fortune → door back.
+2. More fast-travel rooms (pier end with the Watcher, plaza/Tavern, Times), each a `GHDemoRoom` with a camera preset.
+3. Act 3 body swap in the demo world; Kimodo walk for the Watcher.
+
+---
+## Older notes (pre-canon-rule)
 
 **Engine:** Godot 4.7.2 (`/workspace/tools/godot/` on the box) + **Popochiu 2.2.0**, 9-Verb **High Res** GUI. Per `../tech_stack.md`.
 
