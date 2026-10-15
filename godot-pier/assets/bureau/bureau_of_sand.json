@@ -1,0 +1,516 @@
+{
+ "name": "THE BUREAU OF SAND",
+ "what": "a crab-run bureaucratic office in a sandcastle on the shingle beach",
+ "root_empty": "BUREAU_OF_SAND",
+ "position_blender": [
+  46.8,
+  -32.6,
+  -0.231
+ ],
+ "position_godot": [
+  46.8,
+  -0.231,
+  32.6
+ ],
+ "yaw_deg_godot": -123.06,
+ "front": "faces Blender (-0.84, 0.55) / the bench path",
+ "height_m": 0.93,
+ "footprint_m": [
+  1.6,
+  1.32
+ ],
+ "ground_z_samples": [
+  -0.099,
+  -0.155,
+  -0.209,
+  -0.105,
+  -0.164,
+  -0.215,
+  -0.142,
+  -0.198,
+  -0.251
+ ],
+ "peek_nodes": {
+  "roof": "BUREAU_Roof (GH_BUREAU_Roof in the world GLB)",
+  "front_wall": "BUREAU_FrontWall (GH_BUREAU_FrontWall; the sign BUREAU_Sign is its child in the blend and a separate GH_BUREAU_Sign node in the GLB - hide both)"
+ },
+ "castle_objects": {
+  "BUREAU_Plinth": 66,
+  "BUREAU_Floor": 12,
+  "BUREAU_Walls": 730,
+  "BUREAU_FrontWall": 440,
+  "BUREAU_Sign": 864,
+  "BUREAU_QueueSign": 456,
+  "BUREAU_Roof": 234,
+  "BUREAU_Turret_0": 178,
+  "BUREAU_Turret_1": 178,
+  "BUREAU_Turret_2": 178,
+  "BUREAU_Turret_3": 178,
+  "BUREAU_Shells": 95,
+  "BUREAU_Interior": 2260,
+  "BUREAU_LunchSpot": 524
+ },
+ "castle_tris": 6393,
+ "crabs": [
+  {
+   "name": "BureauCrab_Pinchley",
+   "role": "typist",
+   "glb": "bureau/crabs/BureauCrab_Pinchley.glb",
+   "root_node": "BureauCrab_Pinchley.rig",
+   "tris": 896,
+   "accessories": [
+    "visor"
+   ],
+   "clips": {
+    "BureauCrab_Pinchley_Idle": {
+     "frames": 48,
+     "keys": 48,
+     "seconds": 2.0,
+     "last_key_s": 1.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Pinchley_Type": {
+     "frames": 24,
+     "keys": 24,
+     "seconds": 1.0,
+     "last_key_s": 0.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Pinchley_Shuffle": {
+     "frames": 48,
+     "keys": 48,
+     "seconds": 2.0,
+     "last_key_s": 1.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Pinchley_Phone": {
+     "frames": 72,
+     "keys": 72,
+     "seconds": 3.0,
+     "last_key_s": 2.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Pinchley_Walk": {
+     "frames": 16,
+     "keys": 16,
+     "seconds": 0.6667,
+     "last_key_s": 0.625,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Pinchley_Eat": {
+     "frames": 48,
+     "keys": 48,
+     "seconds": 2.0,
+     "last_key_s": 1.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Pinchley_LunchBreak": {
+     "frames": 1344,
+     "keys": 1344,
+     "seconds": 56.0,
+     "last_key_s": 55.9583,
+     "loop": true,
+     "root_motion": true
+    }
+   },
+   "default_clip": "BureauCrab_Pinchley_Type",
+   "scale": 1.0,
+   "position_godot": [
+    46.8735,
+    -0.1226,
+    32.3496
+   ],
+   "yaw_deg_godot": -123.06,
+   "local_in_bureau_blender": [
+    -0.25,
+    -0.075,
+    0.108
+   ],
+   "facing": "crab front = local -Y in Blender = +Z in Godot (townsfolk convention)"
+  },
+  {
+   "name": "BureauCrab_Scuttle",
+   "role": "telephonist",
+   "glb": "bureau/crabs/BureauCrab_Scuttle.glb",
+   "root_node": "BureauCrab_Scuttle.rig",
+   "tris": 1072,
+   "accessories": [
+    "spectacles",
+    "receiver"
+   ],
+   "clips": {
+    "BureauCrab_Scuttle_Idle": {
+     "frames": 48,
+     "keys": 48,
+     "seconds": 2.0,
+     "last_key_s": 1.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Scuttle_Type": {
+     "frames": 24,
+     "keys": 24,
+     "seconds": 1.0,
+     "last_key_s": 0.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Scuttle_Shuffle": {
+     "frames": 48,
+     "keys": 48,
+     "seconds": 2.0,
+     "last_key_s": 1.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Scuttle_Phone": {
+     "frames": 72,
+     "keys": 72,
+     "seconds": 3.0,
+     "last_key_s": 2.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Scuttle_Walk": {
+     "frames": 16,
+     "keys": 16,
+     "seconds": 0.6667,
+     "last_key_s": 0.625,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Scuttle_Eat": {
+     "frames": 48,
+     "keys": 48,
+     "seconds": 2.0,
+     "last_key_s": 1.9583,
+     "loop": true,
+     "root_motion": false
+    }
+   },
+   "default_clip": "BureauCrab_Scuttle_Phone",
+   "scale": 0.95,
+   "position_godot": [
+    46.6008,
+    -0.1226,
+    32.7686
+   ],
+   "yaw_deg_godot": -123.06,
+   "local_in_bureau_blender": [
+    0.25,
+    -0.075,
+    0.108
+   ],
+   "facing": "crab front = local -Y in Blender = +Z in Godot (townsfolk convention)"
+  },
+  {
+   "name": "BureauCrab_Carapace",
+   "role": "senior clerk (types in triplicate)",
+   "glb": "bureau/crabs/BureauCrab_Carapace.glb",
+   "root_node": "BureauCrab_Carapace.rig",
+   "tris": 1160,
+   "accessories": [
+    "visor",
+    "spectacles"
+   ],
+   "clips": {
+    "BureauCrab_Carapace_Idle": {
+     "frames": 48,
+     "keys": 48,
+     "seconds": 2.0,
+     "last_key_s": 1.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Carapace_Type": {
+     "frames": 24,
+     "keys": 24,
+     "seconds": 1.0,
+     "last_key_s": 0.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Carapace_Shuffle": {
+     "frames": 48,
+     "keys": 48,
+     "seconds": 2.0,
+     "last_key_s": 1.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Carapace_Phone": {
+     "frames": 72,
+     "keys": 72,
+     "seconds": 3.0,
+     "last_key_s": 2.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Carapace_Walk": {
+     "frames": 16,
+     "keys": 16,
+     "seconds": 0.6667,
+     "last_key_s": 0.625,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Carapace_Eat": {
+     "frames": 48,
+     "keys": 48,
+     "seconds": 2.0,
+     "last_key_s": 1.9583,
+     "loop": true,
+     "root_motion": false
+    }
+   },
+   "default_clip": "BureauCrab_Carapace_Type",
+   "scale": 1.12,
+   "position_godot": [
+    46.9786,
+    -0.1226,
+    32.5731
+   ],
+   "yaw_deg_godot": -123.06,
+   "local_in_bureau_blender": [
+    -0.12,
+    0.135,
+    0.108
+   ],
+   "facing": "crab front = local -Y in Blender = +Z in Godot (townsfolk convention)"
+  },
+  {
+   "name": "BureauCrab_Nipper",
+   "role": "junior filing clerk",
+   "glb": "bureau/crabs/BureauCrab_Nipper.glb",
+   "root_node": "BureauCrab_Nipper.rig",
+   "tris": 956,
+   "accessories": [
+    "visor",
+    "papers"
+   ],
+   "clips": {
+    "BureauCrab_Nipper_Idle": {
+     "frames": 48,
+     "keys": 48,
+     "seconds": 2.0,
+     "last_key_s": 1.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Nipper_Type": {
+     "frames": 24,
+     "keys": 24,
+     "seconds": 1.0,
+     "last_key_s": 0.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Nipper_Shuffle": {
+     "frames": 48,
+     "keys": 48,
+     "seconds": 2.0,
+     "last_key_s": 1.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Nipper_Phone": {
+     "frames": 72,
+     "keys": 72,
+     "seconds": 3.0,
+     "last_key_s": 2.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Nipper_Walk": {
+     "frames": 16,
+     "keys": 16,
+     "seconds": 0.6667,
+     "last_key_s": 0.625,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Nipper_Eat": {
+     "frames": 48,
+     "keys": 48,
+     "seconds": 2.0,
+     "last_key_s": 1.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Nipper_LunchBreak": {
+     "frames": 1344,
+     "keys": 1344,
+     "seconds": 56.0,
+     "last_key_s": 55.9583,
+     "loop": true,
+     "root_motion": true
+    }
+   },
+   "default_clip": "BureauCrab_Nipper_Shuffle",
+   "scale": 1.0,
+   "position_godot": [
+    46.8313,
+    -0.1226,
+    32.7994
+   ],
+   "yaw_deg_godot": -123.06,
+   "local_in_bureau_blender": [
+    0.15,
+    0.135,
+    0.108
+   ],
+   "facing": "crab front = local -Y in Blender = +Z in Godot (townsfolk convention)",
+   "scale_baked": 0.85,
+   "scale_note_v62": "v6.2: the 0.85 is baked into the GLB (mesh + skeleton + in-place clip translations); the LunchBreak root walk is in world metres. Place the node at scale 1.0; no runtime unscale needed."
+  },
+  {
+   "name": "BureauCrab_Hermitage",
+   "role": "archivist at the cabinets",
+   "glb": "bureau/crabs/BureauCrab_Hermitage.glb",
+   "root_node": "BureauCrab_Hermitage.rig",
+   "tris": 1112,
+   "accessories": [
+    "spectacles",
+    "papers"
+   ],
+   "clips": {
+    "BureauCrab_Hermitage_Idle": {
+     "frames": 48,
+     "keys": 48,
+     "seconds": 2.0,
+     "last_key_s": 1.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Hermitage_Type": {
+     "frames": 24,
+     "keys": 24,
+     "seconds": 1.0,
+     "last_key_s": 0.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Hermitage_Shuffle": {
+     "frames": 48,
+     "keys": 48,
+     "seconds": 2.0,
+     "last_key_s": 1.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Hermitage_Phone": {
+     "frames": 72,
+     "keys": 72,
+     "seconds": 3.0,
+     "last_key_s": 2.9583,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Hermitage_Walk": {
+     "frames": 16,
+     "keys": 16,
+     "seconds": 0.6667,
+     "last_key_s": 0.625,
+     "loop": true,
+     "root_motion": false
+    },
+    "BureauCrab_Hermitage_Eat": {
+     "frames": 48,
+     "keys": 48,
+     "seconds": 2.0,
+     "last_key_s": 1.9583,
+     "loop": true,
+     "root_motion": false
+    }
+   },
+   "default_clip": "BureauCrab_Hermitage_Shuffle",
+   "scale": 1.0,
+   "position_godot": [
+    47.0648,
+    -0.1226,
+    32.4681
+   ],
+   "yaw_deg_godot": 56.94,
+   "local_in_bureau_blender": [
+    -0.255,
+    0.15,
+    0.108
+   ],
+   "facing": "crab front = local -Y in Blender = +Z in Godot (townsfolk convention)"
+  }
+ ],
+ "crab_tris": 5196,
+ "total_tris": 11589,
+ "colliders": [
+  "COL_V5_Bureau_Plinth-convcolonly",
+  "COL_V5_Bureau_WallBack-convcolonly",
+  "COL_V5_Bureau_WallW-convcolonly",
+  "COL_V5_Bureau_WallE-convcolonly",
+  "COL_V5_Bureau_FrontW-convcolonly",
+  "COL_V5_Bureau_FrontE-convcolonly",
+  "COL_V5_Bureau_Lintel-convcolonly",
+  "COL_V5_Bureau_Roof-convcolonly",
+  "COL_V5_Bureau_Ramp-convcolonly",
+  "COL_V5_Bureau_Tower-convcolonly",
+  "COL_V5_Bureau_Turret_0-convcolonly",
+  "COL_V5_Bureau_Turret_1-convcolonly",
+  "COL_V5_Bureau_Turret_2-convcolonly",
+  "COL_V5_Bureau_Turret_3-convcolonly"
+ ],
+ "lights_added": 0,
+ "emissive_materials": 0,
+ "doorway": {
+  "object": "BUREAU_FrontWall",
+  "opening": "arched, open through to the office",
+  "width_m": 0.14,
+  "height_m": 0.2,
+  "collider_gap_m": [
+   0.14,
+   0.16
+  ],
+  "sand_ramp": "BUREAU_Plinth (ramp to the beach) + COL_V5_Bureau_Ramp"
+ },
+ "lunch_break": {
+  "route_json": "bureau/crab_lunch_route.json",
+  "crabs": [
+   "BureauCrab_Nipper",
+   "BureauCrab_Pinchley"
+  ],
+  "lunch_spot": "BUREAU_LunchSpot",
+  "lunch_spot_godot": [
+   45.6093,
+   -0.1698,
+   32.7796
+  ],
+  "loop_seconds": 56.0,
+  "clearances": {
+   "lunch_spot": {
+    "route_m": 3.34,
+    "meeting_spot_m": 7.08,
+    "booth_m": 9.53,
+    "reserved_spots_within_2m": []
+   },
+   "paths": {
+    "BureauCrab_Pinchley": {
+     "min_route_m": 2.81,
+     "min_meeting_spot_m": 7.13,
+     "reserved_hits": []
+    },
+    "BureauCrab_Nipper": {
+     "min_route_m": 2.81,
+     "min_meeting_spot_m": 6.93,
+     "reserved_hits": []
+    }
+   },
+   "note": "blender-xy metres; routes = every routes_v6.json route (v6.1 re-run); reserved = the 8 reserved character spots"
+  },
+  "plan_v61": "Separate lanes: Nipper (out first) takes the far seat by a southern arc (local y -1.06); Pinchley (4 s later) the near seat by the inner lane (y -0.89). Door and ramp are single file; out order Nipper, Pinchley; Pinchley eats 11.7 s and goes home first, so back order Pinchley, Nipper. Nobody passes anybody."
+ },
+ "clip_note_v61": "v6.1: clips have no closing duplicate key and start at t = 0 (keys at frames 0..n-1). Imported length = last_key_s; for a seamless loop set Animation.length = seconds (= frames / 24) with loop_wrap on (Godot interpolates last key -> first). Drop any \"length -= 1/24\" trim."
+}

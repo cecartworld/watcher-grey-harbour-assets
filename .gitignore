@@ -1,6 +1,11 @@
 # ---- Grey Harbour asset backup: ignore rules ----
 # The game is owned by Watcher and is NOT backed up here
-/godot-pier/
+# godot-pier is backed up as a frozen canon reference (Oct 15); only caches/builds/videos/temp excluded
+/godot-pier/.godot/
+/godot-pier/builds/
+/godot-pier/tools/blender/work/
+/godot-pier/**/*.mp4
+/godot-pier/**/*.blend1
 /godot-pier-dist/
 /godot-pier-retired/dist-round3/
 

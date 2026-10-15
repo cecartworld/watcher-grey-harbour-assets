@@ -1,0 +1,1885 @@
+{
+ "version": "v6.1",
+ "coordinates": "Godot (x, y, z) = Blender (x, z, -y); y up; metres; gull forward = -Z",
+ "params": {
+  "flee_radius": 3.0,
+  "food_notice_radius": 5.0,
+  "walk_speed": 0.45,
+  "fly_speed": 7.5,
+  "glide_speed": 8.5,
+  "turn_rate_deg": 110,
+  "ground_time_s": [
+   6,
+   22
+  ],
+  "idle_look_s": [
+   2,
+   6
+  ],
+  "circle_laps": [
+   1,
+   3
+  ],
+  "land_chance": 0.6,
+  "max_gulls": 8,
+  "respawn_delay_s": [
+   4,
+   18
+  ]
+ },
+ "sky": {
+  "spawn_points": [
+   [
+    90.0,
+    14,
+    -12.0
+   ],
+   [
+    78.6,
+    28,
+    30.5
+   ],
+   [
+    47.5,
+    30,
+    61.6
+   ],
+   [
+    5.0,
+    26,
+    73.0
+   ],
+   [
+    -37.5,
+    28,
+    61.6
+   ],
+   [
+    -68.6,
+    30,
+    30.5
+   ],
+   [
+    -80.0,
+    14,
+    -12.0
+   ],
+   [
+    -68.6,
+    20,
+    -54.5
+   ],
+   [
+    -37.5,
+    26,
+    -85.6
+   ],
+   [
+    5.0,
+    14,
+    -97.0
+   ],
+   [
+    47.5,
+    20,
+    -85.6
+   ],
+   [
+    78.6,
+    26,
+    -54.5
+   ]
+  ],
+  "flythrough_paths": [
+   [
+    [
+     -85,
+     16,
+     -60
+    ],
+    [
+     -30,
+     12,
+     -30
+    ],
+    [
+     0,
+     9,
+     -14
+    ],
+    [
+     26,
+     12,
+     10
+    ],
+    [
+     80,
+     26,
+     30
+    ]
+   ],
+   [
+    [
+     90,
+     18,
+     -40
+    ],
+    [
+     30,
+     12,
+     -20
+    ],
+    [
+     2,
+     8,
+     -2
+    ],
+    [
+     -20,
+     10,
+     8
+    ],
+    [
+     -85,
+     16,
+     20
+    ]
+   ],
+   [
+    [
+     0,
+     20,
+     -95
+    ],
+    [
+     -3,
+     12,
+     -45
+    ],
+    [
+     1,
+     10,
+     -10
+    ],
+    [
+     8,
+     16,
+     20
+    ],
+    [
+     60,
+     22,
+     60
+    ]
+   ],
+   [
+    [
+     70,
+     26,
+     50
+    ],
+    [
+     38,
+     12,
+     30
+    ],
+    [
+     22,
+     10,
+     14
+    ],
+    [
+     0,
+     12,
+     -20
+    ],
+    [
+     -40,
+     16,
+     -80
+    ]
+   ],
+   [
+    [
+     -80,
+     20,
+     30
+    ],
+    [
+     -30,
+     16,
+     18
+    ],
+    [
+     0,
+     15,
+     24
+    ],
+    [
+     30,
+     13,
+     26
+    ],
+    [
+     85,
+     18,
+     10
+    ]
+   ],
+   [
+    [
+     60,
+     18,
+     -80
+    ],
+    [
+     20,
+     10,
+     -40
+    ],
+    [
+     -10,
+     9,
+     -20
+    ],
+    [
+     -30,
+     12,
+     0
+    ],
+    [
+     -70,
+     20,
+     50
+    ]
+   ]
+  ],
+  "circles": [
+   {
+    "id": "pier_end",
+    "centre": [
+     -3,
+     11,
+     -40
+    ],
+    "radius": 6,
+    "height": [
+     8,
+     14
+    ]
+   },
+   {
+    "id": "pier_mid",
+    "centre": [
+     0,
+     9,
+     -12
+    ],
+    "radius": 7,
+    "height": [
+     7,
+     12
+    ]
+   },
+   {
+    "id": "beach",
+    "centre": [
+     34,
+     10,
+     28
+    ],
+    "radius": 8,
+    "height": [
+     7,
+     13
+    ]
+   },
+   {
+    "id": "quay",
+    "centre": [
+     -4,
+     15,
+     22
+    ],
+    "radius": 9,
+    "height": [
+     13,
+     18
+    ]
+   },
+   {
+    "id": "harbour",
+    "centre": [
+     -14,
+     12,
+     -6
+    ],
+    "radius": 14,
+    "height": [
+     9,
+     16
+    ]
+   }
+  ]
+ },
+ "landing_spots": [
+  {
+   "id": "rail_E_0",
+   "kind": "rail_post",
+   "pos": [
+    1.415,
+    0.999,
+    14.975
+   ],
+   "walkable": false,
+   "surface": "PierPosts",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "rail_E_1",
+   "kind": "rail_post",
+   "pos": [
+    1.415,
+    1.026,
+    8.975
+   ],
+   "walkable": false,
+   "surface": "PierPosts",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "rail_E_2",
+   "kind": "rail_post",
+   "pos": [
+    1.415,
+    1.034,
+    3.025
+   ],
+   "walkable": false,
+   "surface": "PierPosts",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "rail_E_3",
+   "kind": "rail_post",
+   "pos": [
+    1.415,
+    1.041,
+    -3.0
+   ],
+   "walkable": false,
+   "surface": "PierPosts",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "rail_E_4",
+   "kind": "rail_post",
+   "pos": [
+    1.415,
+    0.96,
+    -8.875
+   ],
+   "walkable": false,
+   "surface": "RopeRail",
+   "approach_dirs_deg": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "rail_E_5",
+   "kind": "rail_post",
+   "pos": [
+    1.415,
+    1.016,
+    -14.95
+   ],
+   "walkable": false,
+   "surface": "PierPosts",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "rail_E_6",
+   "kind": "rail_post",
+   "pos": [
+    1.415,
+    0.99,
+    -21.025
+   ],
+   "walkable": false,
+   "surface": "PierPosts",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "rail_E_7",
+   "kind": "rail_post",
+   "pos": [
+    1.415,
+    0.995,
+    -27.0
+   ],
+   "walkable": false,
+   "surface": "PierPosts",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    120,
+    150,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "rail_E_8",
+   "kind": "rail_post",
+   "pos": [
+    1.415,
+    0.957,
+    -32.875
+   ],
+   "walkable": false,
+   "surface": "RopeRail",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "rail_E_9",
+   "kind": "rail_post",
+   "pos": [
+    1.415,
+    1.026,
+    -38.975
+   ],
+   "walkable": false,
+   "surface": "PierPosts",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "rail_E_10",
+   "kind": "rail_post",
+   "pos": [
+    1.415,
+    0.968,
+    -44.875
+   ],
+   "walkable": false,
+   "surface": "RopeRail",
+   "approach_dirs_deg": [
+    0,
+    30,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "rail_W_11",
+   "kind": "rail_post",
+   "pos": [
+    -1.415,
+    1.03,
+    14.95
+   ],
+   "walkable": false,
+   "surface": "PierPosts",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "rail_W_12",
+   "kind": "rail_post",
+   "pos": [
+    -1.415,
+    0.963,
+    9.175
+   ],
+   "walkable": false,
+   "surface": "RopeRail",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "rail_W_13",
+   "kind": "rail_post",
+   "pos": [
+    -1.415,
+    0.973,
+    2.975
+   ],
+   "walkable": false,
+   "surface": "PierPosts",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "rail_W_14",
+   "kind": "rail_post",
+   "pos": [
+    -1.415,
+    0.994,
+    -2.975
+   ],
+   "walkable": false,
+   "surface": "PierPosts",
+   "approach_dirs_deg": [
+    0,
+    30,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "rail_W_15",
+   "kind": "rail_post",
+   "pos": [
+    -1.415,
+    1.014,
+    -8.975
+   ],
+   "walkable": false,
+   "surface": "PierPosts",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "rail_W_16",
+   "kind": "rail_post",
+   "pos": [
+    -1.415,
+    1.027,
+    -15.025
+   ],
+   "walkable": false,
+   "surface": "PierPosts",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    120,
+    150,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "rail_W_17",
+   "kind": "rail_post",
+   "pos": [
+    -1.415,
+    0.957,
+    -20.95
+   ],
+   "walkable": false,
+   "surface": "RopeRail",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "rail_W_18",
+   "kind": "rail_post",
+   "pos": [
+    -1.415,
+    0.982,
+    -27.0
+   ],
+   "walkable": false,
+   "surface": "PierPosts",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    240,
+    270,
+    300
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "rail_W_19",
+   "kind": "rail_post",
+   "pos": [
+    -1.415,
+    1.046,
+    -33.025
+   ],
+   "walkable": false,
+   "surface": "PierPosts",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "rail_W_20",
+   "kind": "rail_post",
+   "pos": [
+    -1.415,
+    1.041,
+    -38.975
+   ],
+   "walkable": false,
+   "surface": "PierPosts",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "rail_W_21",
+   "kind": "rail_post",
+   "pos": [
+    -1.415,
+    0.952,
+    -44.95
+   ],
+   "walkable": false,
+   "surface": "RopeRail",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "deck_0",
+   "kind": "deck",
+   "pos": [
+    0.55,
+    -0.003,
+    6.5
+   ],
+   "walkable": true,
+   "walk_radius": 1.2,
+   "surface": "PierDeck",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "deck_1",
+   "kind": "deck",
+   "pos": [
+    0.55,
+    0.003,
+    1.5
+   ],
+   "walkable": true,
+   "walk_radius": 1.2,
+   "surface": "PierDeck",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "deck_2",
+   "kind": "deck",
+   "pos": [
+    -0.65,
+    0.002,
+    -3.5
+   ],
+   "walkable": true,
+   "walk_radius": 1.2,
+   "surface": "PierDeck",
+   "approach_dirs_deg": [
+    0,
+    150,
+    180,
+    210,
+    240,
+    270,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "deck_3",
+   "kind": "deck",
+   "pos": [
+    0.55,
+    -0.003,
+    -8.5
+   ],
+   "walkable": true,
+   "walk_radius": 1.2,
+   "surface": "PierDeck",
+   "approach_dirs_deg": [
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    270,
+    300
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "deck_4",
+   "kind": "deck",
+   "pos": [
+    -0.65,
+    0.003,
+    -13.5
+   ],
+   "walkable": true,
+   "walk_radius": 1.2,
+   "surface": "PierDeck",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "deck_5",
+   "kind": "deck",
+   "pos": [
+    0.55,
+    0.003,
+    -13.5
+   ],
+   "walkable": true,
+   "walk_radius": 1.2,
+   "surface": "PierDeck",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "deck_6",
+   "kind": "deck",
+   "pos": [
+    -0.65,
+    -0.002,
+    -18.5
+   ],
+   "walkable": true,
+   "walk_radius": 1.2,
+   "surface": "PierDeck",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "deck_7",
+   "kind": "deck",
+   "pos": [
+    0.55,
+    -0.002,
+    -18.5
+   ],
+   "walkable": true,
+   "walk_radius": 1.2,
+   "surface": "PierDeck",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "deck_8",
+   "kind": "deck",
+   "pos": [
+    -0.65,
+    -0.003,
+    -23.5
+   ],
+   "walkable": true,
+   "walk_radius": 1.2,
+   "surface": "PierDeck",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    270,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "deck_9",
+   "kind": "deck",
+   "pos": [
+    0.55,
+    -0.003,
+    -23.5
+   ],
+   "walkable": true,
+   "walk_radius": 1.2,
+   "surface": "PierDeck",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "deck_10",
+   "kind": "deck",
+   "pos": [
+    -0.65,
+    -0.003,
+    -28.5
+   ],
+   "walkable": true,
+   "walk_radius": 1.2,
+   "surface": "PierDeck",
+   "approach_dirs_deg": [
+    0,
+    30,
+    90,
+    210,
+    240,
+    270,
+    300
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "deck_11",
+   "kind": "deck",
+   "pos": [
+    0.55,
+    -0.003,
+    -28.5
+   ],
+   "walkable": true,
+   "walk_radius": 1.2,
+   "surface": "PierDeck",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "deck_12",
+   "kind": "deck",
+   "pos": [
+    -0.65,
+    -0.0,
+    -33.5
+   ],
+   "walkable": true,
+   "walk_radius": 1.2,
+   "surface": "PierDeck",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "deck_13",
+   "kind": "deck",
+   "pos": [
+    0.55,
+    -0.0,
+    -33.5
+   ],
+   "walkable": true,
+   "walk_radius": 1.2,
+   "surface": "PierDeck",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "deck_14",
+   "kind": "deck",
+   "pos": [
+    -0.65,
+    -0.001,
+    -38.5
+   ],
+   "walkable": true,
+   "walk_radius": 1.2,
+   "surface": "PierDeck",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "deck_15",
+   "kind": "deck",
+   "pos": [
+    0.55,
+    -0.001,
+    -38.5
+   ],
+   "walkable": true,
+   "walk_radius": 1.2,
+   "surface": "PierDeck",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "deck_16",
+   "kind": "deck",
+   "pos": [
+    -0.65,
+    -0.002,
+    -43.5
+   ],
+   "walkable": true,
+   "walk_radius": 1.2,
+   "surface": "PierDeck",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "deck_17",
+   "kind": "deck",
+   "pos": [
+    0.55,
+    -0.002,
+    -43.5
+   ],
+   "walkable": true,
+   "walk_radius": 1.2,
+   "surface": "PierDeck",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "beach_0",
+   "kind": "beach",
+   "pos": [
+    28.188,
+    -0.04,
+    38.606
+   ],
+   "walkable": true,
+   "walk_radius": 2.0,
+   "surface": "EXP_Land",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "beach_1",
+   "kind": "beach",
+   "pos": [
+    29.27,
+    -0.04,
+    35.418
+   ],
+   "walkable": true,
+   "walk_radius": 2.0,
+   "surface": "EXP_Land",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    150,
+    180,
+    210,
+    240,
+    270,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "beach_2",
+   "kind": "beach",
+   "pos": [
+    34.42,
+    -0.04,
+    34.269
+   ],
+   "walkable": true,
+   "walk_radius": 2.0,
+   "surface": "EXP_Land",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "beach_3",
+   "kind": "beach",
+   "pos": [
+    35.241,
+    -1.171,
+    23.388
+   ],
+   "walkable": true,
+   "walk_radius": 2.0,
+   "surface": "EXP_Land",
+   "approach_dirs_deg": [
+    0,
+    60,
+    150,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "beach_4",
+   "kind": "beach",
+   "pos": [
+    37.254,
+    -0.04,
+    37.0
+   ],
+   "walkable": true,
+   "walk_radius": 2.0,
+   "surface": "EXP_Land",
+   "approach_dirs_deg": [
+    120,
+    150,
+    180,
+    210,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "beach_5",
+   "kind": "beach",
+   "pos": [
+    38.962,
+    -0.542,
+    29.509
+   ],
+   "walkable": true,
+   "walk_radius": 2.0,
+   "surface": "EXP_Land",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "beach_6",
+   "kind": "beach",
+   "pos": [
+    41.592,
+    -0.04,
+    37.967
+   ],
+   "walkable": true,
+   "walk_radius": 2.0,
+   "surface": "EXP_Land",
+   "approach_dirs_deg": [
+    90,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "beach_7",
+   "kind": "beach",
+   "pos": [
+    40.942,
+    -0.04,
+    34.589
+   ],
+   "walkable": true,
+   "walk_radius": 2.0,
+   "surface": "EXP_Land",
+   "approach_dirs_deg": [
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "beach_8",
+   "kind": "beach",
+   "pos": [
+    43.755,
+    -1.441,
+    20.389
+   ],
+   "walkable": true,
+   "walk_radius": 2.0,
+   "surface": "EXP_Land",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "seawall_0",
+   "kind": "seawall",
+   "pos": [
+    -28.07,
+    0.745,
+    16.45
+   ],
+   "walkable": false,
+   "snap_ground": false,
+   "surface": "PF_SeaWall_-37_2",
+   "footprint_flatness_m": 0.0201,
+   "surface_ref": "visual stone top (PF_SeaWall_*), not the collider",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "seawall_1",
+   "kind": "seawall",
+   "pos": [
+    -22.28,
+    0.789,
+    16.65
+   ],
+   "walkable": false,
+   "snap_ground": false,
+   "surface": "PF_SeaWall_-37_3",
+   "footprint_flatness_m": 0.0138,
+   "surface_ref": "visual stone top (PF_SeaWall_*), not the collider",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "seawall_2",
+   "kind": "seawall",
+   "pos": [
+    -15.51,
+    0.769,
+    16.7
+   ],
+   "walkable": false,
+   "snap_ground": false,
+   "surface": "PF_SeaWall_-37_5",
+   "footprint_flatness_m": 0.0205,
+   "surface_ref": "visual stone top (PF_SeaWall_*), not the collider",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "seawall_3",
+   "kind": "seawall",
+   "pos": [
+    -11.37,
+    0.796,
+    16.7
+   ],
+   "walkable": false,
+   "snap_ground": false,
+   "surface": "PF_SeaWall_-37_6",
+   "footprint_flatness_m": 0.0078,
+   "surface_ref": "visual stone top (PF_SeaWall_*), not the collider",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "seawall_4",
+   "kind": "seawall",
+   "pos": [
+    8.98,
+    0.785,
+    16.55
+   ],
+   "walkable": false,
+   "snap_ground": false,
+   "surface": "PF_SeaWall_2_1",
+   "footprint_flatness_m": 0.016,
+   "surface_ref": "visual stone top (PF_SeaWall_*), not the collider",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "seawall_5",
+   "kind": "seawall",
+   "pos": [
+    11.65,
+    0.772,
+    16.45
+   ],
+   "walkable": false,
+   "snap_ground": false,
+   "surface": "PF_SeaWall_2_2",
+   "footprint_flatness_m": 0.0123,
+   "surface_ref": "visual stone top (PF_SeaWall_*), not the collider",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  },
+  {
+   "id": "seawall_6",
+   "kind": "seawall",
+   "pos": [
+    17.23,
+    0.859,
+    16.7
+   ],
+   "walkable": false,
+   "snap_ground": false,
+   "surface": "PF_SeaWall_2_3",
+   "footprint_flatness_m": 0.0048,
+   "surface_ref": "visual stone top (PF_SeaWall_*), not the collider",
+   "approach_dirs_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+   ],
+   "approach_ok": true
+  }
+ ],
+ "food_spots": [
+  {
+   "id": "food_0",
+   "type": "Food_FishBit",
+   "pos": [
+    -0.247,
+    -0.0,
+    -37.574
+   ],
+   "yaw_deg": 226.8,
+   "near_spot": "deck_14",
+   "respawn_s": [
+    45,
+    120
+   ]
+  },
+  {
+   "id": "food_1",
+   "type": "Food_BreadCrust",
+   "pos": [
+    0.73,
+    -0.0,
+    -44.151
+   ],
+   "yaw_deg": 109.2,
+   "near_spot": "deck_17",
+   "respawn_s": [
+    45,
+    120
+   ]
+  },
+  {
+   "id": "food_2",
+   "type": "Food_FishHead",
+   "pos": [
+    41.372,
+    -0.04,
+    37.373
+   ],
+   "yaw_deg": 353.6,
+   "near_spot": "beach_6",
+   "respawn_s": [
+    45,
+    120
+   ]
+  },
+  {
+   "id": "food_3",
+   "type": "Food_BreadCrustSmall",
+   "pos": [
+    44.851,
+    -1.509,
+    20.142
+   ],
+   "yaw_deg": 221.6,
+   "near_spot": "beach_8",
+   "respawn_s": [
+    45,
+    120
+   ]
+  },
+  {
+   "id": "food_4",
+   "type": "Food_FishBit",
+   "pos": [
+    39.298,
+    -0.479,
+    30.021
+   ],
+   "yaw_deg": 190.2,
+   "near_spot": "beach_5",
+   "respawn_s": [
+    45,
+    120
+   ]
+  },
+  {
+   "id": "food_5",
+   "type": "Food_BreadCrust",
+   "pos": [
+    0.05,
+    0.001,
+    -43.225
+   ],
+   "yaw_deg": 87.1,
+   "near_spot": "deck_16",
+   "respawn_s": [
+    45,
+    120
+   ]
+  },
+  {
+   "id": "food_6",
+   "type": "Food_FishHead",
+   "pos": [
+    29.142,
+    -0.04,
+    38.788
+   ],
+   "yaw_deg": 158.6,
+   "near_spot": "beach_0",
+   "respawn_s": [
+    45,
+    120
+   ]
+  },
+  {
+   "id": "food_7",
+   "type": "Food_BreadCrustSmall",
+   "pos": [
+    -0.093,
+    0.001,
+    -19.349
+   ],
+   "yaw_deg": 230.5,
+   "near_spot": "deck_6",
+   "respawn_s": [
+    45,
+    120
+   ]
+  }
+ ],
+ "checks": {
+  "blocked_segments": [],
+  "spots": 56,
+  "by_kind": {
+   "rail_post": 22,
+   "deck": 18,
+   "beach": 9,
+   "seawall": 7
+  },
+  "spots_without_clear_approach": []
+ }
+}
