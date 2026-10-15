@@ -5,11 +5,15 @@ extends Node3D
 const WORLD := preload("res://assets/world/harbour-world-v6.glb")
 const COLLIDERS := preload("res://assets/world/harbour-world-v6-colliders.glb")
 const WATCHER := preload("res://assets/characters/watcher-walk-anim-v2.glb")
+const REVENANT := preload("res://assets/characters/revenant.glb")  # godot-pier round 5 (final)
+const REVENANT_SCRIPT := preload("res://scripts/revenant.gd")
 const Hotspot := preload("res://scripts/hotspot.gd")
 
 const SPEED := 1.6
 var watcher: Node3D  # the body the player currently controls
 var revenant_body: Node3D
+var revenant_ghost: Node3D  # revenant.gd instance
+var _last_pos := Vector3.ZERO
 var watcher_body: Node3D
 const WATCHER_NPC_POS := Vector3(0.4, 0.0, -22.0)
 const LIGHTHOUSE_POS := Vector3(-12.5, 14.8, -47.0)
@@ -73,12 +77,17 @@ func _ready() -> void:
 
 	_add_hotspots()
 
-	# The Revenant (player, Acts 1-2). STAND-IN: Watcher rig tinted pale drowned blue-grey; needs its own design.
-	revenant_body = WATCHER.instantiate()
+	# The Revenant (player, Acts 1-2): godot-pier round-5 hooded burial robe, ghost shader, glide/float, mist.
+	# RevenantBody moves; its child "Ghost" (revenant.gd) hovers/bobs/leans locally and drives its own clips.
+	revenant_body = Node3D.new()
 	revenant_body.name = "RevenantBody"
 	revenant_body.position = Vector3(30, 0, 28)
 	add_child(revenant_body)
-	GHCel.apply_hero(revenant_body, Color("#9aa7ab"), 0.015, true)
+	revenant_ghost = REVENANT.instantiate()
+	revenant_ghost.name = "Ghost"
+	revenant_ghost.set_script(REVENANT_SCRIPT)
+	revenant_body.add_child(revenant_ghost)
+	_last_pos = revenant_body.position
 	# The Watcher (NPC in Acts 1-2, player in Act 3): on the middle pier, looking north at the lighthouse.
 	watcher_body = WATCHER.instantiate()
 	watcher_body.name = "WatcherBody"
@@ -157,7 +166,8 @@ func set_player_body(is_watcher: bool) -> void:
 	if anim: anim.stop()
 	target = Vector3.INF
 	watcher = watcher_body if is_watcher else revenant_body
-	anim = watcher.find_child("AnimationPlayer", true, false)
+	# The Revenant's clips are driven by revenant.gd (set_motion), the Watcher's here.
+	anim = watcher.find_child("AnimationPlayer", true, false) if is_watcher else null
 	revenant_body.visible = not is_watcher  # in Act 3 the Revenant is gone from the beach
 	var npc_hs := get_node_or_null("The_Watcher")
 	if npc_hs: npc_hs.input_ray_pickable = not is_watcher
@@ -196,6 +206,10 @@ func _on_hotspot(hs, use: bool) -> void:
 	label.text = "%s: %s" % [hs.display_name, hs.look_text]
 
 func _physics_process(dt: float) -> void:
+	if watcher == revenant_body and revenant_ghost:
+		var sp: float = Vector2(revenant_body.global_position.x - _last_pos.x, revenant_body.global_position.z - _last_pos.z).length() / max(dt, 0.0001)
+		_last_pos = revenant_body.global_position
+		revenant_ghost.set_motion(sp, dt)
 	if target == Vector3.INF or watcher == null: return
 	var d := target - watcher.global_position
 	d.y = 0

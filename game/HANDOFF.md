@@ -11,7 +11,7 @@
 ## Priority order
 1. ~~SubViewport integration~~ (done Oct 15)
 2. ~~Cel-shading / ink pass~~ (done Oct 15, see "Cel look" below)
-3. **Kimodo walk swap (`walk_natural_A`, v5). Next.** Apply it to the Revenant stand-in and the Watcher.
+3. **Kimodo walk swap (`walk_natural_A`, v5). Next.** Apply it to the Watcher. The Revenant keeps its ghost glide/float.
 4. Journal inventory: first Watcher's Journal entry/page UI (the pickup itself already adds the Popochiu item)
 5. Binoculars: lighthouse look
 
@@ -30,7 +30,10 @@
 
 ## Oct 15 (pm): Revenant, map check, scope, palette
 - **Player is THE REVENANT** (Popochiu character `Revenant`, `game/characters/revenant/`, set as PC in `popochiu_data.cfg`).
-  - **3D stand-in:** the Watcher rig tinted pale drowned blue-grey (`RevenantBody`). **Needs a real design/model.**
+  - **3D model: the existing godot-pier Revenant, round 5 (final).** Source: `godot-pier/assets/revenant/revenant.glb` (2 Oct 2026; hooded burial robe, draped cowl, no face mesh, 4,190 tris; clips `Revenant_Float`, `Revenant_Glide`, `Revenant_Walk`), copied to `assets/characters/revenant.glb`.
+  - **Why this version:** it's the GLB the prototype actually shipped, and `V5_PROGRESS.md` "Revenant round 5" names exactly 4,190 tris. `tools/blender/work/revenant_v5a_game.glb` has 7,505 tris, which matches the earlier 7,535-tri hood-crown pass. `revenant_r3_game.glb` is the round-3 backup.
+  - **Behaviour:** `scripts/revenant.gd`, ported unchanged. Ghost shaders `shaders/revenant_ghost*.gdshader*` give a two-pass translucent body, fresnel rim, frayed hem and face veil with hollow sockets. It hovers 13 cm and bobs, crossfades glide↔float by speed, leans into the glide, and trails cold mist. `beach_room.gd` feeds it `set_motion(speed)` each physics frame.
+  - **Ink:** the ghost writes depth, so the ink post-pass outlines it. No opaque hull is used, since that would show through the translucent robe.
 - **The Watcher is an NPC:** `WatcherBody` stands on the middle pier at (0.4, 0, −22), facing the lighthouse.
   - Hotspot "The Watcher": Look at, and Talk to (he doesn't turn around).
   - He's small in frame from the beach camera. A close-up comes when the pier is a room.
