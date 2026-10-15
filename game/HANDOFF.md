@@ -1,7 +1,43 @@
 # Game handoff: Beach room (Act 1 opening)
 
-**Engine:** Godot 4.7.2 (`/workspace/tools/godot/` on the box) + **Popochiu 2.2.0** (`addons/popochiu`), per `../tech_stack.md`.
+**Engine:** Godot 4.7.2 (`/workspace/tools/godot/` on the box) + **Popochiu 2.2.0**, 9-Verb **High Res** GUI. Per `../tech_stack.md`.
 
+## CEC decisions (Oct 15, 2026)
+1. **Bureau of Sand stays east**, as in the built landscape (46.8, 0, 32.6).
+2. **3D in a SubViewport inside a Popochiu 2D room**, so Popochiu's inventory, dialogue and saves are kept. *(Done, see below.)*
+3. **Lighthouse stays a placeholder box.** The cel-shading pass comes after the SubViewport work.
+4. The Popochiu 9-Verb GUI setup was done.
+
+## Priority order
+1. ~~SubViewport integration~~ (done Oct 15)
+2. **Cel-shading / ink pass** (`world-expansion-v6/AESTHETIC_REFERENCE.md`). **Next.**
+3. Kimodo walk swap (`walk_natural_A`, v5)
+4. Journal inventory: first Watcher's Journal entry/page UI (the pickup itself already adds the Popochiu item)
+5. Binoculars: lighthouse look
+
+## How it's wired
+- Main scene: `res://game/rooms/beach/room_beach.tscn` (Popochiu room "Beach", 1920×1080, canvas_items stretch, window 1280×720).
+- `game/rooms/beach/room_beach.gd`: on room entered it adds a CanvasLayer (layer −1) → SubViewportContainer → SubViewport → `res://rooms/beach/beach.tscn` (the 3D beach, `embedded = true`).
+  - **Clicks** on the background are mapped into the SubViewport, raycast through the 3D camera (`beach_room.gd: pick()`).
+  - **Empty ground or Walk to:** the 3D Watcher walks there.
+  - **Hotspot:** the current 9-verb command decides what happens. Look at → `C.player.say(look text)`. Pick up/Use/Open on the Journal → walk there, `I.Journal.add()`, line of dialogue. Look-only hotspots refuse politely. Right-click = Look at.
+  - **Hover text:** "<verb> <hotspot>" via `G.show_hover_text`.
+  - **Popochiu PC "Watcher":** invisible 2D sprite, `can_move = false`, glued each frame to the 3D Watcher's head, so overhead dialogue appears in the right place.
+- **Save state:** `room_beach_state.gd` `journal_taken` (persists pickup across saves).
+- **Inventory item:** `game/inventory_items/journal/`, "Watcher's Journal", placeholder 64 px icon.
+- The 3D scene still runs standalone (open `rooms/beach/beach.tscn`) with its own simple click UI.
+- The landscape GLBs are untouched.
+
+## Repo cleanup note
+Commit `feac377` ("Initialize Popochiu 9-Verg UI") had uploaded ~3,660 loose copies of Popochiu's addon files into `game/` (outside `addons/`). Their duplicate `class_name`s broke compilation, and `game/gui/` was missing, so the `popochiu.gd:147` error was still there. Those copies were removed. The 9-Verb High Res GUI, the Beach room, the Watcher PC and the Journal item were then generated with Popochiu's own factories and GUI-template helper, run headless. The 147 error is gone.
+
+## Known issues
+- World materials render flat white-grey (cel pass is next).
+- The root `.gitignore` ignores `*.import`, so Godot re-imports on a fresh clone (harmless, ~15 s).
+- Verb routing was smoke-run (scene loads, no script errors) but not click-tested by a human yet.
+- The bench/journal sit just above the verb panel. Camera framing may want a nudge.
+
+## Original 3D room notes
 ## What's here
 - `project.godot`: main scene `rooms/beach/beach.tscn`, Popochiu plugin enabled (its autoloads E/R/C/I/D/A/G/T were added by the plugin).
 - `rooms/beach/beach_room.gd`: 3D Beach room built on the **unchanged** `harbour-world-v6.glb` landscape (plus the v6 colliders as hidden walk ground). Camera frames the Beach zone (x 19..47, z 18..40, see `world-expansion-v6/ZONES.md`).

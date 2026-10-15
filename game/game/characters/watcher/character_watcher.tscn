@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b3xnp3a38l0j4"]
+
+[ext_resource type="Script" path="res://game/characters/watcher/character_watcher.gd" id="1_w7m2e"]
+
+[node name="CharacterWatcher" type="Area2D" unique_id=2108581920]
+script = ExtResource("1_w7m2e")
+script_name = "Watcher"
+description = "Watcher"
+cursor = 8
+
+[node name="ScalingPolygon" type="CollisionPolygon2D" parent="." unique_id=774843189]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=207804238]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1774809064]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=2095486209]
+visible = false
+polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=575091863]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

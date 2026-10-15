@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cm43bin105gim"]
+
+[ext_resource type="Script" path="res://game/rooms/beach/room_beach.gd" id="1_257av"]
+
+[node name="RoomBeach" type="Node2D" unique_id=1608687087]
+script = ExtResource("1_257av")
+script_name = "Beach"
+width = 1920
+height = 1080
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=2083174414]
+
+[node name="Props" type="Node2D" parent="." unique_id=752085696]
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=1724185911]
+
+[node name="Regions" type="Node2D" parent="." unique_id=2022369094]
+
+[node name="Markers" type="Node2D" parent="." unique_id=1154385890]
+
+[node name="Characters" type="Node2D" parent="." unique_id=2101324727]

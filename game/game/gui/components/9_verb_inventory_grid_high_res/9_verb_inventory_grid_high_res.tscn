@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://b70crdbad6dt5"]
+
+[ext_resource type="Theme" uid="uid://cpsbi6kwarqn" path="res://game/gui/resources/gui_theme.tres" id="1_dbuyf"]
+[ext_resource type="Script" uid="uid://b0o5teqirsjvy" path="res://game/gui/templates/9_verb/components/9_verb_inventory_grid/9_verb_inventory_grid_custom.gd" id="2_t1mhm"]
+[ext_resource type="PackedScene" uid="uid://4gvwvam2y5a8" path="res://game/gui/components/9_verb_inventory_grid_high_res/9_verb_inventory_slot_high_res.tscn" id="3_oim8s"]
+[ext_resource type="Texture2D" uid="uid://41nnroq4dwye" path="res://game/gui/resources/images/btn_up_high_res.svg" id="4_p817r"]
+[ext_resource type="Texture2D" uid="uid://b23vsv5llhxt8" path="res://game/gui/components/9_verb_inventory_grid_high_res/images/9verb_ico_settings_high_res.svg" id="5_r4jjo"]
+[ext_resource type="Texture2D" uid="uid://caqn8jbqu1p2h" path="res://game/gui/resources/images/btn_down_high_res.svg" id="6_raixd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_egb5y"]
+atlas = ExtResource("4_p817r")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ltmwt"]
+atlas = ExtResource("4_p817r")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qgjb6"]
+atlas = ExtResource("4_p817r")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xlxt"]
+atlas = ExtResource("4_p817r")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ar7ko"]
+atlas = ExtResource("5_r4jjo")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6mw1"]
+atlas = ExtResource("5_r4jjo")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jrwa3"]
+atlas = ExtResource("5_r4jjo")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a55pv"]
+atlas = ExtResource("6_raixd")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ah4p"]
+atlas = ExtResource("6_raixd")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_evnc6"]
+atlas = ExtResource("6_raixd")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_neioj"]
+atlas = ExtResource("6_raixd")
+region = Rect2(192, 0, 64, 64)
+
+[node name="9VerbInventoryGridHighRes" type="HBoxContainer"]
+custom_minimum_size = Vector2(1030, 265)
+offset_right = 191.0
+offset_bottom = 49.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 0
+theme = ExtResource("1_dbuyf")
+theme_override_constants/separation = 6
+script = ExtResource("2_t1mhm")
+slot_scene = ExtResource("3_oim8s")
+h_separation = 5
+v_separation = 5
+
+[node name="ScrollButtons" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="UpContainer" type="PanelContainer" parent="ScrollButtons"]
+custom_minimum_size = Vector2(129, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Up" type="TextureButton" parent="ScrollButtons/UpContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+texture_normal = SubResource("AtlasTexture_egb5y")
+texture_pressed = SubResource("AtlasTexture_ltmwt")
+texture_hover = SubResource("AtlasTexture_qgjb6")
+texture_disabled = SubResource("AtlasTexture_4xlxt")
+stretch_mode = 5
+
+[node name="SettingsContainer" type="PanelContainer" parent="ScrollButtons"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Settings" type="TextureButton" parent="ScrollButtons/SettingsContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(24, 15)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_ar7ko")
+texture_pressed = SubResource("AtlasTexture_o6mw1")
+texture_hover = SubResource("AtlasTexture_jrwa3")
+stretch_mode = 5
+
+[node name="DownContainer" type="PanelContainer" parent="ScrollButtons"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Down" type="TextureButton" parent="ScrollButtons/DownContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+texture_normal = SubResource("AtlasTexture_a55pv")
+texture_pressed = SubResource("AtlasTexture_2ah4p")
+texture_hover = SubResource("AtlasTexture_evnc6")
+texture_disabled = SubResource("AtlasTexture_neioj")
+stretch_mode = 5
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+custom_minimum_size = Vector2(535, 265)
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 3
+
+[node name="Box" type="GridContainer" parent="ScrollContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 5
+columns = 4

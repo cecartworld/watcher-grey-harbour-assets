@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://ccmlra536qtuv"]
+
+[ext_resource type="Script" path="res://game/characters/watcher/character_watcher_state.gd" id="1_yx13l"]
+
+[resource]
+resource_name = "Watcher"
+script = ExtResource("1_yx13l")
+script_name = "Watcher"
+scene = "res://game/characters/watcher/character_watcher.tscn"

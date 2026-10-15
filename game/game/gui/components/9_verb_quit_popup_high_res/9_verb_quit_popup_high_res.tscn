@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://m8wgtxqnqcum"]
+
+[ext_resource type="PackedScene" uid="uid://cvlriag2thkc2" path="res://game/gui/components/popups/quit_popup_high_res/quit_popup_high_res.tscn" id="1_cvpd0"]
+
+[node name="9VerbQuitPopupHighRes" instance=ExtResource("1_cvpd0")]

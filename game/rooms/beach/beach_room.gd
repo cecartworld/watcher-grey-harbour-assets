@@ -16,6 +16,9 @@ var label: Label
 var journal_taken := false
 var journal: Node3D
 var cam: Camera3D
+## True when hosted in the Popochiu RoomBeach SubViewport (Popochiu owns input/UI then).
+var embedded := false
+signal arrived
 
 func _ready() -> void:
 	add_child(WORLD.instantiate())
@@ -70,6 +73,8 @@ func _ready() -> void:
 	cam.look_at(Vector3(36, 0.5, 29))
 	cam.current = true
 
+	if embedded:
+		return
 	var ui := CanvasLayer.new(); add_child(ui)
 	label = Label.new()
 	label.position = Vector2(20, 640)
@@ -109,6 +114,7 @@ func _ground_y(x: float, z: float) -> float:
 	return 0.0
 
 func _unhandled_input(ev: InputEvent) -> void:
+	if embedded: return
 	if ev is InputEventMouseButton and ev.pressed:
 		var from := cam.project_ray_origin(ev.position)
 		var to := from + cam.project_ray_normal(ev.position) * 500.0
@@ -139,6 +145,7 @@ func _physics_process(dt: float) -> void:
 	if d.length() < 0.1:
 		target = Vector3.INF
 		if anim: anim.stop()
+		arrived.emit()
 		return
 	watcher.look_at(watcher.global_position - d, Vector3.UP)  # model faces +Z
 	watcher.global_position += d.normalized() * min(SPEED * dt, d.length())
@@ -152,3 +159,30 @@ func _screenshot() -> void:
 	for i in 30: await get_tree().process_frame
 	get_viewport().get_texture().get_image().save_png(OS.get_cmdline_user_args()[-1])
 	get_tree().quit()
+
+
+# ---- API used by the Popochiu bridge (game/rooms/beach/room_beach.gd) ----
+## Raycast from a viewport-space point. Returns {} or {hotspot=GHHotspot|null, position=Vector3}.
+func pick(screen_pos: Vector2) -> Dictionary:
+	var from := cam.project_ray_origin(screen_pos)
+	var q := PhysicsRayQueryParameters3D.create(from, from + cam.project_ray_normal(screen_pos) * 500.0)
+	q.collide_with_areas = true
+	var hit := get_world_3d().direct_space_state.intersect_ray(q)
+	if hit.is_empty(): return {}
+	return {hotspot = hit.collider if hit.collider is Hotspot else null, position = hit.position}
+
+func walk_to(pos: Vector3) -> void:
+	target = pos
+
+func is_walking() -> bool:
+	return target != Vector3.INF
+
+## Viewport-space point above the Watcher's head (for Popochiu overhead dialogue).
+func watcher_head_screen() -> Vector2:
+	return cam.unproject_position(watcher.global_position + Vector3.UP * 1.9)
+
+func take_journal() -> void:
+	journal_taken = true
+	journal.visible = false
+	var hs := get_node_or_null("Watchers_Journal")
+	if hs: hs.queue_free()

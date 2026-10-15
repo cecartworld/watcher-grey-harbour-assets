@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://be2xv5saaa2fy"]
+
+[ext_resource type="Theme" uid="uid://cpsbi6kwarqn" path="res://game/gui/resources/gui_theme.tres" id="1_rvn70"]
+[ext_resource type="Script" uid="uid://c5u1rvy656brj" path="res://game/gui/templates/9_verb/components/9_verb_panel/9_verb_panel_custom.gd" id="2_x4vle"]
+[ext_resource type="PackedScene" uid="uid://66sh04jplbr1" path="res://game/gui/components/hover_text_high_res/hover_text_high_res.tscn" id="3_135fn"]
+[ext_resource type="Script" uid="uid://c2t7pn3q8kdi0" path="res://game/gui/templates/9_verb/components/9_verb_hover_text/9_verb_hover_text_custom.gd" id="4_ud6am"]
+[ext_resource type="Script" uid="uid://ccwkuhcdausbw" path="res://game/gui/templates/9_verb/components/commands_container/9_verb_commands_container_custom.gd" id="5_aviee"]
+[ext_resource type="ButtonGroup" uid="uid://bh87yriwlqwfg" path="res://game/gui/templates/9_verb/resources/9_verb_button_group.tres" id="6_ep431"]
+[ext_resource type="Script" uid="uid://bxdq7lb7ov55w" path="res://game/gui/templates/9_verb/components/commands_container/9_verb_command_button_custom.gd" id="7_klppf"]
+[ext_resource type="PackedScene" uid="uid://b70crdbad6dt5" path="res://game/gui/components/9_verb_inventory_grid_high_res/9_verb_inventory_grid_high_res.tscn" id="8_77xya"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8vj20"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7op0t"]
+
+[node name="9VerbPanelHighRes" type="Control" groups=["popochiu_gui_component"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_rvn70")
+script = ExtResource("2_x4vle")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_8vj20")
+metadata/_edit_group_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 1
+alignment = 2
+
+[node name="HoverTextCentered" parent="PanelContainer/VBoxContainer" instance=ExtResource("3_135fn")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("4_ud6am")
+follows_cursor = false
+
+[node name="Verbs&InventoryContainer" type="PanelContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_7op0t")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer/Verbs&InventoryContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/separation = 6
+
+[node name="CommandsContainer" type="VBoxContainer" parent="PanelContainer/VBoxContainer/Verbs&InventoryContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+script = ExtResource("5_aviee")
+
+[node name="Row1" type="HBoxContainer" parent="PanelContainer/VBoxContainer/Verbs&InventoryContainer/HBoxContainer/CommandsContainer"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 5
+
+[node name="Open" type="Button" parent="PanelContainer/VBoxContainer/Verbs&InventoryContainer/HBoxContainer/CommandsContainer/Row1"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+toggle_mode = true
+button_group = ExtResource("6_ep431")
+text = "Open"
+script = ExtResource("7_klppf")
+command = 1
+
+[node name="PickUp" type="Button" parent="PanelContainer/VBoxContainer/Verbs&InventoryContainer/HBoxContainer/CommandsContainer/Row1"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+toggle_mode = true
+button_group = ExtResource("6_ep431")
+text = "Pick Up"
+script = ExtResource("7_klppf")
+command = 2
+
+[node name="Push" type="Button" parent="PanelContainer/VBoxContainer/Verbs&InventoryContainer/HBoxContainer/CommandsContainer/Row1"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+toggle_mode = true
+button_group = ExtResource("6_ep431")
+text = "Push"
+script = ExtResource("7_klppf")
+command = 3
+
+[node name="Row2" type="HBoxContainer" parent="PanelContainer/VBoxContainer/Verbs&InventoryContainer/HBoxContainer/CommandsContainer"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 5
+
+[node name="Close" type="Button" parent="PanelContainer/VBoxContainer/Verbs&InventoryContainer/HBoxContainer/CommandsContainer/Row2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+toggle_mode = true
+button_group = ExtResource("6_ep431")
+text = "Close"
+script = ExtResource("7_klppf")
+command = 4
+
+[node name="LookAt" type="Button" parent="PanelContainer/VBoxContainer/Verbs&InventoryContainer/HBoxContainer/CommandsContainer/Row2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+toggle_mode = true
+button_group = ExtResource("6_ep431")
+text = "Look At"
+script = ExtResource("7_klppf")
+command = 5
+
+[node name="Pull" type="Button" parent="PanelContainer/VBoxContainer/Verbs&InventoryContainer/HBoxContainer/CommandsContainer/Row2"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+toggle_mode = true
+button_group = ExtResource("6_ep431")
+text = "Pull"
+script = ExtResource("7_klppf")
+command = 6
+
+[node name="Row3" type="HBoxContainer" parent="PanelContainer/VBoxContainer/Verbs&InventoryContainer/HBoxContainer/CommandsContainer"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 5
+
+[node name="Give" type="Button" parent="PanelContainer/VBoxContainer/Verbs&InventoryContainer/HBoxContainer/CommandsContainer/Row3"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+toggle_mode = true
+button_group = ExtResource("6_ep431")
+text = "Give"
+script = ExtResource("7_klppf")
+command = 7
+
+[node name="TalkTo" type="Button" parent="PanelContainer/VBoxContainer/Verbs&InventoryContainer/HBoxContainer/CommandsContainer/Row3"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+toggle_mode = true
+button_group = ExtResource("6_ep431")
+text = "Talk To"
+script = ExtResource("7_klppf")
+command = 8
+
+[node name="Use" type="Button" parent="PanelContainer/VBoxContainer/Verbs&InventoryContainer/HBoxContainer/CommandsContainer/Row3"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 32
+toggle_mode = true
+button_group = ExtResource("6_ep431")
+text = "Use"
+script = ExtResource("7_klppf")
+command = 9
+
+[node name="9VerbInventoryGrid" parent="PanelContainer/VBoxContainer/Verbs&InventoryContainer/HBoxContainer" instance=ExtResource("8_77xya")]
+unique_name_in_owner = true
+layout_mode = 2
