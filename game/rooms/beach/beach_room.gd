@@ -21,7 +21,16 @@ var embedded := false
 signal arrived
 
 func _ready() -> void:
-	add_child(WORLD.instantiate())
+	var world := WORLD.instantiate()
+	add_child(world)
+	GHCel.apply_world(world)
+	# Sea: dark slate plane at the v6 water level (scene addition, GLB untouched).
+	var sea := MeshInstance3D.new()
+	var pm := PlaneMesh.new(); pm.size = Vector2(900, 900)
+	sea.mesh = pm
+	sea.position = Vector3(0, -1.7, -150)
+	sea.material_override = GHCel.toon(Color("#42484f"))
+	add_child(sea)
 	var col := COLLIDERS.instantiate()
 	col.visible = false
 	add_child(col)
@@ -30,19 +39,19 @@ func _ready() -> void:
 	var env := WorldEnvironment.new()
 	var e := Environment.new()
 	e.background_mode = Environment.BG_COLOR
-	e.background_color = Color("#a6abb0")
+	e.background_color = Color("#a3a6b0")
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	e.ambient_light_color = Color("#c9ccd4")
-	e.ambient_light_energy = 0.2
+	e.ambient_light_energy = 0.0
 	e.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	e.fog_enabled = true
+	e.fog_enabled = false  # fog is done in the ink post pass
 	e.fog_light_color = Color("#b4b3c2")
 	e.fog_density = 0.008
 	env.environment = e
 	add_child(env)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-50, -30, 0)
-	sun.light_energy = 0.45
+	sun.light_energy = 1.0
 	add_child(sun)
 
 	# Old wooden bench, east end of the beach, journal half-buried beside it.
@@ -50,6 +59,7 @@ func _ready() -> void:
 	bench.position = Vector3(43.5, _ground_y(43.5, 37.0), 37.0)
 	bench.rotation_degrees.y = -90
 	add_child(bench)
+	GHCel.apply_hero(bench, Color("#4d4349"))
 	journal = MeshInstance3D.new()
 	var bm := BoxMesh.new(); bm.size = Vector3(0.22, 0.05, 0.3)
 	var mat := StandardMaterial3D.new(); mat.albedo_color = Color("#5a3b26")
@@ -58,20 +68,31 @@ func _ready() -> void:
 	journal.position = Vector3(43.0, _ground_y(43.0, 36.0) + 0.01, 36.0)
 	journal.rotation_degrees = Vector3(18, 35, 0)  # tilted, half in the sand
 	add_child(journal)
+	GHCel.apply_hero(journal, Color("#5a3b26"), 0.008)
 
 	_add_hotspots()
 
 	watcher = WATCHER.instantiate()
 	watcher.position = Vector3(30, _ground_y(30, 28), 28)
 	add_child(watcher)
+	GHCel.apply_hero(watcher, Color("#5e5e5e"), 0.015)
 	anim = watcher.find_child("AnimationPlayer", true, false)
 
 	cam = Camera3D.new()
 	cam.fov = 55
 	add_child(cam)
-	cam.position = Vector3(33, 7.5, 47)
-	cam.look_at(Vector3(36, 0.5, 29))
+	cam.position = Vector3(33, 9.0, 47.5)   # nudged back so bench/journal clear the 9-verb panel
+	cam.look_at(Vector3(36.5, 0.0, 32.0))
 	cam.current = true
+	cam.far = 600
+	# Full-screen ink pass (outlines, hatching, paper grain, sea fog).
+	var post := MeshInstance3D.new()
+	var q := QuadMesh.new(); q.size = Vector2(2, 2); q.flip_faces = true
+	post.mesh = q
+	post.extra_cull_margin = 16384
+	var pmat := ShaderMaterial.new(); pmat.shader = preload("res://shaders/ink_post.gdshader")
+	post.material_override = pmat
+	cam.add_child(post)
 
 	if embedded:
 		return

@@ -10,8 +10,8 @@
 
 ## Priority order
 1. ~~SubViewport integration~~ (done Oct 15)
-2. **Cel-shading / ink pass** (`world-expansion-v6/AESTHETIC_REFERENCE.md`). **Next.**
-3. Kimodo walk swap (`walk_natural_A`, v5)
+2. ~~Cel-shading / ink pass~~ (done Oct 15, see "Cel look" below)
+3. **Kimodo walk swap (`walk_natural_A`, v5). Next.**
 4. Journal inventory: first Watcher's Journal entry/page UI (the pickup itself already adds the Popochiu item)
 5. Binoculars: lighthouse look
 
@@ -28,11 +28,27 @@
 - The 3D scene still runs standalone (open `rooms/beach/beach.tscn`) with its own simple click UI.
 - The landscape GLBs are untouched.
 
+## Cel look (Oct 15)
+Everything happens at runtime. **No GLB is modified.**
+- `shaders/toon.gdshader`: 3 stepped light bands (lit / mid / cool shadow tint), no specular, optional emission for lamps.
+- `scripts/cel_shader.gd` (`GHCel`):
+  - **Landscape:** `apply_world()` gives every landscape mesh a shared toon material picked by mesh-name keyword. The v6 GLB's materials are all plain white, so the palette comes from AESTHETIC_REFERENCE: mauve-grey sand, very dark mauve-brown wood, blue-grey stone, dark roofs, warm lamps only. Materials are shared, so this is about 15 materials for 447 meshes.
+  - **Hero objects:** `apply_hero()` does the toon look plus an inverted-hull ink outline for the Watcher, bench and journal.
+- `shaders/ink_post.gdshader`: one full-screen quad on the camera.
+  - Ink outlines from depth edges
+  - 1–2 layer hatching in the darks
+  - Paper grain
+  - Distance sea-fog toward lavender-grey, with lighter ink in the distance
+  - Works in the gl_compatibility renderer.
+- **Sea:** a dark slate plane at y −1.7, added in the scene.
+- **Camera:** (33, 9, 47.5) looking at (36.5, 0, 32). The bench and journal now sit clearly above the 9-verb panel.
+- **Before/after:** `/workspace/game-beach-cel-preview.png` on the box; the after shot is also in `game/rooms/beach/preview.png`.
+- **Tuning knobs:** the palette lives in `GHCel.PALETTE`; edge, fog and hatch settings are uniforms in `ink_post.gdshader`.
+
 ## Repo cleanup note
 Commit `feac377` ("Initialize Popochiu 9-Verg UI") had uploaded ~3,660 loose copies of Popochiu's addon files into `game/` (outside `addons/`). Their duplicate `class_name`s broke compilation, and `game/gui/` was missing, so the `popochiu.gd:147` error was still there. Those copies were removed. The 9-Verb High Res GUI, the Beach room, the Watcher PC and the Journal item were then generated with Popochiu's own factories and GUI-template helper, run headless. The 147 error is gone.
 
 ## Known issues
-- World materials render flat white-grey (cel pass is next).
 - The root `.gitignore` ignores `*.import`, so Godot re-imports on a fresh clone (harmless, ~15 s).
 - Verb routing was smoke-run (scene loads, no script errors) but not click-tested by a human yet.
 - The bench/journal sit just above the verb panel. Camera framing may want a nudge.
