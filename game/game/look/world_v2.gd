@@ -25,7 +25,7 @@ static func _noise_tex(freq := 0.035, size := 256) -> NoiseTexture2D:
 static func apply(main: Node3D) -> void:
 	if not enabled(): return
 	var b = main.get("bureau")
-	if b: apply_bureau(b); apply_crabs(b)
+	if b: apply_bureau(b); apply_crabs(b); add_bureau_fill(main, b)
 	build_peninsula(main)
 	main.set_meta("world_v2", true)
 
@@ -42,6 +42,28 @@ static func apply_bureau(bureau: Node3D) -> void:
 			var m = mi.get_surface_override_material(i)
 			if m is StandardMaterial3D and (m as StandardMaterial3D).vertex_color_use_as_albedo and not (m as StandardMaterial3D).emission_enabled:
 				mi.set_surface_override_material(i, sm)
+
+## harbour-finish (CEC 16 Oct): warm fill so the sand castle + orange/red crabs read day and night.
+## Layered only: one shadowless OmniLight3D on main that follows the Bureau (tracks layout_v3's move/scale); no geometry change.
+const FILL_COLOR := Color(1.0, 0.78, 0.55)
+const FILL_ENERGY := {"morning": 1.0, "noon": 0.7, "twilight": 3.5, "dark": 6.0}   # toon light() divides by PI
+static func add_bureau_fill(main: Node3D, bureau: Node3D) -> void:
+	if main.has_node("BureauFill"): return
+	# Light lives on main (unscaled) and follows the Bureau's position each frame, so layout_v3's move/scale of
+	# the Bureau is followed without shrinking the light's range.
+	var l := OmniLight3D.new(); l.name = "BureauFill"
+	l.light_color = FILL_COLOR; l.shadow_enabled = false; l.light_specular = 0.0
+	l.omni_range = 3.5; l.omni_attenuation = 1.2
+	main.add_child(l)
+	var follow := func() -> void:
+		if is_instance_valid(bureau) and is_instance_valid(l):
+			l.global_position = bureau.global_position + Vector3(0.3, 0.9, 0.9)
+	follow.call()
+	main.get_tree().process_frame.connect(follow)
+	var dn = main.get("day_night")
+	var setp := func(per: String) -> void: l.light_energy = FILL_ENERGY.get(per, 0.6)
+	setp.call(String(dn.period) if dn else "twilight")
+	if dn and dn.has_signal("period_changed"): dn.period_changed.connect(setp)
 
 static func apply_crabs(bureau: Node3D) -> void:
 	for k in bureau.crabs:
