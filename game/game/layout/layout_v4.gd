@@ -20,7 +20,7 @@ const LH4 := Vector3(-150.0, 0.0, -170.0)            # v4.1: lighthouse even far
 const SPIT := [Vector3(-108.0, -1.6, -30.0), Vector3(-113.0, -1.5, -48.0), Vector3(-118.0, -1.5, -66.0),
 		Vector3(-123.0, -1.5, -84.0), Vector3(-128.0, -1.6, -102.0), Vector3(-133.0, -1.6, -120.0),
 		Vector3(-138.0, -1.7, -137.0), Vector3(-144.0, -1.7, -153.0)]   # spit lobes from the NW shore out to the tower
-const RIG4 := Vector3(-10.0, -1.7, -470.0)          # PSY-CORP sea lab, on the horizon
+const RIG4 := Vector3(-10.0, -1.85, -470.0)          # PSY-CORP sea lab, on the horizon
 const CAM_FAR := 760.0
 const DECK := 0.0                                   # offset from the main pier's deck height
 # piers: [name, a (landward end), b (seaward end), walkable]
@@ -39,18 +39,24 @@ const BW_HALF := 1.4
 const BW_GAPS := [[-37.2, -32.8], [-13.5, -10.5], [-1.5, 1.5]]   # seaward rail gaps: Building, Middle, Main piers
 const SHIP_HOME := Vector3(-62.0, 10.7, -48.0)      # v4.1: ship pushed farther out, moored off the Building pier end
 # v4.1 Pier Library folded into the Main/Market pier: on a sand bank under the Market branch's east end
-const LIBRARY := Vector3(12.0, 0.0, 6.8)            # under the Market branch deck (x 1.4..13.7, z 2.7..9.3), its east end
-const SANDBANK := Vector3(11.5, -2.45, 7.0)
+const LIBRARY := Vector3(10.8, 0.0, 6.4)            # properly under the raised Market branch deck (x 1.4..13.7, z 2.7..9.3)
+const SANDBANK := Vector3(11.0, -3.0, 6.6)
+# CEC 16 Oct (pier raise): Market branch up MARKET_RAISE (runtime offset of Ops' MarketPier node + a ramp at the main
+# pier junction), the sea down WATER_DROP everywhere -> sand under the deck at SAND_UNDER has >= 5 ft clear.
+const MARKET_RAISE := 0.35
+const WATER_DROP := 0.15
+const WATER_Y := -1.7 - WATER_DROP
+const SAND_UNDER := -1.78
 # CEC 16 Oct: the sand bank joins the main beach - a walkable sand spit from the beach (x ~22, z ~19, where the
 # shore already stands above the water) to the Market pier's east end beside the library. Water is y -1.7 and the
 # Market deck underside ~ -0.3, so nobody can stand UNDER the deck (1.4 m); the spit ends in the open, beside the
 # end stilts, 2-3 m from the library, which sits under the deck edge. Points: [x, top y, z, half width].
 const SHORE := [[28.5, -1.0, 25.9, 2.6], [26.0, -1.12, 22.6, 2.8], [23.0, -1.2, 18.6, 2.8], [20.0, -1.25, 14.5, 2.6],
-		[17.4, -1.28, 11.0, 2.4], [14.9, -1.3, 7.7, 2.2], [14.3, -1.3, 5.2, 1.8]]   # along the straight walk from the beach spawn
-const SHORE_END := Vector3(14.7, -1.28, 7.4)        # where the walk ends, beside the library
+		[17.4, -1.35, 11.0, 2.4], [15.2, -1.6, 8.6, 2.3], [13.4, -1.78, 7.2, 2.1], [12.2, -1.78, 6.6, 1.8]]   # beach spawn line, then in under the deck
+const SHORE_END := Vector3(12.9, -1.78, 6.9)        # under the deck, at the library
 const SHORE_FEATHER := 2.2                          # sloping shoulder into the water
-const SAND_COLOR := Color(0.62, 0.56, 0.45)
-const BUOY4 := Vector3(18.0, -1.7, -70.0)           # ~30 m off the Main pier's seaward end (0, -46)
+const SAND_COLOR := Color(0.44, 0.4, 0.33)   # darkened to sit with the beach
+const BUOY4 := Vector3(18.0, -1.85, -70.0)           # ~30 m off the Main pier's seaward end (0, -46)
 const SHIP_PATH := "TownProps/ship-large2"
 const SHIP_DIR := Vector3(-0.35, 0, -1.0)           # out to sea, north-north-west
 const SHIP_SPEED := 0.7                             # m/s, slow
@@ -62,6 +68,8 @@ static func enabled() -> bool:
 
 static func apply(main: Node3D) -> void:
 	if not enabled(): return
+	raise_market(main)
+	lower_water(main)
 	move_lighthouse(main)
 	for p in PIERS:
 		build_pier(main, p[0], p[1], p[2], p[3])
@@ -71,6 +79,7 @@ static func apply(main: Node3D) -> void:
 	fold_library(main)
 	far_rig(main)
 	ship_departure(main)
+	GHCrouch.attach(main.get_node_or_null("Watcher") as Node3D, main)
 	main.set_meta("layout_v4", true)
 	main.set_meta("layout_v4_playable", ["Main pier (Market + booth + Pier Library)", "Building pier", "Middle pier", "Boardwalk"])
 
@@ -299,7 +308,7 @@ static func fold_library(main: Node3D) -> void:
 	# sand bank under the Market branch's east end, the stilts running down into it
 	var sand := MeshInstance3D.new(); sand.name = "LibrarySand"
 	var sp := SphereMesh.new(); sp.radius = 1.0; sp.height = 2.0; sp.radial_segments = 20; sp.rings = 8; sand.mesh = sp
-	var sm := StandardMaterial3D.new(); sm.albedo_color = Color(0.62, 0.56, 0.45); sm.roughness = 1.0
+	var sm := StandardMaterial3D.new(); sm.albedo_color = SAND_COLOR; sm.roughness = 1.0
 	sand.material_override = sm; sand.scale = Vector3(7.0, 1.2, 5.0); sand.position = SANDBANK
 	sand.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	main.add_child(sand)
@@ -308,6 +317,7 @@ static func fold_library(main: Node3D) -> void:
 		lib.name = "PierLibrary_v3"; lib.queue_free()
 	var pl := GHPierLibrary.new(); pl.name = "PierLibrary"; main.add_child(pl)
 	pl.global_position = Vector3(LIBRARY.x, 0.0, LIBRARY.z)
+	pl.floor_y = SAND_UNDER
 	pl.build(main.get_node_or_null("Player") as Node3D)
 	pl.set_meta("on", "sand under the Market pier")
 	# Sirena's buoy ~30 m off the Main pier's seaward end; the gulls' Library-deck spots move to the Market branch
@@ -346,7 +356,7 @@ static func build_shore(main: Node3D, mat: Material) -> void:
 				faces.append(v)
 	# rounded cap at the beach end is buried in the existing shore; cap the pier end with a slope
 	var last: Array = rows[rows.size() - 1]
-	var tip := Vector3(SHORE[SHORE.size() - 1][0], -2.3, SHORE[SHORE.size() - 1][2] - 2.0)
+	var tip := Vector3(SHORE[SHORE.size() - 1][0] - 2.0, -2.3, SHORE[SHORE.size() - 1][2] - 0.6)
 	for k in 5:
 		for v in [last[k], tip, last[k + 1]]: faces.append(v)
 	for v in faces: st.add_vertex(v)
@@ -361,3 +371,48 @@ static func build_shore(main: Node3D, mat: Material) -> void:
 		both.append(faces[i]); both.append(faces[i + 1]); both.append(faces[i + 2])
 		both.append(faces[i]); both.append(faces[i + 2]); both.append(faces[i + 1])
 	sh.set_faces(both); cs.shape = sh; body.add_child(cs); main.add_child(body)
+
+# ------------------------------------------------------------ pier raise + lower sea (CEC 16 Oct)
+## Ops' Market branch (MarketPier: deck, piles, booths, colliders all children) is offset up at runtime, and a short
+## plank ramp joins it to the main pier deck (y 0) at the junction (x 1.39). The main pier stays: its booth, the
+## Watcher, the boardwalk crossing and the town join keep their heights.
+static func raise_market(main: Node3D) -> void:
+	var mp := main.get_node_or_null("MarketPier") as Node3D
+	if mp == null or mp.has_meta("raised"): return
+	mp.position.y += MARKET_RAISE
+	mp.set_meta("raised", MARKET_RAISE)
+	var harbour := main.get_node_or_null("Harbour")
+	var deck := harbour.get_node_or_null("GH_PierDeck") as MeshInstance3D if harbour else null
+	var mat: Material = null
+	if deck: mat = deck.material_override if deck.material_override else deck.get_active_material(0)
+	var x0 := 1.42; var x1 := 3.0; var run := x1 - x0
+	var ang := atan2(MARKET_RAISE, run)
+	var ramp := MeshInstance3D.new(); ramp.name = "MarketRamp"; var bm := BoxMesh.new()
+	bm.size = Vector3(sqrt(run * run + MARKET_RAISE * MARKET_RAISE), 0.06, 6.4); ramp.mesh = bm; ramp.material_override = mat
+	ramp.position = Vector3((x0 + x1) * 0.5, MARKET_RAISE * 0.5 + 0.03, 6.0); ramp.rotation.z = ang
+	main.add_child(ramp)
+	var body := StaticBody3D.new(); body.name = "MarketRampCollider"; main.add_child(body)
+	var cs := CollisionShape3D.new(); var bx := BoxShape3D.new(); bx.size = Vector3(bm.size.x, 0.1, 6.4); cs.shape = bx
+	cs.position = ramp.position - Vector3(0, 0.02, 0); cs.rotation.z = ang; body.add_child(cs)
+
+## The sea a little lower everywhere; things that float ride down with it.
+static func lower_water(main: Node3D) -> void:
+	if main.has_meta("water_dropped"): return
+	main.set_meta("water_dropped", WATER_DROP)
+	for nm in ["Water", "SeaRing"]:
+		var n := main.get_node_or_null(nm) as Node3D
+		if n: n.position.y -= WATER_DROP
+	var harbour := main.get_node_or_null("Harbour")
+	if harbour:
+		for n in harbour.get_children():
+			var s := String(n.name)
+			if n is Node3D and (s.begins_with("GH_Galleon") or s == "GH_SerpentEmblem" or s.begins_with("GH_PF_Sloop") or s == "GH_PF_Buoy"):
+				(n as Node3D).position.y -= WATER_DROP
+	var ship := main.get_node_or_null(SHIP_PATH) as Node3D
+	if ship: ship.position.y -= WATER_DROP
+	var wc = main.get("whale")
+	if wc:
+		var band = wc.get("band")
+		if band is Dictionary and band.has("water_y"): band["water_y"] = float(band["water_y"]) - WATER_DROP
+	var buoy := main.get_meta("layout_buoy", null) as Node3D
+	if buoy: buoy.position.y -= WATER_DROP

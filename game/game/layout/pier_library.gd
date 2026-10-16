@@ -11,8 +11,12 @@ extends Node3D
 const REVEAL_FAR := 8.0
 const REVEAL_NEAR := 5.0
 const FLOOR_Y := -1.2
+var floor_y := FLOOR_Y              # GHLayoutV4 sets the sand height under the raised Market deck before build()
 const LOOK := "Down among the stilts, on the sand: the Pier Library. Tiny shelves of tiny books, little desks with little crabs bent over them, and an octopus at the big desk turning three pages at once."
 const HOTSPOT_LAYER := 2
+const LIBRARIAN_LOOK := "The Octopus Librarian: three arms turning pages, two stamping cards, one pointing a little crab back to its seat."
+const LIBRARIAN_LINE := "Shh. Quiet voices under the pier, please. Returns go in the shell by the door."   # placeholder until written
+var librarian_hotspot: Area3D
 
 var player: Node3D
 var reveal := -1.0                  # 0 hidden .. 1 revealed
@@ -45,7 +49,7 @@ func build(p: Node3D) -> void:
 	var wood := _mat(Color("#4a3b2e")); var wood2 := _mat(Color("#5c4a38")); var rock := _mat(Color(0.25, 0.25, 0.27))
 	var sand := _mat(Color(0.55, 0.5, 0.41)); var octo := _mat(Color("#6b4f5e")); var paper := _mat(Color("#c9b994"))
 	var books := [_mat(Color("#5e3a32")), _mat(Color("#3f4a52")), _mat(Color("#6b5d45")), _mat(Color("#4b3f38"))]
-	var y := FLOOR_Y
+	var y := floor_y
 	_box(Vector3(2.4, 0.08, 1.7), Vector3(0, y - 0.04, 0), sand)                      # flat sand pad
 	# rocky backdrop (north / sea side) - faceted, one shared mesh
 	var rm := SphereMesh.new(); rm.radius = 1.0; rm.height = 2.0; rm.radial_segments = 6; rm.rings = 3
@@ -71,6 +75,13 @@ func build(p: Node3D) -> void:
 	var head := MeshInstance3D.new(); var hm := SphereMesh.new(); hm.radius = 0.08; hm.height = 0.18; hm.radial_segments = 10; hm.rings = 6
 	head.mesh = hm; head.material_override = octo; head.position = Vector3(0, 0.25, -0.13); desk.add_child(head)
 	head.name = "OctopusLibrarian"
+	var lh := GHHotspot.new()
+	lh.setup("Octopus Librarian", Vector3.ZERO, Vector3(0.4, 0.4, 0.35), LIBRARIAN_LOOK, "", false)
+	lh.name = "Hook_OctopusLibrarian"; lh.reachable = false; lh.collision_mask = 0; lh.monitoring = false
+	desk.add_child(lh); lh.position = Vector3(0, 0.2, -0.1)
+	lh.set_meta("npc_id", "OctopusLibrarian"); lh.set_meta("npc_kind", "librarian"); lh.set_meta("talkable", true)
+	lh.set_meta("placeholder_line", LIBRARIAN_LINE)
+	librarian_hotspot = lh
 	for k in 6:
 		var t := MeshInstance3D.new(); var cm := CylinderMesh.new(); cm.top_radius = 0.018; cm.bottom_radius = 0.006; cm.height = 0.16
 		cm.radial_segments = 5; t.mesh = cm; t.material_override = octo
@@ -136,12 +147,13 @@ func set_reveal(k: float) -> void:
 	for c in _crabs: c.visible = k > 0.25
 	(get_node("Lantern") as Node3D).visible = k > 0.05
 	hotspot.collision_layer = (1 << (HOTSPOT_LAYER - 1)) if k > 0.6 else 0
+	if librarian_hotspot: librarian_hotspot.collision_layer = hotspot.collision_layer
 	_sync_music_zones()
 
 
 func _build_music_zones() -> void:
 	# Driven by reveal + distance (not body_entered): player is often already inside the sphere when the veil lifts.
-	_music_zone = _make_zone("int_pier_library", 3, MUSIC_RADIUS, Vector3(0, FLOOR_Y + 0.5, 0))
+	_music_zone = _make_zone("int_pier_library", 3, MUSIC_RADIUS, Vector3(0, floor_y + 0.5, 0))
 	# Octopus desk sits at local (~0.55, FLOOR_Y, -0.35); a tight sphere swaps in the octopus track.
 	_octopus_zone = _make_zone("int_pier_library_octopus", 4, OCTOPUS_RADIUS, Vector3(0.55, FLOOR_Y + 0.3, -0.35))
 
