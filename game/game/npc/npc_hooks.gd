@@ -77,7 +77,33 @@ static func attach(world: Node3D) -> Array:
 	if b:
 		for k in b.crabs:
 			made.append(_rider(world, b.crabs[k]["node"], String(k), "crab", Vector3(0.25, 0.2, 0.25), 0.08))
+	var buoy = main.get_meta("layout_buoy") if main.has_meta("layout_buoy") else null
+	if buoy and buoy.get("sirena"):
+		made.append(sirena_hook(world, buoy))
 	return made
+
+const SIRENA_LOOK := "Sirena, on the buoy: sea-foam-green skin, kelp-dark hair to her shoulders, a top of shells and a pale green tail curled over the barnacles. She leans back on her arms and sings to the gulls."
+
+## Sirena (layout_v3 buoy): Look/Talk hotspot riding on her, pickable only while she is present; both verbs call
+## the buoy's on_talk_or_look() (Cornelius's clue ballads). Not a townsperson: kind "siren".
+static func sirena_hook(world: Node3D, buoy: Node3D) -> Node:
+	var hs := GHHotspot.new()
+	hs.setup("Sirena", Vector3.ZERO, Vector3(1.0, 1.4, 1.2), SIRENA_LOOK, "", false)
+	hs.name = "Hook_Sirena"; hs.reachable = false
+	hs.collision_mask = 0; hs.monitoring = false
+	var sir: Node3D = buoy.sirena
+	sir.add_child(hs)
+	hs.position = Vector3(0, 0.45, 0.1)
+	hs.set_meta("npc_id", "Sirena"); hs.set_meta("npc_kind", "siren"); hs.set_meta("talkable", true); hs.set_meta("buoy", buoy)
+	hs.set_meta("layer", 1 << (world.HOTSPOT_LAYER - 1))
+	_sync_sirena(hs, buoy)
+	buoy.sirena_arrived.connect(_sync_sirena.bind(hs, buoy))
+	buoy.sirena_left.connect(_sync_sirena.bind(hs, buoy))
+	return hs
+
+static func _sync_sirena(hs: Node, buoy: Node) -> void:
+	if is_instance_valid(hs) and is_instance_valid(buoy):
+		hs.collision_layer = int(hs.get_meta("layer")) if buoy.is_present() else 0
 
 static func _psay(room: Node, t: String) -> void:
 	var c := room.get_node_or_null("/root/C")
@@ -87,6 +113,13 @@ static func _psay(room: Node, t: String) -> void:
 static func handle(room: Node, hs: Node, cmd: int) -> bool:
 	if not hs.has_meta("npc_id"): return false
 	var id := String(hs.get_meta("npc_id")); var kind := String(hs.get_meta("npc_kind"))
+	if kind == "siren":
+		var buoy = hs.get_meta("buoy")
+		if cmd == V.LOOK_AT: await _psay(room, String(hs.get("look_text")))
+		elif cmd != V.TALK_TO: return false
+		var sang: bool = buoy.on_talk_or_look() if buoy else false
+		if cmd == V.TALK_TO and not sang: await _psay(room, "She is mid-song. I listen.")
+		return true
 	if cmd == V.LOOK_AT:
 		await _psay(room, String(hs.get("look_text")))
 		return true

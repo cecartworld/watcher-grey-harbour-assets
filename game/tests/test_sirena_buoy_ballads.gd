@@ -42,6 +42,16 @@ func _run() -> void:
 	b.session_played.clear()
 	ok(b.on_talk_or_look() and b.ballad == 1, "talk/look hook sings")
 	b.stop_ballad()
+	# Look/Talk hotspot on Sirena (GHNpcHooks.sirena_hook): rides on her, pickable only while present
+	var hooks := GHNpcHooks.attach(w)
+	var sh = hooks.filter(func(h): return h.get_meta("npc_kind") == "siren")
+	ok(sh.size() == 1 and sh[0].get_parent() == b.sirena and String(sh[0].look_text).contains("Sirena"), "Sirena hotspot rides on her, look text describes her")
+	ok(sh.size() == 1 and sh[0].collision_layer != 0, "hotspot pickable while she is present")
+	b.set_present(false)
+	ok(sh.size() == 1 and sh[0].collision_layer == 0, "hotspot off while she is away")
+	b.set_present(true); b.stop_ballad(); b.session_played.clear()
+	ok(sh.size() == 1 and sh[0].collision_layer != 0 and b.on_talk_or_look() and b.ballad == 1, "back: hotspot on, talk/look sings")
+	b.stop_ballad()
 	# song 3: not by day
 	var mp: Vector3 = b.moon_spot.get_meta("pos")
 	pl.global_position = mp + Vector3(0, 0.5, 1); await _frames(3)
