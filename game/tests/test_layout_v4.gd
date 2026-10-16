@@ -66,6 +66,16 @@ func _run() -> void:
 	b.set_peek(true)
 	ok((b.get("_castle") as Node3D).find_child("BUREAU_FrontWall", true, false).visible, "Bureau walls never fade")
 	ok(b.get_node_or_null("Archway") != null and (b.get_node("Archway") as Node3D).scale.x >= 2.0, "Bureau archway, scaled up")
+	var ls := b.get_node_or_null("OutToLunchSign") as Node3D
+	ok(ls != null and ls.is_visible_in_tree(), "Out To Lunch sign by the lunch bench")
+	if ls:
+		var lab := ls.get_node("Text") as Label3D
+		ok(lab.text.replace("\n", " ") == "Out To Lunch" and lab.outline_size >= 12 and lab.modulate.get_luminance() > 0.8, "sign reads Out To Lunch, bone on dark outline")
+		var lhs := ls.get_node_or_null("Hook_OutToLunchSign") as GHHotspot
+		ok(lhs != null and lhs.look_text.contains("Out To Lunch") and lhs.collision_layer == 2, "sign is a Look target named Out To Lunch")
+		var spot := (b.get("_castle") as Node3D).find_child("BUREAU_LunchSpot", true, false) as MeshInstance3D
+		var lsc := spot.global_transform * spot.get_aabb().get_center()
+		ok(Vector2(lsc.x - ls.global_position.x, lsc.z - ls.global_position.z).length() < 0.4, "sign is right next to the lunch spot")
 	var wn := m.get_node_or_null("Watcher") as Node3D
 	if wn:
 		var fwd := wn.global_transform.basis.z * Vector3(1, 0, 1)
