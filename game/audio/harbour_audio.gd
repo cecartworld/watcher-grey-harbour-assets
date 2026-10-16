@@ -26,9 +26,24 @@ const DEFAULT_PIER := ["the-watcher-of-grey-harbour.ogg"]
 const OCEAN := "res://audio/ambience/ocean-loop.ogg"
 const GULLS := "res://audio/ambience/seagulls.ogg"
 const SIRENA_SONG := "res://audio/ambience/sirena_song.ogg"   # 30 s seamless loop (synth, CC0) for Watcher's sirena_song hook
+## Three clue-bearing Sirena ballads (ElevenMusic, CEC-approved). Index 1..3.
+## 3 = Moonbath for Two (moonlit / night, pier-end lantern with the Pale Child).
+const SIRENA_BALLADS := [
+	"res://audio/music/sirena/01-receipt-of-the-tide.ogg",
+	"res://audio/music/sirena/02-booth-that-calls-collect.ogg",
+	"res://audio/music/sirena/03-moonbath-for-two.ogg",
+]
+const SIRENA_BALLAD_TITLES := [
+	"The Receipt of the Tide",
+	"The Booth That Calls Collect",
+	"Moonbath for Two",
+]
 const WHALES := ["res://audio/ambience/whale_call_01.ogg", "res://audio/ambience/whale_call_02.ogg", "res://audio/ambience/whale_spout_01.ogg"]
 var _whale: AudioStreamPlayer
 var _sirenas: Array[AudioStreamPlayer3D] = []
+var _ballad: AudioStreamPlayer3D
+var _ballad_index := 0
+var _ballad_muted: Array = []   # loop players we paused while a ballad plays
 var _music_tween: Tween
 const INDOOR_OUTDOOR_DB := -30.0   # outdoor sea/whale/Sirena level while inside an int_* zone
 var _whale_timer: Timer
@@ -495,6 +510,81 @@ func make_sirena_song(parent: Node3D) -> AudioStreamPlayer3D:
 	return p
 
 
+## Play Sirena ballad `index` (1..3) positionally from `buoy_or_node`.
+## Replaces the 30 s buoy loop while it plays, and ducks area music via duck_for_dialogue
+## (Music only; Ambience stays so the ballad itself is not ducked). Song 3 is the moonlit/night one.
+## Returns the AudioStreamPlayer3D, or null on a bad index / missing file. Calling again stops the previous ballad.
+func play_sirena_ballad(index: int, buoy_or_node: Node3D) -> AudioStreamPlayer3D:
+	if index < 1 or index > SIRENA_BALLADS.size() or buoy_or_node == null:
+		push_warning("[audio] play_sirena_ballad: need index 1..%d and a buoy node" % SIRENA_BALLADS.size())
+		return null
+	var path: String = SIRENA_BALLADS[index - 1]
+	var st := _stream(path)
+	if st == null:
+		return null
+	if "loop" in st:
+		st.set("loop", false)
+	_stop_sirena_ballad(false)   # clear a previous ballad without unducking yet
+	# mute the 30 s loops for the duration
+	_ballad_muted.clear()
+	for sp in _sirenas:
+		if is_instance_valid(sp) and sp.playing and not sp.stream_paused:
+			sp.stream_paused = true
+			_ballad_muted.append(sp)
+	var p := AudioStreamPlayer3D.new()
+	p.name = "SirenaBallad_%d" % index
+	p.bus = "Ambience"
+	p.stream = st
+	p.unit_size = 14.0
+	p.max_distance = 100.0
+	p.volume_db = -2.0 + (INDOOR_OUTDOOR_DB if indoors else 0.0)
+	p.finished.connect(_on_ballad_finished)
+	buoy_or_node.add_child(p)
+	# sit roughly where the loop player sits (buoy top)
+	p.position = Vector3(0, 2.9, 0)
+	p.play()
+	_ballad = p
+	_ballad_index = index
+	# duck area music (Music bus only) so the ballad carries the scene
+	duck_for_dialogue(true, music_duck_db, 0.0)
+	print("[audio] Sirena ballad %d: %s (from %s)" % [index, SIRENA_BALLAD_TITLES[index - 1], buoy_or_node.name])
+	return p
+
+
+func get_sirena_ballad_index() -> int:
+	return _ballad_index if is_instance_valid(_ballad) and _ballad.playing else 0
+
+
+func stop_sirena_ballad() -> void:
+	_stop_sirena_ballad(true)
+
+
+func _on_ballad_finished() -> void:
+	_stop_sirena_ballad(true)
+
+
+func _stop_sirena_ballad(unduck: bool) -> void:
+	if is_instance_valid(_ballad):
+		if _ballad.finished.is_connected(_on_ballad_finished):
+			_ballad.finished.disconnect(_on_ballad_finished)
+		_ballad.stop()
+		_ballad.stream = null
+		_ballad.queue_free()
+	_ballad = null
+	_ballad_index = 0
+	for sp in _ballad_muted:
+		if is_instance_valid(sp):
+			sp.stream_paused = false
+	_ballad_muted.clear()
+	if unduck:
+		var v := get_node_or_null("/root/WatcherVoice")
+		var speaking := bool(v.get("speaking")) if v else false
+		if speaking:
+			duck_for_dialogue(true, music_duck_db, ambience_duck_db)
+		else:
+			duck_for_dialogue(false)
+
+
 ## Gull cries from Ops' GullManager (v6): a cry at the bird when it peels off to land, eats, or flees the player.
 func _hook_gulls() -> void:
 	var gm := get_tree().current_scene.find_child("GullManager", true, false)
@@ -553,7 +643,9 @@ func set_indoors(on: bool, fade := 1.5) -> void:
 	for sp in _sirenas:
 		if is_instance_valid(sp):
 			t.tween_property(sp, "volume_linear", g * db_to_linear(-4.0), fade)
-	if not (_whale or not _sirenas.is_empty()):
+	if is_instance_valid(_ballad):
+		t.tween_property(_ballad, "volume_linear", g * db_to_linear(-2.0), fade)
+	if not (_whale or not _sirenas.is_empty() or is_instance_valid(_ballad)):
 		t.kill()
 
 
@@ -570,7 +662,8 @@ func _on_gull() -> void:
 
 func _exit_tree() -> void:
 	# release the streams so quitting doesn't report leaked OGG playbacks
-	for p in _music + [_ocean, _gull, _whale] + _cry_pool:
+	_stop_sirena_ballad(false)
+	for p in _music + [_ocean, _gull, _whale] + _cry_pool + _sirenas:
 		if p:
 			p.stop()
 			p.stream = null
