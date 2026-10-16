@@ -77,7 +77,7 @@ func _build_sirena() -> void:
 	sirena = Node3D.new(); sirena.name = "Sirena"
 	sirena.position = Vector3(0.25, TOP, 0.55)           # sitting on the shore-facing (+z) rim
 	add_child(sirena)
-	var skin := "#bfd9cb"; var tail := "#93bd9c"; var fin := "#aad2b2"; var shell := "#d8c6a8"; var hair := "#4a3a30"
+	var skin := "#bfd9cb"; var tail := "#93bd9c"; var fin := "#aad2b2"; var shell := "#d8c6a8"; var hair := "#2f4a3c"   # CEC 16 Oct: deep sea-kelp green, darker than her sea-foam skin
 	# tail: from the hips over the rim and down the side, fin flicked up at the waterline
 	_part(sirena, _cap(0.16, 0.6), tail, Vector3(0, 0.1, 0.12), Vector3(80, 0, 0))
 	_part(sirena, _cap(0.13, 0.55), tail, Vector3(0, -0.15, 0.48), Vector3(25, 0, 0))
