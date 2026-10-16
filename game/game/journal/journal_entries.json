@@ -1,0 +1,32 @@
+{
+  "_doc": "Watcher's Journal clue entries (PUZZLES.md 1.1 auto-updating clue board). The Revenant hears or sees a clue -> trigger event -> entry inked in. Codes marked PROPOSAL are placeholders until CEC locks them.",
+  "entries": [
+    {"id": "crate_code", "page": "Debts", "title": "The number in the airship window",
+     "code": "7-3-1-8", "text": "A PSY-CORP man in the blimp window wrote it slowly, as men write secrets: 7-3-1-8.",
+     "trigger": "lens:blimp_window", "puzzle": "P1.07", "gates": ["P2.16"], "status": "code PROPOSAL"},
+    {"id": "lamp_number", "page": "Light", "title": "The lamp counts",
+     "code": "43", "text": "The lighthouse blinks in fours and threes. Forty-three. It has been counting something a long time.",
+     "trigger": "lens:lighthouse_night", "puzzle": "P2.10", "gates": ["P2.23"], "status": "code PROPOSAL (ties to the keeper's 43 years)"},
+    {"id": "sirena_receipt", "page": "Tides", "title": "The Receipt of the Tide",
+     "code": "", "text": "Sirena sang it: taken by the sea, lent back. 'Return when ready.' The red door says the same words.",
+     "trigger": "sirena:1", "puzzle": "red door / storehouse", "gates": ["red_door"], "status": "lyric clue"},
+    {"id": "sirena_booth", "page": "Tides", "title": "The Booth That Calls Collect",
+     "code": "1893", "text": "Two booths, one storm. A man in 1893 cut off mid-warning. 'Storms keep a secret - you hold the key.' West.",
+     "trigger": "sirena:2", "puzzle": "booth / storms key", "gates": ["storms_key"], "status": "lyric clue"},
+    {"id": "sirena_moonbath", "page": "Light", "title": "Moonbath for Two",
+     "code": "", "text": "Under the last lantern, with the Pale Child: 'Breathe while you can.' A Library book. Forty-three years of watching.",
+     "trigger": "sirena:3", "puzzle": "Library book / keeper", "gates": ["library_book"], "status": "lyric clue"},
+    {"id": "slang_hard_up", "page": "Faces", "title": "Slang: hard up",
+     "code": "hard up", "text": "The crabs at lunch: 'hard up' - broke, owing the tide.",
+     "trigger": "overheard:BureauCrab", "puzzle": "P1.04", "gates": ["interrogation:hard_up"], "status": "slang (PUZZLES 1.2)"},
+    {"id": "slang_scuttlebutt", "page": "Faces", "title": "Slang: scuttlebutt",
+     "code": "scuttlebutt", "text": "The Librarian, in a whisper: 'scuttlebutt' - gossip, from the water cask.",
+     "trigger": "overheard:OctopusLibrarian", "puzzle": "P1.05", "gates": ["interrogation:scuttlebutt"], "status": "slang (PUZZLES 1.2)"},
+    {"id": "slang_landlubber", "page": "Faces", "title": "Slang: landlubber",
+     "code": "landlubber", "text": "What the harbour calls the PSY-CORP folk: 'landlubbers'.",
+     "trigger": "overheard:Scientist", "puzzle": "P2.02", "gates": ["interrogation:landlubber"], "status": "slang (PUZZLES 1.2)"},
+    {"id": "slang_splice", "page": "Faces", "title": "Slang: splice the main brace",
+     "code": "splice the main brace", "text": "Tavern song tip: 'splice the main brace' - a round for everyone.",
+     "trigger": "overheard:Tavern", "puzzle": "P2.06", "gates": ["interrogation:splice"], "status": "slang (PUZZLES 1.2)"}
+  ]
+}

@@ -49,6 +49,7 @@ static func respond(id: String, kind := "", act3 := false, pick := 0) -> Diction
 			"player_text": "They can't see me. Nobody here can." if not act3 else "%s isn't one for talking just now." % e.display, "clip": ""}
 	var arr: Array = e.get("act3" if act3 else "overheard", [])
 	var text := "" if arr.is_empty() else String(arr[pick % arr.size()])
+	if not act3 and text != "": GHJournal.trigger("overheard:" + id)   # Revenant overhears -> journal clue
 	return {"speaker": e.display, "text": text, "to_player": act3, "talkable": true, "clip": "Talk",
 		"player_text": "" if act3 else "They talk past me, as if I weren't here."}
 

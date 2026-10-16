@@ -41,3 +41,8 @@ func talk_to_watcher(entry := "") -> void:
 	var t := GHWatcherTalk.new()
 	get_tree().root.add_child(t)
 	await t.run(entry)
+
+## Watcher's Journal (PUZZLES.md 1.1): clue entries + hint levels, stored in watcher_flags["journal"].
+func journal_add(puzzle_id: String, hint_level: int) -> void: GHJournal.journal_add(puzzle_id, hint_level)
+func journal_has(entry_id: String) -> bool: return GHJournal.has_entry(entry_id)
+func journal_event(event: String) -> Array: return GHJournal.trigger(event)

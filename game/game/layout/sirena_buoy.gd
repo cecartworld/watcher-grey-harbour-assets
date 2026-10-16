@@ -185,6 +185,7 @@ func start_ballad(index: int, at: Node3D = null) -> bool:
 	if index in [1, 2] and not session_played.has(index): session_played.append(index)
 	_set_flag("sirena_ballad_%d_heard" % index)
 	_set_flag("journal_sirena_song_%d" % index)
+	GHJournal.trigger("sirena:%d" % index)
 	if p and p.has_signal("finished"): p.finished.connect(_on_ballad_finished.bind(index), CONNECT_ONE_SHOT)
 	ballad_started.emit(index)
 	return true
