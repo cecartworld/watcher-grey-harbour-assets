@@ -16,7 +16,7 @@ const LOOK := {
 	"male_casualsuit01": [Color(0.30, 0.30, 0.32), 1.0, 1.1, 0.0, false, true],
 	"shoes03": [Color(0.20, 0.20, 0.20), 1.0, 1.0, 0.0, false, true],
 	"short02": [Color(0.92, 0.92, 0.92), 1.0, 0.8, 0.0, false, true],
-	"Human.body": [Color(0.86, 0.86, 0.86), 1.0, 0.55, 0.0, false, true]   # low contrast: fades the stubble, keeps the creases,
+	"Human.body": [Color(0.95, 0.95, 0.95), 1.0, 0.5, 0.0, false, true]   # CEC 16 Oct: paler grey skin, no stubble (blurred mip + lifted darks), creases kept
 }
 
 ## Native crown-to-sole span of watcher-game.glb (mesh AABB: y -0.0281 .. 1.9255).
@@ -50,7 +50,9 @@ static func _restyle(n: Node) -> void:
 				sm.set_shader_parameter("contrast", d[2])
 				sm.set_shader_parameter("rib", d[3])
 				sm.set_shader_parameter("rib_vertical", d[4])
-				if k == "Human.body": sm.set_shader_parameter("floor_l", 0.62)
+				if k == "Human.body":
+					sm.set_shader_parameter("floor_l", 0.72)
+					sm.set_shader_parameter("skin_lod", 3.0)
 				if d[5] and m is BaseMaterial3D and (m as BaseMaterial3D).albedo_texture:
 					sm.set_shader_parameter("tex", (m as BaseMaterial3D).albedo_texture)
 					sm.set_shader_parameter("use_tex", true)

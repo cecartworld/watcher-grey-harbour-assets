@@ -13,10 +13,11 @@ uniform float rib_freq = 110.0;     // stripes per metre (object Y)
 uniform bool rib_vertical = false;  // beanie cuff / sleeve ribs run vertically
 uniform float hatch = 0.35;
 uniform float floor_l = 0.0;      // lift darks (skin: fades the base texture's stubble)         // shadow hatching strength
+uniform float skin_lod = 0.0;     // >0: sample a blurrier mip (skin: CEC 16 Oct, no stubble; broad face lines stay)
 varying vec3 objp;
 void vertex() { objp = VERTEX; }
 void fragment() {
-	vec3 c = use_tex ? texture(tex, UV).rgb : vec3(1.0);
+	vec3 c = use_tex ? (skin_lod > 0.0 ? textureLod(tex, UV, skin_lod).rgb : texture(tex, UV).rgb) : vec3(1.0);
 	float l = dot(c, vec3(0.299, 0.587, 0.114));
 	c = mix(c, vec3(l), desat);
 	c = max(c, vec3(floor_l));
