@@ -414,6 +414,8 @@ func _setup_town() -> void:
 	town_mat.shader = TOWN_SHADER
 	for n in town.find_children("*", "MeshInstance3D", true, false):
 		var mi := n as MeshInstance3D
+		if String(mi.name).ends_with("_Glass"):   # storefront split (16 Oct): keep SF_Glass alpha panes see-through
+			continue
 		for i in mi.mesh.get_surface_count():
 			mi.set_surface_override_material(i, town_mat)
 		# small stuff (props, nets, signs) fades out in the fog; ground and walls stay

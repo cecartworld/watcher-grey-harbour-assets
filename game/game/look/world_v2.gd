@@ -34,7 +34,7 @@ static func apply_bureau(bureau: Node3D) -> void:
 	sm.shader = preload("res://game/look/sand_ink.gdshader")
 	sm.resource_name = "BureauSand_v2"
 	sm.set_shader_parameter("grain", _noise_tex(0.09, 256))
-	sm.set_shader_parameter("tint", bureau.SAND_TINT)
+	sm.set_shader_parameter("tint", Color(bureau.SAND_TINT.r * 1.22, bureau.SAND_TINT.g * 1.22, bureau.SAND_TINT.b * 1.2))   # one pass lighter (CEC 16 Oct)
 	var castle: Node3D = bureau.get("_castle")
 	if castle == null: return
 	for mi in castle.find_children("*", "MeshInstance3D", true, false):
@@ -68,12 +68,31 @@ static func build_peninsula(main: Node3D) -> void:
 	mat.set_shader_parameter("noise", noise)
 	# main mound under the tower, and a lower spit running north-west (the sketch's rounded headland)
 	for d in [[Vector3(-12.5, -1.8, -47.0), Vector3(10.5, 10.1, 11.5)], [Vector3(-21.0, -1.4, -54.0), Vector3(8.0, 4.2, 7.5)],
-			[Vector3(-6.0, -1.2, -53.5), Vector3(6.5, 3.4, 6.0)]]:
+			[Vector3(-6.0, -1.2, -53.5), Vector3(6.5, 3.4, 6.0)], [Vector3(-17.5, -1.0, -41.5), Vector3(5.0, 3.0, 4.2)],
+			[Vector3(-4.5, -1.0, -44.0), Vector3(4.0, 2.4, 5.0)], [Vector3(-14.0, -1.0, -60.0), Vector3(6.0, 2.2, 3.5)]]:   # lobes: uneven edge
 		var sp := SphereMesh.new(); sp.radius = 1.0; sp.height = 2.0; sp.radial_segments = 40; sp.rings = 20
 		var mi := MeshInstance3D.new(); mi.mesh = sp; mi.material_override = mat
 		mi.position = d[0]; mi.scale = d[1]
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		root.add_child(mi)
+	# craggy rocks: faceted low-poly boulders round the shoreline and breaking the cap (one shared mesh, phone-light)
+	var rock_mesh := SphereMesh.new(); rock_mesh.radius = 1.0; rock_mesh.height = 2.0; rock_mesh.radial_segments = 6; rock_mesh.rings = 3
+	var rock_m := StandardMaterial3D.new(); rock_m.albedo_color = Color(0.27, 0.27, 0.30); rock_m.roughness = 1.0
+	var rr := RandomNumberGenerator.new(); rr.seed = 91
+	for k in 34:
+		var a2 := rr.randf() * TAU
+		var edge := k < 26
+		var r2 := rr.randf_range(10.2, 13.0) if edge else rr.randf_range(4.0, 7.0)
+		var rp := Vector3(-12.5 + cos(a2) * r2 * 1.05, 0, -47.0 + sin(a2) * r2 * 1.1)
+		var q2 := Vector2((rp.x + 12.5) / 10.5, (rp.z + 47.0) / 11.5)
+		rp.y = -1.8 + 10.1 * sqrt(maxf(0.0, 1.0 - q2.length_squared())) if not edge else rr.randf_range(-0.8, 0.6)
+		var rk := MeshInstance3D.new(); rk.mesh = rock_mesh; rk.material_override = rock_m
+		var sz := rr.randf_range(1.2, 2.6) if edge else rr.randf_range(0.5, 1.1)
+		rk.scale = Vector3(sz * rr.randf_range(0.8, 1.5), sz * rr.randf_range(0.6, 1.3), sz * rr.randf_range(0.8, 1.4))
+		rk.rotation = Vector3(rr.randf() * 0.6, rr.randf() * TAU, rr.randf() * 0.6)
+		rk.position = rp
+		rk.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		root.add_child(rk)
 	# bushes: low clumps on the grass cap, kept off the tower foot (radius 2.6)
 	var bush_m := StandardMaterial3D.new(); bush_m.albedo_color = Color(0.20, 0.24, 0.21); bush_m.roughness = 1.0
 	var bush_m2 := StandardMaterial3D.new(); bush_m2.albedo_color = Color(0.26, 0.27, 0.23); bush_m2.roughness = 1.0
@@ -92,7 +111,7 @@ static func build_peninsula(main: Node3D) -> void:
 		bm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		root.add_child(bm)
 		placed += 1
-	if OS.get_environment("GH_BEAM") == "0": return
+	if OS.get_environment("GH_BEAM") != "1": return   # beam off by default until it reads right
 	# the beam: two opposed cones from the lamp room, slowly sweeping
 	var pivot := Node3D.new(); pivot.name = "LighthouseBeam"; pivot.position = LAMP
 	pivot.set_script(preload("res://game/look/beam_sweep.gd"))
