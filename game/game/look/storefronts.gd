@@ -6,7 +6,10 @@ extends Node
 ##  * Near a door (NEAR m, one building at a time) a view-only copy of its interior stands world-aligned in its
 ##    shell (Ops' Room GLBs are world-aligned; the playable copy stays at its POCKET): no colliders, no music
 ##    zones, front wall faces and WindowCards stripped, so the people inside show through door and windows.
-##    The door leaf is hidden (stands open) while you are close. Tavern too (no split there: its door only).
+##    The door leaf is hidden (stands open) while you are close.
+##  * Tavern (Cornelius b002007, inside the Chandlery shell): Tavern_Glass panes, Tavern_WindowBacking +
+##    Tavern_DoorBacking hidden, Tavern_Door (hinged west, x -0.67) opens; its view also gets GHTavernDressing
+##    (5 patrons + bartender Peg, Victrola + records) so it matches the playable Tavern.
 ## Disable with env GH_STOREFRONTS=0.
 const NEAR := 14.0
 const LEAF_OPEN := 4.5
@@ -23,7 +26,7 @@ static func attach(m: Node3D, p: Node3D) -> GHStorefronts:
 	if not enabled(): return null
 	var town := m.get_node_or_null("Town")
 	if town:
-		for b in ["Times", "Arcade"]:
+		for b in ["Times", "Arcade", "Tavern"]:
 			for part in ["_WindowBacking", "_DoorBacking"]:
 				var nd := town.get_node_or_null(b + part) as Node3D
 				if nd: nd.visible = false
@@ -33,7 +36,8 @@ static func attach(m: Node3D, p: Node3D) -> GHStorefronts:
 
 func _leaf(door: Node) -> Node3D:
 	var town := main.get_node_or_null("Town")
-	var b := "Times" if String(door.prefix).contains("TIMES") else ("Arcade" if String(door.prefix).contains("ARCADE") else "")
+	var pf := String(door.prefix)
+	var b := "Times" if pf.contains("TIMES") else ("Arcade" if pf.contains("ARCADE") else ("Tavern" if pf.contains("TAVERN") else ""))
 	return town.get_node_or_null(b + "_Door") as Node3D if town and b != "" else null
 
 func _process(_dt: float) -> void:
@@ -62,6 +66,8 @@ func show_view(door: Node) -> Node3D:
 	v.global_position = Vector3.ZERO
 	await get_tree().process_frame               # let the room convert its materials / spawn its people
 	for n in v.find_children("*", "CollisionObject3D", true, false): n.queue_free()   # bodies + music zones
+	if String(door.prefix).contains("TAVERN") and v.get("patrons") != null:
+		GHTavernDressing.apply(v)                # same 5 patrons + Peg + Victrola as the playable room
 	var z: float = door.DOOR.z
 	for mi in v.find_children("*", "MeshInstance3D", true, false): _strip(mi, z)
 	views[door] = v
