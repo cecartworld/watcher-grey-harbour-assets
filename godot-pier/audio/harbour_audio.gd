@@ -28,7 +28,11 @@ const GULLS := "res://audio/ambience/seagulls.ogg"
 const SIRENA_SONG := "res://audio/ambience/sirena_song.ogg"   # 30 s seamless loop (synth, CC0) for Watcher's sirena_song hook
 const WHALES := ["res://audio/ambience/whale_call_01.ogg", "res://audio/ambience/whale_call_02.ogg", "res://audio/ambience/whale_spout_01.ogg"]
 var _whale: AudioStreamPlayer
+var _sirenas: Array[AudioStreamPlayer3D] = []
+var _music_tween: Tween
+const INDOOR_OUTDOOR_DB := -30.0   # outdoor sea/whale/Sirena level while inside an int_* zone
 var _whale_timer: Timer
+var _whale_base_db := -12.0
 const FADE_IN := 5.0
 
 var music_enabled := true
@@ -241,15 +245,19 @@ func _crossfade_to(path: String, fade: float) -> void:
 	var s := _stream(path)
 	if s == null:
 		return
+	if _music_tween and _music_tween.is_valid():
+		_music_tween.kill()   # a fade still running from the zone before: cut it, nothing bleeds
 	var old := _music[_cur]
 	_cur = 1 - _cur
 	var p := _music[_cur]
+	p.stop()
 	p.stream = s
 	p.volume_linear = 0.0
 	p.play()
 	current_track = path
 	_xfading = true
 	var tw := create_tween().set_parallel(true)
+	_music_tween = tw
 	tw.tween_property(p, "volume_linear", 1.0, fade).set_trans(Tween.TRANS_SINE)
 	if old.playing:
 		tw.tween_property(old, "volume_linear", 0.0, fade).set_trans(Tween.TRANS_SINE)
@@ -261,6 +269,7 @@ func _crossfade_to(path: String, fade: float) -> void:
 func _xfade_done(old: AudioStreamPlayer) -> void:
 	if old != _music[_cur]:
 		old.stop()
+		old.volume_linear = 0.0
 	_xfading = false
 
 
@@ -460,7 +469,8 @@ func _start_ambience() -> void:
 func _on_whale() -> void:
 	if not indoors and not _whale.playing:
 		_whale.stream = _stream(WHALES[randi() % WHALES.size()])
-		_whale.volume_db = randf_range(-16.0, -10.0)
+		_whale_base_db = randf_range(-16.0, -10.0)
+		_whale.volume_db = _whale_base_db
 		_whale.pitch_scale = randf_range(0.9, 1.05)
 		_whale.play()
 	_whale_timer.start(randf_range(60.0, 150.0))
@@ -478,9 +488,10 @@ func make_sirena_song(parent: Node3D) -> AudioStreamPlayer3D:
 	p.stream = st
 	p.unit_size = 12.0
 	p.max_distance = 90.0
-	p.volume_db = -4.0
+	p.volume_db = -4.0 + (INDOOR_OUTDOOR_DB if indoors else 0.0)
 	p.autoplay = true
 	parent.add_child(p)
+	_sirenas.append(p)
 	return p
 
 
@@ -534,7 +545,16 @@ func set_indoors(on: bool, fade := 1.5) -> void:
 		if _ocean_tween:
 			_ocean_tween.kill()
 		_ocean_tween = create_tween()
-		_ocean_tween.tween_property(_ocean, "volume_linear", 0.12 if on else 1.0, fade).set_trans(Tween.TRANS_SINE)
+		_ocean_tween.tween_property(_ocean, "volume_linear", db_to_linear(INDOOR_OUTDOOR_DB) if on else 1.0, fade).set_trans(Tween.TRANS_SINE)
+	var t := create_tween().set_parallel(true)
+	var g := db_to_linear(INDOOR_OUTDOOR_DB) if on else 1.0
+	if _whale:
+		t.tween_property(_whale, "volume_linear", g * db_to_linear(_whale_base_db), fade)
+	for sp in _sirenas:
+		if is_instance_valid(sp):
+			t.tween_property(sp, "volume_linear", g * db_to_linear(-4.0), fade)
+	if not (_whale or not _sirenas.is_empty()):
+		t.kill()
 
 
 func _on_gull() -> void:
