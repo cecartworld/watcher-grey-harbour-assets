@@ -317,8 +317,11 @@ func _spawn_patrons() -> void:
 		var clips: Array = []
 		if ap:
 			for c in ap.get_animation_list():
+				if String(c) in ["StandUp", "SitDown"]:
+					ap.get_animation(c).loop_mode = Animation.LOOP_NONE   # one-shot transitions
+					continue
 				ap.get_animation(c).loop_mode = Animation.LOOP_LINEAR
-				if String(c) in ["Idle", "Walk", "StandUp", "SitDown"]:
+				if String(c) in ["Idle", "Walk"]:
 					continue   # standing/locomotion clips (harbour-finish-npc): never picked while seated
 				clips.append(String(c))
 			if not ap.has_animation(main_clip) and clips.size() > 0:
