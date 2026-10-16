@@ -57,7 +57,83 @@ func apply_act(n: int) -> void:
 	w.reparent(player, false)
 	w.transform = Transform3D.IDENTITY   # both face local +Z
 	w.position.y = -0.1                  # player origin floats 0.1 m (revenant hover); boots on the boards
-	print("[act] body swap: Watcher is the player body")
+	player.movement_speed = WALK_SPEED
+	_setup_walk(w)
+	print("[act] body swap: Watcher is the player body (walk clip %s)" % ("on" if _walk != "" else "MISSING"))
+
+# ---- Kimodo walk (HANDOFF step 4). Source: kimodo-test/pockets-v5 walk_natural_A (Kimodo-SOMA, NVIDIA Open Model
+# License), one 41-frame stride cycle exported armature-only (assets/watcher/watcher_walk_kimodo.glb, ~60 KB).
+const WALK_GLB := "res://assets/watcher/watcher_walk_kimodo.glb"
+const WALK_NAME := "Watcher_Walk_Kimodo"
+const WALK_SPEED := 1.1          # m/s for the Act 3 Watcher (the Revenant glides at 2.6)
+const CYCLE_S := 41.0 / 24.0  # the exported stride cycle (export script picks left-foot contacts 69 -> 110)
+const BLEND_S := 0.3             # idle <-> walk crossfade
+var _anim: AnimationPlayer
+var _walk := ""
+var _idle := ""
+var walk_speed_native := 0.7     # m/s the clip covers at speed_scale 1 (measured from its pelvis drift)
+var walking := false
+
+func _setup_walk(w: Node3D) -> void:
+	_anim = w.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if _anim == null or not ResourceLoader.exists(WALK_GLB): return
+	_idle = str(w.get("idle_clip")) if _anim.has_animation(str(w.get("idle_clip"))) else ""
+	var src_scene: Node = load(WALK_GLB).instantiate()
+	var sap := src_scene.find_child("AnimationPlayer", true, false) as AnimationPlayer
+	if sap == null or not sap.has_animation(WALK_NAME):
+		src_scene.free(); return
+	var a: Animation = sap.get_animation(WALK_NAME).duplicate(true)
+	src_scene.free()
+	# glTF keeps the source frame times (cycle = frames 69-110 at 24 fps, ending at a.length) and Godot's importer
+	# pads a key at 0: drop the pre-cycle keys and shift the cycle to start at 0
+	var t0 := a.length - CYCLE_S
+	for t in a.get_track_count():
+		for k in range(a.track_get_key_count(t) - 1, -1, -1):
+			if a.track_get_key_time(t, k) < t0 - 0.001: a.track_remove_key(t, k)
+		for k in a.track_get_key_count(t):
+			a.track_set_key_time(t, k, a.track_get_key_time(t, k) - t0)
+	a.length = CYCLE_S
+	# retarget track paths onto the Watcher's own skeleton path (same 53-bone rig, names match)
+	var skel_path := ""
+	var ref: Animation = _anim.get_animation(_idle) if _idle != "" else null
+	if ref and ref.get_track_count() > 0:
+		skel_path = str(ref.track_get_path(0)).split(":")[0]
+	for t in a.get_track_count():
+		var parts := str(a.track_get_path(t)).split(":")
+		if skel_path != "" and parts.size() > 1:
+			a.track_set_path(t, NodePath(skel_path + ":" + parts[1]))
+		# in-place: remove the pelvis's ground-plane travel (root motion) so the body drives position.
+		# The rig's Root is Z-up (Blender), so in pelvis-parent space the ground plane is X/Y and Z is height.
+		if a.track_get_type(t) == Animation.TYPE_POSITION_3D and parts.size() > 1 and parts[1] in ["pelvis", "Root"]:
+			var n := a.track_get_key_count(t)
+			if n > 1:
+				var p0: Vector3 = a.track_get_key_value(t, 0)
+				var p1: Vector3 = a.track_get_key_value(t, n - 1)
+				var drift := p1 - p0
+				drift.z = 0.0
+				if parts[1] == "pelvis" and drift.length() > 0.05:
+					walk_speed_native = drift.length() / maxf(a.length, 0.1)
+				for k in n:
+					var f := float(k) / float(n - 1)
+					var v: Vector3 = a.track_get_key_value(t, k)
+					a.track_set_key_value(t, k, Vector3(v.x - drift.x * f, v.y - drift.y * f, v.z))
+	a.loop_mode = Animation.LOOP_LINEAR
+	var lib: AnimationLibrary = _anim.get_animation_library("")
+	if lib == null:
+		lib = AnimationLibrary.new(); _anim.add_animation_library("", lib)
+	lib.add_animation(WALK_NAME, a)
+	_walk = WALK_NAME
+
+## Called every physics frame in Act 3: walk while moving, idle while still (crossfaded), stride matched to speed.
+func _drive_walk() -> void:
+	if _anim == null or _walk == "": return
+	var sp := Vector2(player.velocity.x, player.velocity.z).length()
+	var want := sp > 0.25
+	if want != walking:
+		walking = want
+		if walking: _anim.play(_walk, BLEND_S)
+		elif _idle != "": _anim.play(_idle, BLEND_S)
+	_anim.speed_scale = clampf(sp / walk_speed_native, 0.6, 2.2) if walking else 1.0
 
 func place_player(pos: Vector3) -> void:
 	player.global_position = pos
@@ -97,6 +173,7 @@ func head_screen() -> Vector2:
 
 func _physics_process(_dt: float) -> void:
 	if _pinned: cam.global_transform = _cam_xf
+	if act3: _drive_walk()
 	if player == null: return
 	if target == Vector3.INF:
 		player.autopilot_input = Vector2.ZERO

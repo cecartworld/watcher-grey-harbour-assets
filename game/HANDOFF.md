@@ -42,6 +42,17 @@
 - Tavern camera shows the open stairs and the step-3 stranger placeholder (lighter grey capsule). Times: Look at the LATEST EDITION board cuts to a readable close-up (`board_cam()`, hook `-- --board`).
 - Screenshot hook now waits for `world_ready` (door fade + camera preset) before capturing.
 
+## Oct 15 (night): Kimodo walk + Act 3 Beach
+- **Walk:** `assets/watcher/watcher_walk_kimodo.glb` (60 KB, armature-only) is Kimodo-SOMA `walk_natural_A` from `kimodo-test/pockets-v5/model/watcher_natural.blend`. That rig has the same 53 bones as `watcher-game.glb`. One stride cycle, frames 69–110 (left-foot contact to contact). Exported by `assets/watcher/watcher_walk_kimodo.export.py` (Blender 4.5, about 2.6 s).
+- `demo_world._setup_walk()` (Act 3):
+  - re-zeroes the key times
+  - retargets the track paths onto the Watcher skeleton
+  - strips the pelvis ground-plane drift (X/Y, because the rig Root is Z-up) to make the cycle in place
+  - loops it and adds it to his AnimationPlayer
+- `_drive_walk()`: walk while moving and idle while still, 0.3 s crossfade. speed_scale = speed / 0.72 m/s (the native stride speed). The Act 3 pace is `WALK_SPEED` 1.1 m/s, so playback is about 1.5×.
+- Beach: in Act 3 the "The Watcher" hotspot is dropped and Talk is gated.
+- Capture hooks: `--walk-demo "x,z;x,z"` and `--frames DIR N` (with `--screenshot`). Test: `tests/test_act3_walk.gd`. Clip: `tests/shots/act3_walk_tavern.mp4`.
+
 ## Next
 1. Click-test Beach → Map → Arcade → Salvoltar fortune → door back.
 2. More fast-travel rooms (pier end with the Watcher, plaza/Tavern, Times), each a `GHDemoRoom` with a camera preset.
@@ -61,7 +72,7 @@
 ## Priority order
 1. ~~SubViewport integration~~ (done Oct 15)
 2. ~~Cel-shading / ink pass~~ (done Oct 15, see "Cel look" below)
-3. **Kimodo walk swap (`walk_natural_A`, v5). Next.** Apply it to the Watcher. The Revenant keeps its ghost glide/float.
+3. **Kimodo walk swap (`walk_natural_A`, v5). DONE Oct 15 (see above).** Apply it to the Watcher. The Revenant keeps its ghost glide/float.
 4. Journal inventory: first Watcher's Journal entry/page UI (the pickup itself already adds the Popochiu item)
 5. Binoculars: lighthouse look
 

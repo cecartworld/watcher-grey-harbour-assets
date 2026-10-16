@@ -14,6 +14,8 @@ func _setup_world() -> void:
 	var list: Array = BEACH_DEFS.HOTSPOTS.duplicate(true)
 	for d in list:   # the demo's Watcher stands at the end of the main pier (canon)
 		if d[0] == "The Watcher": d[1] = Vector3(-0.35, 1.0, -43.6)
+	if Globals.act >= 3:   # Act 3: you ARE the Watcher; no hotspot to talk to yourself
+		list = list.filter(func(d): return d[0] != "The Watcher")
 	if state.journal_taken:
 		list = list.filter(func(d): return d[0] != "Watcher's Journal")
 	world.add_hotspots(list)
@@ -36,7 +38,7 @@ func _verb(hs, cmd: int) -> bool:
 		await I.Journal.add()
 		await C.player.say(hs.use_text)
 		return true
-	if hs.name == "The_Watcher" and cmd == V.TALK_TO:
+	if hs.name == "The_Watcher" and cmd == V.TALK_TO and Globals.act < 3:
 		world.walk_to(hs.walk_to + Vector3(0, 0, 2.5))   # out along the pier to him (give up after 20 s)
 		var t := get_tree().create_timer(20.0)
 		while world.target != Vector3.INF and t.time_left > 0.0: await get_tree().process_frame

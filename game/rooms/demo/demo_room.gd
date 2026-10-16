@@ -47,13 +47,39 @@ func _on_room_entered() -> void:
 	if not Globals.act_changed.is_connected(world.apply_act): Globals.act_changed.connect(world.apply_act)
 	await _setup_world()
 	world_ready = true
+	_walk_demo()   # not awaited: Popochiu waits for _on_room_entered before the room transition
+
+## Capture hook: -- --walk-demo x,z;x,z (world coords). Gives up on a point after 8 s.
+func _walk_demo() -> void:
+	var wi := OS.get_cmdline_user_args().find("--walk-demo")   # capture hook: -- --walk-demo x,z;x,z (world coords)
+	if wi >= 0 and not (script_name == "Beach" and OS.get_cmdline_user_args().has("--goto")):
+		for i in 100: await get_tree().process_frame
+		for pt in OS.get_cmdline_user_args()[wi + 1].split(";"):
+			var v := pt.split_floats(",")
+			world.walk_to(Vector3(v[0], 0, v[1]))
+			var t := get_tree().create_timer(8.0)
+			while world.target != Vector3.INF and t.time_left > 0.0: await get_tree().physics_frame
+			world.target = Vector3.INF
+			for i in 36: await get_tree().physics_frame
 
 func _on_room_transition_finished() -> void:
 	if Engine.is_editor_hint(): return
 	var args := OS.get_cmdline_user_args()
+	if args.has("--goto") and not args.has("--screenshot") and script_name == "Beach":
+		while not world_ready: await get_tree().process_frame
+		for i in 30: await get_tree().process_frame
+		R.goto_room(args[args.find("--goto") + 1])   # capture runs (--write-movie) start in another room
+		return
 	if args.has("--screenshot"):
 		while not world_ready: await get_tree().process_frame
 		for i in 90: await get_tree().process_frame
+		var fdi := args.find("--frames")
+		if fdi >= 0 and (not args.has("--goto") or script_name != "Beach"):   # capture: N frames as jpgs, then quit
+			for n in int(args[fdi + 2]):
+				await get_tree().process_frame
+				get_viewport().get_texture().get_image().save_jpg("%s/f%05d.jpg" % [args[fdi + 1], n], 0.9)
+			get_tree().quit()
+			return
 		var out: String = args[-1] if script_name == "Beach" else args[-1].replace(".png", "_%s.png" % script_name.to_lower())
 		get_viewport().get_texture().get_image().save_png(out)
 		var gi := args.find("--goto")   # -- --goto Tavern --screenshot out.png : start in another room
