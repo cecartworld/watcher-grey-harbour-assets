@@ -10,6 +10,26 @@ extends Node3D
 signal sirena_arrived
 signal sirena_left
 signal clue_taken(id: String, text: String)
+signal ballad_started(index: int)
+signal ballad_stopped(index: int)
+
+## ---- Clue ballads (Cornelius 4cab2d6, game/docs/sirena/index.md): HarbourAudio.play_sirena_ballad(1|2|3, node)
+##  * Songs 1/2 at the buoy: when Sirena is present and the player comes within BALLAD_NEAR m, or on
+##    on_talk_or_look(). Choice: story flags (sirena_next_ballad_1/_2, booth_rang -> 2) if set, else rotate 1/2 with
+##    no repeat in the session. Walking past BALLAD_FAR stops it; leaving the scene stops it (_exit_tree).
+##  * Song 3 "Moonbath for Two": only at night ("dark"), under the last lantern pole at the pier end, with a silent
+##    Pale Child silhouette; one-time (flag sirena_moonbath_done).
+##  * Hearing a song sets flags sirena_ballad_<n>_heard + journal_sirena_song_<n> (DialogueRunner flag store).
+const BALLAD_NEAR := 15.0
+const BALLAD_FAR := 22.0
+const MOON_NEAR := 6.0
+const MOON_FAR := 15.0
+static var session_played: Array = []   # ballads 1/2 played this session (no repeats)
+var ballad := 0                         # index playing (0 = none)
+var _ballad_at: Node3D                  # buoy or the pier-end lamp spot
+var _approach_used := false
+var moon_spot: Node3D
+var pale_child: Node3D
 
 const TOP := 1.9          # platform height above the waterline
 const SONG_PATH := "res://game/layout/sirena_song.ogg"
@@ -72,6 +92,7 @@ func build() -> void:
 	var f := OS.get_environment("GH_SIRENA")
 	set_present(f == "1" or (f != "0" and _rng.randf() < 0.45))
 	_next = _rng.randf_range(90.0, 200.0)
+	_build_moon_spot()
 
 func _build_sirena() -> void:
 	sirena = Node3D.new(); sirena.name = "Sirena"
@@ -117,6 +138,129 @@ func _build_sirena() -> void:
 	_part(_clue_prop, _cyl(0.02, 0.02, 0.05, 6), "#6b5d45", Vector3(0, 0.13, 0))
 	sirena.add_child(_clue_prop)
 
+# ------------------------------------------------------------ ballads
+func _main() -> Node:
+	return get_parent()
+
+func _ha() -> Node:
+	return get_tree().root.find_child("HarbourAudio", true, false) if is_inside_tree() else null
+
+func _runner() -> Node:
+	var m := _main()
+	return m.get("dialogue") if m and "dialogue" in m else null
+
+func has_flag(f: String) -> bool:
+	var r := _runner()
+	return r != null and r.get("flags") is Dictionary and r.flags.has(f)
+
+func _set_flag(f: String) -> void:
+	var r := _runner()
+	if r and r.has_method("set_flag"): r.set_flag(f)
+	elif r and r.get("flags") is Dictionary: r.flags[f] = true
+	set_meta(f, true)
+
+func _player() -> Node3D:
+	var m := _main()
+	return m.get_node_or_null("Player") as Node3D if m else null
+
+func _period() -> String:
+	var m := _main()
+	var dn = m.get("day_night") if m and "day_night" in m else null
+	return String(dn.get("period")) if dn else ""
+
+## Which buoy ballad (1 or 2) to sing next.
+func choose_ballad() -> int:
+	if has_flag("sirena_next_ballad_2") or (has_flag("booth_rang") and not has_flag("sirena_ballad_2_heard")): return 2
+	if has_flag("sirena_next_ballad_1"): return 1
+	for i in [1, 2]:
+		if not session_played.has(i): return i
+	return 0                                # both sung this session: no repeat
+
+func start_ballad(index: int, at: Node3D = null) -> bool:
+	if index <= 0 or ballad != 0: return false
+	var ha := _ha()
+	var where := at if at else self
+	var p = ha.call("play_sirena_ballad", index, where) if ha and ha.has_method("play_sirena_ballad") else null
+	ballad = index; _ballad_at = where
+	if index in [1, 2] and not session_played.has(index): session_played.append(index)
+	_set_flag("sirena_ballad_%d_heard" % index)
+	_set_flag("journal_sirena_song_%d" % index)
+	if p and p.has_signal("finished"): p.finished.connect(_on_ballad_finished.bind(index), CONNECT_ONE_SHOT)
+	ballad_started.emit(index)
+	return true
+
+func _on_ballad_finished(index: int) -> void:
+	if ballad == index: _ballad_ended()
+
+func stop_ballad() -> void:
+	if ballad == 0: return
+	var ha := _ha()
+	if ha and ha.has_method("stop_sirena_ballad"): ha.call("stop_sirena_ballad")
+	_ballad_ended()
+
+func _ballad_ended() -> void:
+	var i := ballad
+	ballad = 0; _ballad_at = null
+	if i == 3:
+		_set_flag("sirena_moonbath_done")
+		if pale_child: pale_child.visible = false
+	ballad_stopped.emit(i)
+
+## Talk to / look at Sirena (room verb hook): sing if she is here.
+func on_talk_or_look() -> bool:
+	if not is_present() or ballad != 0: return false
+	_approach_used = true
+	return start_ballad(choose_ballad())
+
+## Song 3: one-time, night only, under the last lantern pole at the pier end (lowest-z PierHeadLamp), Pale Child.
+func _build_moon_spot() -> void:
+	var m := _main()
+	var best: Node3D = null
+	if m:
+		for n in m.find_children("GH_PF_PierHeadLamp*", "Node3D", true, false):
+			if best == null or (n as Node3D).global_position.z < best.global_position.z: best = n
+	moon_spot = Node3D.new(); moon_spot.name = "MoonbathSpot"
+	if m: m.add_child.call_deferred(moon_spot)
+	else: add_child(moon_spot)
+	var pos := best.global_position if best else Vector3(0.0, 0.0, -44.0)
+	pos.y = 0.0
+	moon_spot.set_meta("pos", pos)
+	moon_spot.position = pos
+	pale_child = Node3D.new(); pale_child.name = "PaleChild"   # PLACEHOLDER silhouette; never speaks
+	var mat := StandardMaterial3D.new(); mat.albedo_color = Color("#d9dde0"); mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; mat.albedo_color.a = 0.75
+	var body := MeshInstance3D.new(); body.mesh = _cap(0.17, 1.05); body.material_override = mat; body.position = Vector3(0, 0.55, 0)
+	var head := MeshInstance3D.new(); head.mesh = _sph(0.12); head.material_override = mat; head.position = Vector3(0, 1.18, 0)
+	pale_child.add_child(body); pale_child.add_child(head)
+	pale_child.position = Vector3(0.6, 0, 0.4); pale_child.visible = false
+	moon_spot.add_child(pale_child)
+
+func moonbath_ready() -> bool:
+	return _period() == "dark" and not has_flag("sirena_moonbath_done") and not has_meta("sirena_moonbath_done")
+
+func _ballads(_delta: float) -> void:
+	var pl := _player()
+	if pl == null: return
+	var d_buoy := Vector2(pl.global_position.x - global_position.x, pl.global_position.z - global_position.z).length()
+	var mp: Vector3 = moon_spot.get_meta("pos") if moon_spot else Vector3.INF
+	var d_moon := Vector2(pl.global_position.x - mp.x, pl.global_position.z - mp.z).length() if moon_spot else INF
+	if ballad == 0:
+		if moonbath_ready() and d_moon < MOON_NEAR:
+			if pale_child: pale_child.visible = true
+			start_ballad(3, moon_spot)
+		elif is_present() and d_buoy < BALLAD_NEAR and not _approach_used:
+			_approach_used = true
+			start_ballad(choose_ballad())
+		elif d_buoy > BALLAD_FAR:
+			_approach_used = false
+	elif ballad == 3:
+		if d_moon > MOON_FAR: stop_ballad()
+	elif d_buoy > BALLAD_FAR or not is_present():
+		stop_ballad(); _approach_used = false
+
+func _exit_tree() -> void:
+	stop_ballad()        # scene change
+
 func is_present() -> bool:
 	return sirena != null and sirena.visible
 
@@ -159,6 +303,7 @@ func sing(stream: AudioStream = null) -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	_ballads(delta)
 	position.y = _base_y + sin(_t * 0.9) * 0.06
 	rotation.z = sin(_t * 0.7) * 0.025
 	rotation.x = sin(_t * 0.55 + 1.0) * 0.02
