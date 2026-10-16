@@ -25,13 +25,13 @@ func _setup_world() -> void:
 	var door = world.main.get("interior_door")
 	await door.enter()
 	interior = door.interior
-	world.place_player(POCKET + Vector3(-1.6, 0.1, 37.6))   # beside the near tables, clear of the stairs view
-	world.set_camera(POCKET + Vector3(-2.6, 2.1, 34.9), POCKET + Vector3(2.4, 0.9, 39.4), 64.0)
+	world.place_player(POCKET + Vector3(2.0, 0.1, 37.2))   # beside the near tables, clear of the stairs view
+	world.set_camera(POCKET + Vector3(1.4, 2.3, 34.6), POCKET + Vector3(4.2, 1.2, 38.9), 66.0)   # bar + open stairs, stranger on step 3
 	var spot: Array = IT.STRANGER_SPOT["godot"]
 	var sp := POCKET + Vector3(spot[0], spot[1], spot[2])
 	stranger = MeshInstance3D.new()   # PLACEHOLDER: hooded silhouette on the 3rd step
 	var cm := CapsuleMesh.new(); cm.radius = 0.24; cm.height = 1.7
-	var m := StandardMaterial3D.new(); m.albedo_color = Color("#23262b"); m.roughness = 1.0; cm.material = m
+	var m := StandardMaterial3D.new(); m.albedo_color = Color("#4a5059"); m.roughness = 1.0; cm.material = m
 	stranger.mesh = cm
 	world.main.add_child(stranger)
 	stranger.global_position = sp + Vector3(0, 0.85, 0)
@@ -53,7 +53,7 @@ func _setup_world() -> void:
 			PATRON_LOOK.get(str(k), "%s, one of the Tavern regulars. Clowns, by the look of it." % k), "", true, true])
 	world.add_hotspots(list)
 	await get_tree().create_timer(0.8).timeout   # the door's fade re-spawns the player at SpawnIn; re-place after it
-	world.place_player(POCKET + Vector3(-1.6, 0.1, 37.6))
+	world.place_player(POCKET + Vector3(2.0, 0.1, 37.2))
 
 func _verb(hs, cmd: int) -> bool:
 	if hs.name == "Tavern_door" and cmd in [V.OPEN, V.USE, V.WALK_TO]:

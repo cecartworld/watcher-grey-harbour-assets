@@ -12,6 +12,7 @@ const V := NineVerbCommands.Commands
 var world: Node3D
 var svc: SubViewportContainer
 var _busy := false
+var world_ready := false   # set once _setup_world (door fades, camera preset) has finished
 
 # ---- override in rooms ----
 func _setup_world() -> void: pass           # set camera, place player, add hotspots
@@ -41,12 +42,17 @@ func _on_room_entered() -> void:
 	var ft := FAST_TRAVEL.new()
 	add_child(ft)
 	await get_tree().process_frame
-	_setup_world()
+	if OS.get_cmdline_user_args().has("--act3"): Globals.act = 3   # screenshot/test hook
+	world.apply_act(Globals.act)
+	if not Globals.act_changed.is_connected(world.apply_act): Globals.act_changed.connect(world.apply_act)
+	await _setup_world()
+	world_ready = true
 
 func _on_room_transition_finished() -> void:
 	if Engine.is_editor_hint(): return
 	var args := OS.get_cmdline_user_args()
 	if args.has("--screenshot"):
+		while not world_ready: await get_tree().process_frame
 		for i in 90: await get_tree().process_frame
 		var out: String = args[-1] if script_name == "Beach" else args[-1].replace(".png", "_%s.png" % script_name.to_lower())
 		get_viewport().get_texture().get_image().save_png(out)

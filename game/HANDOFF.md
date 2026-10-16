@@ -20,7 +20,7 @@
   - **Beach** (`game/rooms/beach/room_beach.gd`): fixed beach angle. Journal pickup goes to `I.Journal` and is saved in room state. Pier/scenery hotspots come from `rooms/beach/beach_room.gd` HOTSPOTS. The Watcher hotspot is at the demo Watcher (pier end, −0.35, −43.6).
   - **Arcade** (`game/rooms/arcade/room_arcade.gd`): enters through the demo's own Arcade door (`arcade_door.enter()`, interior pocket 800, 0, 0); the camera is pinned inside. Hotspot **Salvoltar**: Use/Talk to → walk up → `interior_arcade.interact()` (wake → gaze → fortune card → ticket). **Arcade door** → back to Beach.
 - **Superseded / legacy:** `rooms/beach/beach.tscn` + `beach_room.gd` (my v6-GLB rebuild, now used only for its HOTSPOTS data), `scripts/cel_shader.gd`, `shaders/toon.gdshader`, `ink_post_gh.gdshader`, `assets/world|characters|props`. Kept so nothing breaks; delete when convenient.
-- **Act switch:** `Globals.set_act(3)` still swaps the Popochiu PC to Watcher, but the demo-world 3D body swap is **not ported yet** (the demo's Revenant stays the 3D player).
+- **Act switch (fixed Oct 15):** `Globals.set_act(3)` swaps the Popochiu PC to Watcher and re-enters the room; `GHDemoRoom` calls `demo_world.apply_act(Globals.act)`, which moves the demo Watcher onto the demo Player body (hides the Revenant figure + ghost light, drops his pier collider/talk zone). He moves in his idle pose until the Kimodo walk (step 4). Test `tests/test_act3_swap.gd`; hook `-- --act3`.
 
 ## Watcher conversation (Oct 15, step 1 done)
 - `game/dialogs/watcher/watcher_tree.gd` (`GHWatcherTree`): port of the demo's dialogue_runner logic over canon `res://dialogue/watcher.json` (160 voiced lines; branch/menu/require_flag/set_flag/time/random).
@@ -37,6 +37,10 @@
 - Map lists Tavern + Times. Screenshot hook: `-- --goto Tavern --screenshot out.png` (writes out_tavern.png).
 - Dialog options recoloured to grey-blue / parchment hover / steel pressed (gui.tscn).
 - Test: `tests/test_tavern_times.gd`.
+
+## Oct 15 (eve): cameras
+- Tavern camera shows the open stairs and the step-3 stranger placeholder (lighter grey capsule). Times: Look at the LATEST EDITION board cuts to a readable close-up (`board_cam()`, hook `-- --board`).
+- Screenshot hook now waits for `world_ready` (door fade + camera preset) before capturing.
 
 ## Next
 1. Click-test Beach → Map → Arcade → Salvoltar fortune → door back.

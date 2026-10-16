@@ -37,6 +37,28 @@ func set_camera(pos: Vector3, look_at_pt: Vector3, fov := 55.0) -> void:
 	_pinned = true
 	cam.global_transform = _cam_xf
 
+## Act 3 body swap (CEC: Acts 1-2 you are the Revenant, Act 3 you are the Watcher).
+## The demo's Watcher NPC (scenes/main.tscn "Watcher", watcher_npc.gd keeps his idle + breathing) is moved onto the
+## demo Player body; the Revenant figure, its ghost light, his pier collider and talk zone go. Idempotent.
+## Watcher walk clip (Kimodo) is HANDOFF step 4: for now he moves in his idle pose.
+var act3 := false
+func apply_act(n: int) -> void:
+	if n < 3 or act3: return
+	var w := main.get_node_or_null("Watcher") as Node3D
+	if w == null: return
+	act3 = true
+	w.set("look_target", null)
+	for c in ["TalkZone", "Body"]:
+		var nd := w.get_node_or_null(c)
+		if nd: w.remove_child(nd); nd.queue_free()
+	for c in ["Figure", "GhostLight"]:
+		var nd := player.get_node_or_null(c) as Node3D
+		if nd: nd.visible = false
+	w.reparent(player, false)
+	w.transform = Transform3D.IDENTITY   # both face local +Z
+	w.position.y = -0.1                  # player origin floats 0.1 m (revenant hover); boots on the boards
+	print("[act] body swap: Watcher is the player body")
+
 func place_player(pos: Vector3) -> void:
 	player.global_position = pos
 	player.velocity = Vector3.ZERO
