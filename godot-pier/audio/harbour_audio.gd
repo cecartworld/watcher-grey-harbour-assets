@@ -25,6 +25,10 @@ const MUSIC_DIRS := ["res://audio/music/", "res://audio/music/album/"]
 const DEFAULT_PIER := ["the-watcher-of-grey-harbour.ogg"]
 const OCEAN := "res://audio/ambience/ocean-loop.ogg"
 const GULLS := "res://audio/ambience/seagulls.ogg"
+const SIRENA_SONG := "res://audio/ambience/sirena_song.ogg"   # 30 s seamless loop (synth, CC0) for Watcher's sirena_song hook
+const WHALES := ["res://audio/ambience/whale_call_01.ogg", "res://audio/ambience/whale_call_02.ogg", "res://audio/ambience/whale_spout_01.ogg"]
+var _whale: AudioStreamPlayer
+var _whale_timer: Timer
 const FADE_IN := 5.0
 
 var music_enabled := true
@@ -442,6 +446,42 @@ func _start_ambience() -> void:
 		add_child(_gull_timer)
 		_gull_timer.timeout.connect(_on_gull)
 		_gull_timer.start(randf_range(6.0, 14.0))
+	# distant whale calls / spouts far out at sea: sparse random one-shots
+	_whale = AudioStreamPlayer.new()
+	_whale.bus = "Ambience"
+	add_child(_whale)
+	_whale_timer = Timer.new()
+	_whale_timer.one_shot = true
+	add_child(_whale_timer)
+	_whale_timer.timeout.connect(_on_whale)
+	_whale_timer.start(randf_range(40.0, 90.0))
+
+
+func _on_whale() -> void:
+	if not indoors and not _whale.playing:
+		_whale.stream = _stream(WHALES[randi() % WHALES.size()])
+		_whale.volume_db = randf_range(-16.0, -10.0)
+		_whale.pitch_scale = randf_range(0.9, 1.05)
+		_whale.play()
+	_whale_timer.start(randf_range(60.0, 150.0))
+
+
+## Sirena's buoy song as a positional looping player; Watcher's sirena_song hook can call this with the buoy node.
+func make_sirena_song(parent: Node3D) -> AudioStreamPlayer3D:
+	var st := load(SIRENA_SONG) as AudioStream
+	if st == null:
+		return null
+	if "loop" in st:
+		st.set("loop", true)
+	var p := AudioStreamPlayer3D.new()
+	p.bus = "Ambience"
+	p.stream = st
+	p.unit_size = 12.0
+	p.max_distance = 90.0
+	p.volume_db = -4.0
+	p.autoplay = true
+	parent.add_child(p)
+	return p
 
 
 ## Gull cries from Ops' GullManager (v6): a cry at the bird when it peels off to land, eats, or flees the player.
@@ -510,7 +550,7 @@ func _on_gull() -> void:
 
 func _exit_tree() -> void:
 	# release the streams so quitting doesn't report leaked OGG playbacks
-	for p in _music + [_ocean, _gull] + _cry_pool:
+	for p in _music + [_ocean, _gull, _whale] + _cry_pool:
 		if p:
 			p.stop()
 			p.stream = null
