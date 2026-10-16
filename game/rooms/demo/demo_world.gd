@@ -25,6 +25,9 @@ func _ready() -> void:
 	add_child(main)
 	player = main.get_node("Player")
 	player.view = null                     # autopilot input becomes world-space
+	# CEC 16 Oct: nobody walks through anybody. Townsfolk (layer 6) already collide with each other and the world
+	# and steer around the player; the player now collides with them too (it only masked the world, layer 1).
+	player.collision_mask |= 1 << 5
 	var view: Node3D = main.get_node("View")
 	view.set_physics_process(false)
 	view.set_process_unhandled_input(false)
