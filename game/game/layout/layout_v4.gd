@@ -1,0 +1,204 @@
+class_name GHLayoutV4
+extends RefCounted
+## CEC 16 Oct (t124u) five-pier layout, runtime only, layered on GHLayoutV3 (called at the end of GHLayoutV3.apply).
+## References: reference/maps/cec-pier-map-2026-10-16.jpg (hand-drawn map), cec-view-sketch-2026-10-16.jpg (her
+## lines over our wide sea view). Ops' GLBs, the audio and Arthur's lighting are untouched; we only move / add.
+## The five piers of the map (west -> east, as seen from the beach):
+##   P1 Building pier  - from the cliff-side building (Town walls -2/-1) out north past it to the pirate ship, which
+##                       now leaves from it (slow departure). PLAYABLE (walk colliders).
+##   P2 Cave pier      - runs west through a cave opening in the rocky cliff wall. Visible only.
+##   P3 Far-side pier  - comes out on the other side of the cliff, behind a fog card (placeholder). Visible only.
+##   P4 Middle pier    - the new extra pier between the Building pier and the Main/Market pier. Visible only.
+##   P5 Main/Market pier - the existing main pier with the Market branch and the telephone booth. PLAYABLE.
+## The Library pier (v3, Octopus Librarian, ~20 ft from the Bureau) is kept and stays PLAYABLE; it is a sixth pier
+## that the map does not show (reported to CEC).
+## Also: lighthouse on a long spit jutting from the north-west shore, farther away (collider, bushes, boulders kept);
+## PSY-CORP sea lab pushed out to the horizon with a blinking antenna light + lit PSY-CORP sign that ignore the fog.
+## Disable with env GH_LAYOUT4=0 (before shots). Ship departure off with GH_SHIP_DEPART=0.
+
+const LH4 := Vector3(-100.0, 0.0, -112.0)            # lighthouse, end of the NW spit
+const SPIT := [Vector3(-66.0, -1.6, -34.0), Vector3(-74.0, -1.5, -52.0), Vector3(-82.0, -1.5, -70.0),
+		Vector3(-90.0, -1.6, -86.0), Vector3(-96.0, -1.7, -100.0)]   # spit lobes from the shore out to the tower
+const RIG4 := Vector3(-10.0, -1.7, -470.0)          # PSY-CORP sea lab, on the horizon
+const CAM_FAR := 760.0
+const DECK := 0.0                                   # offset from the main pier's deck height
+# piers: [name, a (landward end), b (seaward end), walkable]
+const PIERS := [
+	["BuildingPier", Vector3(-24.0, 0, 4.0), Vector3(-24.0, 0, -36.0), true],
+	["MiddlePier", Vector3(-12.0, 0, 4.0), Vector3(-12.0, 0, -26.0), false],
+	["CavePier", Vector3(-44.0, 0, 0.8), Vector3(-76.0, 0, 0.8), false],
+	["FarSidePier", Vector3(-88.0, 0, 0.0), Vector3(-108.0, 0, -10.0), false],
+]
+const CAVE := Vector3(-72.0, 0.0, 0.8)             # cave mouth in the cliff wall
+const FOG_CARD_X := -83.0
+const SHIP_PATH := "TownProps/ship-large2"
+const SHIP_DIR := Vector3(-0.35, 0, -1.0)           # out to sea, north-north-west
+const SHIP_SPEED := 0.7                             # m/s, slow
+const SHIP_WAIT := 25.0                             # s moored before casting off
+const SHIP_RUN := 260.0                             # m sailed before it is gone; back at the pier after a while
+
+static func enabled() -> bool:
+	return OS.get_environment("GH_LAYOUT4") != "0"
+
+static func apply(main: Node3D) -> void:
+	if not enabled(): return
+	move_lighthouse(main)
+	for p in PIERS:
+		build_pier(main, p[0], p[1], p[2], p[3])
+	build_cave(main)
+	far_rig(main)
+	ship_departure(main)
+	main.set_meta("layout_v4", true)
+	main.set_meta("layout_v4_playable", ["Main pier (Market + booth)", "Library pier", "Building pier"])
+
+# ------------------------------------------------------------ lighthouse on the NW spit
+static func move_lighthouse(main: Node3D) -> void:
+	var d := LH4 - GHLayoutV3.LH_NEW
+	var harbour := main.get_node_or_null("Harbour")
+	if harbour:
+		for n in harbour.get_children():
+			if n is Node3D and String(n.name).begins_with("GH_LH"):
+				(n as Node3D).global_position += d
+	var pen := main.get_node_or_null("NorthPeninsula") as Node3D
+	if pen:
+		pen.position = LH4 - GHLayoutV3.LH_OLD      # bushes, boulders and the mound ride along
+		pen.set_meta("layout_v4_placed", true)
+		var mat: Material = null
+		for c in pen.get_children():
+			if c is MeshInstance3D and (c as MeshInstance3D).material_override is ShaderMaterial:
+				mat = (c as MeshInstance3D).material_override; break
+		var spit := Node3D.new(); spit.name = "Spit"; main.add_child(spit)
+		for k in SPIT.size():
+			var sp := SphereMesh.new(); sp.radius = 1.0; sp.height = 2.0; sp.radial_segments = 24; sp.rings = 12
+			var mi := MeshInstance3D.new(); mi.mesh = sp; mi.material_override = mat
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mi.position = SPIT[k]; mi.scale = Vector3(9.0 - k * 0.6, 3.6, 13.0)
+			mi.rotation.y = 0.42
+			spit.add_child(mi)
+	var cols := main.get_node_or_null("LighthouseColliders") as Node3D
+	if cols: cols.global_position += d
+	main.set_meta("lighthouse_pos", LH4)
+
+# ------------------------------------------------------------ piers (main pier deck + posts reused)
+static func build_pier(main: Node3D, nm: String, a: Vector3, b: Vector3, walk: bool) -> Node3D:
+	var root := Node3D.new(); root.name = nm; main.add_child(root)
+	var harbour := main.get_node_or_null("Harbour")
+	var v := b - a; var plen := v.length()
+	var s := plen / 62.0
+	var yaw := atan2(-v.x, -v.z)                     # main pier runs along -Z (seaward)
+	var mid := (a + b) * 0.5
+	for src_nm in ["GH_PierDeck", "GH_PierPosts"]:
+		var src := harbour.get_node_or_null(src_nm) as MeshInstance3D if harbour else null
+		if src == null: continue
+		var mi := MeshInstance3D.new(); mi.name = nm + "_" + src_nm.trim_prefix("GH_"); mi.mesh = src.mesh
+		for i in src.get_surface_override_material_count():
+			mi.set_surface_override_material(i, src.get_surface_override_material(i))
+		mi.material_override = src.material_override
+		root.add_child(mi)
+		# main pier centre z -15: recentre, squash along z, turn, move
+		var t := Transform3D(Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3(1, 1, s)), Vector3(mid.x, DECK, mid.z)) \
+				* Transform3D(Basis.IDENTITY, Vector3(0, 0, 15.0))
+		mi.global_transform = t * src.global_transform
+	root.set_meta("playable", walk)
+	if walk:
+		var body := StaticBody3D.new(); body.name = nm + "Colliders"; root.add_child(body)
+		var bs := Basis(Vector3.UP, yaw)
+		for d in [[Vector3(0, -0.15, 0), Vector3(2.8, 0.3, plen)], [Vector3(-1.45, 0.6, 0), Vector3(0.1, 1.2, plen)],
+				[Vector3(1.45, 0.6, 0), Vector3(0.1, 1.2, plen)], [Vector3(0, 0.6, -plen * 0.5), Vector3(2.8, 1.2, 0.1)]]:
+			var cs := CollisionShape3D.new(); var bx := BoxShape3D.new(); bx.size = d[1]
+			cs.shape = bx; cs.position = Vector3(mid.x, DECK, mid.z) + bs * d[0]; cs.rotation.y = yaw
+			body.add_child(cs)
+	return root
+
+# ------------------------------------------------------------ cave mouth + far-side fog card
+static func build_cave(main: Node3D) -> void:
+	var root := Node3D.new(); root.name = "CliffCave"; main.add_child(root)
+	var rock := StandardMaterial3D.new(); rock.albedo_color = Color(0.25, 0.25, 0.27); rock.roughness = 1.0
+	var dark := StandardMaterial3D.new(); dark.albedo_color = Color(0.04, 0.04, 0.05); dark.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var rm := SphereMesh.new(); rm.radius = 1.0; rm.height = 2.0; rm.radial_segments = 6; rm.rings = 3
+	# cliff wall chunk the pier tunnels through: two shoulders + a lintel, faceted like the peninsula boulders
+	var rr := RandomNumberGenerator.new(); rr.seed = 124
+	for k in 14:
+		var side := -1.0 if k % 2 == 0 else 1.0
+		var up := k >= 10
+		var p := Vector3(rr.randf_range(-3.0, 3.0), rr.randf_range(1.5, 7.5), side * rr.randf_range(3.6, 7.5))
+		if up: p = Vector3(rr.randf_range(-3.0, 3.0), rr.randf_range(7.0, 9.0), rr.randf_range(-3.0, 3.0))
+		var mi := MeshInstance3D.new(); mi.mesh = rm; mi.material_override = rock
+		mi.position = CAVE + p; mi.scale = Vector3(rr.randf_range(2.5, 4.0), rr.randf_range(2.5, 4.5), rr.randf_range(2.0, 3.2))
+		mi.rotation = Vector3(rr.randf() * 0.5, rr.randf() * TAU, rr.randf() * 0.5)
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		root.add_child(mi)
+	var mouth := MeshInstance3D.new(); var bm := BoxMesh.new(); bm.size = Vector3(10, 5.5, 4.2)
+	mouth.mesh = bm; mouth.material_override = dark; mouth.position = CAVE + Vector3(-1.5, 2.5, 0)
+	root.add_child(mouth)
+	var lamp := OmniLight3D.new(); lamp.light_color = Color(0.95, 0.72, 0.42); lamp.light_energy = 1.2; lamp.omni_range = 5.0
+	lamp.shadow_enabled = false; lamp.position = CAVE + Vector3(5.5, 2.2, 1.8); root.add_child(lamp)
+	# fog card hiding the far-side pier (placeholder until that side is built)
+	var card := MeshInstance3D.new(); var q := QuadMesh.new(); q.size = Vector2(40, 16); card.mesh = q
+	var fm := StandardMaterial3D.new(); fm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	fm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; fm.albedo_color = Color(0.62, 0.64, 0.68, 0.42)
+	fm.cull_mode = BaseMaterial3D.CULL_DISABLED
+	card.material_override = fm; card.position = Vector3(FOG_CARD_X, 6, -2); card.rotation_degrees = Vector3(0, 70, 0)
+	card.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(card)
+
+# ------------------------------------------------------------ PSY-CORP on the horizon
+static func far_rig(main: Node3D) -> void:
+	var cam := main.get_node_or_null("View/Camera") as Camera3D
+	if cam and cam.far < CAM_FAR: cam.far = CAM_FAR
+	var psy := main.get_node_or_null("PsyCorpRig") as Node3D
+	var top := RIG4 + Vector3(0, 40.0, 0)
+	if psy:
+		psy.set("place", RIG4)
+		var rig = psy.get("_rig")
+		if rig: (rig as Node3D).position = RIG4
+		var ab := AABB(); var first := true
+		for mi in psy.find_children("*", "MeshInstance3D", true, false):
+			var a: AABB = (mi as MeshInstance3D).global_transform * (mi as MeshInstance3D).get_aabb()
+			ab = a if first else ab.merge(a); first = false
+		if not first: top = Vector3(ab.get_center().x, ab.end.y, ab.get_center().z)
+	var root := Node3D.new(); root.name = "PsyCorpBeacon"; main.add_child(root)
+	root.global_position = top
+	# lit sign: text drawn once into a small viewport, shown on an unshaded, fog-free quad
+	var vp := SubViewport.new(); vp.size = Vector2i(512, 128); vp.transparent_bg = true
+	vp.render_target_update_mode = SubViewport.UPDATE_ONCE; vp.disable_3d = true
+	var lbl := Label.new(); lbl.text = "PSY-CORP"; lbl.size = Vector2(512, 128)
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lbl.add_theme_font_size_override("font_size", 92); lbl.add_theme_color_override("font_color", Color(0.75, 0.95, 1.0))
+	vp.add_child(lbl); root.add_child(vp)
+	var sign := MeshInstance3D.new(); sign.name = "Sign"; var q := QuadMesh.new(); q.size = Vector2(36, 9); sign.mesh = q
+	var sm := StandardMaterial3D.new(); sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; sm.disable_fog = true
+	sm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; sm.albedo_texture = vp.get_texture(); sm.cull_mode = BaseMaterial3D.CULL_DISABLED
+	sm.albedo_color = Color(1.3, 1.3, 1.3)
+	sign.material_override = sm; sign.position = Vector3(0, 6, 0); sign.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(sign)
+	# antenna + blinking red light
+	var mast := MeshInstance3D.new(); var cm := CylinderMesh.new(); cm.top_radius = 0.3; cm.bottom_radius = 0.6; cm.height = 16
+	mast.mesh = cm; var mm := StandardMaterial3D.new(); mm.albedo_color = Color(0.2, 0.2, 0.22); mast.material_override = mm
+	mast.position = Vector3(0, 8, -3); root.add_child(mast)
+	var bulb := MeshInstance3D.new(); bulb.name = "AntennaLight"; var bs := SphereMesh.new(); bs.radius = 1.4; bs.height = 2.8
+	bs.radial_segments = 8; bs.rings = 4; bulb.mesh = bs
+	var bmat := StandardMaterial3D.new(); bmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; bmat.disable_fog = true
+	bmat.albedo_color = Color(1.0, 0.18, 0.12)
+	bulb.material_override = bmat; bulb.position = Vector3(0, 16.5, -3); root.add_child(bulb)
+	var tw := root.create_tween().set_loops()
+	tw.tween_callback(func() -> void: bulb.visible = true)
+	tw.tween_interval(0.35)
+	tw.tween_callback(func() -> void: bulb.visible = false)
+	tw.tween_interval(1.4)
+
+# ------------------------------------------------------------ pirate ship leaves from the Building pier
+static func ship_departure(main: Node3D) -> void:
+	var ship := main.get_node_or_null(SHIP_PATH) as Node3D
+	if ship == null: return
+	ship.set_meta("moored_at", "BuildingPier")
+	if OS.get_environment("GH_SHIP_DEPART") == "0": return
+	var home := ship.global_position
+	var dir := SHIP_DIR.normalized()
+	var run_s := SHIP_RUN / SHIP_SPEED
+	var tw := ship.create_tween().set_loops()
+	tw.tween_interval(SHIP_WAIT)
+	tw.tween_property(ship, "global_position", home + dir * SHIP_RUN, run_s).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tw.tween_callback(func() -> void: ship.visible = false)
+	tw.tween_interval(90.0)
+	tw.tween_callback(func() -> void: ship.global_position = home; ship.visible = true)

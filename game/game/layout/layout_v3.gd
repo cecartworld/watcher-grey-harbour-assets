@@ -50,6 +50,7 @@ static func apply(main: Node3D) -> void:
 	var buoy := build_buoy(main)
 	main.set_meta("layout_v3", true)
 	main.set_meta("layout_buoy", buoy)
+	GHLayoutV4.apply(main)   # CEC 16 Oct t124u: five-pier map (NW spit lighthouse, far PSY-CORP, ship leaving)
 
 # ------------------------------------------------------------ 1. lighthouse
 static func move_lighthouse(main: Node3D) -> void:

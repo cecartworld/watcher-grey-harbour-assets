@@ -20,7 +20,8 @@ func _run() -> void:
 	ok(m.get_node_or_null("LighthouseColliders") != null, "lighthouse collider")
 	var pens := m.find_children("NorthPeninsula*", "", true, false)
 	var pp: Vector3 = (pens[0] as Node3D).global_position + L.LH_OLD if pens.size() == 1 else Vector3.INF
-	ok(pens.size() == 1 and Vector2(pp.x, pp.z).distance_to(Vector2(L.LH_NEW.x, L.LH_NEW.z)) < 0.5, "one peninsula, under the moved lighthouse")
+	var lhw: Vector3 = m.get_meta("lighthouse_pos", L.LH_NEW)   # GHLayoutV4 moves it on to the NW spit
+	ok(pens.size() == 1 and Vector2(pp.x, pp.z).distance_to(Vector2(lhw.x, lhw.z)) < 0.5, "one peninsula, under the moved lighthouse")
 	var hs: Array = load("res://rooms/beach/beach_room.gd").HOTSPOTS
 	var piers := 0
 	for d in hs: if String(d[0]).ends_with(" pier") and d[6]: piers += 1
