@@ -25,6 +25,7 @@ const PEEK_DIST := 2.4
 const OPEN_ROOF := ["BUREAU_Roof"]   # hidden for good (CEC 16 Oct: seen from above)
 const DOOR_LOCAL := Vector3(0.0, 0.1, 0.2775)   # doorway centre, castle-local Godot (route json local_centre)
 const DOOR_SIZE := Vector2(0.14, 0.2)
+const ARCH_SCALE := 2.5   # CEC 16 Oct: the archway must read from above and from a distance (crabs are ~0.1 m)
 const SAND_TINT := Color(0.97, 0.88, 0.7)
 const LUNCH_CRABS := ["BureauCrab_Nipper", "BureauCrab_Pinchley"]
 const LUNCH_DELAY := {"BureauCrab_Nipper": 0.0, "BureauCrab_Pinchley": 0.0}   # v6.1: single file, same start
@@ -155,7 +156,8 @@ func set_peek(on: bool) -> void:
 var archway: Node3D
 func _build_archway() -> void:
 	archway = Node3D.new(); archway.name = "Archway"; add_child(archway)
-	archway.position = DOOR_LOCAL
+	archway.scale = Vector3.ONE * ARCH_SCALE
+	archway.position = DOOR_LOCAL + Vector3(0, DOOR_SIZE.y * 0.5 * (ARCH_SCALE - 1.0), 0)   # sill stays on the floor
 	var dark := StandardMaterial3D.new(); dark.albedo_color = Color(0.08, 0.06, 0.05)
 	var rim := StandardMaterial3D.new(); rim.albedo_color = Color(0.55, 0.44, 0.3); rim.roughness = 1.0
 	var w := DOOR_SIZE.x; var h := DOOR_SIZE.y

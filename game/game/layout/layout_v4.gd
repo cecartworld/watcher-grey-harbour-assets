@@ -92,6 +92,16 @@ static func move_lighthouse(main: Node3D) -> void:
 	var cols := main.get_node_or_null("LighthouseColliders") as Node3D
 	if cols: cols.global_position += d
 	main.set_meta("lighthouse_pos", LH4)
+	face_lighthouse(main.get_node_or_null("Watcher") as Node3D)
+
+## The Watcher (pier NPC, model faces +Z) turns to the moved lighthouse. Act 3 reparents him onto the player
+## with an identity transform, so this only affects Acts 1-2.
+static func face_lighthouse(w: Node3D) -> void:
+	if w == null: return
+	var p := w.global_position
+	var to := (LH4 - p) * Vector3(1, 0, 1)
+	if to.length() < 0.1: return
+	w.look_at(p - to, Vector3.UP)   # look_at points -Z at the target; the model's front is +Z
 
 # ------------------------------------------------------------ piers (main pier deck + posts reused)
 static func build_pier(main: Node3D, nm: String, a: Vector3, b: Vector3, walk: bool) -> Node3D:

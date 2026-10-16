@@ -55,7 +55,14 @@ func _run() -> void:
 	ok(not (b.get("_castle") as Node3D).find_child("BUREAU_Roof", true, false).visible, "Bureau roof open")
 	b.set_peek(true)
 	ok((b.get("_castle") as Node3D).find_child("BUREAU_FrontWall", true, false).visible, "Bureau walls never fade")
-	ok(b.get_node_or_null("Archway") != null, "Bureau archway")
+	ok(b.get_node_or_null("Archway") != null and (b.get_node("Archway") as Node3D).scale.x >= 2.0, "Bureau archway, scaled up")
+	var wn := m.get_node_or_null("Watcher") as Node3D
+	if wn:
+		var fwd := wn.global_transform.basis.z * Vector3(1, 0, 1)
+		var to := (L.LH4 - wn.global_position) * Vector3(1, 0, 1)
+		ok(fwd.normalized().dot(to.normalized()) > 0.98, "Watcher faces the lighthouse")
+	var BR = load("res://rooms/beach/beach_room.gd")
+	ok((BR.LIGHTHOUSE_POS as Vector3).distance_to(lc) < 12.0, "beach room LIGHTHOUSE_POS follows the tower")
 	# stand on the building pier
 	w.place_player(Vector3(-42.5, 0.6, -16.8))
 	for i in 40: await physics_frame

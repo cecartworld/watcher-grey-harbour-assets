@@ -16,7 +16,7 @@ var revenant_ghost: Node3D  # revenant.gd instance
 var _last_pos := Vector3.ZERO
 var watcher_body: Node3D
 const WATCHER_NPC_POS := Vector3(0.4, 0.0, -22.0)
-const LIGHTHOUSE_POS := Vector3(-48.0, 14.8, -44.0)   # CEC 16 Oct: far west, off the peninsula (GHLayoutV3)
+const LIGHTHOUSE_POS := GHLayoutV4.LH4 + Vector3(-2.0, 14.8, -2.0)   # CEC 16 Oct v4.1: far NW, end of the spit (GHLayoutV4)
 var anim: AnimationPlayer
 var target := Vector3.INF
 var label: Label
@@ -154,7 +154,7 @@ const HOTSPOTS := [
 		"The main pier, an old telephone booth halfway out.", "", true, true],
 	["Buoy", Vector3(37.0, 0.5, -32.0), Vector3(3.0, 3.5, 3.0),
 		"A barnacled buoy a hundred feet out, broad enough to sit on. Sometimes someone does, and sings.", "", true, false],
-	["Lighthouse", GHLayoutV4.LH4 + Vector3(-2.0, 14.8, -2.0), Vector3(6, 16, 6),
+	["Lighthouse", LIGHTHOUSE_POS, Vector3(6, 16, 6),
 		"Far to the north-west, the lighthouse at the end of its long rocky spit. Someone still keeps it, they say: a light burns in the tall rooms below the lamp.", "", true, false],
 	["Beach telephone booth", Vector3(39.5, 1.2, 25.5), Vector3(2.5, 3.2, 3.0),
 		"A telephone booth on the sand, tangled in dead tree limbs. It rings only at night.", "", true, true],
