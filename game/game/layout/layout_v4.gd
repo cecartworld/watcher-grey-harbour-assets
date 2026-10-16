@@ -39,8 +39,8 @@ const BW_HALF := 1.4
 const BW_GAPS := [[-37.2, -32.8], [-13.5, -10.5], [-1.5, 1.5]]   # seaward rail gaps: Building, Middle, Main piers
 const SHIP_HOME := Vector3(-62.0, 10.7, -48.0)      # v4.1: ship pushed farther out, moored off the Building pier end
 # v4.1 Pier Library folded into the Main/Market pier: on a sand bank under the Market branch's east end
-const LIBRARY := Vector3(11.0, 0.45, 7.2)            # under the Market branch deck (x 1.4..13.7, z 2.7..9.3)
-const SANDBANK := Vector3(11.0, -2.4, 8.0)
+const LIBRARY := Vector3(11.0, 0.0, 6.6)            # under the Market branch deck (x 1.4..13.7, z 2.7..9.3)
+const SANDBANK := Vector3(11.0, -2.45, 7.0)
 const BUOY4 := Vector3(18.0, -1.7, -70.0)           # ~30 m off the Main pier's seaward end (0, -46)
 const SHIP_PATH := "TownProps/ship-large2"
 const SHIP_DIR := Vector3(-0.35, 0, -1.0)           # out to sea, north-north-west
@@ -294,16 +294,12 @@ static func fold_library(main: Node3D) -> void:
 	sand.material_override = sm; sand.scale = Vector3(7.0, 1.2, 5.0); sand.position = SANDBANK
 	sand.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	main.add_child(sand)
-	if lib:
-		var t := lib.global_transform
-		lib.get_parent().remove_child(lib); main.add_child(lib)
-		lib.global_transform = t
-		lib.global_position = LIBRARY
-		for c in lib.get_children():
-			if c is Label3D:
-				(c as Label3D).text = "PIER LIBRARY"
-				(c as Node3D).position = Vector3(0, -0.15, 2.25); (c as Node3D).rotation_degrees = Vector3.ZERO
-		lib.set_meta("on", "sand under the Market pier")
+	if lib:   # v3's placeholder shelf is replaced by the crab-scale library (GHPierLibrary, reveal on approach)
+		lib.name = "PierLibrary_v3"; lib.queue_free()
+	var pl := GHPierLibrary.new(); pl.name = "PierLibrary"; main.add_child(pl)
+	pl.global_position = Vector3(LIBRARY.x, 0.0, LIBRARY.z)
+	pl.build(main.get_node_or_null("Player") as Node3D)
+	pl.set_meta("on", "sand under the Market pier")
 	# Sirena's buoy ~30 m off the Main pier's seaward end; the gulls' Library-deck spots move to the Market branch
 	var buoy := main.get_meta("layout_buoy", null) as Node3D
 	if buoy:

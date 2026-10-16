@@ -138,8 +138,6 @@ const HOTSPOTS := [
 		"An old wooden bench, salt-grey. Someone sat here a long time, watching.", "", true, true],
 	["The Watcher", WATCHER_NPC_POS + Vector3(0, 1, 0), Vector3(1.0, 2.0, 1.0),
 		"A tall figure in a long coat on the main pier, staring at the lighthouse. He hasn't moved since you woke.", "", true, true],
-	["Pier Library", GHLayoutV4.LIBRARY + Vector3(0, -0.4, 0), Vector3(2.0, 1.2, 1.5),
-		"Down on the sand under the Market pier, between the stilts: lamplight and shelves. Something with too many arms keeps books here, and little crabs come to learn.", "", true, false],
 	["Building pier", Vector3(-42.5, 0.5, -16.8), Vector3(3.5, 2.0, 36.0),
 		"A long pier from the old building's door out to the pirate ship. They're making ready to sail.", "", true, true],
 	["Middle pier", Vector3(-12.0, 0.5, -13.3), Vector3(3.5, 2.0, 25.4),

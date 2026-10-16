@@ -48,9 +48,19 @@ func _run() -> void:
 	for d in hs: names[d[0]] = d
 	ok(names.has("Building pier") and names["Building pier"][6], "Building pier hotspot")
 	ok(names.has("Lighthouse") and (names["Lighthouse"][1] as Vector3).distance_to(lc) < 12.0, "lighthouse hotspot follows the tower")
-	ok(not names.has("Library pier") and names.has("Pier Library"), "Library pier folded (Pier Library hotspot)")
+	ok(not names.has("Library pier"), "Library pier folded")
 	var lib := m.get_node("PierLibrary") as Node3D
 	ok(lib.global_position.x > 1.4 and lib.global_position.x < 13.7 and lib.global_position.z > 2.7 and lib.global_position.z < 9.3, "Pier Library under the Market branch")
+	# Pier Library reveal (CEC 16 Oct): hidden from 15 m, revealing within ~6-8 m, full + Look hotspot when close
+	var pv := lib as GHPierLibrary
+	var lp := lib.global_position
+	for d in [[15.0, 0.0, 0.0, false], [6.5, 0.2, 0.8, false], [2.0, 1.0, 1.0, true]]:
+		w.place_player(Vector3(lp.x, 0.6, lp.z + 2.0 + 0.0) if d[0] < 3.0 else Vector3(lp.x, 0.6, lp.z - d[0]))
+		for i in 6: await process_frame
+		var dist := pv.distance_to_player()
+		ok(pv.reveal >= d[1] - 0.01 and pv.reveal <= d[2] + 0.01, "library reveal %.2f at %.1f m" % [pv.reveal, dist])
+		ok((pv.hotspot.collision_layer != 0) == d[3], "library Look hotspot %s at %.1f m" % ["on" if d[3] else "off", dist])
+	ok(lib.find_child("OctopusLibrarian", true, false) != null, "Octopus Librarian at the desk")
 	var b: Node3D = m.bureau
 	ok(not (b.get("_castle") as Node3D).find_child("BUREAU_Roof", true, false).visible, "Bureau roof open")
 	b.set_peek(true)
