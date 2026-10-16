@@ -1,0 +1,110 @@
+class_name GHNpcHooks
+extends RefCounted
+## Talk / look hooks for every NPC (CEC via Ops, 16 Oct; /workspace/coordinator/ops/NPC_AUDIT.md).
+##  * 8 townsfolk (assets/townsfolk_v6) and 5 Bureau-Crabs: a GHHotspot that rides on the NPC, talkable.
+##  * Tavern patrons + MEAT Clowns: same hook data, talkable=false (look-only; flip the flag later).
+## Canon: only the Watcher sees the Revenant. In Acts 1-2 TALK_TO is overheard chatter (they talk past you, the NPC
+## plays its Talk clip with a subtitle); in Act 3, with the Watcher as the player, they address him.
+## Dialogue data: game/npc/npc_lines.json (+ personalities.json for townsfolk). respond() is pure data, so real
+## dialogue can be dropped in later without touching the rooms.
+
+const V := NineVerbCommands.Commands
+const LINES_PATH := "res://game/npc/npc_lines.json"
+const PERSONAS_PATH := "res://assets/townsfolk_v6/personalities.json"
+static var _data: Dictionary = {}
+
+static func data() -> Dictionary:
+	if _data.is_empty():
+		var f := FileAccess.open(LINES_PATH, FileAccess.READ)
+		_data = JSON.parse_string(f.get_as_text()) if f else {}
+		var p := FileAccess.open(PERSONAS_PATH, FileAccess.READ)
+		if p:
+			for c in JSON.parse_string(p.get_as_text()).get("characters", []):
+				if _data.has(c.id): continue
+				var dl: Dictionary = c.get("dialogue", {})
+				_data[c.id] = {"display": c.name, "kind": "townsfolk", "talkable": true,
+					"look": "%s, %s. %s" % [c.name, c.role, String(c.get("temperament", "")).capitalize()],
+					"overheard": dl.get("talk", []) + dl.get("idle", []), "act3": dl.get("greeting", [])}
+	return _data
+
+static func entry(id: String, kind := "") -> Dictionary:
+	var d := data()
+	if d.has(id): return d[id]
+	var dflt: Dictionary = d.get("_%s_default" % kind, {"kind": kind, "talkable": false, "overheard": [], "act3": []})
+	var e := dflt.duplicate(true); e["display"] = id
+	return e
+
+## Pure: what happens on TALK_TO. {speaker, text, to_player(bool), player_text, clip, talkable}
+static func respond(id: String, kind := "", act3 := false, pick := 0) -> Dictionary:
+	var e := entry(id, kind)
+	var talkable := bool(e.get("talkable", false))
+	if not talkable:
+		return {"speaker": e.display, "text": "", "to_player": false, "talkable": false,
+			"player_text": "They can't see me. Nobody here can." if not act3 else "%s isn't one for talking just now." % e.display, "clip": ""}
+	var arr: Array = e.get("act3" if act3 else "overheard", [])
+	var text := "" if arr.is_empty() else String(arr[pick % arr.size()])
+	return {"speaker": e.display, "text": text, "to_player": act3, "talkable": true, "clip": "Talk",
+		"player_text": "" if act3 else "They talk past me, as if I weren't here."}
+
+static func tag(hs: Node, id: String, kind: String) -> void:
+	var e := entry(id, kind)
+	hs.set_meta("npc_id", id); hs.set_meta("npc_kind", kind); hs.set_meta("talkable", bool(e.get("talkable", false)))
+	if hs.get("look_text") != null and e.has("look") and kind in ["townsfolk", "crab"]: hs.set("look_text", e.look)
+
+static func _rider(world: Node3D, parent: Node3D, id: String, kind: String, size: Vector3, lift: float) -> Node:
+	var hs := GHHotspot.new()
+	var e := entry(id, kind)
+	hs.setup(String(e.display), Vector3.ZERO, size, String(e.get("look", "")), "", false)
+	hs.name = "Hook_" + id
+	hs.collision_layer = 1 << (world.HOTSPOT_LAYER - 1); hs.collision_mask = 0; hs.monitoring = false
+	var s := parent.global_transform.basis.get_scale()
+	hs.scale = Vector3(1.0 / s.x, 1.0 / s.y, 1.0 / s.z)   # world-sized box under scaled parents (crabs)
+	parent.add_child(hs)
+	hs.global_position = parent.global_position + Vector3(0, lift, 0)
+	tag(hs, id, kind)
+	return hs
+
+## Townsfolk + crabs riders (Beach / outdoor rooms). Returns the hooks made.
+static func attach(world: Node3D) -> Array:
+	var made := []
+	var main: Node3D = world.main
+	var tf := main.get_node_or_null("Townsfolk")
+	var npcs = tf.get("npcs") if tf else null
+	if npcs is Dictionary:
+		for id in npcs:
+			made.append(_rider(world, npcs[id], String(id), "townsfolk", Vector3(0.8, 1.8, 0.8), 0.9))
+	var b = main.get("bureau")
+	if b:
+		for k in b.crabs:
+			made.append(_rider(world, b.crabs[k]["node"], String(k), "crab", Vector3(0.25, 0.2, 0.25), 0.08))
+	return made
+
+static func _psay(room: Node, t: String) -> void:
+	var c := room.get_node_or_null("/root/C")
+	if c and c.player: await c.player.say(t)
+
+## Room verb fallback (GHDemoRoom). true = handled.
+static func handle(room: Node, hs: Node, cmd: int) -> bool:
+	if not hs.has_meta("npc_id"): return false
+	var id := String(hs.get_meta("npc_id")); var kind := String(hs.get_meta("npc_kind"))
+	if cmd == V.LOOK_AT:
+		await _psay(room, String(hs.get("look_text")))
+		return true
+	if cmd != V.TALK_TO: return false
+	var world = room.get("world")
+	var r := respond(id, kind, world != null and bool(world.get("act3")), randi())
+	var tf = world.main.get_node_or_null("Townsfolk") if world else null
+	var body = tf.get("npcs").get(id) if tf and tf.get("npcs") is Dictionary else null
+	if r.text != "":
+		if body and body.has_method("set_talking"): body.set_talking(true)
+		if tf and body and tf.has_method("_say"): tf._say(body, r.text)
+		elif r.to_player:
+			await _psay(room, "%s: \"%s\"" % [r.speaker, r.text])
+		else:
+			await _psay(room, "(%s, to no one in particular) \"%s\"" % [r.speaker, r.text])
+	if r.player_text != "": await _psay(room, r.player_text)
+	if body and body.has_method("set_talking"):
+		await room.get_tree().create_timer(2.5).timeout
+		body.set_talking(false)
+		if tf and tf.has_method("_say"): tf._say(body, "")
+	return true

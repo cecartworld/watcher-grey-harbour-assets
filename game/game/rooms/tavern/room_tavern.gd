@@ -55,6 +55,9 @@ func _setup_world() -> void:
 		list.append([str(k), n.global_position + Vector3(0, 0.9, 0), Vector3(0.8, 1.6, 0.8),
 			PATRON_LOOK.get(str(k), "%s, one of the Tavern regulars. Clowns, by the look of it." % k), "", true, true])
 	world.add_hotspots(list)
+	for k in interior.patrons_present():   # same hook structure as townsfolk, talkable=false (look-only for now)
+		var phs: Node = world.main.get_node_or_null(str(k).replace(" ", "_"))
+		if phs: GHNpcHooks.tag(phs, str(k), "clown" if interior.patrons[k].get("event", false) else "patron")
 	if OS.get_cmdline_user_args().has("--wide"):   # preview angle: whole room, bar, patrons, Victrola corner
 		world.set_camera(POCKET + Vector3(4.3, 2.7, 34.7), POCKET + Vector3(-3.0, 0.8, 40.6), 70.0)
 	if OS.get_cmdline_user_args().has("--victrola"):   # preview angle: the Victrola corner

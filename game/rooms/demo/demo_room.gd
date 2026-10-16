@@ -46,6 +46,7 @@ func _on_room_entered() -> void:
 	world.apply_act(Globals.act)
 	if not Globals.act_changed.is_connected(world.apply_act): Globals.act_changed.connect(world.apply_act)
 	await _setup_world()
+	GHNpcHooks.attach(world)   # talk/look hooks riding on the townsfolk + Bureau-Crabs (CEC via Ops 16 Oct)
 	world_ready = true
 	_walk_demo()   # not awaited: Popochiu waits for _on_room_entered before the room transition
 
@@ -122,7 +123,7 @@ func _on_bg_input(ev: InputEvent) -> void:
 		world.walk_to(hit.position if hs == null else hs.walk_to)
 		return
 	_busy = true
-	if not await _verb(hs, cmd):
+	if not await _verb(hs, cmd) and not await GHNpcHooks.handle(self, hs, cmd):
 		match cmd:
 			V.LOOK_AT: await C.player.say(hs.look_text)
 			V.TALK_TO: await C.player.say("It doesn't answer.")
