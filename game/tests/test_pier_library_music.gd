@@ -1,5 +1,6 @@
 extends SceneTree
-## Headless: godot --headless --path game -s res://tests/test_pier_library_music.gd -- --audio_headless=true
+## Headless: godot --headless --path game -s res://tests/test_pier_library_music.gd
+## (--audio_headless=true is optional; HarbourAudio enables audio for res://tests/ scripts)
 ## Pier Library music zone (int_pier_library): reveal-gated ~6 m sphere under the Market pier.
 ## Indoors rules: outdoor ambience ducked, previous zone fully faded, one audible track.
 ## Near the Octopus desk, int_pier_library_octopus takes over with the-octopus-librarian.ogg.
@@ -29,10 +30,12 @@ func _run() -> void:
 		print("FAIL: HarbourAudio or PierLibrary missing")
 		quit(1)
 		return
+	if w.player:
+		w.player.set_physics_process(false)
 	var mz: Area3D = lib.get_node_or_null("MusicZone_int_pier_library") as Area3D
 	var oz: Area3D = lib.get_node_or_null("MusicZone_int_pier_library_octopus") as Area3D
-	print("zones present: library=%s octopus=%s" % [mz != null, oz != null])
-	ok = ok and mz != null and oz != null
+	print("zones present: library=%s octopus=%s music=%s" % [mz != null, oz != null, ha.music_enabled])
+	ok = ok and mz != null and oz != null and ha.music_enabled and ha.ambience_enabled
 	ok = ok and str(mz.get("zone_name")) == "int_pier_library" and int(mz.get("music_priority")) == 3
 	ok = ok and str(oz.get("zone_name")) == "int_pier_library_octopus" and int(oz.get("music_priority")) == 4
 	var tracks: PackedStringArray = ha.zone_tracks.get("int_pier_library", PackedStringArray())
@@ -48,25 +51,27 @@ func _run() -> void:
 	await _wait(0.3)
 	print("far: zone=%s reveal=%.2f indoors=%s" % [ha.current_zone, lib.reveal, ha.indoors])
 	ok = ok and not ha.current_zone.begins_with("int_pier_library") and lib.reveal < 0.05 and not ha.indoors
-	# Inside ~2 m: reveal full, int_pier_library, ambience ducked, one track
-	w.place_player(Vector3(lp.x, 0.6, lp.z + 2.0))
+	# Inside ~2.5 m on the landward/south side, clear of the Octopus desk bubble
+	w.place_player(Vector3(lp.x - 1.5, maxf(lp.y, 0.0) + 0.6, lp.z + 2.5))
 	for i in 10:
 		await process_frame
+	lib._sync_music_zones()
 	await _wait(max(ha.crossfade, 1.5) + 0.6)
 	var o_db := linear_to_db(max(ha._ocean.volume_linear, 1e-6)) if ha._ocean else -80.0
 	var n := _audible(ha)
 	print("near: zone=%s reveal=%.2f indoors=%s ocean=%.1f dB music_players=%d track=%s" % [
 		ha.current_zone, lib.reveal, ha.indoors, o_db, n, ha.current_track.get_file()])
-	ok = ok and lib.reveal >= 0.25 and ha.indoors and ha.current_zone.begins_with("int_pier_library")
+	ok = ok and lib.reveal >= 0.25 and ha.indoors and ha.current_zone == "int_pier_library"
 	ok = ok and o_db <= -29.0 and n == 1
-	ok = ok and (ha.current_track.ends_with("the-pier-library.ogg") or ha.current_track.ends_with("the-octopus-librarian.ogg"))
+	ok = ok and ha.current_track.ends_with("the-pier-library.ogg")
 	# At the Octopus desk: octopus zone wins
 	var desk: Node3D = lib.find_child("OctopusLibrarian", true, false) as Node3D
 	if desk:
 		var dp := desk.global_position
-		w.place_player(Vector3(dp.x, 0.6, dp.z + 0.4))
+		w.place_player(Vector3(dp.x, dp.y + 0.4, dp.z + 0.3))
 		for i in 10:
 			await process_frame
+		lib._sync_music_zones()
 		await _wait(ha.crossfade + 0.5)
 		n = _audible(ha)
 		print("octopus: zone=%s track=%s players=%d" % [ha.current_zone, ha.current_track.get_file(), n])
@@ -75,6 +80,7 @@ func _run() -> void:
 	w.place_player(Vector3(0.0, 0.6, 24.0))
 	for i in 12:
 		await process_frame
+	lib._sync_music_zones()
 	await _wait(max(ha.crossfade, 1.5) + 0.6)
 	o_db = linear_to_db(max(ha._ocean.volume_linear, 1e-6)) if ha._ocean else -80.0
 	n = _audible(ha)

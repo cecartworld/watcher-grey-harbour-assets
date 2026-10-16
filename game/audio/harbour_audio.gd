@@ -93,6 +93,20 @@ var _ocean_tween: Tween
 var _bounds := {}
 
 
+
+## True when headless audio should stay on: --audio_headless=true, or a -s/--script under res://tests/.
+func _headless_wants_audio() -> bool:
+	if Cfg.user_arg("audio_headless", false):
+		return true
+	var args := OS.get_cmdline_args()
+	for i in args.size():
+		if args[i] in ["-s", "--script"] and i + 1 < args.size():
+			var s := String(args[i + 1]).replace("\\", "/")
+			if s.contains("/tests/") or s.begins_with("res://tests/"):
+				return true
+	return false
+
+
 func _ready() -> void:
 	var cf: ConfigFile = Cfg.load_cfg()
 	music_enabled = bool(cf.get_value("audio", "music_enabled", music_enabled))
@@ -109,9 +123,10 @@ func _ready() -> void:
 	music_enabled = Cfg.user_arg("music_enabled", music_enabled)
 	ambience_enabled = Cfg.user_arg("ambience_enabled", ambience_enabled)
 	music_volume_db = Cfg.user_arg("music_volume_db", music_volume_db)
-	if DisplayServer.get_name() == "headless" and not Cfg.user_arg("audio_headless", false):
-		# headless runs (tests, --quit-after checks) have no one listening; starting OGG playback there
-		# only produces "resources still in use" noise at a fast quit
+	if DisplayServer.get_name() == "headless" and not _headless_wants_audio():
+		# Plain headless (--quit-after smoke loads) has no one listening; skip OGG playback to avoid
+		# "resources still in use" noise. Audio tests under res://tests/ keep music/ambience on
+		# automatically (same as --audio_headless=true), so they do not depend on remembering the flag.
 		music_enabled = false
 		ambience_enabled = false
 	if cf.has_section("music_zones"):

@@ -1,6 +1,7 @@
 extends SceneTree
 ## Interior isolation + one-track-at-a-time music:
-##   godot --headless --path . -s res://tests/test_audio_isolation.gd -- --audio_headless=true
+##   godot --headless --path game -s res://tests/test_audio_isolation.gd
+## (--audio_headless=true optional; HarbourAudio enables audio for res://tests/ scripts)
 ## (a) inside int_* the ocean, whale and Sirena players drop to <= -29 dB and come back on exit.
 ## (b) after a zone change (even a rapid chain of them) exactly one music player is audible once the fade ends.
 
@@ -25,6 +26,10 @@ func _run() -> void:
 		await process_frame
 	var ha := root.get_node_or_null("HarbourAudio")
 	var ok := true
+	if ha == null or not ha.music_enabled:
+		print("FAIL: HarbourAudio music disabled in headless test (expected auto-enable)")
+		quit(1)
+		return
 	var p: CharacterBody3D = main.get_node("Player")
 	p.set_physics_process(false)
 	var buoy := Node3D.new()
