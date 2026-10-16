@@ -2,7 +2,7 @@
 ## views; picking one jumps to that Popochiu room. Add destinations to DESTINATIONS.
 extends CanvasLayer
 
-const DESTINATIONS := [["Beach", "The Beach"], ["Arcade", "Grey Harbour Arcade"]]
+const DESTINATIONS := [["Beach", "The Beach"], ["Arcade", "Grey Harbour Arcade"], ["Tavern", "Grey Harbour Tavern"], ["Times", "Grey Harbour Times"]]
 
 var panel: PanelContainer
 

@@ -50,6 +50,10 @@ func _on_room_transition_finished() -> void:
 		for i in 90: await get_tree().process_frame
 		var out: String = args[-1] if script_name == "Beach" else args[-1].replace(".png", "_%s.png" % script_name.to_lower())
 		get_viewport().get_texture().get_image().save_png(out)
+		var gi := args.find("--goto")   # -- --goto Tavern --screenshot out.png : start in another room
+		if gi >= 0 and script_name == "Beach":
+			R.goto_room(args[gi + 1])
+			return
 		if args.has("--then-arcade") and script_name != "Arcade":
 			R.goto_room("Arcade")
 			return

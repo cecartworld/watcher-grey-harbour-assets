@@ -164,6 +164,12 @@ theme = ExtResource("1_w1voy")
 script = ExtResource("9_s50ci")
 option_scene = ExtResource("10_bjqyy")
 max_height = 300
+normal_font_color = Color(0.72, 0.76, 0.8, 1)
+normal_used_font_color = Color(0.5, 0.53, 0.56, 1)
+hover_font_color = Color(0.9, 0.84, 0.7, 1)
+hover_used_font_color = Color(0.74, 0.67, 0.55, 1)
+pressed_font_color = Color(0.55, 0.67, 0.78, 1)
+pressed_used_font_color = Color(0.4, 0.48, 0.56, 1)
 
 [node name="HoverTextCursor" type="Control" parent="." unique_id=831775268 groups=["popochiu_gui_component"] instance=ExtResource("7_75iei")]
 unique_name_in_owner = true

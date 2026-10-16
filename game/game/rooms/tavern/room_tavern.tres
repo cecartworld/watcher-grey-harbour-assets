@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/rooms/tavern/room_tavern_state.gd" id="1"]
+
+[resource]
+resource_name = "Tavern"
+script = ExtResource("1")
+script_name = "Tavern"
+scene = "res://game/rooms/tavern/room_tavern.tscn"

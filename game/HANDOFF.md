@@ -31,6 +31,13 @@
 - GUI fix: `dialog_menu_custom.gd` keeps the menu full-rect (base `remove_options` zeroed its height and pushed options off-screen); `max_height` 98 -> 300.
 - Test: `godot --headless --path game -s res://tests/test_watcher_dialog.gd`. Screenshot hook: `-- --talk-watcher --screenshot out.png`; preview `game/dialogs/watcher/preview.png`.
 
+## Tavern + Times rooms (Oct 15)
+- `game/rooms/tavern/room_tavern.gd`: fixed angle on INT_TAVERN v4 (pocket 600) through the demo's own plaza door. Open stairs are visible. A dim capsule PLACEHOLDER stands on the stranger spot (3rd tread, `interior_tavern.STRANGER_SPOT`). Look-only hotspots: stairs, stranger, bar, hearth, and each present patron. Talk to → "They can't see me" (canon). The door goes back to Beach.
+- `game/rooms/times/room_times.gd`: fixed angle on INT_TIMES (pocket 700). LATEST EDITION board: `sync_headline()` feeds `Globals.watcher_flags` into the demo flag store, then `refresh_headline()` (whale / MEAT Clown flyer / MEAT Clown event / story override). Ezra Platen is a look-only capsule PLACEHOLDER at the press.
+- Map lists Tavern + Times. Screenshot hook: `-- --goto Tavern --screenshot out.png` (writes out_tavern.png).
+- Dialog options recoloured to grey-blue / parchment hover / steel pressed (gui.tscn).
+- Test: `tests/test_tavern_times.gd`.
+
 ## Next
 1. Click-test Beach → Map → Arcade → Salvoltar fortune → door back.
 2. More fast-travel rooms (pier end with the Watcher, plaza/Tavern, Times), each a `GHDemoRoom` with a camera preset.
