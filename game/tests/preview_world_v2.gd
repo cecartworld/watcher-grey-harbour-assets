@@ -1,0 +1,30 @@
+extends SceneTree
+## xvfb: [GH_WORLD_V2=0] godot --path game -s res://tests/preview_world_v2.gd -- OUTDIR TAG
+## Bureau of Sand (outside, peek inside), Bureau-Crabs close-up, lighthouse peninsula (wide, close).
+func _init() -> void: _run.call_deferred()
+func _run() -> void:
+	var a := OS.get_cmdline_user_args()
+	root.size = Vector2i(1280, 720)
+	for n in root.get_children():
+		if n is CanvasLayer: n.visible = false
+		for c in n.get_children(): if c is CanvasLayer: c.visible = false
+	var world: Node3D = load("res://rooms/demo/demo_world.gd").new()
+	root.add_child(world)
+	for i in 60: await process_frame
+	var b = world.main.bureau
+	b.lunch_in = 9999.0
+	world.place_player(Vector3(30, 0.2, 28))
+	var shots := [
+		["bureau", Vector3(43.4, 1.5, 30.3), Vector3(46.7, 0.35, 32.5), 50.0, false],
+		["bureau_peek", Vector3(45.0, 1.6, 31.3), Vector3(46.8, 0.2, 32.6), 50.0, true],
+		["crabs", Vector3(45.6, 0.9, 31.4), Vector3(46.8, 0.2, 32.6), 38.0, true],
+		["lighthouse", Vector3(2.0, 5.0, -18.0), Vector3(-13.0, 8.0, -48.0), 55.0, false],
+		["lighthouse_close", Vector3(-1.0, 6.0, -36.0), Vector3(-13.0, 6.0, -48.0), 60.0, false],
+	]
+	for s in shots:
+		b.set_peek(s[4])
+		world.set_camera(s[1], s[2], s[3])
+		for i in 12: await process_frame
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("%s/%s_%s.png" % [a[0], s[0], a[1]])
+	quit()
