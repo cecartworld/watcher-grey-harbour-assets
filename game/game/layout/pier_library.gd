@@ -5,6 +5,8 @@ extends Node3D
 ## octopus), little crab desks with three seated Bureau-crab models, a craft table with chairs, one lantern.
 ## Hidden in dark shadow + fog until the player comes within REVEAL_FAR; fully revealed (dim lantern-warm fill)
 ## inside REVEAL_NEAR. Look-only hotspot, pickable only once revealed. Boxes / low spheres, shared materials.
+## Music (Cornelius): when the reveal kicks in within ~6 m, HarbourAudio enters int_pier_library (interior rules:
+## outdoor ambience ducked, previous zone faded out, one track). Near the Octopus, int_pier_library_octopus wins.
 
 const REVEAL_FAR := 8.0
 const REVEAL_NEAR := 5.0
@@ -20,6 +22,13 @@ var _base: Array[Color] = []
 var _lamp: OmniLight3D
 var _fog: StandardMaterial3D
 var _crabs: Array[Node3D] = []
+var _music_zone: Area3D             # int_pier_library, ~6 m sphere, reveal-gated
+var _octopus_zone: Area3D           # int_pier_library_octopus, small desk sphere
+var _music_on := false
+var _octopus_on := false
+const MUSIC_RADIUS := 6.0
+const OCTOPUS_RADIUS := 1.5
+const MUSIC_REVEAL := 0.25          # start zone once the library is visibly fading in
 
 func _mat(c: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new(); m.albedo_color = c; m.roughness = 1.0
@@ -110,11 +119,14 @@ func build(p: Node3D) -> void:
 	hotspot.name = "Hook_PierLibrary"; hotspot.reachable = false
 	hotspot.collision_mask = 0; hotspot.monitoring = false
 	add_child(hotspot); hotspot.position = Vector3(0, y + 0.4, 0)
+	_build_music_zones()
 	set_reveal(0.0)
 
 func set_reveal(k: float) -> void:
 	k = clampf(k, 0.0, 1.0)
-	if absf(k - reveal) < 0.01: return
+	if absf(k - reveal) < 0.01:
+		_sync_music_zones()
+		return
 	reveal = k
 	var lit := lerpf(0.06, 1.0, k)
 	for i in _mats.size():
@@ -124,6 +136,61 @@ func set_reveal(k: float) -> void:
 	for c in _crabs: c.visible = k > 0.25
 	(get_node("Lantern") as Node3D).visible = k > 0.05
 	hotspot.collision_layer = (1 << (HOTSPOT_LAYER - 1)) if k > 0.6 else 0
+	_sync_music_zones()
+
+
+func _build_music_zones() -> void:
+	# Driven by reveal + distance (not body_entered): player is often already inside the sphere when the veil lifts.
+	_music_zone = _make_zone("int_pier_library", 3, MUSIC_RADIUS, Vector3(0, FLOOR_Y + 0.5, 0))
+	# Octopus desk sits at local (~0.55, FLOOR_Y, -0.35); a tight sphere swaps in the octopus track.
+	_octopus_zone = _make_zone("int_pier_library_octopus", 4, OCTOPUS_RADIUS, Vector3(0.55, FLOOR_Y + 0.3, -0.35))
+
+
+func _make_zone(zname: String, priority: int, radius: float, pos: Vector3) -> Area3D:
+	var a := Area3D.new()
+	a.set_script(load("res://audio/music_zone.gd"))
+	a.set("zone_name", zname)
+	a.set("music_priority", priority)
+	a.name = "MusicZone_" + zname
+	var cs := CollisionShape3D.new()
+	var sph := SphereShape3D.new()
+	sph.radius = radius
+	cs.shape = sph
+	a.add_child(cs)
+	add_child(a)
+	a.position = pos
+	a.monitoring = false          # we call HarbourAudio.zone_entered / zone_exited ourselves
+	a.monitorable = false
+	return a
+
+
+func _sync_music_zones() -> void:
+	var dist := distance_to_player()
+	var want := reveal >= MUSIC_REVEAL and dist <= MUSIC_RADIUS
+	var want_octo := want and dist <= OCTOPUS_RADIUS + 0.35   # desk offset; player standing at the pad
+	# Prefer a real desk-distance check when we have a player
+	if player != null and _octopus_zone != null:
+		var op := _octopus_zone.global_position
+		want_octo = want and Vector2(player.global_position.x - op.x, player.global_position.z - op.z).length() <= OCTOPUS_RADIUS
+	_set_zone_active(_music_zone, want, "_music_on")
+	_set_zone_active(_octopus_zone, want_octo, "_octopus_on")
+
+
+func _set_zone_active(zone: Area3D, want: bool, flag: String) -> void:
+	if zone == null:
+		return
+	var on: bool = get(flag)
+	if want == on:
+		return
+	set(flag, want)
+	var ha := get_tree().root.get_node_or_null("HarbourAudio") if is_inside_tree() else null
+	if ha == null:
+		return
+	if want:
+		ha.zone_entered(zone)
+	else:
+		ha.zone_exited(zone)
+
 
 func distance_to_player() -> float:
 	if player == null: return INF
@@ -131,3 +198,5 @@ func distance_to_player() -> float:
 
 func _process(_d: float) -> void:
 	set_reveal(inverse_lerp(REVEAL_FAR, REVEAL_NEAR, distance_to_player()))
+	# set_reveal early-outs on tiny deltas; still keep the music zone in step with distance
+	_sync_music_zones()
