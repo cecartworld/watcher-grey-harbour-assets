@@ -39,8 +39,17 @@ const BW_HALF := 1.4
 const BW_GAPS := [[-37.2, -32.8], [-13.5, -10.5], [-1.5, 1.5]]   # seaward rail gaps: Building, Middle, Main piers
 const SHIP_HOME := Vector3(-62.0, 10.7, -48.0)      # v4.1: ship pushed farther out, moored off the Building pier end
 # v4.1 Pier Library folded into the Main/Market pier: on a sand bank under the Market branch's east end
-const LIBRARY := Vector3(11.0, 0.0, 6.6)            # under the Market branch deck (x 1.4..13.7, z 2.7..9.3)
-const SANDBANK := Vector3(11.0, -2.45, 7.0)
+const LIBRARY := Vector3(12.0, 0.0, 6.8)            # under the Market branch deck (x 1.4..13.7, z 2.7..9.3), its east end
+const SANDBANK := Vector3(11.5, -2.45, 7.0)
+# CEC 16 Oct: the sand bank joins the main beach - a walkable sand spit from the beach (x ~22, z ~19, where the
+# shore already stands above the water) to the Market pier's east end beside the library. Water is y -1.7 and the
+# Market deck underside ~ -0.3, so nobody can stand UNDER the deck (1.4 m); the spit ends in the open, beside the
+# end stilts, 2-3 m from the library, which sits under the deck edge. Points: [x, top y, z, half width].
+const SHORE := [[28.5, -1.0, 25.9, 2.6], [26.0, -1.12, 22.6, 2.8], [23.0, -1.2, 18.6, 2.8], [20.0, -1.25, 14.5, 2.6],
+		[17.4, -1.28, 11.0, 2.4], [14.9, -1.3, 7.7, 2.2], [14.3, -1.3, 5.2, 1.8]]   # along the straight walk from the beach spawn
+const SHORE_END := Vector3(14.7, -1.28, 7.4)        # where the walk ends, beside the library
+const SHORE_FEATHER := 2.2                          # sloping shoulder into the water
+const SAND_COLOR := Color(0.62, 0.56, 0.45)
 const BUOY4 := Vector3(18.0, -1.7, -70.0)           # ~30 m off the Main pier's seaward end (0, -46)
 const SHIP_PATH := "TownProps/ship-large2"
 const SHIP_DIR := Vector3(-0.35, 0, -1.0)           # out to sea, north-north-west
@@ -294,6 +303,7 @@ static func fold_library(main: Node3D) -> void:
 	sand.material_override = sm; sand.scale = Vector3(7.0, 1.2, 5.0); sand.position = SANDBANK
 	sand.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	main.add_child(sand)
+	build_shore(main, sm)
 	if lib:   # v3's placeholder shelf is replaced by the crab-scale library (GHPierLibrary, reveal on approach)
 		lib.name = "PierLibrary_v3"; lib.queue_free()
 	var pl := GHPierLibrary.new(); pl.name = "PierLibrary"; main.add_child(pl)
@@ -312,3 +322,42 @@ static func fold_library(main: Node3D) -> void:
 				if sid.begins_with("buoy_"): s.pos = [s.pos[0] + d.x, s.pos[1], s.pos[2] + d.z]
 				elif sid.begins_with("lib_deck_"): s.pos = [3.0 + float(sid.right(1)) * 2.8, 0.0, 6.0]
 	main.set_meta("library_pos", LIBRARY)
+
+## Sand spit (one strip mesh: flat walking top + sloping shoulders down under the water, which gives the natural
+## shoreline) and the same triangles as a trimesh collider on the world layer (layer 1, like the town ground).
+static func build_shore(main: Node3D, mat: Material) -> void:
+	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rows := []
+	for i in SHORE.size():
+		var p: Array = SHORE[i]
+		var c := Vector3(p[0], p[1], p[2])
+		var a: Array = SHORE[maxi(i - 1, 0)]; var b: Array = SHORE[mini(i + 1, SHORE.size() - 1)]
+		var dir := Vector3(b[0] - a[0], 0, b[2] - a[2]).normalized()
+		var side := Vector3(-dir.z, 0, dir.x)
+		var hw: float = p[3]
+		var deep := -2.3
+		rows.append([c - side * (hw + SHORE_FEATHER) + Vector3(0, deep - c.y, 0), c - side * hw, c - side * hw * 0.4 + Vector3(0, 0.02, 0),
+			c + side * hw * 0.4 + Vector3(0, 0.02, 0), c + side * hw, c + side * (hw + SHORE_FEATHER) + Vector3(0, deep - c.y, 0)])
+	var faces := PackedVector3Array()
+	for i in rows.size() - 1:
+		var r0: Array = rows[i]; var r1: Array = rows[i + 1]
+		for k in 5:
+			for v in [r0[k], r1[k], r0[k + 1], r0[k + 1], r1[k], r1[k + 1]]:
+				faces.append(v)
+	# rounded cap at the beach end is buried in the existing shore; cap the pier end with a slope
+	var last: Array = rows[rows.size() - 1]
+	var tip := Vector3(SHORE[SHORE.size() - 1][0], -2.3, SHORE[SHORE.size() - 1][2] - 2.0)
+	for k in 5:
+		for v in [last[k], tip, last[k + 1]]: faces.append(v)
+	for v in faces: st.add_vertex(v)
+	st.generate_normals()
+	var mi := MeshInstance3D.new(); mi.name = "LibraryShore"; mi.mesh = st.commit(); mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	main.add_child(mi)
+	var body := StaticBody3D.new(); body.name = "LibraryShoreCollider"
+	var cs := CollisionShape3D.new(); var sh := ConcavePolygonShape3D.new()
+	var both := PackedVector3Array()
+	for i in range(0, faces.size(), 3):   # double-sided so winding never matters
+		both.append(faces[i]); both.append(faces[i + 1]); both.append(faces[i + 2])
+		both.append(faces[i]); both.append(faces[i + 2]); both.append(faces[i + 1])
+	sh.set_faces(both); cs.shape = sh; body.add_child(cs); main.add_child(body)
