@@ -22,8 +22,9 @@ const LOOKS := {
 		"fog_mul": 1.0, "sun": Color(0.72, 0.8, 0.93), "sun_e": 0.55, "sun_from": Vector3(-6, 14, -70),
 		"tint": Vector3(0.93, 0.97, 1.04), "lamps": 1.0, "water_deep": Color(0.025, 0.034, 0.042), "water_shallow": Color(0.075, 0.09, 0.10),
 		"desat": 0.35},
-	"dark": {"bg": Color(0.13, 0.15, 0.2), "amb": Color(0.3, 0.36, 0.48), "amb_mul": 0.6, "fog": Color(0.17, 0.2, 0.26),
-		"fog_mul": 1.12, "sun": Color(0.58, 0.68, 0.9), "sun_e": 0.32, "sun_from": Vector3(-20, 24, -60),
+	# harbour-finish (CEC 16 Oct): night was near-black; lift moon ambient + moonlight, keep the murky grey-blue.
+	"dark": {"bg": Color(0.16, 0.18, 0.23), "amb": Color(0.36, 0.41, 0.5), "amb_mul": 1.05, "fog": Color(0.2, 0.23, 0.28),
+		"fog_mul": 1.12, "sun": Color(0.62, 0.7, 0.88), "sun_e": 0.55, "sun_from": Vector3(-20, 24, -60),
 		"tint": Vector3(0.88, 0.94, 1.08), "lamps": 1.35, "water_deep": Color(0.012, 0.018, 0.026), "water_shallow": Color(0.04, 0.05, 0.065),
 		"desat": 0.42},
 }
