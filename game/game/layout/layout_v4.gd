@@ -16,21 +16,32 @@ extends RefCounted
 ## PSY-CORP sea lab pushed out to the horizon with a blinking antenna light + lit PSY-CORP sign that ignore the fog.
 ## Disable with env GH_LAYOUT4=0 (before shots). Ship departure off with GH_SHIP_DEPART=0.
 
-const LH4 := Vector3(-100.0, 0.0, -112.0)            # lighthouse, end of the NW spit
-const SPIT := [Vector3(-66.0, -1.6, -34.0), Vector3(-74.0, -1.5, -52.0), Vector3(-82.0, -1.5, -70.0),
-		Vector3(-90.0, -1.6, -86.0), Vector3(-96.0, -1.7, -100.0)]   # spit lobes from the shore out to the tower
+const LH4 := Vector3(-150.0, 0.0, -170.0)            # v4.1: lighthouse even farther NW, well away from the ship
+const SPIT := [Vector3(-108.0, -1.6, -30.0), Vector3(-113.0, -1.5, -48.0), Vector3(-118.0, -1.5, -66.0),
+		Vector3(-123.0, -1.5, -84.0), Vector3(-128.0, -1.6, -102.0), Vector3(-133.0, -1.6, -120.0),
+		Vector3(-138.0, -1.7, -137.0), Vector3(-144.0, -1.7, -153.0)]   # spit lobes from the NW shore out to the tower
 const RIG4 := Vector3(-10.0, -1.7, -470.0)          # PSY-CORP sea lab, on the horizon
 const CAM_FAR := 760.0
 const DECK := 0.0                                   # offset from the main pier's deck height
 # piers: [name, a (landward end), b (seaward end), walkable]
 const PIERS := [
-	["BuildingPier", Vector3(-24.0, 0, 4.0), Vector3(-24.0, 0, -36.0), true],
-	["MiddlePier", Vector3(-12.0, 0, 4.0), Vector3(-12.0, 0, -26.0), false],
+	["BuildingPier", Vector3(-35.0, 0, -0.6), Vector3(-50.0, 0, -33.0), true],   # v4.1: from the building's boardwalk door NW to the ship
+	["MiddlePier", Vector3(-12.0, 0, -0.6), Vector3(-12.0, 0, -26.0), true],
 	["CavePier", Vector3(-44.0, 0, 0.8), Vector3(-76.0, 0, 0.8), false],
 	["FarSidePier", Vector3(-88.0, 0, 0.0), Vector3(-108.0, 0, -10.0), false],
 ]
 const CAVE := Vector3(-72.0, 0.0, 0.8)             # cave mouth in the cliff wall
 const FOG_CARD_X := -83.0
+# v4.1 boardwalk: one continuous horizontal pier along the waterfront joining every perpendicular pier
+const BW_Z := 0.8
+const BW_X := Vector2(-44.0, 16.0)
+const BW_HALF := 1.4
+const BW_GAPS := [[-37.2, -32.8], [-13.5, -10.5], [-1.5, 1.5]]   # seaward rail gaps: Building, Middle, Main piers
+const SHIP_HOME := Vector3(-62.0, 10.7, -48.0)      # v4.1: ship pushed farther out, moored off the Building pier end
+# v4.1 Pier Library folded into the Main/Market pier: on a sand bank under the Market branch's east end
+const LIBRARY := Vector3(11.0, 0.45, 7.2)            # under the Market branch deck (x 1.4..13.7, z 2.7..9.3)
+const SANDBANK := Vector3(11.0, -2.4, 8.0)
+const BUOY4 := Vector3(18.0, -1.7, -70.0)           # ~30 m off the Main pier's seaward end (0, -46)
 const SHIP_PATH := "TownProps/ship-large2"
 const SHIP_DIR := Vector3(-0.35, 0, -1.0)           # out to sea, north-north-west
 const SHIP_SPEED := 0.7                             # m/s, slow
@@ -45,11 +56,14 @@ static func apply(main: Node3D) -> void:
 	move_lighthouse(main)
 	for p in PIERS:
 		build_pier(main, p[0], p[1], p[2], p[3])
+	build_boardwalk(main)
+	cut_main_rails(main)
 	build_cave(main)
+	fold_library(main)
 	far_rig(main)
 	ship_departure(main)
 	main.set_meta("layout_v4", true)
-	main.set_meta("layout_v4_playable", ["Main pier (Market + booth)", "Library pier", "Building pier"])
+	main.set_meta("layout_v4_playable", ["Main pier (Market + booth + Pier Library)", "Building pier", "Middle pier", "Boardwalk"])
 
 # ------------------------------------------------------------ lighthouse on the NW spit
 static func move_lighthouse(main: Node3D) -> void:
@@ -191,6 +205,7 @@ static func far_rig(main: Node3D) -> void:
 static func ship_departure(main: Node3D) -> void:
 	var ship := main.get_node_or_null(SHIP_PATH) as Node3D
 	if ship == null: return
+	ship.global_position += SHIP_HOME - _ship_centre(ship)
 	ship.set_meta("moored_at", "BuildingPier")
 	if OS.get_environment("GH_SHIP_DEPART") == "0": return
 	var home := ship.global_position
@@ -202,3 +217,92 @@ static func ship_departure(main: Node3D) -> void:
 	tw.tween_callback(func() -> void: ship.visible = false)
 	tw.tween_interval(90.0)
 	tw.tween_callback(func() -> void: ship.global_position = home; ship.visible = true)
+
+static func _ship_centre(ship: Node3D) -> Vector3:
+	var ab := AABB(); var first := true
+	for mi in ship.find_children("*", "MeshInstance3D", true, false):
+		var a: AABB = (mi as MeshInstance3D).global_transform * (mi as MeshInstance3D).get_aabb()
+		ab = a if first else ab.merge(a); first = false
+	return ab.get_center() if not first else ship.global_position
+
+# ------------------------------------------------------------ v4.1 boardwalk (main pier deck + posts, turned 90 deg)
+static func build_boardwalk(main: Node3D) -> void:
+	var root := build_pier(main, "Boardwalk", Vector3(BW_X.y, 0, BW_Z), Vector3(BW_X.x, 0, BW_Z), false)
+	root.set_meta("playable", true)
+	var body := StaticBody3D.new(); body.name = "BoardwalkColliders"; root.add_child(body)
+	var len := BW_X.y - BW_X.x
+	var cx := (BW_X.x + BW_X.y) * 0.5
+	var boxes := [[Vector3(cx, DECK - 0.15, BW_Z), Vector3(len, 0.3, BW_HALF * 2)],
+		[Vector3(BW_X.x - 0.05, DECK + 0.6, BW_Z), Vector3(0.1, 1.2, BW_HALF * 2)],      # west end: the cave pier is visible only
+		[Vector3(BW_X.y + 0.05, DECK + 0.6, BW_Z), Vector3(0.1, 1.2, BW_HALF * 2)],
+		[Vector3(15.0, DECK + 0.6, BW_Z + BW_HALF + 0.05), Vector3(2.0, 1.2, 0.1)]]      # landward, past the Market branch
+	var x0 := BW_X.x
+	for g in BW_GAPS + [[BW_X.y, BW_X.y]]:
+		if g[0] > x0: boxes.append([Vector3((x0 + g[0]) * 0.5, DECK + 0.6, BW_Z - BW_HALF - 0.05), Vector3(g[0] - x0, 1.2, 0.1)])
+		x0 = g[1]
+	for d in boxes:
+		var cs := CollisionShape3D.new(); var bx := BoxShape3D.new(); bx.size = d[1]
+		cs.shape = bx; cs.position = d[0]; body.add_child(cs)
+
+## The main pier's runtime rail colliders (main.gd _box) would wall off the boardwalk crossing: shorten each thin
+## rail box that spans the crossing into two pieces, leaving a gap the width of the boardwalk.
+static func cut_main_rails(main: Node3D) -> void:
+	var z0 := BW_Z - BW_HALF; var z1 := BW_Z + BW_HALF
+	for b in main.get_children():
+		if not (b is StaticBody3D) or b.get_child_count() != 1: continue
+		var cs := b.get_child(0) as CollisionShape3D
+		if cs == null or not (cs.shape is BoxShape3D): continue
+		var bs := (cs.shape as BoxShape3D).size
+		var c := (b as Node3D).global_position + cs.position
+		if bs.x > 0.3 or bs.z < 4.0 or absf(absf(c.x) - 1.42) > 0.1: continue
+		var lo := c.z - bs.z * 0.5; var hi := c.z + bs.z * 0.5
+		if hi <= z0 or lo >= z1: continue
+		cs.disabled = true
+		for seg in [[lo, z0], [z1, hi]]:
+			if seg[1] - seg[0] < 0.05: continue
+			var n := CollisionShape3D.new(); var nb := BoxShape3D.new(); nb.size = Vector3(bs.x, bs.y, seg[1] - seg[0])
+			n.shape = nb; b.add_child(n)
+			n.global_position = Vector3(c.x, c.y, (seg[0] + seg[1]) * 0.5)
+		b.set_meta("boardwalk_cut", true)
+
+# ------------------------------------------------------------ v4.1 Pier Library folded into the Main/Market pier
+static func fold_library(main: Node3D) -> void:
+	var lp := main.get_node_or_null("LibraryPier") as Node3D
+	if lp == null: return
+	var lib := lp.get_node_or_null("PierLibrary") as Node3D
+	# the separate Library pier is dropped (five piers, not six): its deck, posts and colliders go
+	for c in lp.get_children():
+		if c == lib: continue
+		if c is CollisionObject3D:
+			(c as CollisionObject3D).collision_layer = 0; (c as CollisionObject3D).process_mode = Node.PROCESS_MODE_DISABLED
+		if c is Node3D: (c as Node3D).visible = false
+	lp.set_meta("folded_into", "Main/Market pier")
+	# sand bank under the Market branch's east end, the stilts running down into it
+	var sand := MeshInstance3D.new(); sand.name = "LibrarySand"
+	var sp := SphereMesh.new(); sp.radius = 1.0; sp.height = 2.0; sp.radial_segments = 20; sp.rings = 8; sand.mesh = sp
+	var sm := StandardMaterial3D.new(); sm.albedo_color = Color(0.62, 0.56, 0.45); sm.roughness = 1.0
+	sand.material_override = sm; sand.scale = Vector3(7.0, 1.2, 5.0); sand.position = SANDBANK
+	sand.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	main.add_child(sand)
+	if lib:
+		var t := lib.global_transform
+		lib.get_parent().remove_child(lib); main.add_child(lib)
+		lib.global_transform = t
+		lib.global_position = LIBRARY
+		for c in lib.get_children():
+			if c is Label3D:
+				(c as Label3D).text = "PIER LIBRARY"
+				(c as Node3D).position = Vector3(0, -0.15, 2.25); (c as Node3D).rotation_degrees = Vector3.ZERO
+		lib.set_meta("on", "sand under the Market pier")
+	# Sirena's buoy ~30 m off the Main pier's seaward end; the gulls' Library-deck spots move to the Market branch
+	var buoy := main.get_meta("layout_buoy", null) as Node3D
+	if buoy:
+		var d := BUOY4 - buoy.global_position
+		buoy.global_position = BUOY4
+		var gm := main.get_node_or_null("GullManager")
+		if gm:
+			for s in gm.get("spots"):
+				var sid := String(s.id)
+				if sid.begins_with("buoy_"): s.pos = [s.pos[0] + d.x, s.pos[1], s.pos[2] + d.z]
+				elif sid.begins_with("lib_deck_"): s.pos = [3.0 + float(sid.right(1)) * 2.8, 0.0, 6.0]
+	main.set_meta("library_pos", LIBRARY)

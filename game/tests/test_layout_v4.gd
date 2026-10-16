@@ -15,7 +15,7 @@ func _run() -> void:
 	ok(m.has_meta("layout_v4"), "layout v4 applied")
 	var lh := m.get_node("Harbour/GH_LHTower") as MeshInstance3D
 	var lc: Vector3 = (lh.global_transform * lh.get_aabb()).get_center()
-	ok(lc.x < -90.0 and lc.z < -100.0, "lighthouse out on the NW spit (%.0f, %.0f)" % [lc.x, lc.z])
+	ok(lc.x < -140.0 and lc.z < -160.0, "lighthouse out on the NW spit (%.0f, %.0f)" % [lc.x, lc.z])
 	var cols := m.get_node("LighthouseColliders") as Node3D
 	var tower: Vector3 = cols.global_transform * (cols.get_child(0) as Node3D).position
 	ok(Vector2(tower.x, tower.z).distance_to(Vector2(lc.x, lc.z)) < 4.0, "lighthouse collider follows the tower")
@@ -32,9 +32,32 @@ func _run() -> void:
 	var playable := 0
 	for nm in ["BuildingPier", "MiddlePier", "CavePier", "FarSidePier"]:
 		if m.get_node(nm).get_meta("playable"): playable += 1
-	ok(playable == 1, "only the Building pier of the new four is walkable")
+	ok(playable == 2, "Building + Middle piers walkable, Cave + Far-side visible only")
+	var ship := m.get_node(L.SHIP_PATH) as Node3D
+	var sc := L._ship_centre(ship)
+	ok(Vector2(sc.x, sc.z).distance_to(Vector2(lc.x, lc.z)) > 120.0, "lighthouse well away from the ship (%.0f m)" % Vector2(sc.x, sc.z).distance_to(Vector2(lc.x, lc.z)))
+	ok(sc.z < -40.0, "ship pushed farther out (z %.0f)" % sc.z)
+	ok(m.get_node_or_null("Boardwalk") != null and m.get_node("Boardwalk").get_meta("playable"), "boardwalk built + walkable")
+	# walk the boardwalk: the main pier's rails are cut at the crossing
+	for tp in [Vector3(-30, 0.6, 0.8), Vector3(-12, 0.6, -20), Vector3(0, 0.6, 0.8), Vector3(8, 0.6, 0.8), Vector3(-47.5, 0.6, -28)]:
+		w.place_player(tp)
+		for i in 30: await physics_frame
+		ok(w.player.global_position.y > -0.3, "stands on deck at %s (y %.2f)" % [tp, w.player.global_position.y])
+	var hs: Array = load("res://rooms/beach/beach_room.gd").HOTSPOTS
+	var names := {}
+	for d in hs: names[d[0]] = d
+	ok(names.has("Building pier") and names["Building pier"][6], "Building pier hotspot")
+	ok(names.has("Lighthouse") and (names["Lighthouse"][1] as Vector3).distance_to(lc) < 12.0, "lighthouse hotspot follows the tower")
+	ok(not names.has("Library pier") and names.has("Pier Library"), "Library pier folded (Pier Library hotspot)")
+	var lib := m.get_node("PierLibrary") as Node3D
+	ok(lib.global_position.x > 1.4 and lib.global_position.x < 13.7 and lib.global_position.z > 2.7 and lib.global_position.z < 9.3, "Pier Library under the Market branch")
+	var b: Node3D = m.bureau
+	ok(not (b.get("_castle") as Node3D).find_child("BUREAU_Roof", true, false).visible, "Bureau roof open")
+	b.set_peek(true)
+	ok((b.get("_castle") as Node3D).find_child("BUREAU_FrontWall", true, false).visible, "Bureau walls never fade")
+	ok(b.get_node_or_null("Archway") != null, "Bureau archway")
 	# stand on the building pier
-	w.place_player(Vector3(-24, 0.6, -20))
+	w.place_player(Vector3(-42.5, 0.6, -16.8))
 	for i in 40: await physics_frame
 	ok(w.player.global_position.y > -0.3, "player stands on the Building pier (y %.2f)" % w.player.global_position.y)
 	ok(m.get_node_or_null("CliffCave") != null, "cave mouth + fog card")
@@ -44,8 +67,7 @@ func _run() -> void:
 	var sg := m.get_node("PsyCorpBeacon/Sign") as MeshInstance3D
 	ok((bl.material_override as StandardMaterial3D).disable_fog and (sg.material_override as StandardMaterial3D).disable_fog, "antenna light + sign ignore the fog")
 	ok((m.get_node("View/Camera") as Camera3D).far >= 700.0, "camera reaches the horizon")
-	var ship := m.get_node(L.SHIP_PATH) as Node3D
 	ok(ship.get_meta("moored_at", "") == "BuildingPier", "pirate ship leaves from the Building pier")
-	ok(m.get_node_or_null("LibraryPier") != null and m.get_node_or_null("SirenaBuoy") != null and m.get("whale") != null, "Library pier, buoy, whale kept")
+	ok( m.get_node_or_null("SirenaBuoy") != null and m.get("whale") != null, "buoy, whale kept")
 	print("RESULT: %s" % ("PASS" if fails == 0 else "FAIL (%d)" % fails))
 	quit(fails)

@@ -126,8 +126,9 @@ func _ready() -> void:
 		_screenshot()
 
 ## [name, pos, size, look, use, look_only, reachable]
-## Pier scope (CEC 16 Oct, t113u): THREE piers - Main pier (pier telephone booth, the Watcher), Market pier
-## (the Market branch), Library pier (GHLayoutV3: Pier Library underneath, closest to the Bureau, ~20 ft).
+## Pier scope (CEC 16 Oct, t124u + v4.1, GHLayoutV4): FIVE piers - Building pier, Middle pier, Main pier (booth,
+## the Watcher; the Market branch with the Pier Library on the sand beneath), Cave pier, Far-side pier (fog, no
+## hotspot) - all joined by the Boardwalk. Playable: Main/Market, Building, Middle (+ the Boardwalk).
 ## The old five-pier hotspots (First / Fourth / Farthest) are retired; the beach booth is the other booth.
 const HOTSPOTS := [
 	["Watcher's Journal", Vector3(37.7, 0.2, 31.5), Vector3(0.8, 0.6, 0.8),
@@ -137,16 +138,24 @@ const HOTSPOTS := [
 		"An old wooden bench, salt-grey. Someone sat here a long time, watching.", "", true, true],
 	["The Watcher", WATCHER_NPC_POS + Vector3(0, 1, 0), Vector3(1.0, 2.0, 1.0),
 		"A tall figure in a long coat on the main pier, staring at the lighthouse. He hasn't moved since you woke.", "", true, true],
-	["Library pier", Vector3(32.6, 0.0, 12.5), Vector3(3.5, 2.0, 30.0),
-		"The pier nearest the Bureau of Sand. Lamplight leaks between the boards: something with too many arms keeps books down there, and little crabs come to learn.", "", true, true],
+	["Pier Library", GHLayoutV4.LIBRARY + Vector3(0, -0.4, 0), Vector3(2.0, 1.2, 1.5),
+		"Down on the sand under the Market pier, between the stilts: lamplight and shelves. Something with too many arms keeps books here, and little crabs come to learn.", "", true, false],
+	["Building pier", Vector3(-42.5, 0.5, -16.8), Vector3(3.5, 2.0, 36.0),
+		"A long pier from the old building's door out to the pirate ship. They're making ready to sail.", "", true, true],
+	["Middle pier", Vector3(-12.0, 0.5, -13.3), Vector3(3.5, 2.0, 25.4),
+		"A plain pier between the Building pier and the Main pier.", "", true, true],
+	["Boardwalk", Vector3(-14.0, 0.5, 0.8), Vector3(60.0, 2.0, 2.8),
+		"The boardwalk along the waterfront. Every pier starts from it.", "", true, true],
+	["Cave pier", Vector3(-60.0, 0.5, 0.8), Vector3(32.0, 2.0, 3.0),
+		"Planks running into a black mouth in the cliff. Something on the other side, in the fog.", "", true, false],
 	["Market pier", Vector3(7.5, 0.5, 6.0), Vector3(12.0, 2.0, 7.0),
 		"The Market pier, stalls shuttered. Nothing for you there today.", "", true, true],
 	["Main pier", Vector3(0.0, 0.5, -15.0), Vector3(3.5, 2.0, 62.0),
-		"The main pier, longest of the three, an old telephone booth halfway out.", "", true, true],
+		"The main pier, an old telephone booth halfway out.", "", true, true],
 	["Buoy", Vector3(37.0, 0.5, -32.0), Vector3(3.0, 3.5, 3.0),
 		"A barnacled buoy a hundred feet out, broad enough to sit on. Sometimes someone does, and sings.", "", true, false],
-	["Lighthouse", LIGHTHOUSE_POS, Vector3(6, 16, 6),
-		"Far to the west, the lighthouse on its rocky spit. Someone still keeps it, they say: a light burns in the tall rooms below the lamp.", "", true, false],
+	["Lighthouse", GHLayoutV4.LH4 + Vector3(-2.0, 14.8, -2.0), Vector3(6, 16, 6),
+		"Far to the north-west, the lighthouse at the end of its long rocky spit. Someone still keeps it, they say: a light burns in the tall rooms below the lamp.", "", true, false],
 	["Beach telephone booth", Vector3(39.5, 1.2, 25.5), Vector3(2.5, 3.2, 3.0),
 		"A telephone booth on the sand, tangled in dead tree limbs. It rings only at night.", "", true, true],
 	["Bureau of Sand", Vector3(39.26, 0.0, 30.6), Vector3(1.6, 1.0, 1.6),

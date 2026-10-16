@@ -13,12 +13,18 @@ extends Node3D
 ##    is set to the json "seconds" (last key + 1/24 s) and work loops loop linearly over the full length.
 ##  * Peek inside: walk up close (PEEK_DIST) and the roof, front wall and sign lift away so the office shows; they
 ##    come back when you leave. F7 forces the peek on / off. The colliders stay (the player still can't get in).
+##  * CEC 16 Oct (layout v4.1): the Bureau is seen from above. No more fading walls: the roof is left OFF for good
+##    (open roof - the clerks show from the top) and the walls / sign always stay. The front-wall doorway Ops baked
+##    (crab_lunch_route.json "doorway") gets a visible archway, and the lunch pair already walks out through it.
 
 const ROOT_POS := Vector3(46.8, -0.2306, 32.6)
 const ROOT_YAW := -123.06
 const DIR := "res://assets/bureau/"
 const PEEK_NODES := ["BUREAU_Roof", "BUREAU_FrontWall", "BUREAU_Sign"]
 const PEEK_DIST := 2.4
+const OPEN_ROOF := ["BUREAU_Roof"]   # hidden for good (CEC 16 Oct: seen from above)
+const DOOR_LOCAL := Vector3(0.0, 0.1, 0.2775)   # doorway centre, castle-local Godot (route json local_centre)
+const DOOR_SIZE := Vector2(0.14, 0.2)
 const SAND_TINT := Color(0.97, 0.88, 0.7)
 const LUNCH_CRABS := ["BureauCrab_Nipper", "BureauCrab_Pinchley"]
 const LUNCH_DELAY := {"BureauCrab_Nipper": 0.0, "BureauCrab_Pinchley": 0.0}   # v6.1: single file, same start
@@ -93,8 +99,9 @@ func build(p: Node3D, first_lunch := -1.0) -> void:
 				sm.vertex_color_is_srgb = false
 				sm.albedo_color = SAND_TINT          # Ops' grey palette, warmed a little so the castle reads as sand at twilight
 				mi.set_surface_override_material(i, sm)
-		if PEEK_NODES.has(String(mi.name)):
-			_peek_nodes.append(mi)
+		if OPEN_ROOF.has(String(mi.name)):
+			mi.visible = false
+	_build_archway()
 	var meta = JSON.parse_string(FileAccess.get_file_as_string(DIR + "bureau_of_sand.json"))
 	for c in meta.get("crabs", []):
 		var cps := load(DIR + "crabs/%s.glb" % c["name"]) as PackedScene
@@ -141,11 +148,22 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func set_peek(on: bool) -> void:
-	if on == peek:
-		return
-	peek = on
-	for n in _peek_nodes:
-		n.visible = not on
+	peek = on   # CEC 16 Oct: walls no longer fade; the roof is always open (OPEN_ROOF). Kept for callers / F7.
+
+
+## Visible archway round Ops' doorway: a dark recess plus two jambs and a lintel in darker wet sand.
+var archway: Node3D
+func _build_archway() -> void:
+	archway = Node3D.new(); archway.name = "Archway"; add_child(archway)
+	archway.position = DOOR_LOCAL
+	var dark := StandardMaterial3D.new(); dark.albedo_color = Color(0.08, 0.06, 0.05)
+	var rim := StandardMaterial3D.new(); rim.albedo_color = Color(0.55, 0.44, 0.3); rim.roughness = 1.0
+	var w := DOOR_SIZE.x; var h := DOOR_SIZE.y
+	for d in [[Vector3(0, 0, 0.004), Vector3(w, h, 0.004), dark], [Vector3(-w * 0.5 - 0.015, 0, 0.012), Vector3(0.03, h + 0.02, 0.025), rim],
+			[Vector3(w * 0.5 + 0.015, 0, 0.012), Vector3(0.03, h + 0.02, 0.025), rim], [Vector3(0, h * 0.5 + 0.02, 0.012), Vector3(w + 0.07, 0.04, 0.03), rim]]:
+		var mi := MeshInstance3D.new(); var bm := BoxMesh.new(); bm.size = d[1]; mi.mesh = bm
+		mi.material_override = d[2]; mi.position = d[0]; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		archway.add_child(mi)
 
 
 func crab_pos(name_: String) -> Vector3:
@@ -166,11 +184,6 @@ func start_lunch() -> void:
 
 
 func _process(delta: float) -> void:
-	if player and peek_forced == 0:
-		var d := Vector2(player.global_position.x - global_position.x, player.global_position.z - global_position.z).length()   # global_position: GHLayoutV3 moves the Bureau
-		set_peek(d < PEEK_DIST if not peek else d < PEEK_DIST + 0.6)
-	elif peek_forced != 0:
-		set_peek(peek_forced > 0)
 	# lunch timer
 	if _lunch_t < 0.0:
 		lunch_in -= delta

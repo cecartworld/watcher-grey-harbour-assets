@@ -25,7 +25,8 @@ func _run() -> void:
 	var hs: Array = load("res://rooms/beach/beach_room.gd").HOTSPOTS
 	var piers := 0
 	for d in hs: if String(d[0]).ends_with(" pier") and d[6]: piers += 1
-	ok(piers == 3, "all 3 piers reachable (%d)" % piers)
+	var v4 := m.has_meta("layout_v4")   # GHLayoutV4: Main + Market branch (one pier, two hotspots) + Building + Middle
+	ok(piers == (4 if v4 else 3), "3 playable piers reachable (%d hotspots)" % piers)
 	var b: Node3D = m.bureau
 	var ab := AABB(); var first := true
 	for mi in b.get("_castle").find_children("*", "MeshInstance3D", true, false):
@@ -36,18 +37,22 @@ func _run() -> void:
 	ok(b.crabs.size() > 0 and is_equal_approx(b.scale.x, L.bureau_scale()), "crabs scale with the castle")
 	var lib := m.get_node_or_null("LibraryPier")
 	ok(lib != null, "Library pier built")
+	if v4:   # v4.1: the Library pier is folded into the Main/Market pier (CEC: five piers); the 20 ft canon is v3 only
+		ok(lib.get_meta("folded_into", "") != "", "Library pier folded into a map pier")
 	var bc := ab.get_center()
 	var near := Vector2(clampf(bc.x, L.LIB_X - L.LIB_HALF_W, L.LIB_X + L.LIB_HALF_W), clampf(bc.z, L.LIB_Z.x, L.LIB_Z.y))
 	var dl := near.distance_to(Vector2(bc.x, bc.z))
-	ok(absf(dl - 6.1) < 1.0, "Library pier ~20 ft from the Bureau (%.2f m)" % dl)
 	var dm := Vector2(1.4, clampf(bc.z, -46, 16)).distance_to(Vector2(bc.x, bc.z))
-	ok(dl < dm, "Library pier is the closest pier to the Bureau")
+	if not v4:
+		ok(absf(dl - 6.1) < 1.0, "Library pier ~20 ft from the Bureau (%.2f m)" % dl)
+		ok(dl < dm, "Library pier is the closest pier to the Bureau")
 	var pb := (m.get_node("Harbour/GH_TelephoneBooth") as Node3D)
 	var pbp: Vector3 = (pb.global_transform * (pb as MeshInstance3D).get_aabb()).get_center()
 	ok(Vector2(pbp.x, pbp.z).distance_to(Vector2(39.5, 25.5)) > 40.0, "telephone booths far apart (%.0f m)" % Vector2(pbp.x, pbp.z).distance_to(Vector2(39.5, 25.5)))
 	var buoy: Node3D = m.get_meta("layout_buoy")
-	var db := Vector2(buoy.global_position.x, buoy.global_position.z).distance_to(Vector2(L.LIB_X, L.LIB_Z.x))
-	ok(absf(db - 30.5) < 3.0, "buoy ~100 ft off the Library pier (%.1f m)" % db)
+	var off := Vector2(0, -46) if v4 else Vector2(L.LIB_X, L.LIB_Z.x)   # v4.1: off the Main pier's seaward end
+	var db := Vector2(buoy.global_position.x, buoy.global_position.z).distance_to(off)
+	ok(absf(db - 30.5) < 3.0, "buoy ~100 ft off a pier (%.1f m)" % db)
 	ok(buoy.has_method("set_clue") and buoy.has_method("sing") and buoy.get("sirena") != null, "Sirena + clue/song hooks")
 	buoy.call("set_present", true); buoy.call("set_clue", "test_clue", "a note")
 	ok(buoy.call("take_clue") == "test_clue", "Sirena hands over a clue")
