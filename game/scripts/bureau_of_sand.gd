@@ -26,12 +26,15 @@ const OPEN_ROOF := ["BUREAU_Roof"]   # hidden for good (CEC 16 Oct: seen from ab
 const DOOR_LOCAL := Vector3(0.0, 0.1, 0.2775)   # doorway centre, castle-local Godot (route json local_centre)
 const DOOR_SIZE := Vector2(0.14, 0.2)
 const ARCH_SCALE := 2.5   # CEC 16 Oct: the archway must read from above and from a distance (crabs are ~0.1 m)
-## CEC 16 Oct: hand-painted "Out To Lunch" board on a stake beside the lunch spot (BUREAU_LunchSpot, castle-local
-## ~(0.8, 0, 0.87)). Weathered plank box + Label3D lettering (bone, dark outline) on both faces; phone-light.
-const LUNCH_SIGN_TEXT := "Out To\nLunch"
-const LUNCH_SIGN_LOOK := "An \"Out To Lunch\" sign, hand-painted in bone-white letters on a weathered plank, stuck in the sand by the crabs' picnic bench."
-const LUNCH_SIGN_LOCAL := Vector3(0.45, 0.0, 1.05)   # castle-local, just west of / in front of the lunch spot
-const LUNCH_SIGN_BOARD := Vector2(0.6, 0.36)   # big enough to read from standing height, not just crab scale
+## CEC 16 Oct: the tiny "Out To Lunch" card already on the crabs' lunch table lives INSIDE Ops' castle GLB, in the
+## BUREAU_LunchSpot mesh (vertex colour only, no texture): a brown card on a stake, castle-local x 0.74..0.86,
+## y 0.19..0.245, front face z ~0.822 (+Z), with ~7 mm black glyph geometry that does not read. We keep its size and
+## spot and lay a dark painted face + bold bone Label3D on its front, tilted back a little so it reads from above.
+const LUNCH_SIGN_TEXT := "OUT TO\nLUNCH"
+const LUNCH_SIGN_LOOK := "A tiny \"Out To Lunch\" sign propped on the crabs' lunch table, bone-white letters painted on a dark card."
+const LUNCH_CARD_CENTRE := Vector3(0.80, 0.2175, 0.8235)   # castle-local, the GLB card's front-face centre
+const LUNCH_CARD_SIZE := Vector2(0.12, 0.055)
+const LUNCH_CARD_TILT := -22.0                             # deg about X, top leans back
 var lunch_sign: Node3D
 const SAND_TINT := Color(0.97, 0.88, 0.7)
 const LUNCH_CRABS := ["BureauCrab_Nipper", "BureauCrab_Pinchley"]
@@ -164,31 +167,24 @@ func set_peek(on: bool) -> void:
 var archway: Node3D
 func _build_lunch_sign() -> void:
 	lunch_sign = Node3D.new(); lunch_sign.name = "OutToLunchSign"; add_child(lunch_sign)
-	lunch_sign.position = LUNCH_SIGN_LOCAL
-	lunch_sign.rotation_degrees = Vector3(-12, 0, 0)   # leans back a touch: reads from the top-down view too
-	var bw := LUNCH_SIGN_BOARD.x; var bh := LUNCH_SIGN_BOARD.y
-	var post_h := 0.24
-	var wood := StandardMaterial3D.new(); wood.albedo_color = Color("#5a4330"); wood.roughness = 1.0
-	var seam := StandardMaterial3D.new(); seam.albedo_color = Color("#3a3029"); seam.roughness = 1.0
-	var parts := [[Vector3(0, post_h * 0.5, 0), Vector3(0.025, post_h + 0.04, 0.025), seam],
-		[Vector3(0, post_h + bh * 0.5, 0), Vector3(bw, bh, 0.018), wood]]
-	for i in 2:   # plank seams across the board
-		parts.append([Vector3(0, post_h + bh * (0.34 + 0.33 * i), 0), Vector3(bw + 0.004, 0.006, 0.02), seam])
-	for d in parts:
-		var mi := MeshInstance3D.new(); var bm := BoxMesh.new(); bm.size = d[1]; mi.mesh = bm
-		mi.material_override = d[2]; mi.position = d[0]; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		lunch_sign.add_child(mi)
-	for side in [1.0, -1.0]:
+	lunch_sign.position = LUNCH_CARD_CENTRE + Vector3(0, 0, 0.012)   # clear of the tilted card's lower edge
+	lunch_sign.rotation_degrees = Vector3(LUNCH_CARD_TILT, 0, 0)
+	var face := MeshInstance3D.new(); face.name = "Face"; var bm := BoxMesh.new()
+	bm.size = Vector3(LUNCH_CARD_SIZE.x, LUNCH_CARD_SIZE.y, 0.002); face.mesh = bm
+	var m := StandardMaterial3D.new(); m.albedo_color = Color("#1f1a16"); m.roughness = 1.0
+	face.material_override = m; face.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	lunch_sign.add_child(face)
+	for side in [1.0, -1.0]:   # both faces: the top-down Bureau view sees the card's back
 		var l := Label3D.new(); l.name = "Text" if side > 0 else "TextBack"
-		l.text = LUNCH_SIGN_TEXT; l.font_size = 64; l.pixel_size = 0.002; l.line_spacing = -12
-		l.modulate = Color("#e8dcc0"); l.outline_modulate = Color("#16120f"); l.outline_size = 18
-		l.font = load("res://assets/fonts/CrimsonText-Bold.ttf"); l.double_sided = false; l.shaded = false; l.no_depth_test = false
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.position = Vector3(0, post_h + bh * 0.5, 0.0105 * side)
+		l.text = LUNCH_SIGN_TEXT; l.font = load("res://assets/fonts/CrimsonText-Bold.ttf")
+		l.font_size = 96; l.pixel_size = 0.00024; l.line_spacing = -26; l.outline_size = 10
+		l.modulate = Color("#efe6cf"); l.outline_modulate = Color("#120e0b")
+		l.double_sided = false; l.shaded = false; l.alpha_cut = Label3D.ALPHA_CUT_OPAQUE_PREPASS
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; l.position = Vector3(0, 0, 0.0012 * side)
 		if side < 0: l.rotation_degrees = Vector3(0, 180, 0)
 		lunch_sign.add_child(l)
 	var hs := GHHotspot.new()
-	hs.setup("Out To Lunch sign", Vector3(0, post_h + bh * 0.5, 0), Vector3(bw + 0.1, bh + 0.15, 0.12), LUNCH_SIGN_LOOK, "", true)
+	hs.setup("Out To Lunch sign", Vector3.ZERO, Vector3(0.16, 0.12, 0.06), LUNCH_SIGN_LOOK, "", true)
 	hs.name = "Hook_OutToLunchSign"; hs.reachable = false; hs.collision_mask = 0; hs.monitoring = false
 	lunch_sign.add_child(hs)
 

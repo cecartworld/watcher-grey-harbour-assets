@@ -67,15 +67,18 @@ func _run() -> void:
 	ok((b.get("_castle") as Node3D).find_child("BUREAU_FrontWall", true, false).visible, "Bureau walls never fade")
 	ok(b.get_node_or_null("Archway") != null and (b.get_node("Archway") as Node3D).scale.x >= 2.0, "Bureau archway, scaled up")
 	var ls := b.get_node_or_null("OutToLunchSign") as Node3D
-	ok(ls != null and ls.is_visible_in_tree(), "Out To Lunch sign by the lunch bench")
+	ok(ls != null and ls.is_visible_in_tree(), "Out To Lunch sign on the lunch table (no standalone board)")
 	if ls:
 		var lab := ls.get_node("Text") as Label3D
-		ok(lab.text.replace("\n", " ") == "Out To Lunch" and lab.outline_size >= 12 and lab.modulate.get_luminance() > 0.8, "sign reads Out To Lunch, bone on dark outline")
+		ok(lab.text.replace("\n", " ").to_lower() == "out to lunch" and lab.outline_size >= 8 and lab.modulate.get_luminance() > 0.8 and ((ls.get_node("Face") as MeshInstance3D).material_override as StandardMaterial3D).albedo_color.get_luminance() < 0.15, "sign reads Out To Lunch, bone on dark outline")
 		var lhs := ls.get_node_or_null("Hook_OutToLunchSign") as GHHotspot
 		ok(lhs != null and lhs.look_text.contains("Out To Lunch") and lhs.collision_layer == 2, "sign is a Look target named Out To Lunch")
 		var spot := (b.get("_castle") as Node3D).find_child("BUREAU_LunchSpot", true, false) as MeshInstance3D
 		var lsc := spot.global_transform * spot.get_aabb().get_center()
-		ok(Vector2(lsc.x - ls.global_position.x, lsc.z - ls.global_position.z).length() < 0.4, "sign is right next to the lunch spot")
+		var sz := (ls.get_node("Face") as MeshInstance3D).mesh.get_aabb().size
+		ok(spot.get_aabb().grow(0.01).has_point(b.LUNCH_CARD_CENTRE) and sz.x <= 0.125 and sz.y <= 0.06, "tiny card kept: same size and spot as the GLB's table sign")
+		ok(ls.rotation_degrees.x < -5.0, "card tilted back to read from above")
+		ok(b.get_node_or_null("OutToLunchSign/Hook_OutToLunchSign") != null and b.find_children("OutToLunchSign*", "", false, false).size() == 1, "one sign only")
 	var wn := m.get_node_or_null("Watcher") as Node3D
 	if wn:
 		var fwd := wn.global_transform.basis.z * Vector3(1, 0, 1)
