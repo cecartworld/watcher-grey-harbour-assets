@@ -363,6 +363,13 @@ if bb_:
 for o in objs:
     if not COBBLE.search(o.name): repaint(o)
 
+# 16 Oct 2026: Times / Arcade storefronts split into separate, unjoined nodes (glass, backing, door, boards);
+# see tools/blender/storefronts.py. They stay out of objs, so no chunk swallows them.
+if V6 and "--no-storefronts" not in sys.argv:
+    sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
+    import storefronts
+    SF_OBJS = storefronts.split(objs, {o.name.split(".")[0]: o for o in objs})
+
 # ---- the coarse cliff terrain cuts through the stair landings: its faces inside the stair corridor become a
 # separate non-colliding piece (still drawn); the game adds ramps + guard walls there instead
 land_o = None if V4 else byname.get("GH_EXP_Land")
