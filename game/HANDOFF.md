@@ -22,6 +22,15 @@
 - **Superseded / legacy:** `rooms/beach/beach.tscn` + `beach_room.gd` (my v6-GLB rebuild, now used only for its HOTSPOTS data), `scripts/cel_shader.gd`, `shaders/toon.gdshader`, `ink_post_gh.gdshader`, `assets/world|characters|props`. Kept so nothing breaks; delete when convenient.
 - **Act switch:** `Globals.set_act(3)` still swaps the Popochiu PC to Watcher, but the demo-world 3D body swap is **not ported yet** (the demo's Revenant stays the 3D player).
 
+## Watcher conversation (Oct 15, step 1 done)
+- `game/dialogs/watcher/watcher_tree.gd` (`GHWatcherTree`): port of the demo's dialogue_runner logic over canon `res://dialogue/watcher.json` (160 voiced lines; branch/menu/require_flag/set_flag/time/random).
+- `game/dialogs/watcher/watcher_talk.gd` (`GHWatcherTalk`): murky subtitle panel + recorded voice (`audio/voice/watcher/<id>.ogg`, Voice bus, HarbourAudio ducking); replies via `D.show_inline_dialog` in the 9-verb menu ("Continue." / "Step back." for single-path lines).
+- Topics persist in `Globals.watcher_flags` (saved). `Globals.talk_to_watcher()` starts it from any room. Beach: Talk to The Watcher walks out the pier (20 s cap) then talks.
+- Canon: `Globals.can_see_revenant(npc)` / `GHWatcherTree.SEES_REVENANT` = Watcher only.
+- **PROTOTYPE ONLY:** "[PROTOTYPE] Speak freely... (local AI)" choice opens the demo's `scripts/llm_client.gd` free-talk. Shown only when `Globals.free_talk_enabled()` (debug builds, or project setting `grey_harbour/prototype_free_talk`). Release exports hide it; nothing depends on it.
+- GUI fix: `dialog_menu_custom.gd` keeps the menu full-rect (base `remove_options` zeroed its height and pushed options off-screen); `max_height` 98 -> 300.
+- Test: `godot --headless --path game -s res://tests/test_watcher_dialog.gd`. Screenshot hook: `-- --talk-watcher --screenshot out.png`; preview `game/dialogs/watcher/preview.png`.
+
 ## Next
 1. Click-test Beach → Map → Arcade → Salvoltar fortune → door back.
 2. More fast-travel rooms (pier end with the Watcher, plaza/Tavern, Times), each a `GHDemoRoom` with a camera preset.

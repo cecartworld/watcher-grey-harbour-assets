@@ -22,3 +22,22 @@ func set_act(n: int) -> void:
 			R.goto_room(R.current.script_name)
 			return
 	act_changed.emit(n)
+
+
+## Watcher conversation topic flags (game/dialogs/watcher). Persisted with the save.
+var watcher_flags := {}
+
+## Canon: only the Watcher can see the Revenant (rule lives in GHWatcherTree.SEES_REVENANT).
+func can_see_revenant(npc: String) -> bool:
+	return GHWatcherTree.can_see_revenant(npc)
+
+## PROTOTYPE gate for the demo's local-AI free-talk choice. Off in release exports unless the
+## project setting grey_harbour/prototype_free_talk is set true. The shipped game must not rely on it.
+func free_talk_enabled() -> bool:
+	return bool(ProjectSettings.get_setting("grey_harbour/prototype_free_talk", OS.is_debug_build()))
+
+## Start the Watcher conversation (await it). Usable from any room.
+func talk_to_watcher(entry := "") -> void:
+	var t := GHWatcherTalk.new()
+	get_tree().root.add_child(t)
+	await t.run(entry)

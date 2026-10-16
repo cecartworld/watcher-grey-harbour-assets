@@ -163,7 +163,7 @@ mouse_filter = 2
 theme = ExtResource("1_w1voy")
 script = ExtResource("9_s50ci")
 option_scene = ExtResource("10_bjqyy")
-max_height = 98
+max_height = 300
 
 [node name="HoverTextCursor" type="Control" parent="." unique_id=831775268 groups=["popochiu_gui_component"] instance=ExtResource("7_75iei")]
 unique_name_in_owner = true

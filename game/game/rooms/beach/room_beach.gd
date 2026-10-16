@@ -37,10 +37,18 @@ func _verb(hs, cmd: int) -> bool:
 		await C.player.say(hs.use_text)
 		return true
 	if hs.name == "The_Watcher" and cmd == V.TALK_TO:
-		await C.player.say("Hello? ...Hello!")
-		await G.show_system_text("Far out on the pier, the Watcher doesn't turn around. His eyes stay on the lighthouse.")
+		world.walk_to(hs.walk_to + Vector3(0, 0, 2.5))   # out along the pier to him (give up after 20 s)
+		var t := get_tree().create_timer(20.0)
+		while world.target != Vector3.INF and t.time_left > 0.0: await get_tree().process_frame
+		world.target = Vector3.INF
+		await Globals.talk_to_watcher()
 		return true
 	return false
+
+func _on_room_transition_finished() -> void:
+	if not Engine.is_editor_hint() and OS.get_cmdline_user_args().has("--talk-watcher"):
+		Globals.talk_to_watcher()   # screenshot/test hook: open the conversation without the walk
+	super()
 
 func _on_room_exited() -> void: pass
 func _on_restore_from_savegame() -> void: pass
