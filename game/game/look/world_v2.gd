@@ -63,6 +63,11 @@ static func build_peninsula(main: Node3D) -> void:
 	if icicle: icicle.visible = false          # the stone "icicle" tip
 	var root := Node3D.new(); root.name = "NorthPeninsula"
 	main.add_child(root)
+	# one peninsula only: with the CEC 16 Oct layout (GHLayoutV3) it is built straight at the lighthouse's west spot
+	# (the lobes/rocks/bushes below stay in old-site coordinates; the root carries the offset)
+	if GHLayoutV3.enabled():
+		root.position = GHLayoutV3.LH_NEW - GHLayoutV3.LH_OLD
+		root.set_meta("layout_v3_placed", true)
 	var noise := _noise_tex(0.03, 256)
 	var mat := ShaderMaterial.new(); mat.shader = preload("res://game/look/peninsula.gdshader")
 	mat.set_shader_parameter("noise", noise)

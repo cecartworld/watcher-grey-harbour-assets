@@ -60,7 +60,9 @@ static func move_lighthouse(main: Node3D) -> void:
 			if n is Node3D and String(n.name).begins_with("GH_LH"):
 				(n as Node3D).global_position += d
 	var pen := main.get_node_or_null("NorthPeninsula") as Node3D
-	if pen: pen.position += d                      # mound, rocks, bushes and (GH_BEAM=1) the beam move together
+	if pen and not pen.has_meta("layout_v3_placed"):   # world_v2 already builds it at the west spot; never offset twice
+		pen.position = d
+		pen.set_meta("layout_v3_placed", true)
 	var body := StaticBody3D.new(); body.name = "LighthouseColliders"
 	main.add_child(body)
 	var tower := CollisionShape3D.new(); var cy := CylinderShape3D.new(); cy.radius = 2.1; cy.height = 18.0

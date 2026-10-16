@@ -140,7 +140,7 @@ const HOTSPOTS := [
 	["Library pier", Vector3(32.6, 0.0, 12.5), Vector3(3.5, 2.0, 30.0),
 		"The pier nearest the Bureau of Sand. Lamplight leaks between the boards: something with too many arms keeps books down there, and little crabs come to learn.", "", true, true],
 	["Market pier", Vector3(7.5, 0.5, 6.0), Vector3(12.0, 2.0, 7.0),
-		"The Market pier, stalls shuttered. Nothing for you there today.", "", true, false],
+		"The Market pier, stalls shuttered. Nothing for you there today.", "", true, true],
 	["Main pier", Vector3(0.0, 0.5, -15.0), Vector3(3.5, 2.0, 62.0),
 		"The main pier, longest of the three, an old telephone booth halfway out.", "", true, true],
 	["Buoy", Vector3(37.0, 0.5, -32.0), Vector3(3.0, 3.5, 3.0),

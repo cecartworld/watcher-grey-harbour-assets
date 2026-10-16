@@ -18,6 +18,13 @@ func _run() -> void:
 	ok(lc.x < -40.0, "lighthouse far west (x %.1f)" % lc.x)
 	ok(Vector2(lc.x, lc.z).distance_to(Vector2(0, lc.z)) > 40.0, "lighthouse > 40 m from the main pier")
 	ok(m.get_node_or_null("LighthouseColliders") != null, "lighthouse collider")
+	var pens := m.find_children("NorthPeninsula*", "", true, false)
+	var pp: Vector3 = (pens[0] as Node3D).global_position + L.LH_OLD if pens.size() == 1 else Vector3.INF
+	ok(pens.size() == 1 and Vector2(pp.x, pp.z).distance_to(Vector2(L.LH_NEW.x, L.LH_NEW.z)) < 0.5, "one peninsula, under the moved lighthouse")
+	var hs: Array = load("res://rooms/beach/beach_room.gd").HOTSPOTS
+	var piers := 0
+	for d in hs: if String(d[0]).ends_with(" pier") and d[6]: piers += 1
+	ok(piers == 3, "all 3 piers reachable (%d)" % piers)
 	var b: Node3D = m.bureau
 	var ab := AABB(); var first := true
 	for mi in b.get("_castle").find_children("*", "MeshInstance3D", true, false):
