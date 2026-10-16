@@ -12,6 +12,10 @@ const V := NineVerbCommands.Commands
 const LINES_PATH := "res://game/npc/npc_lines.json"
 const PERSONAS_PATH := "res://assets/townsfolk_v6/personalities.json"
 static var _data: Dictionary = {}
+## Pier Library (CEC 16 Oct): placeholder until real dialogue is written. Speaks to the player in every act.
+const LIBRARIAN_LINE := "Shh. Quiet voices under the pier, please. Returns go in the shell by the door."
+const EXTRA := {"OctopusLibrarian": {"display": "Octopus Librarian", "kind": "librarian", "talkable": true,
+	"overheard": [LIBRARIAN_LINE], "act3": [LIBRARIAN_LINE]}}
 
 static func data() -> Dictionary:
 	if _data.is_empty():
@@ -25,6 +29,8 @@ static func data() -> Dictionary:
 				_data[c.id] = {"display": c.name, "kind": "townsfolk", "talkable": true,
 					"look": "%s, %s. %s" % [c.name, c.role, String(c.get("temperament", "")).capitalize()],
 					"overheard": dl.get("talk", []) + dl.get("idle", []), "act3": dl.get("greeting", [])}
+		for k in EXTRA:
+			if not _data.has(k): _data[k] = EXTRA[k].duplicate(true)
 	return _data
 
 static func entry(id: String, kind := "") -> Dictionary:

@@ -30,5 +30,7 @@ func _run() -> void:
 	for k in [["Hook", "patron"], ["Brisket", "clown"]]:
 		var r := GHNpcHooks.respond(k[0], k[1], false)
 		ok(not r.talkable and r.text == "" and GHNpcHooks.entry(k[0], k[1]).has("overheard"), "%s: same hook, talkable=false" % k[0])
+	var ro := GHNpcHooks.respond("OctopusLibrarian", "librarian", false)
+	ok(ro.talkable and ro.text == GHNpcHooks.LIBRARIAN_LINE and ro.speaker == "Octopus Librarian", "Octopus Librarian talks with her placeholder line")
 	print("RESULT: %s" % ("PASS" if fails == 0 else "FAIL (%d)" % fails))
 	quit(fails)

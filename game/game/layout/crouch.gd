@@ -37,6 +37,20 @@ func low_ceiling() -> bool:
 	if pl: q.exclude = [pl.get_rid()]
 	return not space.intersect_ray(q).is_empty()
 
+## Octopus desk (pier_library.gd: OctopusLibrarian node); null when there is no library.
+func librarian_desk() -> Node3D:
+	var lib := _main.get_node_or_null("PierLibrary") as Node3D
+	return lib.find_child("OctopusLibrarian", true, false) as Node3D if lib else null
+
+## Turn the Watcher (yaw only) toward the octopus desk while he bends at the library.
+func face_librarian(dt: float) -> void:
+	var desk := librarian_desk()
+	if desk == null: return
+	var d := desk.global_position - _w.global_position
+	if Vector2(d.x, d.z).length() < 0.05: return
+	var yaw := atan2(d.x, d.z)   # model faces +Z
+	_w.global_rotation.y = lerp_angle(_w.global_rotation.y, yaw, clampf(dt * 6.0, 0.0, 1.0))
+
 func near_librarian() -> bool:
 	var lib := _main.get_node_or_null("PierLibrary") as Node3D
 	if lib == null: return false
@@ -46,6 +60,7 @@ func near_librarian() -> bool:
 func _physics_process(dt: float) -> void:
 	if _model == null: return
 	want = force > 0 or (force == 0 and (low_ceiling() or near_librarian()))
+	if want and near_librarian(): face_librarian(dt)
 	amount = move_toward(amount, 1.0 if want else 0.0, dt * 2.5)
 	_model.rotation = _base_rot + Vector3(LEAN * amount, 0, 0)
 	_model.position = _base_pos + Vector3(0, -DROP * amount, 0)

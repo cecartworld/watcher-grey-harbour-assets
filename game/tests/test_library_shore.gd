@@ -62,6 +62,12 @@ func _run() -> void:
 	for i in 120: await physics_frame
 	var cr3 := w.player.get_node_or_null("Watcher/Crouch") as GHCrouch
 	ok(cr3 != null and cr3.amount > 0.95, "Act 3: the Watcher bends down under the deck at the librarian (%.2f)" % (cr3.amount if cr3 else -1.0))
+	if cr3:
+		var desk := cr3.librarian_desk()
+		var wn := cr3._w
+		var to := desk.global_position - wn.global_position; to.y = 0
+		var fwd := wn.global_transform.basis.z; fwd.y = 0
+		ok(fwd.normalized().dot(to.normalized()) > 0.9, "Act 3: the bent Watcher faces the octopus desk (dot %.2f)" % fwd.normalized().dot(to.normalized()))
 	# the raised Market branch: walk from the main pier up the ramp onto it
 	w.place_player(Vector3(0, 0.2, 6.0))
 	for i in 20: await physics_frame
