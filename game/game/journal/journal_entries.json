@@ -27,6 +27,9 @@
      "trigger": "overheard:Scientist", "puzzle": "P2.02", "gates": ["interrogation:landlubber"], "status": "slang (PUZZLES 1.2)"},
     {"id": "slang_splice", "page": "Faces", "title": "Slang: splice the main brace",
      "code": "splice the main brace", "text": "Tavern song tip: 'splice the main brace' - a round for everyone.",
-     "trigger": "overheard:Tavern", "puzzle": "P2.06", "gates": ["interrogation:splice"], "status": "slang (PUZZLES 1.2)"}
+     "trigger": "overheard:Tavern", "puzzle": "P2.06", "gates": ["interrogation:splice"], "status": "slang (PUZZLES 1.2)"},
+    {"id": "bureau_shell_note", "page": "Debts", "title": "A note under a shell",
+     "code": "", "text": "A Bureau-Crab hid it under a scallop by the lunch table: the Bureau counts the people the sand forgets. Form 9-T is a lien, not a receipt. Where do the Tuesday grains go?",
+     "trigger": "find:bureau_shell_note", "puzzle": "Bureau of Sand", "gates": [], "status": "PLACEHOLDER text, CEC to approve"}
   ]
 }

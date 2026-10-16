@@ -36,6 +36,7 @@ const LUNCH_CARD_CENTRE := Vector3(0.80, 0.2175, 0.8235)   # castle-local, the G
 const LUNCH_CARD_SIZE := Vector2(0.12, 0.055)
 const LUNCH_CARD_TILT := -22.0                             # deg about X, top leans back
 var lunch_sign: Node3D
+var _decor_frames := 0
 const SAND_TINT := Color(0.97, 0.88, 0.7)
 const LUNCH_CRABS := ["BureauCrab_Nipper", "BureauCrab_Pinchley"]
 const LUNCH_DELAY := {"BureauCrab_Nipper": 0.0, "BureauCrab_Pinchley": 0.0}   # v6.1: single file, same start
@@ -220,6 +221,10 @@ func start_lunch() -> void:
 
 
 func _process(delta: float) -> void:
+	# CEC 16 Oct: sand apron, wooden lunch table, shells + the crab's note (after world_v2's castle material pass)
+	_decor_frames += 1
+	if _decor_frames == 3: GHBureauBeach.apply(self)
+	elif _decor_frames > 3 and _decor_frames % 30 == 0: GHBureauBeach.table_wood(self)
 	# lunch timer
 	if _lunch_t < 0.0:
 		lunch_in -= delta

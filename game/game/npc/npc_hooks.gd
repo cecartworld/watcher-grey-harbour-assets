@@ -120,6 +120,15 @@ static func _psay(room: Node, t: String) -> void:
 static func handle(room: Node, hs: Node, cmd: int) -> bool:
 	if not hs.has_meta("npc_id"): return false
 	var id := String(hs.get_meta("npc_id")); var kind := String(hs.get_meta("npc_kind"))
+	if kind == "shell_note":   # CEC 16 Oct: the Bureau shell hiding a crab's note (GHBureauBeach)
+		if cmd == V.LOOK_AT:
+			await _psay(room, GHBureauBeach.NOTE_LOOK if hs.get_parent().get_meta("found", false) else String(hs.get("look_text")))
+			return true
+		if not cmd in [V.PICK_UP, V.USE, V.OPEN]: return false
+		var r := GHBureauBeach.reveal(hs.get_parent())
+		await _psay(room, "Under the shell: a rolled note, crab-sized. I unroll it with one finger.")
+		await _psay(room, r.text)
+		return true
 	if kind == "siren":
 		var buoy = hs.get_meta("buoy")
 		if cmd == V.LOOK_AT: await _psay(room, String(hs.get("look_text")))
