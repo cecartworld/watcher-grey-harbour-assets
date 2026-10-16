@@ -2,15 +2,34 @@
 extends "res://addons/popochiu/engine/objects/gui/templates/9_verb_high_res/9_verb_high_res_gui.gd"
 
 
+## CEC 16 Oct: the 9-verb bar at the bottom is hidden by default (a different interaction method comes later).
+## The verb logic, the panel scene and every handler stay; this only hides the panel. Turn it back on with the
+## project setting "grey_harbour/show_verb_bar" = true, or the command-line user arg --verb_bar=1.
+static func verb_bar_enabled() -> bool:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--verb_bar="): return a.get_slice("=", 1) in ["1", "true", "on"]
+	return bool(ProjectSettings.get_setting("grey_harbour/show_verb_bar", false))
+
+func _ready() -> void:
+	super()
+	_apply_verb_bar()
+
+func _apply_verb_bar() -> void:
+	var p := get_node_or_null("%9VerbPanel") as Control
+	if p: p.visible = verb_bar_enabled()
+
+
 #region Virtual ####################################################################################
 # Called when the GUI is blocked and should not handle input events.
 func _on_blocked(props := { blocking = true }) -> void:
 	super(props)
+	_apply_verb_bar()
 
 
 # Called when the GUI is unblocked and can handle input events again.
 func _on_unblocked() -> void:
-	super()
+	await super()
+	_apply_verb_bar()
 
 
 # Called to hide the GUI.

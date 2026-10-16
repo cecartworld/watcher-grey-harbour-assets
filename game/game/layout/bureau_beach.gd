@@ -9,8 +9,8 @@ extends RefCounted
 ##  4. One shell hides a crab's rolled note: Look / Pick up / Use / Open -> note + Journal "bureau_shell_note".
 
 const SHELL_NOTE_ID := "bureau_shell_note"
-## PLACEHOLDER - CEC to approve.
-const NOTE_TEXT := "PLACEHOLDER (CEC to approve)\n\"To whoever lifts this shell: the Bureau of Sand does not count sand. It counts the people the sand forgets. Form 9-T is not a receipt, it is a lien. Ask the Head Clerk where the Tuesday grains go, and who signs for the tide.\nEat this after reading.\n- N.\n(P.S. I did not eat it. Paper is not lunch.)\""
+## Approved by CEC (16 Oct), final.
+const NOTE_TEXT := "\"To whoever lifts this shell: the Bureau of Sand does not count sand. It counts the people the sand forgets. Form 9-T is not a receipt, it is a lien. Ask the Head Clerk where the Tuesday grains go, and who signs for the tide.\nEat this after reading.\n- N.\n(P.S. I did not eat it. Paper is not lunch.)\""
 const NOTE_LOOK := "A tiny paper scroll, rolled tight and tied with a thread of kelp. Crab handwriting: very small, very sideways."
 const SHELL_LOOK := "A pale scallop shell, a little too neatly placed. Something white peeks out from under its lip."
 const SHELL_PLAIN_LOOK := "Seashells, pale as old bone, scattered round the Bureau like dropped office supplies."

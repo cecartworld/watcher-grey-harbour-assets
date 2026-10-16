@@ -41,8 +41,15 @@ func _run() -> void:
 	ok(hs != null and hs.get_meta("npc_kind") == "shell_note", "note shell routes through GHNpcHooks")
 	GHJournal.reset()
 	var r := GHBureauBeach.reveal(ns)
-	ok(String(r.text).contains("PLACEHOLDER") and String(r.text).contains("Bureau of Sand"), "rolled note revealed (placeholder text)")
+	ok(not String(r.text).contains("PLACEHOLDER") and String(r.text).contains("Bureau of Sand") and String(r.text).contains("Paper is not lunch"), "rolled note revealed (final text, no placeholder marker)")
+	ok(not String(GHJournal.def("bureau_shell_note").status).contains("PLACEHOLDER"), "journal entry final")
 	ok(GHJournal.has_entry("bureau_shell_note") and GHJournal.def("bureau_shell_note").page == "Debts", "Journal: bureau_shell_note on Debts")
 	ok(ns.get_meta("found", false) and (ns.get_node("Note") as Node3D).scale.x > 1.0, "note shown out of the shell")
+	# CEC 16 Oct: verb bar hidden by default; left-click default action without it
+	var gui := root.find_child("9VerbPanel", true, false) as Control
+	ok(gui == null or not gui.is_visible_in_tree(), "verb bar hidden")
+	var DR = load("res://rooms/demo/demo_room.gd")
+	var V := NineVerbCommands.Commands
+	ok(DR.default_command(hs) == V.PICK_UP, "left-click on the note shell picks it up")
 	print("RESULT: %s" % ("PASS" if fails == 0 else "FAIL (%d)" % fails))
 	quit(fails)

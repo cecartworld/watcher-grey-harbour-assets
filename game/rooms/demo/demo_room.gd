@@ -16,6 +16,19 @@ var world_ready := false   # set once _setup_world (door fades, camera preset) h
 
 # ---- override in rooms ----
 func _setup_world() -> void: pass           # set camera, place player, add hotspots
+const GUI_SCRIPT := preload("res://game/gui/gui.gd")
+
+## Default left-click action on a hotspot when the verb bar is hidden: talk to talkable NPCs (and Sirena), pick up /
+## use things that aren't look-only (the Bureau shell note), otherwise walk there as before. Right-click always looks.
+static func default_command(hs) -> int:
+	if hs == null: return V.WALK_TO
+	if hs.has_meta("npc_kind"):
+		var k := String(hs.get_meta("npc_kind"))
+		if k == "shell_note": return V.PICK_UP
+		if bool(hs.get_meta("talkable", false)) or k == "siren": return V.TALK_TO
+	if not hs.look_only: return V.USE
+	return V.WALK_TO
+
 func _verb(_hs, _cmd: int) -> bool: return false   # room-specific verbs; true = handled
 
 func _on_room_entered() -> void:
@@ -114,6 +127,8 @@ func _on_bg_input(ev: InputEvent) -> void:
 	var cmd: int = E.current_command
 	if ev.button_index == MOUSE_BUTTON_RIGHT:
 		cmd = V.LOOK_AT if hs else V.WALK_TO
+	elif hs and cmd == V.WALK_TO and not GUI_SCRIPT.verb_bar_enabled():
+		cmd = default_command(hs)   # no verb bar (CEC 16 Oct): left-click a hotspot = its default action
 	if hs == null or cmd == V.WALK_TO:
 		if hs and not hs.reachable:
 			_busy = true
