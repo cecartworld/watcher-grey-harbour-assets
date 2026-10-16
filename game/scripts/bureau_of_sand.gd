@@ -167,7 +167,7 @@ func start_lunch() -> void:
 
 func _process(delta: float) -> void:
 	if player and peek_forced == 0:
-		var d := Vector2(player.global_position.x - ROOT_POS.x, player.global_position.z - ROOT_POS.z).length()
+		var d := Vector2(player.global_position.x - global_position.x, player.global_position.z - global_position.z).length()   # global_position: GHLayoutV3 moves the Bureau
 		set_peek(d < PEEK_DIST if not peek else d < PEEK_DIST + 0.6)
 	elif peek_forced != 0:
 		set_peek(peek_forced > 0)

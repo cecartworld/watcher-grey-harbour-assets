@@ -14,10 +14,10 @@ const LoreRetriever := preload("res://scripts/lore_retriever.gd")
 
 const CANNED := [
 	"The tide keeps the receipts, little ghost.\nYours is not due yet.",
-	"Fog came in at four.\nIt took your question with it, revenant.",
+	"Fog came in at four.\nIt took your question with it, drifter.",
 	"I count hulls, not answers.\nAsk the gulls; they gossip, even about the dead.",
-	"Return when ready, pale one.\nThe crate says so, and the crate has never lied.",
-	"Some nights the sea calls collect.\nI never accept the charges. Neither should you, ghost.",
+	"Return when ready.\nThe crate says so, and the crate has never lied.",
+	"Some nights the sea calls collect.\nI never accept the charges. Neither should you.",
 	"Stand still too long and the Bureau of Sand will bill you for it.\nEven the drowned pay in Groten here.",
 ]
 
@@ -36,8 +36,9 @@ var max_lines := 4          # reply cleaner keeps at most this many lines / sent
 var lore_enabled := true
 var examples: Array = []   # few-shot [visitor, watcher, visitor, watcher, ...] from [npc] examples
 var ensure_address := true
-const ADDRESS_WORDS := ["revenant", "ghost", "pale one", "spirit", "shade"]
-const ADDRESS_ADD := ["revenant", "little ghost", "pale one", "ghost"]
+const ADDRESS_WORDS := ["revenant", "ghost", "pale one", "spirit", "shade", "drifter", "fog-walker", "little one", "salt-walker"]
+const ADDRESS_ADD := ["drifter", "little ghost", "fog-walker", "revenant", "little one", "salt-walker"]   # varied (CEC canon: only he sees you; not every line says revenant/ghost)
+var address_every := 2      # add an address to at most every Nth reply that lacks one ([npc] address_every)
 var _addr_i := 0
 var lore_snippets := 3
 var last_lore_ids := PackedStringArray()   # what the retriever fed the last question (for logs / tests)
@@ -79,6 +80,7 @@ func load_config() -> void:
 			history_turns = int(cf.get_value("llm", "history_turns", history_turns))
 			max_lines = int(cf.get_value("llm", "max_lines", max_lines))
 			ensure_address = bool(cf.get_value("llm", "ensure_address", ensure_address))
+			address_every = int(cf.get_value("llm", "address_every", address_every))
 			lore_enabled = bool(cf.get_value("lore", "enabled", lore_enabled))
 			lore_snippets = int(cf.get_value("lore", "snippets", lore_snippets))
 			npc_name = str(cf.get_value("npc", "name", npc_name))
@@ -165,10 +167,12 @@ func _address_ghost(text: String) -> String:
 	for w in ADDRESS_WORDS:
 		if low.contains(w):
 			return text
+	_addr_i += 1
+	if address_every > 1 and _addr_i % address_every != 1:
+		return text
 	var lines := text.split("\n")
 	var first: String = lines[0]
-	var word: String = ADDRESS_ADD[_addr_i % ADDRESS_ADD.size()]
-	_addr_i += 1
+	var word: String = ADDRESS_ADD[(_addr_i / maxi(1, address_every)) % ADDRESS_ADD.size()]
 	var re := RegEx.new()
 	re.compile("([.!?…]+[\"'”’)]*)$")
 	var m := re.search(first)

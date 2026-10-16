@@ -16,7 +16,7 @@ var revenant_ghost: Node3D  # revenant.gd instance
 var _last_pos := Vector3.ZERO
 var watcher_body: Node3D
 const WATCHER_NPC_POS := Vector3(0.4, 0.0, -22.0)
-const LIGHTHOUSE_POS := Vector3(-12.5, 14.8, -47.0)
+const LIGHTHOUSE_POS := Vector3(-48.0, 14.8, -44.0)   # CEC 16 Oct: far west, off the peninsula (GHLayoutV3)
 var anim: AnimationPlayer
 var target := Vector3.INF
 var label: Label
@@ -88,7 +88,7 @@ func _ready() -> void:
 	revenant_ghost.set_script(REVENANT_SCRIPT)
 	revenant_body.add_child(revenant_ghost)
 	_last_pos = revenant_body.position
-	# The Watcher (NPC in Acts 1-2, player in Act 3): on the middle pier, looking north at the lighthouse.
+	# The Watcher (NPC in Acts 1-2, player in Act 3): on the main pier, looking north at the lighthouse.
 	watcher_body = WATCHER.instantiate()
 	watcher_body.name = "WatcherBody"
 	watcher_body.position = WATCHER_NPC_POS
@@ -126,9 +126,9 @@ func _ready() -> void:
 		_screenshot()
 
 ## [name, pos, size, look, use, look_only, reachable]
-## Pier scope (CEC can change): ACCESSIBLE = 1 (first Watcher encounter), 3 (middle, Octopus Librarian),
-## 5 (farthest, other telephone booth). 2 and 4 are look-only. Only pier 3 (PierMain) is built in v6;
-## 1/5 map to the reserved PIER_SLOT_E1/W2, 2 to the godot-pier Market pier footprint, 4 to PIER_SLOT_W1.
+## Pier scope (CEC 16 Oct, t113u): THREE piers - Main pier (pier telephone booth, the Watcher), Market pier
+## (the Market branch), Library pier (GHLayoutV3: Pier Library underneath, closest to the Bureau, ~20 ft).
+## The old five-pier hotspots (First / Fourth / Farthest) are retired; the beach booth is the other booth.
 const HOTSPOTS := [
 	["Watcher's Journal", Vector3(37.7, 0.2, 31.5), Vector3(0.8, 0.6, 0.8),
 		"A leather journal, half-buried in the sand by the old bench. The pages flutter, though there is no wind.",
@@ -136,23 +136,21 @@ const HOTSPOTS := [
 	["Old wooden bench", Vector3(36.5, 0.5, 30.6), Vector3(2.0, 1.2, 1.0),
 		"An old wooden bench, salt-grey. Someone sat here a long time, watching.", "", true, true],
 	["The Watcher", WATCHER_NPC_POS + Vector3(0, 1, 0), Vector3(1.0, 2.0, 1.0),
-		"A tall figure in a long coat on the middle pier, staring at the lighthouse. He hasn't moved since you woke.", "", true, true],
-	["First pier", Vector3(15.5, 0.5, 6.0), Vector3(3.5, 2.0, 20.0),
-		"The first pier. The Watcher was first seen out here, back when there was still someone to see him.", "", true, true],
+		"A tall figure in a long coat on the main pier, staring at the lighthouse. He hasn't moved since you woke.", "", true, true],
+	["Library pier", Vector3(32.6, 0.0, 12.5), Vector3(3.5, 2.0, 30.0),
+		"The pier nearest the Bureau of Sand. Lamplight leaks between the boards: something with too many arms keeps books down there, and little crabs come to learn.", "", true, true],
 	["Market pier", Vector3(7.5, 0.5, 6.0), Vector3(12.0, 2.0, 7.0),
-		"The second pier, stalls shuttered. Nothing for you there today.", "", true, false],
-	["Middle pier", Vector3(0.0, 0.5, -15.0), Vector3(3.5, 2.0, 62.0),
-		"The middle pier, longest of the five. Something with too many arms keeps books underneath it.", "", true, true],
-	["Fourth pier", Vector3(-18.0, 0.5, 4.0), Vector3(3.5, 2.0, 24.0),
-		"The fourth pier. Its boards are gone in places. Best admired from here.", "", true, false],
-	["Farthest pier", Vector3(-33.5, 0.5, 11.5), Vector3(3.5, 2.0, 10.0),
-		"The farthest pier. There's another old telephone booth out there, if you squint.", "", true, true],
+		"The Market pier, stalls shuttered. Nothing for you there today.", "", true, false],
+	["Main pier", Vector3(0.0, 0.5, -15.0), Vector3(3.5, 2.0, 62.0),
+		"The main pier, longest of the three, an old telephone booth halfway out.", "", true, true],
+	["Buoy", Vector3(37.0, 0.5, -32.0), Vector3(3.0, 3.5, 3.0),
+		"A barnacled buoy a hundred feet out, broad enough to sit on. Sometimes someone does, and sings.", "", true, false],
 	["Lighthouse", LIGHTHOUSE_POS, Vector3(6, 16, 6),
-		"North, the lighthouse. Its lamp turns, though no keeper has been seen in years.", "", true, false],
+		"Far to the west, the lighthouse on its rocky spit. Someone still keeps it, they say: a light burns in the tall rooms below the lamp.", "", true, false],
 	["Beach telephone booth", Vector3(39.5, 1.2, 25.5), Vector3(2.5, 3.2, 3.0),
 		"A telephone booth on the sand, tangled in dead tree limbs. It rings only at night.", "", true, true],
-	["Bureau of Sand", Vector3(46.8, 0.5, 32.6), Vector3(3, 2, 3),
-		"The Bureau of Sand. Tiny crabs in tiny ties stamp tiny forms. Closed for lunch.", "", true, true],
+	["Bureau of Sand", Vector3(39.26, 0.0, 30.6), Vector3(1.6, 1.0, 1.6),
+		"The Bureau of Sand, a sandcastle two and a half feet tall, three feet from the bench. Tiny crabs in tiny ties stamp tiny forms. Closed for lunch.", "", true, true],
 ]
 
 func _add_hotspots() -> void:

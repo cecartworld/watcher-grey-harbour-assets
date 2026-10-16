@@ -35,6 +35,7 @@ func _ready() -> void:
 	var w := main.get_node_or_null("Watcher") as Node3D
 	if w: GHWatcherLook.apply(w)
 	GHWorldV2.apply(main)                 # Bureau sand/shading, orange-red crabs, north peninsula + beam          # CEC v2 look + 1.905 m (pier NPC and Act 3 body: same node)
+	GHLayoutV3.apply(main)                # CEC 16 Oct layout: lighthouse west, 2.5 ft Bureau by the bench, 3 piers, buoy + Sirena, far whale
 	GHStorefronts.attach(main, player)     # storefront see-through near the Times / Arcade / Tavern doors (fc6a02f)
 
 ## Pin the camera at pos looking at look_at_pt (world coords of the demo).

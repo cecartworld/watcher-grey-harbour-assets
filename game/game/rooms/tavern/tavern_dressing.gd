@@ -45,20 +45,28 @@ static func _victrola() -> Node3D:
 	root.add_child(_mi(box, wood, Vector3(0, 0.84, 0)))
 	var plat := CylinderMesh.new(); plat.top_radius = 0.15; plat.bottom_radius = 0.15; plat.height = 0.015
 	root.add_child(_mi(plat, dark, Vector3(0, 0.93, 0)))                 # turntable + record
-	var arm := BoxMesh.new(); arm.size = Vector3(0.02, 0.02, 0.2)
-	root.add_child(_mi(arm, brass, Vector3(0.12, 0.96, 0.02), Vector3(0, 25, 0)))
-	var neck := CylinderMesh.new(); neck.top_radius = 0.03; neck.bottom_radius = 0.03; neck.height = 0.35
-	root.add_child(_mi(neck, brass, Vector3(0.12, 1.12, -0.1), Vector3(-20, 0, 0)))
-	var horn := CylinderMesh.new(); horn.top_radius = 0.28; horn.bottom_radius = 0.035; horn.height = 0.55
-	horn.radial_segments = 16; horn.cap_top = false
+	var arm := BoxMesh.new(); arm.size = Vector3(0.02, 0.02, 0.2)     # tone arm resting on the record
+	root.add_child(_mi(arm, brass, Vector3(0.12, 0.95, 0.02), Vector3(0, 25, 0)))
+	# CEC 16 Oct cleanup: the neck now rises from the back of the case and the horn joins it, flaring out over the
+	# record toward the room (it used to float, opening upward, detached from a neck that leant into the wall)
+	var neck := CylinderMesh.new(); neck.top_radius = 0.028; neck.bottom_radius = 0.035; neck.height = 0.3
+	root.add_child(_mi(neck, brass, Vector3(0.0, 1.07, -0.15)))
+	var elbow := SphereMesh.new(); elbow.radius = 0.045; elbow.height = 0.09
+	root.add_child(_mi(elbow, brass, Vector3(0.0, 1.22, -0.15)))
+	var horn := CylinderMesh.new(); horn.top_radius = 0.26; horn.bottom_radius = 0.035; horn.height = 0.5
+	horn.radial_segments = 16; horn.cap_top = false; horn.cap_bottom = false
 	var hm := _mat(Color("#9a7f4e"), 0.5, 0.45); hm.cull_mode = BaseMaterial3D.CULL_DISABLED
-	root.add_child(_mi(horn, hm, Vector3(0.12, 1.45, 0.12), Vector3(55, 0, 0)))   # the big flared horn
+	var hp := Vector3(0.0, 1.22, -0.15) + Vector3(0, cos(deg_to_rad(70.0)), sin(deg_to_rad(70.0))) * 0.25
+	root.add_child(_mi(horn, hm, hp, Vector3(70, 0, 0)))   # bell toward local +Z (the room)
 	return root
 
 static func _records() -> Node3D:
 	var root := Node3D.new(); root.name = "RecordStack"
+	# cleanup: the sleeves sat loose on the floorboards (read as a stray slab); they now stack on a low record crate
+	var crate := BoxMesh.new(); crate.size = Vector3(0.36, 0.3, 0.36)
+	root.add_child(_mi(crate, _mat(Color("#4a3628")), Vector3(0, 0.15, 0)))
 	var sleeve := [Color("#4b3f33"), Color("#2f3438"), Color("#5a4a3a"), Color("#3a3029")]
 	for i in 9:
 		var b := BoxMesh.new(); b.size = Vector3(0.31, 0.012, 0.31)
-		root.add_child(_mi(b, _mat(sleeve[i % 4]), Vector3(randf_range(-0.01, 0.01), 0.006 + i * 0.013, 0), Vector3(0, randf_range(-8, 8), 0)))
+		root.add_child(_mi(b, _mat(sleeve[i % 4]), Vector3(0.004 * ((i * 7) % 3 - 1), 0.306 + i * 0.013, 0), Vector3(0, float((i * 37) % 13) - 6.0, 0)))
 	return root

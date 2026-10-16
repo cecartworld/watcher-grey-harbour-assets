@@ -21,7 +21,7 @@ const QUESTIONS := [
 	"Who do you work for?",
 ]
 const BAD_SPELLINGS := ["salvator", "salvatar", "groosten", "groton", "psycorp", "psi-corp", "psicorp", "cycorp", "grenlo"]
-const ADDRESS := ["revenant", "ghost", "pale one", "spirit", "shade"]
+const ADDRESS := ["revenant", "ghost", "pale one", "spirit", "shade"]   # the words CEC asked not to repeat in every reply
 
 
 func _initialize() -> void:
@@ -87,8 +87,6 @@ func _run() -> void:
 				addr = true
 		if addr:
 			addressed += 1
-		else:
-			notes.append("no ghost address")
 		if words > 55:
 			notes.append("long (%d words)" % words)
 			soft += 1
@@ -99,6 +97,9 @@ func _run() -> void:
 		for l in text.split("\n", false):
 			md.append("> " + l + "  ")
 		md.append("")
+	if addressed == QUESTIONS.size():
+		soft += 1
+		print("SOFT: every reply says revenant/ghost (vary the Watcher's address)")
 	var summary := "avg latency %.2f s, addressed as revenant/ghost %d/%d, soft issues %d, hard checks %s" % [total_ms / 1000.0 / QUESTIONS.size(), addressed, QUESTIONS.size(), soft, "PASS" if ok else "FAIL"]
 	md.append("**Summary:** " + summary)
 	print("SUMMARY model=%s %s" % [c.model, summary])
