@@ -1,0 +1,19 @@
+{
+ "_doc": "Booth helpline (GHBoothHelpline). The voice on the line is a gritty old pirate down a crackly analogue phone line: salty, cryptic, a bit funny, but every line must still work as a hint. Rows are checked in order; the first whose 'until' journal entry is missing is spoken. One voice clip per id (voice/helpline/<id>.ogg suggested). All lines PLACEHOLDER until CEC approves.",
+ "voice": "old pirate, gravelly, amused; crackly analogue phone line (band-limited ~300-3400 Hz, hiss, a pop or two)",
+ "status": "PLACEHOLDER, CEC to approve",
+ "pickup": {"id": "helpline_pickup", "text": "Arr. Ye picked up. Most don't. Listen sharp, the line's older than I am, and I'm older than salt."},
+ "caller_whisper": {"id": "helpline_caller_whisper", "text": "...shhh... it's listening...", "voice": "the Midnight Caller (Hooded Echo), whisper, not the pirate"},
+ "caller_cut_in": {"id": "helpline_caller_cutin", "text": "Off the line, ye hooded bilge-whisperer! ...Sorry, matey. Night shift's crowded. Now then:"},
+ "hints": [
+  {"id": "helpline_crate_code", "until": "crate_code", "text": "That airship's got a window, and a PSY-CORP gull in it scribbles numbers slow as a sinkin' anchor. Put yer eye to a spyglass, matey. Count what he writes."},
+  {"id": "helpline_sirena_receipt", "until": "sirena_receipt", "text": "There's a lass on the buoy singin' what the sea won't say out loud. Get close an' hush yer boots. She don't sing encores for landlubbers."},
+  {"id": "helpline_bureau_shell", "until": "bureau_shell_note", "text": "Shells by the Bureau o' Sand, aye? One sits too neat. Crabs only tidy when they're hidin' plunder. Lift it."},
+  {"id": "helpline_library", "until": "slang_scuttlebutt", "text": "Under the Market pier, in the dark where the stilts drip, there's a librarian with more arms than a kraken. Talk soft. She files loud folk under 'Overdue'."},
+  {"id": "helpline_crab_lunch", "until": "slang_hard_up", "text": "Them crab clerks jaw at their lunch table, tiny voices, big debts. Hang about when the sign says Out To Lunch. Ears open, hands off the sandwiches."},
+  {"id": "helpline_lamp_number", "until": "lamp_number", "text": "The lighthouse blinks after dark, fours an' threes, like a drunk keepin' tally. Watch it at night, matey, an' write down what it's countin'."},
+  {"id": "helpline_sirena_booth", "until": "sirena_booth", "text": "This here booth's got a twin, an' the twins share a storm. The buoy lass knows the second verse. Ask her about the night the line went dead."},
+  {"id": "helpline_tavern", "until": "slang_splice", "text": "When the Tavern sings, it's orderin' rum in code. Learn the words an' the next round's on you. Har! Now hang up, the gulls are listenin'."}
+ ],
+ "all_done": {"id": "helpline_all_done", "text": "Nothin' more on the wire tonight, matey. Ye've heard all the harbour'll tell. Ring off, an' mind the tide."}
+}

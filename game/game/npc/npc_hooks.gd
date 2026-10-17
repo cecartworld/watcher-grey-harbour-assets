@@ -84,6 +84,7 @@ static func attach(world: Node3D) -> Array:
 	if b:
 		for k in b.crabs:
 			made.append(_rider(world, b.crabs[k]["node"], String(k), "crab", Vector3(0.25, 0.2, 0.25), 0.08))
+	if GHBoothHelpline.enabled(): GHBoothHelpline.attach(world)   # CEC 16 Oct: ringing booths, hint line
 	var buoy = main.get_meta("layout_buoy") if main.has_meta("layout_buoy") else null
 	if buoy and buoy.get("sirena"):
 		made.append(sirena_hook(world, buoy))
@@ -120,6 +121,20 @@ static func _psay(room: Node, t: String) -> void:
 static func handle(room: Node, hs: Node, cmd: int) -> bool:
 	if not hs.has_meta("npc_id"): return false
 	var id := String(hs.get_meta("npc_id")); var kind := String(hs.get_meta("npc_kind"))
+	if kind == "phone_booth":   # CEC 16 Oct: GHBoothHelpline
+		var hl = hs.get_meta("helpline")
+		var bid := String(hs.get_meta("booth_id"))
+		if cmd == V.LOOK_AT:
+			await _psay(room, "It's ringing. For me? Nobody here can see me." if hl and hl.ringing == bid else String(hs.get("look_text")))
+			return true
+		if not cmd in [V.USE, V.PICK_UP, V.OPEN, V.TALK_TO]: return false
+		var r: Dictionary = hl.answer(bid) if hl else {"answered": false, "lines": []}
+		if not r.answered:
+			await _psay(room, "I lift the receiver. Only the sea, breathing down the wire.")
+			return true
+		await _psay(room, "I lift the receiver. Someone on the other end can hear me.")
+		for l in r.lines: await _psay(room, String(l))
+		return true
 	if kind == "shell_note":   # CEC 16 Oct: the Bureau shell hiding a crab's note (GHBureauBeach)
 		if cmd == V.LOOK_AT:
 			await _psay(room, GHBureauBeach.NOTE_LOOK if hs.get_parent().get_meta("found", false) else String(hs.get("look_text")))

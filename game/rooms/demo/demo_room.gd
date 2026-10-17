@@ -25,6 +25,7 @@ static func default_command(hs) -> int:
 	if hs.has_meta("npc_kind"):
 		var k := String(hs.get_meta("npc_kind"))
 		if k == "shell_note": return V.PICK_UP
+		if k == "phone_booth": return V.USE
 		if bool(hs.get_meta("talkable", false)) or k == "siren": return V.TALK_TO
 	if not hs.look_only: return V.USE
 	return V.WALK_TO

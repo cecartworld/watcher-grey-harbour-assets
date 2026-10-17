@@ -41,6 +41,11 @@ window/stretch/mode="canvas_items"
 
 enabled=PackedStringArray("res://addons/popochiu/editor/gizmos/plugin.cfg", "res://addons/popochiu/editor/importers/plugin.cfg", "res://addons/popochiu/plugin.cfg")
 
+[grey_harbour]
+
+show_verb_bar=false
+booth_helpline=true
+
 [input]
 
 move_right={
@@ -102,7 +107,3 @@ common/physics_interpolation=true
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
-
-[grey_harbour]
-
-show_verb_bar=false
