@@ -39,8 +39,21 @@ const SIRENA_BALLAD_TITLES := [
 	"Moonbath for Two",
 ]
 const WHALES := ["res://audio/ambience/whale_call_01.ogg", "res://audio/ambience/whale_call_02.ogg", "res://audio/ambience/whale_spout_01.ogg"]
+## Bureau of Sand miniature office (synth CC0): quiet loop + sparse one-shots. Audible ~3–4 m.
+const BUREAU_OFFICE_LOOP := "res://audio/ambience/bureau_office_loop.ogg"
+const BUREAU_OFFICE_SHOTS := [
+	"res://audio/ambience/bureau_typewriter.ogg",
+	"res://audio/ambience/bureau_paper.ogg",
+	"res://audio/ambience/bureau_stamp.ogg",
+	"res://audio/ambience/bureau_phone.ogg",
+]
+# day faint → night clearer (dB on the loop player; one-shots sit a little above)
+const BUREAU_DB := {"morning": -20.0, "noon": -18.0, "twilight": -12.0, "dark": -6.0}
+const BUREAU_MAX_DIST := 4.0
+const BUREAU_UNIT := 1.1
 var _whale: AudioStreamPlayer
 var _sirenas: Array[AudioStreamPlayer3D] = []
+var _bureaus: Array = []          # {loop, shot, timer, base_db}
 var _ballad: AudioStreamPlayer3D
 var _ballad_index := 0
 var _ballad_muted: Array = []   # loop players we paused while a ballad plays
@@ -208,6 +221,7 @@ func set_time_of_day(period: String) -> void:
 	time_of_day = period
 	if not _music.is_empty() and current_zone != "":
 		_switch_zone(current_zone, crossfade)
+	_apply_bureau_time_volumes()
 
 func get_time_of_day() -> String:
 	return time_of_day
@@ -525,6 +539,97 @@ func make_sirena_song(parent: Node3D) -> AudioStreamPlayer3D:
 	return p
 
 
+## Tiny crab-office ambience on the Bureau of Sand: positional loop + sparse one-shots.
+## Audible only within ~4 m (fast falloff). Louder at night / faint by day via time_of_day.
+## Follows set_indoors() like Sirena/whale (ducks when the player is in an int_* zone).
+func make_bureau_office(parent: Node3D) -> AudioStreamPlayer3D:
+	if not ambience_enabled or parent == null:
+		return null
+	var st := load(BUREAU_OFFICE_LOOP) as AudioStream
+	if st == null:
+		return null
+	if "loop" in st:
+		st.set("loop", true)
+	var base := float(BUREAU_DB.get(time_of_day, -12.0))
+	var loop := AudioStreamPlayer3D.new()
+	loop.name = "BureauOfficeLoop"
+	loop.bus = "Ambience"
+	loop.stream = st
+	loop.unit_size = BUREAU_UNIT
+	loop.max_distance = BUREAU_MAX_DIST
+	loop.volume_db = base + (INDOOR_OUTDOOR_DB if indoors else 0.0)
+	loop.autoplay = true
+	parent.add_child(loop)
+	var shot := AudioStreamPlayer3D.new()
+	shot.name = "BureauOfficeShot"
+	shot.bus = "Ambience"
+	shot.unit_size = BUREAU_UNIT
+	shot.max_distance = BUREAU_MAX_DIST
+	shot.volume_db = base + 3.0 + (INDOOR_OUTDOOR_DB if indoors else 0.0)
+	parent.add_child(shot)
+	var timer := Timer.new()
+	timer.name = "BureauOfficeTimer"
+	timer.one_shot = true
+	parent.add_child(timer)
+	var entry := {"loop": loop, "shot": shot, "timer": timer, "base_db": base}
+	_bureaus.append(entry)
+	timer.timeout.connect(_on_bureau_shot.bind(entry))
+	timer.start(randf_range(1.5, 4.0))
+	print("[audio] bureau office ambience on %s (%.0f dB, max %.0f m, period %s)" % [
+		parent.name, base, BUREAU_MAX_DIST, time_of_day])
+	return loop
+
+
+func _bureau_base_db() -> float:
+	return float(BUREAU_DB.get(time_of_day, -12.0))
+
+
+func _apply_bureau_time_volumes() -> void:
+	var base := _bureau_base_db()
+	var indoor := INDOOR_OUTDOOR_DB if indoors else 0.0
+	for e in _bureaus:
+		e["base_db"] = base
+		var lp: AudioStreamPlayer3D = e.get("loop")
+		var sh: AudioStreamPlayer3D = e.get("shot")
+		if is_instance_valid(lp):
+			lp.volume_db = base + indoor
+		if is_instance_valid(sh):
+			sh.volume_db = base + 3.0 + indoor
+
+
+func _on_bureau_shot(entry: Dictionary) -> void:
+	var timer: Timer = entry.get("timer")
+	var shot: AudioStreamPlayer3D = entry.get("shot")
+	if not is_instance_valid(timer):
+		return
+	if indoors or not is_instance_valid(shot) or shot.playing:
+		timer.start(randf_range(3.0, 8.0))
+		return
+	# weights: typewriter common, paper common, stamp less, phone rare
+	var pick := randf()
+	var path: String
+	if pick < 0.45:
+		path = BUREAU_OFFICE_SHOTS[0]       # typewriter
+	elif pick < 0.75:
+		path = BUREAU_OFFICE_SHOTS[1]       # paper
+	elif pick < 0.92:
+		path = BUREAU_OFFICE_SHOTS[2]       # stamp
+	else:
+		path = BUREAU_OFFICE_SHOTS[3]       # phone
+	var st := _stream(path)
+	if st:
+		if "loop" in st:
+			st.set("loop", false)
+		shot.stream = st
+		shot.pitch_scale = randf_range(0.96, 1.08)
+		var base: float = float(entry.get("base_db", _bureau_base_db()))
+		shot.volume_db = base + randf_range(1.0, 4.0) + (INDOOR_OUTDOOR_DB if indoors else 0.0)
+		shot.play()
+	# phones are rarer and leave a longer gap after
+	var gap := randf_range(8.0, 18.0) if path.ends_with("bureau_phone.ogg") else randf_range(1.8, 5.5)
+	timer.start(gap)
+
+
 ## Play Sirena ballad `index` (1..3) positionally from `buoy_or_node`.
 ## Replaces the 30 s buoy loop while it plays, and ducks area music via duck_for_dialogue
 ## (Music only; Ambience stays so the ballad itself is not ducked). Song 3 is the moonlit/night one.
@@ -660,7 +765,18 @@ func set_indoors(on: bool, fade := 1.5) -> void:
 			t.tween_property(sp, "volume_linear", g * db_to_linear(-4.0), fade)
 	if is_instance_valid(_ballad):
 		t.tween_property(_ballad, "volume_linear", g * db_to_linear(-2.0), fade)
-	if not (_whale or not _sirenas.is_empty() or is_instance_valid(_ballad)):
+	var any_bureau := false
+	for e in _bureaus:
+		var lp: AudioStreamPlayer3D = e.get("loop")
+		var sh: AudioStreamPlayer3D = e.get("shot")
+		var base: float = float(e.get("base_db", _bureau_base_db()))
+		if is_instance_valid(lp):
+			t.tween_property(lp, "volume_linear", g * db_to_linear(base), fade)
+			any_bureau = true
+		if is_instance_valid(sh):
+			t.tween_property(sh, "volume_linear", g * db_to_linear(base + 3.0), fade)
+			any_bureau = true
+	if not (_whale or not _sirenas.is_empty() or is_instance_valid(_ballad) or any_bureau):
 		t.kill()
 
 
@@ -678,6 +794,13 @@ func _on_gull() -> void:
 func _exit_tree() -> void:
 	# release the streams so quitting doesn't report leaked OGG playbacks
 	_stop_sirena_ballad(false)
+	for e in _bureaus:
+		for k in ["loop", "shot"]:
+			var p = e.get(k)
+			if p:
+				p.stop()
+				p.stream = null
+	_bureaus.clear()
 	for p in _music + [_ocean, _gull, _whale] + _cry_pool + _sirenas:
 		if p:
 			p.stop()

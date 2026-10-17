@@ -152,6 +152,7 @@ func build(p: Node3D, first_lunch := -1.0) -> void:
 			_pin_states.append(smp.get("state", "walk"))
 	lunch_in = first_lunch if first_lunch >= 0.0 else _rng.randf_range(20.0, 45.0)   # the first break comes soon after you arrive
 	print("[bureau] castle + %d crabs, first lunch break in %.0f s" % [crabs.size(), lunch_in])
+	_start_office_ambience()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -259,3 +260,13 @@ func _process(delta: float) -> void:
 	if not busy:
 		_lunch_t = -1.0
 		lunch_in = _rng.randf_range(90.0, 180.0)
+
+
+func _start_office_ambience() -> void:
+	# Cornelius: miniature office loop + one-shots from HarbourAudio (CC0 synth).
+	if not is_inside_tree():
+		call_deferred("_start_office_ambience")
+		return
+	var ha := get_tree().root.get_node_or_null("HarbourAudio")
+	if ha and ha.has_method("make_bureau_office"):
+		ha.call("make_bureau_office", self)
