@@ -141,6 +141,14 @@ static func _psay(room: Node, t: String) -> void:
 	var c := room.get_node_or_null("/root/C")
 	if c and c.player: await c.player.say(t)
 
+## Wait (bounded) while HarbourAudio's helpline voice clip is still playing.
+static func _await_voice(room: Node, limit := 20.0) -> void:
+	var ha := room.get_tree().root.get_node_or_null("HarbourAudio") if room.is_inside_tree() else null
+	var t := 0.0
+	while ha and ha.get("_call_voice") is AudioStreamPlayer and (ha.get("_call_voice") as AudioStreamPlayer).playing and t < limit:
+		await room.get_tree().process_frame
+		t += room.get_process_delta_time()
+
 ## Room verb fallback (GHDemoRoom). true = handled.
 static func handle(room: Node, hs: Node, cmd: int) -> bool:
 	if not hs.has_meta("npc_id"): return false
@@ -166,6 +174,7 @@ static func handle(room: Node, hs: Node, cmd: int) -> bool:
 			var who := String(sp[i]) if i < sp.size() else "pirate"
 			hl.call_line.emit(String(r.ids[i]), who)
 			await _psay(room, String(r.lines[i]) if who == "player" else "\"%s\"" % r.lines[i])
+			await _await_voice(room)   # QA 17 Oct: don't cut the voiced clip off with the next line / the hang-up
 		hl.hang_up(bid, String(r.get("call", "hint")))
 		if walk_in: await hl.booth.leave(world)
 		return true

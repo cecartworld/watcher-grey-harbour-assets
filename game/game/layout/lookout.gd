@@ -235,9 +235,24 @@ func _alistair() -> Array:
 	elif seq == ALISTAIR_GLOOM: out.append("He's talking to his lanterns. I've nothing to tell him.")
 	return out
 
+## Hotspots pick through walls at any range, so the errand checks the player is actually there (QA 17 Oct): no
+## telling Vane from the beach 12 m below, no unlocking the chain from the pier.
+const NEAR_M := {"lookout_gate": 4.0, "lantern_merchant": 4.0, "lookout_keeper": 5.0}
+const TOO_FAR := {"lookout_gate": "The chained stairs are at the foot of the cliff, off Stair Alley. I'd have to go there.",
+	"lantern_merchant": "Alistair's at his lantern stall on the Market pier. I'd have to go there to tell him anything.",
+	"lookout_keeper": "Vane's up on the Lookout, a cliff above me. I'd have to climb to tell him anything."}
+
+func near(kind: String) -> bool:
+	if _player == null or not is_instance_valid(_player): return true
+	var at: Vector3 = (keeper.global_position if kind == "lookout_keeper" else
+		(alistair.global_position if kind == "lantern_merchant" else GATE_CENTRE))
+	var d := _player.global_position - at
+	return Vector2(d.x, d.z).length() <= float(NEAR_M[kind]) and absf(d.y) < 2.5
+
 ## Lines spoken for USE/TALK on the gate or the keeper. Talking to Vane with the message delivers it.
 func interact(kind: String) -> Array:
 	_sync()
+	if NEAR_M.has(kind) and not near(kind): return [TOO_FAR[kind]]
 	if kind == "lantern_merchant": return _alistair()
 	if kind == "lookout_gate":
 		match gate_state():

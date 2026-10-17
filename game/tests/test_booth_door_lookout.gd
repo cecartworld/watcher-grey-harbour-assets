@@ -65,8 +65,16 @@ func _run() -> void:
 	await physics_frame
 	var gate_a := Vector3(-15.0, 0.8, 43.2); var gate_b := Vector3(-12.5, 0.8, 43.2)
 	ok(not lk.gate_open and not _ray(w, gate_a, gate_b).is_empty(), "stairs chained before the call")
+	w.place_player(Vector3(0.0, 0.2, -6.0))   # far away: hotspots pick at any range, the errand must not
+	ok(lk.interact("lookout_gate") == [GHLookout.TOO_FAR.lookout_gate] and lk.interact("lookout_keeper") == [GHLookout.TOO_FAR.lookout_keeper] and lk.interact("lantern_merchant") == [GHLookout.TOO_FAR.lantern_merchant], "too far: gate, Vane and Alistair need the player there")
+	var at_gate := Vector3(-14.6, 0.2, 42.1)
+	var at_vane := GHLookout.KEEPER_POS + Vector3(0, 0.2, 1.6)
+	var at_al := lk.alistair.global_position + Vector3(0, 0.2, 1.4)
+	w.place_player(at_gate)
 	ok(lk.interact("lookout_gate").any(func(l): return String(l).contains("Not my business")), "'not my business' at the chain")
+	w.place_player(at_vane)
 	ok(lk.interact("lookout_keeper")[0].contains("Go away") and not lk.unlocked(), "Vane: closed, no unlock without the message")
+	w.place_player(at_gate)
 	var go := []
 	lk.gate_opened.connect(func(): go.append(1))
 	# key only (no call): no reason to climb
@@ -81,6 +89,7 @@ func _run() -> void:
 	var ahs := lk.get_node("Hook_lantern_merchant") as GHHotspot
 	var mp := w.main.find_child("MarketPier", true, false) as Node3D
 	ok(ahs.collision_layer == 2 and load("res://rooms/demo/demo_room.gd").default_command(ahs) == NineVerbCommands.Commands.TALK_TO and mp != null and ahs.global_position.distance_to(mp.to_global(GHLookout.MERCHANT_SPOT)) < 1.5, "Alistair at the lantern booth, left-click talks")
+	w.place_player(at_al)
 	var al := []
 	lk.alistair_line.connect(func(id): al.append(id))
 	var said_a := lk.interact("lantern_merchant")
@@ -93,6 +102,7 @@ func _run() -> void:
 	ok(GHBoothHelpline.hint_for_progress(func(e): return GHJournal.has_entry(e)).id == "helpline_lookout_errand", "pirate then points up the cliff")
 	# both: Use drops the chain
 	ok(lk.gate_state() == "both" and lk.look_line("lookout_gate") == GHLookout.GATE_BOTH_LOOK and not lk.gate_open, "both: Look doesn't open it")
+	w.place_player(at_gate)
 	ok(lk.interact("lookout_gate") == [GHLookout.GATE_DROP], "both: Use -> the chain drops")
 	for i in 3: await physics_frame
 	ok(lk.gate_open and go.size() == 1 and _ray(w, gate_a, gate_b).is_empty(), "chain down, gate_opened, way clear")
@@ -101,6 +111,7 @@ func _run() -> void:
 	w.place_player(Vector3(-11.0, 2.0, 43.2)); await process_frame; await process_frame
 	w.place_player(Vector3(-10.0, 2.6, 43.2)); await process_frame
 	ok(creaks.size() >= 1, "stair_creak while climbing (%d)" % creaks.size())
+	w.place_player(at_vane); await process_frame
 	var kl := []
 	lk.keeper_line.connect(func(id): kl.append(id))
 	var said := lk.interact("lookout_keeper")
