@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/inventory_items/lookout_key/inventory_item_lookout_key_state.gd" id="1_state"]
+
+[resource]
+resource_name = "LookoutKey"
+script = ExtResource("1_state")
+script_name = "LookoutKey"
+scene = "res://game/inventory_items/lookout_key/inventory_item_lookout_key.tscn"

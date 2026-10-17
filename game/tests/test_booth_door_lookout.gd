@@ -13,6 +13,7 @@ func _run() -> void:
 	var w: Node3D = load("res://rooms/demo/demo_world.gd").new()
 	root.add_child(w)
 	for i in 20: await process_frame
+	w.main.dialogue.persist = false; w.main.dialogue.flags.clear()   # isolated flag state (shared user:// file)
 	GHJournal.reset()
 	GHNpcHooks.attach(w)
 	var h := w.main.get_node("BoothHelpline") as GHBoothHelpline
@@ -56,7 +57,7 @@ func _run() -> void:
 	h.hang_up("pier", r.call)
 	ok(GHJournal.has_entry("wrong_number_lookout") and GHJournal.def("wrong_number_lookout").page == "Faces", "hang up -> wrong_number_lookout on the Faces page")
 	h.ring("pier")
-	ok(h.story_call_due("pier") == "" and h.answer("pier").ids[-1] == "helpline_lookout_errand", "one-time; the pirate now points up the cliff")
+	ok(h.story_call_due("pier") == "" and h.answer("pier").ids[-1] == "helpline_lookout_key", "one-time; the pirate now points at the lantern man's key")
 	# --- lookout gate + keeper
 	var lk := w.main.get_node("Lookout") as GHLookout
 	GHJournal.reset()
@@ -68,9 +69,33 @@ func _run() -> void:
 	ok(lk.interact("lookout_keeper")[0].contains("Go away") and not lk.unlocked(), "Vane: closed, no unlock without the message")
 	var go := []
 	lk.gate_opened.connect(func(): go.append(1))
+	# key only (no call): no reason to climb
+	w.main.set_meta("has_lookout_key", true)
+	ok(lk.gate_state() == "key" and lk.look_line("lookout_gate") == GHLookout.GATE_KEY_ONLY and lk.interact("lookout_gate") == [GHLookout.GATE_KEY_ONLY] and not lk.gate_open, "key only: 'A key, and no reason to climb.'")
+	w.main.remove_meta("has_lookout_key")
+	# call only: padlocked
 	GHJournal.add_entry("wrong_number_lookout", false)
 	for i in 3: await physics_frame
-	ok(lk.gate_open and go.size() == 1 and _ray(w, gate_a, gate_b).is_empty(), "after the call the chain drops (gate_opened)")
+	ok(lk.gate_state() == "call" and lk.interact("lookout_gate") == [GHLookout.GATE_CALL_ONLY] and not lk.gate_open and not _ray(w, gate_a, gate_b).is_empty(), "call only: padlocked, still chained")
+	# Alistair: tell him about Plume -> key
+	var ahs := lk.get_node("Hook_lantern_merchant") as GHHotspot
+	var mp := w.main.find_child("MarketPier", true, false) as Node3D
+	ok(ahs.collision_layer == 2 and load("res://rooms/demo/demo_room.gd").default_command(ahs) == NineVerbCommands.Commands.TALK_TO and mp != null and ahs.global_position.distance_to(mp.to_global(GHLookout.MERCHANT_SPOT)) < 1.5, "Alistair at the lantern booth, left-click talks")
+	var al := []
+	lk.alistair_line.connect(func(id): al.append(id))
+	var said_a := lk.interact("lantern_merchant")
+	ok(lk.has_key() and GHJournal.has_entry("lookout_key") and al.size() == GHLookout.ALISTAIR_KEY.size() and said_a.any(func(l): return String(l).contains("bath")), "telling Alistair about Plume's call -> lookout key (+ journal lookout_key)")
+	ok(lk.interact("lantern_merchant").any(func(l): return String(l).contains("third step")), "Alistair after: no second key")
+	var inv := root.get_node_or_null("I")
+	var cpl = root.get_node("C").get("player") if root.has_node("C") else null
+	if inv and cpl: ok(inv.is_item_in_inventory("LookoutKey"), "LookoutKey in the Popochiu inventory")
+	else: print("SKIP inventory check (no Popochiu player in the headless demo); flag has_lookout_key = %s" % w.main.dialogue.flags.has("has_lookout_key"))
+	ok(GHBoothHelpline.hint_for_progress(func(e): return GHJournal.has_entry(e)).id == "helpline_lookout_errand", "pirate then points up the cliff")
+	# both: Use drops the chain
+	ok(lk.gate_state() == "both" and lk.look_line("lookout_gate") == GHLookout.GATE_BOTH_LOOK and not lk.gate_open, "both: Look doesn't open it")
+	ok(lk.interact("lookout_gate") == [GHLookout.GATE_DROP], "both: Use -> the chain drops")
+	for i in 3: await physics_frame
+	ok(lk.gate_open and go.size() == 1 and _ray(w, gate_a, gate_b).is_empty(), "chain down, gate_opened, way clear")
 	var creaks := []
 	lk.stair_creak.connect(func(n, p): creaks.append(n))
 	w.place_player(Vector3(-11.0, 2.0, 43.2)); await process_frame; await process_frame
@@ -84,6 +109,7 @@ func _run() -> void:
 	ok(load("res://rooms/demo/demo_room.gd").default_command(lk.get_node("Hook_lookout_keeper")) == NineVerbCommands.Commands.TALK_TO, "left-click talks to Vane")
 	# --- soft hints
 	var none := func(_e): return false
+	ok(GHNpcHooks.soft_hint("crab", func(e): return e == "wrong_number_lookout").goal == "lookout_key", "soft hints point at the key after the call")
 	ok(GHNpcHooks.soft_hint("crab", none).goal == "crate_code" and GHNpcHooks.soft_hint("crab", none).text != "", "soft hint follows the helpline table")
 	var bad := []
 	for row in GHBoothHelpline.hints():
@@ -91,10 +117,10 @@ func _run() -> void:
 			var n: int = GHNpcHooks.soft_lines().goals.get(String(row.until), {}).get(k, []).size()
 			if n < 1 or n > 2: bad.append("%s/%s" % [row.until, k])
 	ok(bad.is_empty(), "1-2 soft lines per goal per NPC type %s" % [bad])
-	var after_call := func(e): return e == "wrong_number_lookout"
-	ok(GHNpcHooks.soft_hint("townsfolk", after_call).goal == "lookout_open", "soft hints nudge toward the lookout after the call")
+	var after_call := func(e): return e in ["wrong_number_lookout", "lookout_key"]
+	ok(GHNpcHooks.soft_hint("townsfolk", after_call).goal == "lookout_open", "soft hints nudge up the cliff once the key is in hand")
 	# cleanup persisted state
-	for f in ["booth_rang", "lookout_unlocked"]: dr.set_flag(f, false)
+	dr.flags.clear()   # (persist off)
 	GHJournal.reset()
 	print("RESULT: %s" % ("PASS" if fails == 0 else "FAIL (%d)" % fails))
 	quit(fails)

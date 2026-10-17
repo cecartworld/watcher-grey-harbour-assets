@@ -1,7 +1,7 @@
 {
  "_doc": "Booth helpline (GHBoothHelpline). The voice on the line is a gritty old pirate down a crackly analogue phone line: salty, cryptic, a bit funny, but every line must still work as a hint. Rows are checked in order; the first whose 'until' journal entry is missing is spoken. One voice clip per id (voice/helpline/<id>.ogg suggested). Pirate lines approved by CEC 16 Oct. Rows may carry \"after\": spoken only once that entry exists. Story calls (calls.*) are one-off, scripted, separate voices.",
  "voice": "old pirate, gravelly, amused; crackly analogue phone line (band-limited ~300-3400 Hz, hiss, a pop or two)",
- "status": "approved (CEC 16 Oct); calls.wrong_number_lookout and helpline_lookout_errand PLACEHOLDER",
+ "status": "approved (CEC 16 Oct); calls.wrong_number_lookout, helpline_lookout_key and helpline_lookout_errand PLACEHOLDER",
  "pickup": {
   "id": "helpline_pickup",
   "text": "Arr. Ye picked up. Most don't. Listen sharp, the line's older than I am, and I'm older than salt."
@@ -16,6 +16,13 @@
   "text": "Off the line, ye hooded bilge-whisperer! ...Sorry, matey. Night shift's crowded. Now then:"
  },
  "hints": [
+  {
+   "id": "helpline_lookout_key",
+   "after": "wrong_number_lookout",
+   "until": "lookout_key",
+   "status": "PLACEHOLDER",
+   "text": "Lookout man chained his own stairs, an' his brother keeps the key. Lantern stall on the Market pier. Mention the bath, an' duck."
+  },
   {
    "id": "helpline_lookout_errand",
    "after": "wrong_number_lookout",

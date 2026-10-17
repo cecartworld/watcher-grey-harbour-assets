@@ -10,6 +10,7 @@ func _run() -> void:
 	var w: Node3D = load("res://rooms/demo/demo_world.gd").new()
 	root.add_child(w)
 	for i in 20: await process_frame
+	w.main.dialogue.persist = false; w.main.dialogue.flags.clear()   # isolated flag state (shared user:// file)
 	GHNpcHooks.attach(w)
 	var h := w.main.get_node_or_null("BoothHelpline") as GHBoothHelpline
 	ok(h != null and h.booths.has("pier") and h.booths.has("beach"), "helpline on both booths")

@@ -169,7 +169,7 @@ static func handle(room: Node, hs: Node, cmd: int) -> bool:
 		hl.hang_up(bid, String(r.get("call", "hint")))
 		if walk_in: await hl.booth.leave(world)
 		return true
-	if kind == "lookout_gate" or kind == "lookout_keeper":   # CEC 16 Oct: GHLookout errand
+	if kind in ["lookout_gate", "lookout_keeper", "lantern_merchant"]:   # CEC 16 Oct: GHLookout errand
 		var lk = hs.get_meta("lookout")
 		if cmd == V.LOOK_AT:
 			await _psay(room, lk.look_line(kind))

@@ -2,18 +2,21 @@ class_name GHLookout
 extends Node3D
 ## Lookout errand (CEC 16 Oct). Canon names: Vane Brackett, Lookout keeper (PUZZLES R2.10, Cliff stairs & Lookout).
 ##  * The cliff stairs (TownColliders GH_COL_V6_FlightRamp_0..2 + StairTopRamp, foot at about (-13, 0, 43.2), reached
-##    from the north end of Stair Alley) are chained until journal entry wrong_number_lookout (the salesman's wrong
-##    number on the Pier 1 booth). Before then: "not my business".
+##    from the north end of Stair Alley) are chained and padlocked (P2.35). CEC 16 Oct: the chain comes down (Use on it)
+##    only with BOTH journal entry wrong_number_lookout (Plume's wrong number on the Pier 1 booth) AND I.lookout_key.
+##  * I.lookout_key (P2.34): Alistair Brackett, the lantern merchant (Market pier, LAMPS & LANTERNS booth). The canon
+##    trigger (Finkman's Bottle of Laughter) isn't built yet, so for now telling Alistair about Plume's call for his
+##    brother gets the key (inventory item LookoutKey + journal lookout_key). Swap in the bottle trade later.
 ##  * Top of the cliff (y ~12.8): Vane Brackett by the shed. Tell him Plume rang -> dialogue flag "lookout_unlocked" and
 ##    journal lookout_open.
 ## Signals for Cornelius: stair_creak(step: int, pos: Vector3) every ~0.55 m climbed on the rickety stairs,
 ## gate_opened (the chain drops), keeper_line(line_id).
-## NOTE (for CEC): canon P2.34/P2.35 gate these stairs with I.lookout_key from Alistair Brackett; this errand is the
-## new gate requested 16 Oct. The key chain is untouched (not built in code yet).
+## alistair_line(line_id) for his voice clips.
 
 signal stair_creak(step: int, pos: Vector3)
 signal gate_opened
 signal keeper_line(line_id: String)
+signal alistair_line(line_id: String)
 
 const GATE_CENTRE := Vector3(-13.1, 1.1, 43.25)
 const GATE_SIZE := Vector3(2.6, 2.2, 1.5)
@@ -22,6 +25,22 @@ const STEP_M := 0.55
 const KEEPER_POS := Vector3(-2.4, 12.82, 52.7)
 const LOOK_GATE := "A rusty chain across the foot of the cliff stairs. A tin sign: LOOKOUT CLOSED. KEEPER NOT RECEIVING."
 const LOOK_GATE_OPEN := "The chain lies in the weeds. The stairs go up the cliff in rickety switchbacks."
+const LOOK_ALISTAIR := "Alistair Brackett, the lantern merchant. Gloomy as a wet wick, polishing a lantern that's already clean."
+const MERCHANT_SPOT := Vector3(11.2, 0.0, 3.25)   # MarketPier local: behind the LAMPS & LANTERNS counter
+## Chain lines per state (CEC 16 Oct). "none" also gets the canon P2.35 line.
+const GATE_CALL_ONLY := "I've a message for him, but the chain's padlocked."
+const GATE_KEY_ONLY := "A key, and no reason to climb."
+const GATE_BOTH_LOOK := "Padlocked. But I've the key, and a message to deliver."
+const GATE_DROP := "The key turns. The padlock falls open and the chain drops into the weeds."
+const GATE_UNION := "Ghosts walk through walls. Not through padlocks. Union rules."
+## Alistair, PLACEHOLDER, ids for voicing (voice/lookout/<id>.ogg).
+const ALISTAIR_GLOOM := [{"id": "alistair_gloom", "text": "Lamps and lanterns. Light, for people who've still somewhere to go."}]
+const ALISTAIR_KEY := [
+	{"id": "alistair_key_01", "text": "Plume? Percy Plume? The man who sold me a sea shanty with a bath in it."},
+	{"id": "alistair_key_02", "text": "I was in that bath when she slipped her moorings. Drifted right past the lookout, soap and all. Vane laughed so hard the flag came down. We haven't spoken since."},
+	{"id": "alistair_key_03", "text": "And now Plume's after him. Somebody ought to warn the old goat. Here: the key to his chain. He gave it me the day he locked himself in. 'For emergencies.'"},
+	{"id": "alistair_key_04", "text": "A salesman counts. Tell him... tell him the bath still floats."}]
+const ALISTAIR_AFTER := [{"id": "alistair_after", "text": "Go on, then. Mind the third step from the top. It bit me too, once."}]
 const LOOK_KEEPER := "Vane Brackett, the lookout keeper. Eyes on the horizon, back to the town. He hasn't blinked since I got up here."
 ## PLACEHOLDER dialogue, ids for voicing (voice/lookout/<id>.ogg).
 const KEEPER_CLOSED := [{"id": "vane_closed", "text": "Lookout's closed. I'm looking out. Go away."}]
@@ -37,6 +56,7 @@ var main: Node3D
 var gate_body: StaticBody3D
 var chain: Node3D
 var keeper: Node3D
+var alistair: Node3D
 var gate_open := false
 var steps := 0
 var _last := Vector3.INF
@@ -110,7 +130,53 @@ func _build(world: Node3D) -> void:
 	var scope := CylinderMesh.new(); scope.top_radius = 0.03; scope.bottom_radius = 0.045; scope.height = 0.5
 	_prim(keeper, scope, Vector3(0.12, 1.5, 0.3), Color("#b08a4a"), Vector3(80, 0, 0))
 	_hook(world, "Vane Brackett", "lookout_keeper", KEEPER_POS + Vector3(0, 0.95, 0), Vector3(0.8, 1.9, 0.8), LOOK_KEEPER, true)
+	_build_alistair(world)
 	_sync()
+
+func _figure(nm: String, at: Vector3, coat: Color, yaw: float) -> Node3D:
+	var f := Node3D.new(); f.name = nm; add_child(f); f.global_position = at; f.rotation_degrees.y = yaw
+	var body := CapsuleMesh.new(); body.radius = 0.23; body.height = 1.42
+	_prim(f, body, Vector3(0, 0.71, 0), coat)
+	var head := SphereMesh.new(); head.radius = 0.13; head.height = 0.26
+	_prim(f, head, Vector3(0, 1.55, 0), Color("#e8dcc0"))
+	return f
+
+## Alistair Brackett behind the LAMPS & LANTERNS counter (placeholder figure, like Vane): faces the aisle.
+func _build_alistair(world: Node3D) -> void:
+	var mp := main.find_child("MarketPier", true, false) as Node3D
+	var at := mp.to_global(MERCHANT_SPOT) if mp else MERCHANT_SPOT
+	alistair = _figure("AlistairBrackett", at, Color("#3a2f3f"), 0.0)
+	var scarf := BoxMesh.new(); scarf.size = Vector3(0.36, 0.08, 0.3)
+	_prim(alistair, scarf, Vector3(0, 1.36, 0), Color("#6e2a22"))
+	_hook(world, "Alistair Brackett", "lantern_merchant", at + Vector3(0, 0.9, 0), Vector3(0.8, 1.8, 0.8), LOOK_ALISTAIR, true)
+
+## I.lookout_key: Popochiu inventory item "LookoutKey" (when the Popochiu player exists), else the dialogue flag
+## has_lookout_key / journal lookout_key (headless 3D demo, tests).
+func has_key() -> bool:
+	if GHJournal.has_entry("lookout_key") or main.has_meta("has_lookout_key"): return true
+	var r := _runner()
+	if r != null and r.get("flags") is Dictionary and r.flags.has("has_lookout_key"): return true
+	var inv := get_tree().root.get_node_or_null("I") if is_inside_tree() else null
+	return inv != null and _popochiu_player() != null and inv.is_item_in_inventory("LookoutKey")
+
+func _popochiu_player() -> Node:
+	var c := get_tree().root.get_node_or_null("C") if is_inside_tree() else null
+	return c.get("player") if c else null
+
+func give_key() -> void:
+	main.set_meta("has_lookout_key", true)
+	var r := _runner()
+	if r and r.has_method("set_flag"): r.set_flag("has_lookout_key")
+	GHJournal.trigger("give:lookout_key")
+	var inv := get_tree().root.get_node_or_null("I") if is_inside_tree() else null
+	if inv and _popochiu_player() != null:
+		var it = inv.get_item_instance("LookoutKey")
+		if it: inv.add_item(it)
+
+func gate_state() -> String:
+	if gate_open: return "open"
+	var m := has_message(); var k := has_key()
+	return "both" if m and k else ("call" if m else ("key" if k else "none"))
 
 func has_message() -> bool: return GHJournal.has_entry("wrong_number_lookout")
 
@@ -121,14 +187,17 @@ func unlocked() -> bool:
 	var r := _runner()
 	return (r != null and r.get("flags") is Dictionary and r.flags.has("lookout_unlocked")) or main.has_meta("lookout_unlocked") or GHJournal.has_entry("lookout_open")
 
+## Progress already made (Vane met) keeps the chain down on reload; otherwise only Use with call + key drops it.
 func _sync() -> void:
-	var want := has_message() or unlocked()
-	if want == gate_open: return
-	gate_open = want
-	(gate_body.get_child(0) as CollisionShape3D).disabled = want
+	if unlocked() and not gate_open: open_gate()
+
+func open_gate() -> void:
+	if gate_open: return
+	gate_open = true
+	(gate_body.get_child(0) as CollisionShape3D).disabled = true
 	for n in chain.get_children():   # the chain drops into the weeds
-		if n is Node3D: (n as Node3D).position.y = 0.05 if want else (n as Node3D).position.y
-	if want: gate_opened.emit()
+		if n is Node3D: (n as Node3D).position.y = 0.05
+	gate_opened.emit()
 
 func _process(_dt: float) -> void:
 	_sync()
@@ -141,15 +210,44 @@ func _process(_dt: float) -> void:
 		stair_creak.emit(steps, p)
 
 func look_line(kind: String) -> String:
-	if kind == "lookout_gate": return LOOK_GATE_OPEN if gate_open else LOOK_GATE
-	return LOOK_KEEPER
+	if kind == "lantern_merchant": return LOOK_ALISTAIR
+	if kind != "lookout_gate": return LOOK_KEEPER
+	match gate_state():
+		"open": return LOOK_GATE_OPEN
+		"call": return GATE_CALL_ONLY
+		"key": return GATE_KEY_ONLY
+		"both": return GATE_BOTH_LOOK
+	return LOOK_GATE
+
+func _alistair() -> Array:
+	var out := []
+	var seq: Array = ALISTAIR_GLOOM
+	if has_key(): seq = ALISTAIR_AFTER
+	elif has_message():
+		out.append("I tell him, into the lantern smoke: Percy Plume rang the pier box, looking for his brother.")
+		seq = ALISTAIR_KEY
+	for d in seq:
+		alistair_line.emit(String(d.id))
+		out.append("Alistair Brackett: \"%s\"" % d.text)
+	if seq == ALISTAIR_KEY:
+		give_key()
+		out.append("He sets an old iron key on the counter, and doesn't look to see who takes it. I take it.")
+	elif seq == ALISTAIR_GLOOM: out.append("He's talking to his lanterns. I've nothing to tell him.")
+	return out
 
 ## Lines spoken for USE/TALK on the gate or the keeper. Talking to Vane with the message delivers it.
 func interact(kind: String) -> Array:
 	_sync()
+	if kind == "lantern_merchant": return _alistair()
 	if kind == "lookout_gate":
-		return ["The chain's down. The stairs creak just looking at them."] if gate_open else \
-			[LOOK_GATE, "Not my business. Nobody's sent me up there."]
+		match gate_state():
+			"open": return ["The chain's down. The stairs creak just looking at them."]
+			"call": return [GATE_CALL_ONLY]
+			"key": return [GATE_KEY_ONLY]
+			"both":
+				open_gate()
+				return [GATE_DROP]
+		return [LOOK_GATE, GATE_UNION, "Not my business. Nobody's sent me up there."]
 	var seq: Array
 	var out := []
 	if unlocked(): seq = KEEPER_AFTER

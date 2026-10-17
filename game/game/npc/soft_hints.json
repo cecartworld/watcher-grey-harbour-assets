@@ -2,6 +2,38 @@
  "_doc": "Soft hints (CEC 16 Oct): townsfolk nudge gently and indirectly toward the next goal. Goal = the 'until' journal id of the first unsolved helpline_lines.json hint row (same progress table as the booth pirate). goal -> kind -> [{id,text}]. kinds: crab, librarian, townsfolk (talk), patron (overheard on Look in the Tavern), market (no market NPCs yet; lines kept for later). ~1 in 3 talks swap the usual chatter for one of these. One voice clip per id.",
  "status": "PLACEHOLDER, CEC to approve",
  "goals": {
+  "lookout_key": {
+   "crab": [
+    {
+     "id": "soft_lookout_key_crab_1",
+     "text": "Keys are issued by next of kin. Lantern division. Market pier. We merely stamp the envelope."
+    }
+   ],
+   "librarian": [
+    {
+     "id": "soft_lookout_key_librarian_1",
+     "text": "Brothers who don't speak still keep each other's keys, dear. The lantern man has kept his a long time."
+    }
+   ],
+   "townsfolk": [
+    {
+     "id": "soft_lookout_key_townsfolk_1",
+     "text": "The lantern fellow on the Market pier and the lookout man are brothers, you know. Not that either would say so."
+    }
+   ],
+   "patron": [
+    {
+     "id": "soft_lookout_key_patron_1",
+     "text": "Alistair Brackett keeps a key on a string round his neck. Won't say what it opens. Won't say anything."
+    }
+   ],
+   "market": [
+    {
+     "id": "soft_lookout_key_market_1",
+     "text": "Ask the lantern man next door about his brother. Go on. Then duck."
+    }
+   ]
+  },
   "lookout_open": {
    "crab": [
     {

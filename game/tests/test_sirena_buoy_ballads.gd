@@ -18,9 +18,11 @@ func _run() -> void:
 	var b: Node3D = m.get_meta("layout_buoy")
 	var pl: CharacterBody3D = m.get_node("Player")
 	b.session_played.clear()
-	var FL := ["sirena_ballad_1_heard", "sirena_ballad_2_heard", "sirena_ballad_3_heard", "journal_sirena_song_1",
-		"journal_sirena_song_2", "journal_sirena_song_3", "sirena_moonbath_done"]
-	for f in FL: m.dialogue.set_flag(f, false)       # clean slate (flags persist in user://)
+	# Isolated state: other tests (and other agents' runs on this shared box) write user://watcher_dialogue_state.json,
+	# and any story flag choose_ballad() reads (booth_rang, sirena_next_ballad_*) changes which ballad comes next.
+	# So: no persistence for this run, and start from an empty in-memory flag set.
+	m.dialogue.persist = false
+	m.dialogue.flags.clear()
 	m.day_night.set("period", "noon")
 	var ha := root.find_child("HarbourAudio", true, false)
 	ok(ha != null and ha.has_method("play_sirena_ballad"), "HarbourAudio ballads available")
@@ -63,7 +65,7 @@ func _run() -> void:
 	ok(b.ballad == 0 and b.moonbath_ready() == false, "walk away stops; Moonbath is one-time")
 	pl.global_position = mp + Vector3(0, 0.5, 1); await _frames(3)
 	ok(b.ballad != 3, "Moonbath does not repeat")
-	for f in FL: m.dialogue.set_flag(f, false)       # leave the player's saved flags as they were
+	m.dialogue.flags.clear()                        # (persist is off, so the saved flags were never touched)
 	b.start_ballad(1); w.queue_free(); await _frames(2)
 	ok(ha == null or ha.get_sirena_ballad_index() == 0, "scene change stops the ballad")
 	print("RESULT: %s" % ("PASS" if fails == 0 else "FAIL (%d)" % fails))
