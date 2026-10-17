@@ -18,8 +18,12 @@ func _run() -> void:
 	ok(apron != null and apron.material_override is ShaderMaterial, "sand apron with the beach shader")
 	if apron:
 		var sm := apron.material_override as ShaderMaterial
-		var sand: Color = sm.get_shader_parameter("sand")
-		ok(sand.get_luminance() > 0.6 and sand.r > sand.b, "apron is light, warm sand (lum %.2f)" % sand.get_luminance())
+		var sv: Vector3 = sm.get_shader_parameter("sand")
+		var beach := GHBureauBeach.sample_beach_albedo(b)
+		var dv := Vector3(beach.r, beach.g, beach.b) - sv
+		ok(maxf(absf(dv.x), maxf(absf(dv.y), absf(dv.z))) < 0.02, "apron colour matches the main beach albedo (%s vs %s)" % [sv, beach])
+		ok(sv.x > sv.y and sv.y > sv.z, "apron is warm tan, not grey (%s)" % sv)
+		ok(not sm.shader.code.contains("void light()") and sm.shader.code.contains("diffuse_burley"), "apron lit like the town ground (built-in burley), so value matches")
 		ok(sm.shader.code.contains("shadows_disabled"), "apron ignores the moon shadows that made it black")
 		var a := apron.get_aabb()
 		ok(a.size.x > 4.0 and absf(a.get_center().x - b.global_position.x) < 0.2, "apron centred under the Bureau (%.1f m)" % a.size.x)
@@ -29,6 +33,10 @@ func _run() -> void:
 	if tm:
 		var wood: Color = tm.get_shader_parameter("wood")
 		ok(wood.r > wood.g and wood.g > wood.b and wood.get_luminance() > 0.4, "table is light brown wood")
+	for sh in bb.find_children("Shell_*", "Node3D", false, false):
+		var mm := (sh.get_child(0) as MeshInstance3D).material_override as StandardMaterial3D
+		ok(mm.albedo_color.r > mm.albedo_color.b + 0.1, "%s is cream / bone, not blue-white" % sh.name)
+		break
 	var shells := bb.find_children("Shell_*", "Node3D", false, false) if bb else []
 	ok(shells.size() >= 6 and shells.size() <= 10, "%d seashells" % shells.size())
 	var near := 0

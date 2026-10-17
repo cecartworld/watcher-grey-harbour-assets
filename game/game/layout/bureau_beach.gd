@@ -21,9 +21,11 @@ const SHELLS := [
 	[1.30, -0.35, 0.04, 200.0, 0], [0.70, 1.30, 0.06, 40.0, 0],   # last one: the note shell
 ]
 const NOTE_SHELL := 7
-const SAND := Color(0.66, 0.61, 0.52)      # light warm beach sand (Watcher palette, a pass lighter than the castle)
+const SAND := Color(0.235, 0.184, 0.137)   # fallback: main beach vertex colour (TownGround_1_-2, #3c2f23)
+const APRON_R := 3.6                        # covers the near-black wet-sand band round the Bureau too
+static var beach_albedo := SAND
 const WOOD := Color(0.66, 0.49, 0.32)      # light brown table wood
-const PALE := [Color("#e8dcc8"), Color("#d9c7b4"), Color("#efe4d6"), Color("#cdbfae")]
+const PALE := [Color("#d8bf96"), Color("#cdb187"), Color("#e0caa6"), Color("#c4a77e")]   # cream / bone
 
 static func apply(bureau: Node3D) -> void:
 	if bureau == null or bureau.has_node("BureauBeach"): return
@@ -45,9 +47,37 @@ static func _ground_y(bureau: Node3D, p: Vector3, fallback: float) -> float:
 	var h := space.intersect_ray(q)
 	return h.position.y if not h.is_empty() else fallback
 
+## Main beach albedo: the most common light (non-wet) TownGround vertex colour within 14 m of the Bureau.
+static func sample_beach_albedo(bureau: Node3D) -> Color:
+	var main := bureau.get_parent()
+	var town := main.get_node_or_null("Town") if main else null
+	if town == null: return SAND
+	var c := bureau.global_position
+	var hist := {}
+	for n in town.get_children():
+		if not (n is MeshInstance3D and String(n.name).begins_with("TownGround")): continue
+		var mi := n as MeshInstance3D
+		for si in mi.mesh.get_surface_count():
+			var a := mi.mesh.surface_get_arrays(si)
+			var col = a[Mesh.ARRAY_COLOR]
+			if col == null or col.is_empty(): continue
+			var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+			for i in v.size():
+				var w := mi.global_transform * v[i]
+				if Vector2(w.x - c.x, w.z - c.z).length() > 14.0: continue
+				var cc: Color = col[i]
+				if cc.get_luminance() < 0.15: continue   # the near-black wet band is what we cover, not match
+				var k := cc.to_html(false)
+				hist[k] = int(hist.get(k, 0)) + 1
+	var best := ""; var bn := 0
+	for k in hist:
+		if hist[k] > bn: best = k; bn = hist[k]
+	return Color(best) if best != "" else SAND
+
 static func _apron(bureau: Node3D, root: Node3D) -> void:
 	var c := bureau.global_position
-	var R := 2.6; var N := 18
+	var R := APRON_R; var N := 24
+	beach_albedo = sample_beach_albedo(bureau)
 	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var base_y := c.y - 0.06
 	var ys := []
@@ -67,7 +97,7 @@ static func _apron(bureau: Node3D, root: Node3D) -> void:
 	var mi := MeshInstance3D.new(); mi.name = "SandApron"; mi.mesh = st.commit()
 	var sm := ShaderMaterial.new(); sm.shader = preload("res://game/look/bureau_beach.gdshader")
 	sm.set_shader_parameter("grain", GHWorldV2._noise_tex(0.08, 256))
-	sm.set_shader_parameter("sand", SAND); sm.set_shader_parameter("centre", c); sm.set_shader_parameter("radius", R)
+	sm.set_shader_parameter("sand", Vector3(beach_albedo.r, beach_albedo.g, beach_albedo.b)); sm.set_shader_parameter("centre", c); sm.set_shader_parameter("radius", R)
 	mi.material_override = sm; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(mi)
 	mi.global_transform = Transform3D.IDENTITY   # vertices are world-space
@@ -104,7 +134,7 @@ static func _shells(bureau: Node3D, root: Node3D) -> void:
 		n.global_rotation_degrees = Vector3(0 if d[4] == 0 else 80, float(d[3]), 0)
 		var mi := MeshInstance3D.new(); mi.mesh = _shell_mesh(int(d[4]), s)
 		var m := StandardMaterial3D.new(); m.albedo_color = PALE[i % PALE.size()]; m.roughness = 0.9
-		m.emission_enabled = true; m.emission = PALE[i % PALE.size()] * 0.18
+		m.emission_enabled = true; m.emission = PALE[i % PALE.size()]; m.emission_energy_multiplier = 0.1   # warm, so moonlight does not turn them blue-white
 		mi.material_override = m; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if d[4] == 1: mi.position = Vector3(0, s * 0.5, 0)
 		n.add_child(mi)

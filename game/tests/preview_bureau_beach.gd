@@ -17,11 +17,18 @@ func _run() -> void:
 	var c := b.global_position
 	world.place_player(c + Vector3(-3.5, 0.3, 3.0))
 	for i in 60: await physics_frame
-	await _shot(world, o + "/bureau_beach_top.png", c + Vector3(0.0, 3.6, 1.6), c, 55.0)
+	await _shot(world, o + "/bureau_beach_top_v2.png", c + Vector3(0.0, 3.6, 1.6), c, 55.0)
+	await _shot(world, o + "/bureau_beach_wide_v2.png", c + Vector3(-1.0, 4.5, 9.0), c + Vector3(0, -0.2, 0), 55.0)   # wide standing / main-camera style
+	var img := root.get_texture().get_image(); var cam := root.get_camera_3d()
+	for d in [1.5, 2.5, 4.5, 6.0]:
+		var sp := cam.unproject_position(c + Vector3(0, -0.05, d))
+		print("[bureau_beach] ground d=%.1f %s" % [d, img.get_pixelv(Vector2i(sp)).to_html(false)])
 	var t := b.global_transform * Vector3(0.8, 0.1, 0.9)
 	var bk := (b.global_transform.basis * Vector3(0, 0, 1)).normalized()
 	await _shot(world, o + "/bureau_beach_closeup.png", t + bk * 0.9 + Vector3(0, 0.55, 0), t + Vector3(0, -0.05, 0), 50.0)
 	var ns: Node3D = b.get_node("BureauBeach/Shell_Note")
+	var np0 := ns.global_position
+	await _shot(world, o + "/bureau_note_shell_v2.png", np0 + bk * 0.35 + Vector3(0.1, 0.28, 0), np0, 40.0)   # intact, note peeking out
 	GHJournal.reset()
 	var r := GHBureauBeach.reveal(ns)
 	var cl := CanvasLayer.new(); cl.layer = 80; root.add_child(cl)
