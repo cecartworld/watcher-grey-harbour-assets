@@ -132,6 +132,20 @@ Lines are **original writing** that nods to the series; short quoted phrases are
 - **"Rummage says hello."** [after P2.75] (1x) → *"Does he? …Tell him the token's still warm."* (no reunion)
 - **"Bye."** → *"Mind the harpoon sign, love."*
 
+### 1.17 Mortimer Gorm (Tavern, the GREY MERCY's diver) [PROPOSAL; P2.76]
+*Name nod: **Coo-ee-oh** is the proud island queen in L. Frank Baum's* Glinda of Oz *(1920), whose glass-domed city sinks to the bottom of a lake and is raised again: an echo of the Sea Lab under glass. Obscure on purpose.*
+**Opener:** *"Pull up a stool, shadow. You look like a man who's lost a girl. I've got one. Coo-ee-oh."*
+- **"Tell me about her."** (P) → *"Proud. A little cold. Sank once, rose again, never apologised. Best figure in the harbour."*
+  - **"Where is she now?"** → *"Waiting for me past the cliff. Northwest. She doesn't like crowds."*
+  - **"Does she love you back?"** → *"She hums when the tide turns. Like a hymn. That's love, or rigging."*
+  - **"What does she do at night?"** → *"Every new moon she takes us out to the glass place. The scientists pay well. Don't ask what for. I don't."*
+- **"Has she always been yours?"** (1x) → *"New captain, new paint, new name on the bow: GREY MERCY. Crew still calls her Coo-ee-oh. Bad luck to rename a lady."* **← reveal: she's a ship**
+  - **"Who was her old captain?"** → *"Some peg-legged old salt. Captain says he gave her up. Captain says a lot of things."* (Mortimer doesn't know she was stolen)
+  - **"Can anyone go aboard?"** → *"Not past Bartley on the gangway. Mind you, Bartley would sell his mother for a sweet."* (Jelly Joy hint → PL.01) [PROPOSAL guard name]
+- **"A grog for you?"** [needs 1 I.groten] → unlocks the chain early; Brandy: *"His usual. He toasts a boat."*
+- **"Bye."** → *"If you see her, tell her Mortimer's ashore. She'll pretend not to care."*
+→ `J.cooeeoh`. Shown to Rummage: *"Coo-ee-oh. They kept her name. Good. Then she still knows me."* (P2.60/P2.72)
+
 ### 1.12 Hiram Skiff & Morwenna Tide (canoe fishermen)
 - **"Row us?"** → P2.09
 - **"Strange catches?"** (1x) → Hiram: *"Caught something in a human coat once. Threw it back. It waved."* (name bank)
