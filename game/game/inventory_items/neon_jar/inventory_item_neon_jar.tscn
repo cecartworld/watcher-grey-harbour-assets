@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://game/inventory_items/neon_jar/neon_jar_icon.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/inventory_items/neon_jar/inventory_item_neon_jar.gd" id="1_script"]
+
+[node name="ItemNeonJar" type="TextureRect"]
+texture_filter = 1
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 0
+stretch_mode = 5
+script = ExtResource("1_script")
+script_name = "NeonJar"
+description = "Neon jar (toxic)"
+max_quantity = 3
+texture = ExtResource("2_icon")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

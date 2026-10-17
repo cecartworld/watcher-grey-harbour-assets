@@ -1,0 +1,360 @@
+class_name GHLens
+extends Node3D
+## The Watcher's binoculars (PUZZLES P1.02 F_LENSES; CEC 17 Oct): he never hands them over, he raises them and the
+## Revenant borrows the view. Left-click his binoculars (chest-height hotspot on the pier-end Watcher; his body below
+## stays "talk") -> choose a view. Phone-light: one pinned telephoto camera or a painted 2D panel, plus a mask shader.
+##  * "blimp" (P1.07): the PSY-CORP airship drifts across the far sky now and then (GHLens blimp, PERIOD/CROSS below).
+##    While it passes, the view goes INSIDE the gondola window [CANON]: a gull scientist writes the code slowly.
+##    Seeing all of it -> GHJournal.trigger("lens:blimp_window") -> crate_code.
+##  * "lighthouse" (P2.10): after dark the lamp blinks the number in groups (4 blinks, pause, 3 blinks: 43). One full
+##    count -> GHJournal.trigger("lens:lighthouse_night") -> lamp_number. By day: "It's sleeping."
+## Both codes are read from journal_entries.json ("code" of crate_code / lamp_number): the one place to swap them.
+## Signals for Cornelius: lens_raised(view_id), lens_lowered, blimp_digit(i, digit), lamp_blink(on).
+
+signal lens_raised(view_id: String)
+signal lens_lowered
+signal blimp_digit(i: int, digit: String)
+signal lamp_blink(on: bool)
+
+const VIEWS := ["blimp", "lighthouse"]
+const VIEW_NAMES := {"blimp": "The airship", "lighthouse": "The lighthouse"}
+const BLIMP_PERIOD := 240.0      # s per Day-cycle loop; it drifts across for BLIMP_CROSS of them
+const BLIMP_CROSS := 120.0
+const BLIMP_Y := 46.0
+const BLIMP_Z := -230.0
+const BLIMP_X := Vector2(-190.0, 190.0)
+const LAMP_FALLBACK := Vector3(-150.0, 23.0, -170.0)
+const BLINK_ON := 0.32
+const BLINK_OFF := 0.32
+const GROUP_GAP := 1.1
+const CYCLE_GAP := 2.2
+const NEAR_M := 4.5
+const LOOK_BINOCULARS := "His binoculars: old brass, on a strap round his neck. He raises them for no one. Almost no one."
+const NO_JOURNAL := "He keeps the binoculars to his eyes. Mine, the stance says. Maybe if I had something of his to trade looks for."
+const TOO_FAR := "The Watcher's out at the end of the main pier. I'd have to stand beside him to borrow the view."
+const RAISE := "The Watcher raises his binoculars and holds still, so I can look along them."
+const BLIMP_GONE := "Gone. It'll drift back; everything here does."
+const BLIMP_DONE := "He underlines it twice and lets the curtain fall. %s. People only write that slowly when it's a secret."
+const LIGHT_DAY := "It's sleeping. Lighthouses are nocturnal."
+const LIGHT_DONE := "Four, then three. Forty-three, over and over, like it's been counting a long time."
+
+static var time_scale := 1.0     # tests / previews speed the views up
+static var require_journal := true
+
+var main: Node3D
+var world: Node3D
+var watcher: Node3D
+var hook: GHHotspot
+var blimp: Node3D
+var blimp_phase := 30.0          # starts mid-pass so it's findable early
+var lamp: MeshInstance3D
+var lamp_light: OmniLight3D
+var lamp_pos := LAMP_FALLBACK
+var _lamp_t := 0.0
+var viewing := ""
+var overlay: CanvasLayer
+
+static func attach(w: Node3D) -> GHLens:
+	var m: Node3D = w.main
+	if m.has_node("Lens"): return m.get_node("Lens")
+	var l := GHLens.new(); l.name = "Lens"; l.main = m; l.world = w
+	m.add_child(l)
+	l._build()
+	return l
+
+static func code_of(entry: String) -> String:
+	return String(GHJournal.def(entry).get("code", ""))
+
+func _mat(c: Color, emit := 0.0) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new(); m.albedo_color = c; m.roughness = 0.85
+	if emit > 0.0: m.emission_enabled = true; m.emission = c; m.emission_energy_multiplier = emit
+	return m
+
+func _build() -> void:
+	watcher = main.get_node_or_null("Watcher") as Node3D
+	var lr := main.find_child("GH_LHLampRoom", true, false) as MeshInstance3D
+	if lr: lamp_pos = (lr.global_transform * lr.get_aabb()).get_center()
+	_build_lamp()
+	_build_blimp()
+	if watcher: _build_hook()
+
+func _build_hook() -> void:
+	hook = GHHotspot.new()
+	hook.setup("Watcher's binoculars", Vector3.ZERO, Vector3(0.9, 0.7, 0.9), LOOK_BINOCULARS, "", false)
+	hook.name = "Hook_Binoculars"
+	hook.collision_layer = 1 << (world.HOTSPOT_LAYER - 1); hook.collision_mask = 0; hook.monitoring = false
+	add_child(hook); hook.global_position = watcher.global_position + Vector3(0, 1.65, 0)
+	hook.walk_to = watcher.global_position + Vector3(0, 0, 1.6)
+	hook.set_meta("npc_id", "binoculars"); hook.set_meta("npc_kind", "binoculars"); hook.set_meta("talkable", false)
+	hook.set_meta("lens", self)
+	# the room's own "The Watcher" hotspot: keep it to his body below the binoculars, and make left-click talk
+	# (it was look-only, so with the verb bar hidden left-click only walked to him)
+	var wh := main.get_node_or_null("The_Watcher") as GHHotspot
+	if wh:
+		wh.set_meta("npc_id", "Watcher"); wh.set_meta("npc_kind", "watcher"); wh.set_meta("talkable", true)
+		var cs := wh.get_child(0) as CollisionShape3D
+		if cs and cs.shape is BoxShape3D:
+			var bs := (cs.shape as BoxShape3D).duplicate() as BoxShape3D
+			bs.size.y = 1.3; cs.shape = bs; cs.position.y = -0.35
+
+func _build_lamp() -> void:
+	lamp = MeshInstance3D.new(); lamp.name = "LensLamp"
+	var sm := SphereMesh.new(); sm.radius = 1.5; sm.height = 3.0; lamp.mesh = sm
+	var lm := _mat(Color("#ffd98a"), 0.0)
+	# The lantern room is an opaque box, so the flash sits just proud of it on the harbour side, unfogged.
+	lm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; lm.disable_fog = true
+	lamp.material_override = lm; lamp.visible = false
+	lamp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(lamp)
+	var toward := (_eye() - lamp_pos) * Vector3(1, 0, 1)
+	lamp.global_position = lamp_pos + toward.normalized() * 2.4
+	lamp_light = OmniLight3D.new(); lamp_light.light_color = Color("#ffd98a"); lamp_light.omni_range = 18.0
+	lamp_light.light_energy = 0.0; lamp_light.shadow_enabled = false
+	add_child(lamp_light); lamp_light.global_position = lamp_pos
+
+func _build_blimp() -> void:
+	blimp = Node3D.new(); blimp.name = "Blimp"; add_child(blimp)
+	var env := SphereMesh.new(); env.radius = 1.0; env.height = 2.0; env.radial_segments = 20; env.rings = 10
+	var e := MeshInstance3D.new(); e.mesh = env; e.scale = Vector3(11.0, 3.4, 3.4); e.material_override = _mat(Color("#8a8574"))
+	blimp.add_child(e)
+	for f in [-1.0, 1.0]:   # tail fins
+		var fin := BoxMesh.new(); fin.size = Vector3(2.4, 2.6, 0.12)
+		var fm := MeshInstance3D.new(); fm.mesh = fin; fm.position = Vector3(-10.0, 0, 0); fm.rotation_degrees.x = 90.0 * (f + 1.0) * 0.5
+		fm.material_override = _mat(Color("#5f5a4c")); blimp.add_child(fm)
+	var gb := BoxMesh.new(); gb.size = Vector3(5.0, 1.4, 1.6)
+	var g := MeshInstance3D.new(); g.mesh = gb; g.position = Vector3(0, -4.2, 0); g.material_override = _mat(Color("#3b2f26"))
+	blimp.add_child(g)
+	var wb := BoxMesh.new(); wb.size = Vector3(1.0, 0.6, 1.7)
+	var win := MeshInstance3D.new(); win.mesh = wb; win.position = Vector3(0.6, -4.15, 0); win.material_override = _mat(Color("#ffcf7a"), 1.6)
+	blimp.add_child(win)
+	var lb := Label3D.new(); lb.text = "PSY-CORP"; lb.font_size = 160; lb.pixel_size = 0.02; lb.modulate = Color("#e8dcc0")
+	lb.outline_size = 0; lb.position = Vector3(0, 0, 3.45); blimp.add_child(lb)
+	_place_blimp()
+
+func blimp_passing() -> bool:
+	return fmod(blimp_phase, BLIMP_PERIOD) < BLIMP_CROSS
+
+func _place_blimp() -> void:
+	var p := fmod(blimp_phase, BLIMP_PERIOD)
+	blimp.visible = p < BLIMP_CROSS
+	blimp.global_position = Vector3(lerpf(BLIMP_X.x, BLIMP_X.y, clampf(p / BLIMP_CROSS, 0.0, 1.0)), BLIMP_Y, BLIMP_Z)
+
+func _period() -> String:
+	var dn = main.get("day_night")
+	return String(dn.get("period")) if dn and dn.get("period") != null else "twilight"
+
+func is_night() -> bool: return _period() == "dark"
+
+## Blink pattern for a number: per digit n blinks, GROUP_GAP between digits, CYCLE_GAP after. [on_s, off_s] list.
+static func blink_steps(code: String) -> Array:
+	var out := []
+	var digits := code.replace("-", "")
+	for i in digits.length():
+		var n := int(digits[i])
+		for k in n: out.append([BLINK_ON, BLINK_OFF + ((GROUP_GAP if i < digits.length() - 1 else CYCLE_GAP) if k == n - 1 else 0.0)])
+	return out
+
+static func cycle_s(code: String) -> float:
+	var t := 0.0
+	for s in blink_steps(code): t += s[0] + s[1]
+	return t
+
+func lamp_on_at(t: float) -> bool:
+	var steps := blink_steps(code_of("lamp_number"))
+	var c := fmod(t, cycle_s(code_of("lamp_number")))
+	for s in steps:
+		if c < s[0]: return true
+		c -= s[0]
+		if c < s[1]: return false
+		c -= s[1]
+	return false
+
+var _was_on := false
+func _process(dt: float) -> void:
+	blimp_phase += dt
+	_place_blimp()
+	if is_night():
+		_lamp_t += dt * (time_scale if viewing == "lighthouse" else 1.0)
+		var on := lamp_on_at(_lamp_t)
+		(lamp.material_override as StandardMaterial3D).emission_energy_multiplier = 6.0 if on else 0.15
+		lamp.visible = on
+		lamp_light.light_energy = 3.0 if on else 0.0
+		if on != _was_on: _was_on = on; lamp_blink.emit(on)
+	else:
+		(lamp.material_override as StandardMaterial3D).emission_energy_multiplier = 0.0
+		lamp.visible = false
+		lamp_light.light_energy = 0.0
+
+# ------------------------------------------------------------ use
+func _popochiu_player() -> Node:
+	var c := get_tree().root.get_node_or_null("C")
+	return c.get("player") if c else null
+
+func has_journal() -> bool:
+	if not require_journal: return true
+	var inv := get_tree().root.get_node_or_null("I")
+	if inv == null or _popochiu_player() == null: return true      # harness without Popochiu: no gate
+	return inv.is_item_in_inventory("Journal")
+
+func near() -> bool:
+	var p: Node3D = world.get("player")
+	if p == null or watcher == null: return true
+	var d := p.global_position - watcher.global_position
+	return Vector2(d.x, d.z).length() <= NEAR_M and absf(d.y) < 2.5
+
+## Gate before raising the lenses: "" = fine, else the line to say.
+func refuse() -> String:
+	if not near(): return TOO_FAR
+	if not has_journal(): return NO_JOURNAL
+	return ""
+
+func _wait(t: float) -> void:
+	await get_tree().create_timer(maxf(t / time_scale, 0.01)).timeout
+
+func _mask_layer() -> CanvasLayer:
+	var cl := CanvasLayer.new(); cl.layer = 70; cl.name = "LensView"
+	get_tree().root.add_child(cl)
+	return cl
+
+func _mask(cl: CanvasLayer) -> void:
+	var cr := ColorRect.new(); cr.set_anchors_preset(Control.PRESET_FULL_RECT); cr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sm := ShaderMaterial.new(); sm.shader = preload("res://game/lens/lens_mask.gdshader")
+	var vs := get_viewport().get_visible_rect().size
+	sm.set_shader_parameter("aspect", vs.x / maxf(vs.y, 1.0))
+	sm.set_shader_parameter("radius", 0.42); sm.set_shader_parameter("sep", 0.29)
+	sm.set_shader_parameter("ink", Color("#16120f"))
+	cr.material = sm; cl.add_child(cr)
+
+func _caption(cl: CanvasLayer, t: String) -> Label:
+	var lb := Label.new(); lb.text = t
+	lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lb.anchor_left = 0.1; lb.anchor_right = 0.9; lb.anchor_top = 0.86; lb.anchor_bottom = 0.98
+	lb.add_theme_font_size_override("font_size", 24); lb.add_theme_color_override("font_color", Color("#e8dcc0"))
+	lb.add_theme_color_override("font_outline_color", Color("#16120f")); lb.add_theme_constant_override("outline_size", 8)
+	cl.add_child(lb)
+	return lb
+
+## Pick a view (2 buttons + Lower). Returns "" for none.
+func choose() -> String:
+	var cl := _mask_layer()
+	var box := VBoxContainer.new(); box.set_anchors_preset(Control.PRESET_CENTER); box.add_theme_constant_override("separation", 12)
+	var picked := [""]
+	var done := [false]
+	for id in VIEWS + ["lower"]:
+		var b := Button.new(); b.text = VIEW_NAMES.get(id, "Lower the binoculars"); b.custom_minimum_size = Vector2(320, 48)
+		b.add_theme_font_size_override("font_size", 24)
+		b.pressed.connect(func(): picked[0] = "" if id == "lower" else id; done[0] = true)
+		box.add_child(b)
+	cl.add_child(box); box.position -= box.get_combined_minimum_size() * 0.5
+	_caption(cl, RAISE)
+	overlay = cl
+	while not done[0] and is_instance_valid(cl): await get_tree().process_frame
+	if is_instance_valid(cl): cl.queue_free()
+	overlay = null
+	return picked[0]
+
+## Look through the lenses at one view. {inked: Array, line: String}.
+func view(id: String) -> Dictionary:
+	viewing = id
+	lens_raised.emit(id)
+	var r: Dictionary
+	if id == "blimp": r = await _view_blimp()
+	else: r = await _view_lighthouse()
+	viewing = ""
+	lens_lowered.emit()
+	return r
+
+func _pin(pos: Vector3, at: Vector3, fov: float) -> Array:
+	var cam: Camera3D = world.get("cam")
+	var saved := [cam.global_transform, cam.fov, world.get("_pinned"), world.get("_cam_xf")]
+	world.set_camera(pos, at, fov)
+	return saved
+
+func _unpin(saved: Array) -> void:
+	var cam: Camera3D = world.get("cam")
+	cam.fov = saved[1]; world.set("_cam_xf", saved[3]); world.set("_pinned", saved[2]); cam.global_transform = saved[0]
+
+## Just in front of the Watcher's face, toward the target (from inside his head the camera sees his hat).
+func _eye(target := LAMP_FALLBACK) -> Vector3:
+	var base := (watcher.global_position if watcher else Vector3(-0.35, 0, -43.6)) + Vector3(0, 1.8, 0)
+	var d := (target - base) * Vector3(1, 0, 1)
+	return base + (d.normalized() * 0.9 if d.length() > 0.1 else Vector3.ZERO)
+
+func _view_lighthouse() -> Dictionary:
+	var saved := _pin(_eye(lamp_pos), lamp_pos + Vector3(0, -9.0, 0), 13.0)
+	var cl := _mask_layer(); overlay = cl
+	_mask(cl)
+	var cap := _caption(cl, "")
+	var out := {"inked": [], "line": LIGHT_DAY}
+	if not is_night():
+		cap.text = LIGHT_DAY
+		await _wait(2.5)
+	else:
+		_lamp_t = cycle_s(code_of("lamp_number")) - 0.6   # start just before a count begins
+		cap.text = "..."
+		await _wait(cycle_s(code_of("lamp_number")) + 0.8)
+		out.inked = GHJournal.trigger("lens:lighthouse_night")
+		out.line = LIGHT_DONE
+		cap.text = LIGHT_DONE
+		await _wait(2.0)
+	cl.queue_free(); overlay = null
+	_unpin(saved)
+	return out
+
+## The gondola window, painted: dark cabin, a lamp, a gull scientist in a white coat at a slate, the digits appearing.
+func _view_blimp() -> Dictionary:
+	var out := {"inked": [], "line": BLIMP_GONE}
+	if not blimp_passing():
+		var saved := _pin(_eye(Vector3(0, BLIMP_Y, BLIMP_Z)), Vector3(0, BLIMP_Y - 6.0, BLIMP_Z), 9.0)
+		var cl0 := _mask_layer(); _mask(cl0); _caption(cl0, BLIMP_GONE)
+		await _wait(2.2)
+		cl0.queue_free(); _unpin(saved)
+		return out
+	var cl := _mask_layer(); overlay = cl
+	var panel := Control.new(); panel.set_anchors_preset(Control.PRESET_FULL_RECT); cl.add_child(panel)
+	var code := code_of("crate_code")
+	var digits := code.replace("-", "")
+	var shown := [""]
+	panel.draw.connect(func(): _paint_cabin(panel, String(shown[0])))
+	_mask(cl)
+	var cap := _caption(cl, "Inside the gondola window: a gull in a white coat, chalk in one wing, writing very slowly.")
+	panel.queue_redraw()
+	await _wait(1.6)
+	for i in digits.length():
+		shown[0] = (shown[0] + "-" if i > 0 else "") + digits[i]
+		blimp_digit.emit(i, digits[i])
+		panel.queue_redraw()
+		await _wait(1.1)
+	out.inked = GHJournal.trigger("lens:blimp_window")
+	out.line = BLIMP_DONE % code
+	cap.text = out.line
+	await _wait(2.4)
+	cl.queue_free(); overlay = null
+	return out
+
+func _paint_cabin(c: Control, written: String) -> void:
+	var s := c.size
+	var u := s.y / 720.0
+	c.draw_rect(Rect2(Vector2.ZERO, s), Color("#2a211b"))
+	# window frame (bone) over the cabin, warm lamp glow
+	var win := Rect2(s.x * 0.5 - 430 * u, s.y * 0.5 - 250 * u, 860 * u, 470 * u)
+	c.draw_rect(win, Color("#4a3a2c"))
+	c.draw_circle(Vector2(win.position.x + 120 * u, win.position.y + 90 * u), 140 * u, Color(1.0, 0.81, 0.48, 0.18))
+	c.draw_circle(Vector2(win.position.x + 120 * u, win.position.y + 90 * u), 26 * u, Color("#ffcf7a"))
+	# slate on the far wall
+	var slate := Rect2(win.position.x + 330 * u, win.position.y + 70 * u, 420 * u, 230 * u)
+	c.draw_rect(slate.grow(10 * u), Color("#6b4e33"))
+	c.draw_rect(slate, Color("#1f2522"))
+	if written != "":
+		var f := ThemeDB.fallback_font
+		c.draw_string(f, slate.position + Vector2(30 * u, 160 * u), written, HORIZONTAL_ALIGNMENT_LEFT, -1, int(110 * u), Color("#e8dcc0"))
+	# the gull scientist: white coat, grey head, yellow beak, one wing raised to the slate
+	var gx := win.position.x + 230 * u; var gy := win.position.y + 300 * u
+	c.draw_rect(Rect2(gx - 60 * u, gy - 40 * u, 120 * u, 200 * u), Color("#e8e4d8"))
+	c.draw_circle(Vector2(gx, gy - 80 * u), 52 * u, Color("#d9d8d2"))
+	c.draw_circle(Vector2(gx + 18 * u, gy - 92 * u), 7 * u, Color("#16120f"))
+	c.draw_colored_polygon(PackedVector2Array([Vector2(gx + 44 * u, gy - 86 * u), Vector2(gx + 100 * u, gy - 74 * u), Vector2(gx + 44 * u, gy - 66 * u)]), Color("#e0a93a"))
+	c.draw_line(Vector2(gx + 50 * u, gy - 10 * u), Vector2(win.position.x + 330 * u, win.position.y + 200 * u), Color("#e8e4d8"), 22 * u)
+	# window frame + PSY-CORP stencil on the sill
+	c.draw_rect(win, Color("#e8dcc0"), false, 14 * u)
+	c.draw_string(ThemeDB.fallback_font, Vector2(win.position.x + 20 * u, win.end.y + 50 * u), "PSY-CORP  AIRSHIP  No. 2", HORIZONTAL_ALIGNMENT_LEFT, -1, int(30 * u), Color("#c9b98f"))

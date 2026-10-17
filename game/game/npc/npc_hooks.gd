@@ -109,6 +109,8 @@ static func attach(world: Node3D) -> Array:
 			made.append(_rider(world, b.crabs[k]["node"], String(k), "crab", Vector3(0.25, 0.2, 0.25), 0.08))
 	if GHBoothHelpline.enabled(): GHBoothHelpline.attach(world)   # CEC 16 Oct: ringing booths, hint line
 	GHLookout.attach(world)   # CEC 16 Oct: cliff stairs gate + Vane Brackett
+	GHLens.attach(world)      # CEC 17 Oct: the Watcher's binoculars (airship window, lighthouse at night)
+	GHCrate.attach(world)     # CEC 17 Oct: the PSY-CORP crate (Act 2+)
 	var buoy = main.get_meta("layout_buoy") if main.has_meta("layout_buoy") else null
 	if buoy and buoy.get("sirena"):
 		made.append(sirena_hook(world, buoy))
@@ -177,6 +179,36 @@ static func handle(room: Node, hs: Node, cmd: int) -> bool:
 			await _await_voice(room)   # QA 17 Oct: don't cut the voiced clip off with the next line / the hang-up
 		hl.hang_up(bid, String(r.get("call", "hint")))
 		if walk_in: await hl.booth.leave(world)
+		return true
+	if kind == "binoculars":   # CEC 17 Oct: GHLens, the Watcher raises his binoculars
+		var lens = hs.get_meta("lens")
+		if cmd == V.LOOK_AT:
+			await _psay(room, String(hs.get("look_text")))
+			return true
+		if not cmd in [V.USE, V.PICK_UP, V.TALK_TO, V.OPEN]: return false
+		var world = room.get("world")
+		if world and not lens.near():   # walk out to him first (bounded), like the beach room does
+			world.walk_to(hs.get("walk_to"))
+			var t := 0.0
+			while world.get("target") != Vector3.INF and t < 20.0:
+				await room.get_tree().process_frame; t += room.get_process_delta_time()
+			world.set("target", Vector3.INF)
+		var no: String = lens.refuse()
+		if no != "":
+			await _psay(room, no)
+			return true
+		var v: String = await lens.choose()
+		if v == "": return true
+		var r: Dictionary = await lens.view(v)
+		await _psay(room, String(r.line))
+		return true
+	if kind == "psycorp_crate":   # CEC 17 Oct: GHCrate + GHCrateLock (P2.16)
+		var crate = hs.get_meta("crate")
+		if cmd == V.LOOK_AT:
+			await _psay(room, crate.look_line())
+			return true
+		if not cmd in [V.USE, V.OPEN, V.PICK_UP, V.PULL]: return false
+		for l in crate.use(): await _psay(room, String(l))
 		return true
 	if kind in ["lookout_gate", "lookout_keeper", "lantern_merchant"]:   # CEC 16 Oct: GHLookout errand
 		var lk = hs.get_meta("lookout")
