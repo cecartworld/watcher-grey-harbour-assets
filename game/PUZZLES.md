@@ -1,0 +1,827 @@
+# The Watcher of Grey Harbour: Puzzle Design (Acts 1–2)
+
+Status: **DRAFT v15** (ravens Huginn & Muninn, P2.58–P2.63; investigator Magdalene Corvus, P2.53–P2.57) on top of **v13 (Oct 16, 2026)**: Rowena and Oliver Mantleby canon, PSY-CORP lab bottles, section order fixed, on top of v1–v12. Not committed. Game structure (unlock order, scene counts, hours, endings): see `STRUCTURE.md`.
+Owner: puzzle design. Builders: Watcher bot (code), Harbour Finish (art).
+
+**How to read this doc**
+- **[CANON]** = from CEC (brief of Oct 16, `SCOPE.md`, `HANDOFF.md`, `lore/CITIZENS.md`, `interiors/DESIGN.md`, `notes/CANON.md`).
+- **[PROPOSAL]** = my invention to make a puzzle work. CEC can cut or change any of it. Proposals are never canon until CEC says so.
+- Stable ids: rooms `R1.xx` / `R2.xx` (later updates `RL.xx`), puzzles `P1.xx` / `P2.xx` (later updates `PL.xx`), items `I.xxx`, flags `F_xxx`. Keep ids stable when renaming text.
+- Spellings: **Selkie** (the Swim-away Bride), **Sirena** (the buoy singer), **Hawthorne Melody** (he/him), **Juniper** (the crab wife), **Salvoltar**, **MEAT Clown**, **PSY-CORP**, **Groten**, **Grey Harbour Arcade**, **Grey Harbour Tavern**.
+
+---
+
+## 1. Overview and design rules
+
+**Premise for play.** In Acts 1–2 the player is **the Revenant**, a hooded ghost that only the Watcher can see [CANON: `Globals.can_see_revenant` = Watcher only]. The Revenant gathers what the Watcher can't: his soggy lost journal, the views through his binoculars (the Watcher keeps them and raises them for you), and the harbour's secrets. All of it points at the lighthouse on the western peninsula. At the end of Act 2 the Revenant reaches the lighthouse, and play switches to **the Watcher** for a linear Act 3 climax [CANON].
+
+**Tone.** Mysterious, metaphoric, supernatural, dreamy, moody, poetic and witty. Puzzle logic should feel like a dream that makes sense once you wake up: odd, but fair.
+
+### Design rules
+1. **No dead ends.** You can't lose a required item, miss a required event, or die.
+   - Consumables respawn. The Jelly Joy drop happens again every Day, and the blimp drifts past again (P1.07); Groten has three repeatable daily sources (see Thread B).
+   - Night and tide events repeat every cycle until they've been used.
+   - One-time events (whale, MEAT Clown Convention, Bureau-Crabs' 83rd Annual Company Party) fire only after their prerequisites are met, so you can't miss them.
+2. **Fair LucasArts logic.** Every required solution is hinted at least twice: once in the world (Eye on a hotspot, an overheard line) and once in the journal. No pixel hunts: required hotspots glow faintly under Eye, and in the Watcher's lens views.
+   - **Inventory cap [CANON]:** the Revenant carries only a limited number of **small** items (proposed: 6 slots; the journal doesn't count). Big things (the binoculars, the seahorse statue) stay in the world. The loaned `I.metal_detector` **does** take a slot while carried (P2.27). A full pocket gets a Gag line, never a dead end: items can be put back where they were found and are still there.
+3. **Parallel threads in Act 2.** Three threads (A, B, C) can be done in any order and can be interleaved. Each ends with one **key token**, and the canoe trip (P2.20) needs all three.
+4. **Verbs** [CANON]: **Eye** (look / look closer), **Hand** (take / use / push), **Mouth** (talk / eat / blow), **Anchor** (stay / wait / tie / "drop anchor here").
+   - Anchor is the **time verb**. Anchoring at a rest spot (the beach bench, the Tavern hearth, the pier end) skips to the next event milestone, but only once something is waiting on that milestone.
+5. **Dialogue** [CANON]: gated choices are **Direct**, **Flavor**, **Gag** and **Item-gated**. Topics are **persistent** (stay in the menu) or **one-time** (gone once used).
+   - **Local Credibility / Interrogation:** some NPCs only talk straight once you match their harbour slang. Slang words are collected as journal entries (see §1.2).
+
+### 1.1 How journal hints work [CANON: auto-updating clue board, like the Grail Diary]
+- `I.journal` is a clue board with pages: **Tides**, **Faces**, **Light**, **Debts**, plus one page per Act 2 thread.
+- Every puzzle has 1–3 **hint lines**. Each line has a trigger and appears automatically in the Watcher's handwriting (voice: dry, poetic).
+  - **H1 (goal):** appears when the puzzle becomes active.
+  - **H2 (nudge):** appears after the player Eyes the key hotspot, or after 2 failed attempts.
+  - **H3 (near-answer):** appears after Anchoring twice, or after Eyeing the journal page 3 times.
+- Solved lines get inked over with a little sketch, so the board also works as a progress tracker.
+- **Journal entries unlock puzzles [CANON].** Every key clue or code the Revenant hears or sees is written into the Watcher's Journal automatically: overheard NPC info, Sirena's lyrics, lens sightings (e.g. the crate combination, P1.07; the lamp number, P2.10; Rummage's ship, P2.17), inscriptions (P2.19). Later puzzles check for **the journal entry, not an inventory item**, so codes never take an inventory slot and can't be lost. Entries are ids `J.xxx` (e.g. `J.crate_code`); the `I.crate_code` / `I.lamp_number` / `I.inscription` rows in §4 are journal entries.
+- Build: `Globals.journal_add(puzzle_id, hint_level)` for hints, `Globals.journal_entry(id)` for clue/code entries, saved in `Globals.watcher_flags`.
+
+### 1.2 Slang words (Local Credibility) [CANON list; who-says-what PROPOSAL]
+Grey Harbour talks in period sea slang (full glossary in §6). The placeholder words from v1 are replaced:
+- *"hard up"* (broke, in debt; was "tide-owed"): from the Bureau-Crab lunch table (P1.04).
+- *"scuttlebutt"* (gossip; was "fog-folded"): from the Octopus Librarian's lesson (P1.05).
+- *"landlubber"* (here: a PSY-CORP person; was "brass-eyed"): from the scientist scene (P2.02).
+- *"splice the main brace"* (a drink round, a celebration; was "lamp-sick"): from the Tavern song tip (P2.06).
+- An **Interrogation match** = choosing the right slang word in a dialogue. A wrong pick costs nothing except a Gag line.
+
+### 1.3 Time: Days, Tides, Fog and Weather (event-driven, no real-time clocks) [CANON]
+Time moves forward only through **milestones**, fired by story events or by Anchoring at a rest spot.
+
+| Milestone | Fired by | Unlocks |
+|---|---|---|
+| `T_DAY1_LOW` | Start | Beach, Pier 3 end, Bureau lunch table |
+| `T_DAY1_HIGH` | P1.04 solved, or Anchor at the bench | Pier Library entrance (high tide floods the underpier steps into a doorway) [PROPOSAL] |
+| `T_DAY1_DUSK` | Act 1 end | Act 2 opens; map fast travel |
+| `T_NIGHT_n` | Anchor at the Tavern hearth or the pier end after dusk | Hooded Echoes, Midnight Caller in the beach booth (night only) |
+| `T_DEEP_NIGHT_n` | Anchor again at night | Hooded Echoes dig the beach sand with shovels |
+| `W_CRATE` | First `T_DAY_n` of Act 2 | PSY-CORP Pharmaceuticals crate falls off the **PSY-CORP Sea Lab** and floats ashore [CANON] |
+| `W_SCI_n` | Each `T_DAY_n` after `W_CRATE` | **PSY-CORP scientists escalate [CANON]:** more of them each Day on the piers and beach, searching for the jars (n=1: one on the beach; n=2: Pier 3 and Pier 1; n=3+: a search party). Ambient pressure and gags only; they never take the player's jars [PROPOSAL] |
+| `T_DAY_n` | Anchor at night | New Jelly Joy event (candies dropped on the beach, a crowd rushes in) [CANON]; NPC schedules reset; some Days are **Market Day** (`W_MARKET_DAY`, every 2nd Day [PROPOSAL]) |
+| `W_FOG_LIFT` | P2.14 solved, then the next dawn | Canoe window (P2.20) |
+| `W_WHALE` | Canoe launch | Whale surfaces mid-trip (one-time) |
+| `W_FLYER` | Day after the whale | MEAT Clown Convention flyer washes up (optional event) |
+| `W_FINKMAN_n` | Each `T_DAY_n` (from Act 1) | **The Marvelous Finkman roams [CANON]:** Market Day → his Market booth (R2.03); tourist Day → the beach, selling to tourists (R1.01); other Days → a random pier (1–5, seeded per Day [PROPOSAL]) with a crowd watching him pitch a new gadget. The journal always notes where he was last seen (*"Finkman: Pier 4, hollering."*), so finding him is never a hunt |
+| `W_TOURISTS_n` | Every 3rd `T_DAY_n` [PROPOSAL "every few days"] | **Tourists arrive [CANON]** and snap Polaroids everywhere. Count grows per act [CANON]: Act 1: 3, Act 2: 6, Act 3: 9 [PROPOSAL numbers] |
+| `W_BOTTLE_n` | Act 1: once (`T_DAY1_HIGH`); Act 2: every 2nd `T_DAY_n`, 4 bottles; Act 3: 1 final bottle [PROPOSAL counts] | **[CANON]** A message in a **PSY-CORP laboratory bottle** [CANON v13] (stoppered lab glass, PSY-CORP label and etched logo) washes up along the shoreline (beach tide line, Lighthouse Beach, boathouse slipway) with a rolled-up note from **Brother Octopus**, trapped at the PSY-CORP Sea Lab |
+| `W_FROG_RAIN` | Once in Act 2: the morning after `W_SCI_2` (crate opened, scientists searching) [PROPOSAL timing] | **[CANON]** The buoy announces *"Today's weather forecast: there is a 23 percent chance of frog rain today."* Thousands of frogs fall from murky clouds across Grey Harbour (piers, beach, bouncing into the water). Outdoor NPCs cover their heads or hold umbrellas; frogs don't affect the ghost. Lasts until P2.49 is done (event-driven), then clears |
+| `W_CORVUS` | The morning after frog rain clears (P2.49) [PROPOSAL] | **[CANON]** A paranormal investigator arrives in Grey Harbour, chasing the frog-rain reports. Leaves the morning after P2.26 (before the finale) |
+| `W_SEAHORSE` | Second `T_DAY_n` of Act 2 | Tall pearl seahorse statue washes up on the beach and stays for good [CANON] |
+
+Rule: if the player Anchors with nothing pending, the Watcher's journal says something like *"The tide went out and came back. It forgot why, too."* and nothing changes, so time can't be wasted.
+
+
+### 1.4 The buoy speaker [CANON]
+The big buoy, where Sirena sits and sings at night, has a speaker that plays random announcements in a calm, HAL 9000-like voice, and a sticker ad: **"PSY-CORP: Better Pharmaceuticals For Better Living."** Audible from the beach, the piers and the Lookout; one line plays at each milestone. It also announces events (frog rain, P2.48). Ambient lines [PROPOSAL]:
+- *"Good morning, Grey Harbour. The tide is going out. Please do not follow it."*
+- *"Reminder: Jelly Joy is a gift. Gifts are not optional."*
+- *"PSY-CORP thanks you for your continued calm."*
+- *"The fog is scheduled to lift at an undisclosed time. Thank you for your patience."*
+- *"If you see a glowing jar, do not open it. Do not drink it. Do not tell anyone. Thank you."*
+- *"It is now night. Please enjoy the singing. The singing is not affiliated with PSY-CORP."*
+- *"Lost: one pharmaceutical crate. Reward: continued wellness."*
+
+
+### 1.5 Raven messages: Huginn & Muninn [CANON ravens; mechanic PROPOSAL]
+The Watcher has a raven on each shoulder, **Huginn** and **Muninn** (Odin's ravens) [CANON]. He sends them like carrier pigeons.
+- **Unlock:** P2.58 (after the cave, P2.38). Until then they're flavour: they watch the Revenant and comment.
+- **How:** Mouth on the Watcher → "Send a raven" → pick a raven, a recipient, and a payload. One raven out at a time each; they return at the next milestone (Anchor), so it's never a real-time wait.
+- **Payload:** a **note** (copy of any journal entry, so nothing is lost) or **one small item** (lace, pearl, token, photo, a stub of chalk). Big items are refused: *"I'm a raven, not a removal van."*
+- **Recipients (out of reach on foot):** Vane at the Lookout (before P2.35, or any time), Rummage in the whale (before the canoe, or for bounty updates), Selkie in the cave, Magdalene after she leaves, **Oliver Mantleby at the PSY-CORP Sea Lab** (Muninn only; the player never goes there).
+- **Returns:** a reply note (journal entry), sometimes a small item, sometimes nothing but a feather.
+- **Personalities:** **Huginn (thought):** quick, cheeky, impatient, asks "why?" a lot; best for questions and fast replies. **Muninn (memory):** slow, solemn, never forgets; can **replay any journal entry** or skipped cutscene (P2.63), and is the only one who'll fly to the Sea Lab.
+
+---
+
+## 2. Rooms per act
+
+### 2.0 Pier mapping
+**[CANON v6] All 5 piers are walkable for now** (no look-only piers). Numbered 1–5 west to east [CANON]. **Placement follows what's already built** [CANON: CEC, "place where easiest"], using `world-expansion-v6/piers_berths.json` and `game/scripts/market_pier.gd`:
+
+| Pier | Built geometry (Godot x) | Status | Contents |
+|---|---|---|---|
+| 1 | `PIER_SLOT_W2` (x −33.5, 9 m) | Walkable (R2.01) | Telephone booth: the **dial-out** booth for Thread C |
+| 2 | `PIER_SLOT_W1` (x −18, 24 m) | Walkable (R2.13, new) | Pirates and sailors loading crates; fishermen at the end; crate-loading gossip clue (P2.33) |
+| 3 | `PierMain` (x 0, 62 m, longest) + `PierShack` + `MarketPier` | Walkable (R1.02 pier end, R2.03 Market) | **The building pier [CANON v7]:** the **Market booths run along it** (the built 7-booth `MarketPier` already joins PierMain's east side, so it counts as part of Pier 3); pier shack building on its west side; Pier Library underneath; Watcher and scientist's picnic table at the end. It runs farthest out toward the galleon water; the later **back path to the ship (RL.01)** leaves from its far end past the shack (§7) |
+| 4 | `PIER_SLOT_E1` (x 15.5, 20 m, already built) | Walkable (R2.13b, reuses R2.13 setup) | Crate loading, sailors, fishermen (like Pier 2). Zero new build |
+| 5 | **Boathouse slipway** [CANON v9] (built, `ZONES.md` zone 16, x −46..−38) | Walkable (R2.02) | Fishermen; **canoe launch** from the slipway; barnacled boathouse piles. If it gets crowded, a smaller pier can be built here later. Note: it sits west of Pier 1, so "Pier 5" is a label kept for id stability, not strict west→east order |
+
+**Build tasks (v7):** (1) treat `MarketPier` as part of Pier 3 in room/zone naming (no mesh move needed; optional: shift booths so they line PierMain itself, `market_pier.gd` X0/X1); (2) ~~`PIER_SLOT_E2` stub~~ dropped v9: Pier 5 = Boathouse slipway (canoe + launch props only); (3) relabel E1 as Pier 4 with crate-loading props; (4) later update: gangplank at PierMain's far end past the shack for RL.01.
+
+Resolved: the booth is on Pier 1 and the Library under Pier 3. **v7 [CANON]:** the Market runs along the building pier (Pier 3). We don't force the layout to match CEC's sketch exactly [CANON: use what works]. **Resolved:** the westmost pier that comes out past the ledge cliff on the sketch is not modelled; our Pier 1 keeps the phone booth. Build note: check `PIER_SLOT_*` positions in the scene against west→east numbering (`SCOPE.md` called `PIER_SLOT_W2` Pier 5).
+
+### 2.1 Item sources: washed-up and stuck-to-the-beams [CANON idea; specifics PROPOSAL]
+- **Washed ashore (Beach, after tide milestones):** messages-in-bottles from Brother Octopus (`W_BOTTLE_n`), the PSY-CORP Pharmaceuticals crate (off the Sea Lab), the pearl seahorse statue (stays), the MEAT Clown flyer and a respawning **1 Groten in the tide line** (once per Day).
+- **Stuck to the pier beams (Hand on the beams at low tide, from Pier 3 / Pier 5):** a Groten in the barnacles on Pier 5 (once per Day) and a bottle cork on the Pier 3 beams (gag item).
+
+### Act 1: "The Half-Buried Book" (4 rooms)
+| id | Room | Key hotspots | NPCs |
+|---|---|---|---|
+| R1.01 | **Beach** | Wooden beach bench; Bureau of Sand exterior (2.5 ft sandcastle, 3 ft from the bench) + lunch table; **beach telephone booth** with dead tree; tide line (washed-up items); Jelly Joy drop zone (crowd scramble); lighthouse (far west); 1840s PSY-CORP blimp; (Act 2) pearl seahorse statue | Bureau-Crabs at lunch; Jelly Joy crowd; (night) Hooded Echoes digging, Midnight Caller |
+| R1.02 | **Pier 3 (end)** | The Watcher looking toward the lighthouse, binoculars in hand; picnic table; ladder down to the Library, with the **soggy journal** at its foot; beams; Piers 2 and 4 visible with crate loading; horizon: PSY-CORP Sea Lab, rig, blimp, pirate ship | The Watcher; (Act 2) PSY-CORP scientists, more each Day |
+| R1.03 | **Pier Library** (under Pier 3) | Soggy shelves; returns slot; library card drawer; little crabs' desks; lantern | **Librarian Rowena** (octopus); little crabs |
+| R1.04 | **Bureau of Sand interior** (crab scale) | Reception window; stamp desk; filing cabinets; typewriters; "TAKE A NUMBER" shell | Crab office workers; Receptionist Crab [PROPOSAL] |
+
+### Act 2: "Three Lights in the Fog" (13 new rooms + 4 revisited = 17 playable)
+| id | Room | Key hotspots | NPCs |
+|---|---|---|---|
+| R2.01 | **Pier 1** | **Dial-out telephone booth**; mooring posts; fishermen at the far end | Pier fishermen (friends of the canoe fishermen) |
+| R2.02 | **Pier 5 = Boathouse slipway** | Canoe on the slipway; barnacled piles (Groten); rowboat; fishing spot | Hiram Skiff and Morwenna Tide (after they're hired) |
+| R2.03 | **Market** (along the building pier, Pier 3; built `MarketPier`, 7 booths) [CANON: fully interactive] | Clues, barter, curiosities. A row of little booths and tents, incl. the built Selkie-and-Sirena curio booth, witches' charms, bottled fog, specimen jars: bottle of laughter, shell necklaces, food, trinkets, odd things; **some tents are enterable** (proposed: 2 tent interiors as sub-rooms R2.03a/b); noticeboard; view of Pier 2 crate loading | Merchants; pirates (ambient); on Market Day, the **MEAT Clown** walking the pier; after `W_ATLANTEANS`, three Atlantean men going booth to booth with a sign: *"Squid-like MEAT Food Available NOW!"* |
+| R2.04 | **Old Quay / Plaza** | Arcade door (old TAVERN sign building); Tavern door; Grey Harbour Times (look-only) | Hooded Echoes walk through at night |
+| R2.05 | **Grey Harbour Arcade ("GHA")** [CANON, expanded v12] | **Groten coin machine** (1 Groten → 4 GHA Tokens); **skee ball**; **bowling**; **pinball** ×2 (one MEAT Clown-themed); 2 very simple videogames; **Salvoltar** fortune machine (purple crystal ball); **ticket counter** with prizes; Groten exchange booth; MEAT Clown food counter; mutoscopes | Change-booth cashier; ticket-counter clerk; Salvoltar (machine); **Ambrose Crowley**, Salvoltar addict [PROPOSAL]; the Watcher during frog rain |
+| R2.06 | **Grey Harbour Tavern** | Victrola + records; bar; hearth (Anchor spot); noticeboard | Bartender; 5 patrons, 2 of them the canoe fishermen [CANON] |
+| R2.07 | **Canoe** | Paddles; Polaroid camera; the whale | Two fishermen |
+| R2.08 | **Whale Belly** | Rummage's little office/lab: shelves of unique objects to look at (contents TBD), a barter counter, an armchair, a lamp, a Groten jar labelled "SHIP FUND", the lighthouse key on a hook, the metal detector by the door. **The whale patiently keeps its mouth open; you walk straight in from the pier** [CANON] | **Rummage** [CANON]: can see the Revenant; never leaves the whale |
+| R2.10 | **Cliff stairs & Lookout** [built: `world-expansion-v6/ZONES.md` zones 12–14, Stair Alley → Cliff stairs (y 0–13.2) → Lookout (bench, shed, flagpole, y ≈ 13)] | Stair gate (chained); coin telescope at the top; view over the harbour, the buoy and the bush row | **Lookout keeper** [CANON-approved], present at the top: by the shed and the bench, minding the flagpole. His brother, the **lantern merchant** [CANON-approved], runs a Market booth |
+| R2.11 | **Foot of the rocky wall** (base of the cliff stairs) | A row of bushes along the bottom of the rock wall; behind one, a small cave entrance you duck and climb into | — |
+| R2.12 | **Torch-lit cave hallway** | Hallway lit by burning torches; blankets, food bowls, a scrap of white lace; deeper chamber (Selkie, later) | Selkie (after the reveal) |
+| R2.13 | **Pier 2** (and **Pier 4**, same setup, R2.13b) | Crate loading; fishermen; mooring posts | Pirates, sailors, fishermen |
+| R2.09 | **Lighthouse Beach** | Worm-digging spot; locked lighthouse door with **Hawthorne Melody's note**; bushes and sand around the lighthouse hiding clues [CANON] | Fishermen (looking for worms); later Hawthorne Melody |
+
+Revisited: R1.01 Beach (washed-up crate, seahorse statue, night booth scenes, Echo dig), R1.02 Pier 3 (scientist), R1.03 Library, R1.04 Bureau.
+
+---
+
+## 3. Puzzle dependency charts
+
+### 3.1 Act 1
+
+```mermaid
+flowchart TD
+  START(["Act 1 start: Revenant on the Beach, Day 1 low tide"])
+  P101["P1.01 Unearth the journal"]
+  P102["P1.02 Through the Watcher's lenses"]
+  P103["P1.03 Catch Jelly Joy x3"]
+  P104["P1.04 Lunch-table gossip"]
+  P105["P1.05 The overdue card"]
+  P106["P1.06 Form 8: Leave to Wander"]
+  P107["P1.07 The blimp window"]
+  I_J[/"I.journal"/]
+  I_B[/"F_LENSES: Watcher raises binoculars"/]
+  I_JJ[/"I.jelly_joy x3"/]
+  I_TT[/"I.tide_table"/]
+  I_G1[/"I.groten_bookmark"/]
+  I_CC[/"I.crate_code"/]
+  I_PASS[/"I.harbour_pass"/]
+  G_HIGH{{"Gate: T_DAY1_HIGH"}}
+  END(["Act 1 end: Day 1 dusk, map unlocked"])
+
+  START --> P101 --> I_J
+  START --> P103 --> I_JJ
+  I_J --> P102 --> I_B
+  I_B --> P107 --> I_CC
+  I_JJ --> P104
+  I_B --> P104
+  P104 --> G_HIGH --> P105
+  P105 --> I_TT
+  P105 --> I_G1
+  I_TT --> P106
+  I_J --> P106
+  P106 --> I_PASS --> END
+  I_CC -. "used in Act 2" .-> END
+  P108["P1.08 The first bottle (optional)"]
+  START -.-> P108
+  P108 -. "J.octo_note_1" .-> END
+```
+
+The journal is found soggy at the foot of the Library ladder and can't be given back (P1.01). The binoculars are never carried: `F_LENSES` lets the player look through them whenever the Watcher raises them at R1.02. P1.07 is optional in Act 1: the blimp passes again every Day, so the code can be read in Act 2.
+
+### 3.2 Act 2: three parallel threads converge
+
+```mermaid
+flowchart TD
+  A2(["Act 2 start: harbour_pass, Day 2"])
+
+  subgraph TA["Thread A: The Missing Wife"]
+    P201["P2.01 The widower's complaint"]
+    P202["P2.02 Eye on the picnic plate"]
+    P203["P2.03 Sweeten the scientist"]
+    P204["P2.04 Return the anklet"]
+    IA1[/"I.shell_anklet"/]
+    IA2[/"I.psycorp_badge"/]
+    KA[/"KEY A: I.canoe_permit"/]
+    P201 --> P202
+    P202 -. "nearly forgotten until clues meet" .-> P203
+    P203 --> IA1 --> P204 --> KA
+    P203 --> IA2
+  end
+
+  subgraph TB["Thread B: Fortunes and Groten"]
+    P205["P2.05 Coin of the realm"]
+    P206["P2.06 The right record"]
+    P215["P2.15 Beachcombing and beams"]
+    P207["P2.07 Ask Salvoltar, 2 Groten"]
+    P208["P2.08 MEAT Clown bait, 1 Groten"]
+    P209["P2.09 Sign up the fishermen"]
+    IB1[/"I.groten x3 total"/]
+    IB2[/"I.fortune_ticket"/]
+    IB3[/"I.meat_nuggets"/]
+    KB[/"KEY B: F_FISHERMEN_HIRED"/]
+    P205 --> IB1
+    P206 --> IB1
+    P215 --> IB1
+    IB1 --> P207 --> IB2
+    IB1 --> P208 --> IB3
+    IB2 --> P209
+    IB3 --> P209 --> KB
+  end
+
+  subgraph TC["Thread C: The Midnight Caller"]
+    P210["P2.10 Lamp code through the lenses"]
+    P211["P2.11 Scene A: whispers in the beach booth"]
+    P212["P2.12 The Echoes dig"]
+    P213["P2.13 Scene B: the ring around the booth"]
+    P214["P2.14 Ring the light from Pier 1"]
+    IC1[/"I.lamp_number"/]
+    KC[/"KEY C: W_FOG_LIFT"/]
+    N{{"Gate: T_NIGHT"}}
+    ND{{"Gate: T_DEEP_NIGHT"}}
+    P210 --> IC1
+    N --> P211 --> P212
+    ND --> P212 --> P213
+    IC1 --> P214
+    P213 --> P214 --> KC
+  end
+
+  subgraph TX["Washed ashore"]
+    P216["P2.16 PSY-CORP Pharmaceuticals crate"]
+    IX1[/"I.neon_jar x3"/]
+    P219["P2.19 The pearl seahorse inscription"]
+    IX2[/"I.inscription"/]
+    P216 --> IX1
+    IX1 --> P219 --> IX2
+  end
+
+  subgraph TD4["Thread D: The Cliff and the Cave"]
+    P233["P2.33 Market rumours"]
+    P234["P2.34 The laughter trade"]
+    P235["P2.35 The lookout gate"]
+    P236["P2.36 The Watcher's errands"]
+    P237["P2.37 Which bush?"]
+    P238["P2.38 The torch-lit hallway"]
+    P239["P2.39 Three men from the sea"]
+    P240["P2.40 The Swim-away Bride"]
+    JD1[/"J.blanket_buyer"/]
+    JD2[/"J.watcher_supplies"/]
+    JD3[/"J.siren_buoy"/]
+    ID1[/"I.lookout_key"/]
+    GATL{{"Gate: W_ATLANTEANS"}}
+    P233 --> JD1
+    P242["P2.42 The keeper's trade"]
+    ID2[/"I.brother_lantern"/]
+    JD5[/"J.keeper_tale"/]
+    P234 --> ID1 --> P235 --> P242
+    P234 --> ID2 --> P242
+    P243["P2.43 Finkman's gadget pitch (optional)"]
+    GF{{"Gate: W_FINKMAN_n"}}
+    GF --> P234
+    GF -.-> P243 -. "free bottle" .-> P234
+    P242 --> JD5 --> P237
+    P242 --> P236 --> JD2
+    JD1 --> P237
+    JD2 --> P237 --> P238
+    P241["P2.41 The wrong green woman (buoy misdirect)"]
+    JD4[/"J.not_sirena"/]
+    P238 --> GATL --> P239 --> JD3
+    JD3 -. "false lead" .-> P241 --> JD4
+    JD4 --> P240
+    P238 --> P240
+  end
+  A2 --> P233
+  A2 --> P234
+
+  subgraph TT["Tourists (W_TOURISTS_n)"]
+    P244["P2.44 The ghost in the photo"]
+    P245["P2.45 Evidence on film"]
+    IGP[/"I.ghost_photo"/]
+    IPP[/"I.psycorp_photo"/]
+    P244 --> IGP
+    P245 --> IPP
+  end
+  A2 --> P244
+  P216 --> P245
+  IGP -. "proof for Vane" .-> P242
+  IPP --> P223
+
+  subgraph TO["Bottles from under the glass"]
+    P246["P2.46 Bottles along the shore"]
+    P247["P2.47 The ink she knows"]
+    JON[/"J.octo_note_1..5"/]
+    GB{{"Gate: W_BOTTLE_n"}}
+    JM[/"J.mantleby"/]
+    GB --> P246 --> JON --> P247 --> JM
+  end
+  A2 --> GB
+  JM -. "part two cliffhanger" .-> HAND
+
+  subgraph TF["Frog rain"]
+    GFR{{"Gate: W_FROG_RAIN"}}
+    P248["P2.48 Follow the Watcher to the Arcade"]
+    P249["P2.49 Three more shelters"]
+    P250["P2.50 Specimen 23, the surviving frog"]
+    JFP[/"J.frog_pattern"/]
+    GFR --> P248 --> P249 --> JFP --> P250
+  end
+  P216 --> GFR
+  P250 -. "counts as a note" .-> P247
+  P248 -. "seeds" .-> P225
+
+  subgraph TG["Arcade (optional)"]
+    P251["P2.51 GHA tokens and tickets"]
+    P252["P2.52 The Salvoltar addict"]
+    ITK[/"I.gha_token"/]
+    P251 --> ITK --> P252
+  end
+  IB1 -. "1 Groten = 4 tokens" .-> P251
+  ITK -. "8 tokens" .-> P207
+  P252 -. "ship name" .-> JSHIP
+
+  subgraph TM["Magdalene Corvus (mid-Act 2)"]
+    GCV{{"Gate: W_CORVUS"}}
+    P253["P2.53 The investigator who sees ghosts"]
+    P254["P2.54 Interview Giles"]
+    P255["P2.55 Talk to the Atlanteans"]
+    P256["P2.56 Seance at Salvoltar"]
+    P257["P2.57 Canvass the witnesses"]
+    ICR[/"I.corvus_report"/]
+    GCV --> P253
+    P253 --> P254
+    P253 --> P255
+    P253 --> P256
+    P253 --> P257 --> ICR
+  end
+  P249 --> GCV
+  IGP -.-> P253
+  P239 -.-> P255
+  ICR -. "alt route" .-> IPP
+
+  subgraph TR["Ravens: Huginn and Muninn"]
+    P258["P2.58 Two ravens"]
+    P259["P2.59 A note for the cave"]
+    P260["P2.60 Letters to Lookout and whale"]
+    P261["P2.61 Write to Magdalene"]
+    P262["P2.62 Under the glass (Oliver)"]
+    P263["P2.63 Muninn remembers"]
+    JOR[/"J.oliver_reply"/]
+    P258 --> P259
+    P258 --> P260
+    P258 --> P261
+    P258 --> P262 --> JOR
+    P258 -.-> P263
+  end
+  P238 --> P258
+  P247 --> P262
+  P239 --> P259
+
+  P217["P2.17 Lens views: Sea Lab, blimp, pirate ship"]
+  A2 --> P217
+
+  A2 --> P201
+  A2 --> P205
+  A2 --> P206
+  A2 --> P215
+  A2 --> P210
+  A2 --> N
+  A2 --> ND
+  A2 --> P216
+
+  P220["P2.20 Canoe at dawn"]
+  P221["P2.21 Meet Rummage"]
+  P222["P2.22 Rummage's barter"]
+  P223["P2.23 Ask the right question"]
+  P224["P2.24 Worms or home"]
+  P225["P2.25 The note on the lighthouse door"]
+  P218["P2.18 Phone Hawthorne Melody"]
+  P226["P2.26 Hand over the key, the tour"]
+  IP[/"I.polaroid_whale"/]
+  IW[/"I.lighthouse_key"/]
+  HAND(["HAND-OFF: Act 3, play switches to the Watcher"])
+
+  KA --> P220
+  KB --> P220
+  KC --> P220
+  P220 --> IP
+  P220 --> P221 --> P222
+  IX1 --> P222
+  IX2 --> P223
+  IP -. "fallback trade" .-> P222
+  P227["P2.27 Rummage's Groten bounty (metal detector)"]
+  IMD[/"I.metal_detector (loaned)"/]
+  JSHIP[/"J.rummage_ship"/]
+  P221 --> IMD --> P227
+  P227 -. "alt route to key" .-> P222
+  P217 --> JSHIP --> P223
+  P222 --> P223 --> IW
+  IW --> P224 --> P225 --> P218 --> P226 --> HAND
+
+  OPT["Optional P2.30 MEAT Clown Convention"]
+  P221 -. "W_FLYER next Day" .-> OPT
+  OPT2["Optional P2.31 Market Day: the MEAT Clown sign"]
+  OPT3["Optional P2.32 Bureau-Crabs' 83rd Annual Company Party"]
+  A2 -.-> OPT2
+  P204 -.-> OPT3
+```
+
+Shapes: rounded = act boundary, rectangle = puzzle, slanted = item/token, hexagon = time gate, dotted = optional or fallback.
+
+### 3.3 Puzzle tables
+
+#### Act 1
+| id | room(s) | goal | needs | gives | hint lines (journal) | optional gag |
+|---|---|---|---|---|---|---|
+| P1.01 | R1.02 (ladder foot, by the Pier Library) | **[CANON]** Find the Watcher's soggy, wet journal near the Pier Library; reading it gives clues | Hand on the sodden lump by the Library ladder | `I.journal`. Trying to return it: the Watcher says *"Keep it, until some of my questions are answered."* (repeatable Flavor line) | H1 *"Something of mine drowned by the Library. It still talks in ink."* H2 *"Wet pages keep secrets badly."* | Mouth: *"Tastes of salt and regret. Mostly regret."* |
+| P1.02 | R1.02 | **[CANON reworked]** Look through the Watcher's binoculars: he keeps them, and the player sees through the lenses whenever he raises them | `I.journal`; Mouth → "May I see what you see?" (Item-gated) | `F_LENSES`: from now on Mouth/Hand on the Watcher → he raises the binoculars and the player picks a view (lighthouse, Bureau lunch table, blimp, PSY-CORP Sea Lab, pirate ship) | H1 *"My eyes stay with me. Stand close and borrow the view."* | Hand on the binoculars: *"Mine. You may look; you may not keep."* |
+| P1.03 | R1.01 | **[CANON]** The Jelly Joy event: candies are dropped on the beach and a crowd runs around grabbing them; grab yours | Hand on the drop spots before the crowd does (3/Day, respawn; can't fail, the crowd just leaves a few) | `I.jelly_joy` ×3 (the event repeats every Day, so the player can always hold a spare; the 3/Day cap is for the beach pick-up only, not a carry limit) | H1 *"PSY-CORP is raining sweets again. Joy, they call it. Sedation, the tide calls it."* | Eat one: *"I feel... adequately serene."* |
+| P1.04 | R1.01 | Get the Bureau-Crabs talking | `I.jelly_joy` + a lens view (`F_LENSES`) of their lunch | Topic "Library hours"; slang *"hard up"*; → `T_DAY1_HIGH` | H1 *"The clerks lunch at noon and talk at no one."* H2 *"Even bureaucrats have a sweet tooth."* | *"We'd tell you, but you didn't take a number."* |
+| P1.05 | R1.03 | Clear Salvoltar's overdue library card | `T_DAY1_HIGH`; Eye on the card drawer ("Salvoltarr, due Jul 30, 1922"); Mouth: "Forgive his debt" | `I.tide_table`; `I.groten_bookmark`; slang *"scuttlebutt"* | H1 *"She'll lend the sea to anyone who pays their debts."* H2 *"Someone mechanical owes her a century."* | *"A is for Abyss. B is for... also Abyss."* |
+| P1.06 | R1.04 | Get a Bureau permit to leave the beach | `I.tide_table` + `I.journal` (Form 8) | `I.harbour_pass`; `T_DAY1_DUSK`; **Act 1 ends** | H1 *"Nobody leaves the beach without a form. The sand insists."* | *"Cause of death?" "Pending." "Excellent."* |
+| P1.07 | R1.01 / R1.02 | **[CANON]** Read the number the scientist writes in the blimp window | The 1840s blimp drifts left to right a couple of times per Day (at each tide milestone); look through the Watcher's lenses (`F_LENSES`) while it passes: the view goes **inside the blimp** [CANON] | `I.crate_code` (inked into the journal) | H1 *"A man in the airship window is writing a number very carefully. People only do that with secrets."* H2 *"Watch the window, not the balloon."* | Missed it: *"Gone. It'll drift back; everything here does."* |
+| P1.08 | R1.01 | **[CANON]** The first bottle: a stoppered PSY-CORP laboratory bottle (label and etched logo) in the tide line | `W_BOTTLE_1`; Hand on the bottle, Hand again to pull the glass stopper; the PSY-CORP logo is the first hint it came from the Sea Lab | `J.octo_note_1` (rolled-up note in odd purple-black ink, signed with a smudged tentacle print: *"If found, I am under the glass. Not drowned. Kept."*). Optional; seeds the thread | H1 *"The sea posts letters. This one has no stamp and too many fingerprints."* | Mouth on the bottle: *"Lab glass. Tastes of 'Better Living'. Don't."* |
+
+#### Act 2, Thread A: The Missing Wife
+| id | room(s) | goal | needs | gives | hint lines (journal) | optional gag |
+|---|---|---|---|---|---|---|
+| P2.01 | R1.01 lunch table | Hear the widower | Act 2 start | Topic "Juniper" [CANON name] | H1 *"A clerk's wife went for a walk on the pier. The pier came back alone."* | *"She said I'd lose my head over paperwork. She was half right."* |
+| P2.02 | R1.02 | **[CANON staging]** Watch the PSY-CORP scientist eat a crab: close-ups, loud crunching, his deep satisfaction | Eye at the picnic table | `F_ANKLET_SEEN` (logged quietly, no fanfare); slang *"landlubber"*. The player should nearly forget it; it clicks a little later when the widower's topic and the anklet clue meet (H2 on P2.03 fires only after P2.01) | H1 *"A man enjoying lunch rather too much."* (deliberately mild) | *"Lunch. Probably. I'm not getting closer."* |
+| P2.03 | R1.02 | Get the anklet and badge | `F_ANKLET_SEEN` + P2.01 (the clues come together) + `I.jelly_joy` on his tray (he dozes off) | `I.shell_anklet`; `I.psycorp_badge` | H1 *"Juniper wore shells on her ankle. That man's plate had shells. Oh."* H2 *"PSY-CORP builds calm. Let him have a taste of it."* | *"Mmm... delicious... compliance..."* |
+| P2.04 | R1.04 | Give the widower closure | `I.shell_anklet` | **KEY A** `I.canoe_permit` | H1 *"Grief is a form, too. Somebody has to stamp it."* | *"Form 12: Widowed, Regrettably."* |
+
+#### Act 2, Thread B: Fortunes and Groten
+**Groten budget [CANON: Salvoltar costs 2] (v12: unchanged; tokens are optional):** tokens only come from changing Groten (1 → 4), so Salvoltar at 2 Groten or 8 tokens costs the same and the required total stays 3 Groten. Ticket prizes and the addict are optional sinks; all Groten sources stay daily, so overspending never dead-ends. 3 Groten are needed (2 for Salvoltar + 1 for Nuggets). There's one one-off source (the bookmark, 1) and three **repeatable** sources (Victrola tip 1/Day, the tide-line coin 1/Day, the Pier 5 barnacle coin 1/Day). That's up to 3 per Day, so a player who spends Groten elsewhere (MEAT Clown snacks, extra fortunes) only has to Anchor for the next Day. No dead end.
+
+| id | room(s) | goal | needs | gives | hint lines (journal) | optional gag |
+|---|---|---|---|---|---|---|
+| P2.05 | R2.05 | Change the 1922 bookmark coin | `I.groten_bookmark` → cashier | `I.groten` +1 (one-off) | H1 *"Old money still spends, if you smile at it."* | *"A ghost asking for change. We get that more than you'd think."* |
+| P2.06 | R2.06 | Play the right record for a tip | Right record on the Victrola | `I.groten` +1 (1/Day); slang *"splice the main brace"* | H1 *"Pick the song with a lighthouse in it."* H2 *"The bartender hums it when he wipes the third glass."* | Wrong record: all 5 patrons sigh in unison |
+| P2.15 | R1.01 tide line; R2.02 beams | **[CANON idea]** Beachcombing and beams | Hand on the tide line after any tide milestone; Hand on the Pier 5 beams at low tide | `I.groten` +1 each (1/Day each) | H1 *"The sea pays in small change. Check the tide line and the barnacles."* | Barnacle: *"Finders keepers. Barnacles weepers."* |
+| P2.07 | R2.05 | Get a fortune from Salvoltar, the Arcade's fortune machine | **2** `I.groten` [CANON] in his Groten slot, **or** 8 `I.gha_token` (same value, P2.51) | `I.fortune_ticket` ("WHAT THE SEA SWALLOWS, IT KEEPS IN A CABINET.") [PROPOSAL text] | H1 *"Salvoltar sees nothing and says everything. Two Groten makes him chatty."* | Mouth on the ball: *"Purple. Tastes purple."* |
+| P2.08 | R2.05 | Buy bait | 1 `I.groten` | `I.meat_nuggets` | H1 *"MEAT Clown makes something that fish might respect."* | *"Ingredients: yes."* |
+| P2.09 | R2.06 | Hire the two fishermen | `I.fortune_ticket` + `I.meat_nuggets` | **KEY B** `F_FISHERMEN_HIRED` | H1 *"Give them a sign and a snack."* | *"We don't row for ghosts. ...Unless the machine says so."* (They're regulars at the Tavern and friends with the pier fishermen [CANON], who vouch for the Revenant if asked [PROPOSAL].) |
+
+#### Act 2, Thread C: The Midnight Caller [CANON reworked]
+**[CANON]** The Midnight Caller is a Hooded Echoes cultist who uses the **beach** booth. The Hooded Echoes appear only at night, and very late at night they dig in the beach sand with shovels. The dial-out puzzle happens at the **Pier 1** booth.
+| id | room(s) | goal | needs | gives | hint lines (journal) | optional gag |
+|---|---|---|---|---|---|---|
+| P2.10 | R1.02 | Read the lighthouse lamp as a number | Eye through `I.binoculars` at the lighthouse at night | `I.lamp_number` | H1 *"The light blinks like it's counting something. Count with it."* | Day: *"It's sleeping. Lighthouses are nocturnal."* |
+| P2.11 | R1.01 | **Scene A [CANON]:** the Caller alone in the beach booth, shaking; only whispers are audible | `T_NIGHT`; Eye/Mouth at the booth. Calm him with a `I.jelly_joy` slipped under the door [PROPOSAL] so the whispers turn into words | Topic: *"The light stopped answering. We dig for the line."* | H1 *"Someone shivers in the beach booth, whispering to nobody. Or to somebody very far away."* | Mouth: he whispers back *"...shhh... it's listening..."* |
+| P2.12 | R1.01 | Join the Echoes' late-night dig | `T_DEEP_NIGHT` (Anchor again after night); Interrogation slang match with the lead digger | They're digging for the **telephone wire** [CANON]; they find it cut, running west toward the light; invitation to the ring | H1 *"After midnight the hoods dig. They aren't burying anything. They're looking."* | Hand on a shovel: *"Ghosts don't dig. We haunt holes professionally."* |
+| P2.13 | R1.01 | **Scene B [CANON]:** the hooded group around the booth while one shakes inside with the phone | P2.12 done; next `T_NIGHT` | They learn the beach line is dead (wire cut); only the Pier 1 booth still reaches the light [PROPOSAL] | H1 *"The beach line is cut. The pier still has a voice."* | Echoes in chorus: *"Do not answer when it rings."* "It isn't ringing." *"...Do not answer anyway."* |
+| P2.14 | R2.01 | Ring the lighthouse from Pier 1 | `I.lamp_number` + P2.13 | Nobody answers (Hawthorne Melody is locked out, see P2.25), but the lamp answers: it blinks back and the fog lifts next dawn [PROPOSAL] → **KEY C** `W_FOG_LIFT` | H1 *"Every lighthouse has a number. The light has been telling me."* | Wrong number: breathing, *"Wrong tide."* |
+
+#### Act 2, Thread D: The Cliff and the Cave [CANON setting/reveal; puzzles PROPOSAL]
+Optional for the Act 2 canoe (not a key thread), but it sets up the Selkie reveal. Every clue is written into the journal (§1.1).
+| id | room(s) | goal | needs | gives | hint lines (journal) | optional gag |
+|---|---|---|---|---|---|---|
+| P2.33 | R2.03, R2.13 | Market rumours: Eye the booths, talk to merchants and the Pier 2 loaders | Talk to 3 of the 7 merchants (any order); the Selkie-and-Sirena curio seller and the blanket/slops seller are the key ones | `J.blanket_buyer`: *"The Watcher buys a blanket and a loaf every few days. Says it's for his feet."*; flavour clues about the bottle of laughter, shell necklaces, odd things | H1 *"Markets know everything. They just charge for it."* | Bottled fog: *"Vintage 1903. Very foggy year."* |
+| P2.34 | R2.03 (or wherever Finkman is, `W_FINKMAN_n`) | The laughter trade (barter chain): get the stair-gate key from the gloomy lantern merchant (the lookout keeper's brother; they fell out and haven't spoken in years) | `I.jelly_joy` → **The Marvelous Finkman** [CANON: he sells the Bottles of Laughter], snake-oil man with a sweet tooth → `I.bottle_of_laughter` (or free via P2.43); open it at the gloomy merchant → he laughs for the first time in years | `I.lookout_key` + `I.brother_lantern` ("Take him this. Tell him... tell him it still lights.") | H1 *"The lantern man hasn't smiled since his brother left the lookout. The Marvelous Finkman sells laughter by the bottle, if you can find where he's hollering today."* H2 *"Finkman takes payment in sweets. Snake-oil men always do."* | Open the bottle yourself: *a ghostly giggle.* *"Wasted. Worth it."* |
+| P2.35 | R2.10 | The lookout gate: the cliff stairs are chained at the bottom ("LOOKOUT CLOSED: KEEPER NOT RECEIVING"); the keeper chained himself in after the falling-out | `I.lookout_key` | Access to the Lookout; the coin telescope | H1 *"There's a lookout up the rock wall. Someone chained the stairs."* | Hand on the chain: *"Ghosts walk through walls. Not through padlocks. Union rules."* |
+| P2.36 | R2.10 | **[CANON clue]** The Watcher's errands: from the telescope, at dusk, watch the Watcher carrying blankets and food along the foot of the rock wall | P2.42 (keeper's telescope permission) + `T_DAY_n` dusk (Anchor on the Lookout bench) | `J.watcher_supplies`: he stops at the bush row and is gone a while | H1 *"From up here you see who goes where. The Watcher goes somewhere."* | Telescope at the blimp: *"They're waving. Or drowning. Hard to say."* |
+| P2.42 | R2.10 | **[CANON exchange; design PROPOSAL]** The keeper's trade: he won't talk to anyone, until the Revenant gives him something | `I.brother_lantern` given to the keeper (he can't see the Revenant; the lantern just floats over to him [PROPOSAL]) | He hangs it on the flagpole and lights it (the brothers' old signal; the lantern merchant sees it from the Market, gag); **info:** `J.keeper_tale`: *"Every dusk the Watcher comes along the foot of my wall with a basket and a blanket, and goes into the bushes. Not my business. Neither was the ship."*; **item/permission:** free use of his telescope (P2.36). Bonus hint toward Rummage: he watched someone sail off in a peg-legged man's ship (ship thief, details TBD) | H1 *"A man alone at the top of the stairs, talking to his flag. He has a brother at the Market."* H2 *"The lantern merchant sent something up with me."* | Mouth before the lantern: *"Lookout's closed. I'm looking out. Go away."* |
+| P2.43 | any pier / R1.01 / R2.03 (Finkman's spot) | **[PROPOSAL gag-puzzle, optional]** Finkman's gadget pitch: his newest invention, the *Patented Spectral Revealing Spectacles*, doesn't work, and the crowd jeers | `W_FINKMAN_n` on a pier Day; Hand on the spectacles while a volunteer wears them (the Revenant waves) | The volunteer shrieks, the crowd buys out his stock; grateful Finkman gives a free `I.bottle_of_laughter` (skips the Jelly Joy in P2.34) | H1 *"A salesman selling spectacles that see ghosts. I could make an honest man of him."* | Finkman: *"Ladies, gentlemen and the recently deceased!"* |
+| P2.44 | R1.01 / any tourist spot | **[CANON idea (a); design PROPOSAL]** The ghost in the photo: a tourist's Polaroid captures the Revenant | `W_TOURISTS_n`; stand in the frame (Anchor next to a posing tourist) | `I.ghost_photo` (the tourist drops it, spooked) + `J.ghost_photo`. **Use:** proof for someone who can't see him: show **Vane Brackett** (P2.42) and he talks to the Revenant directly and adds his submerged-city dream (`J.vane_dream`, Selkie/Atlantis hint). Also a Gag with the Watcher: *"You photograph terribly."* | H1 *"The tourists photograph everything. Even things that aren't there."* | Tourist: *"Gerald, there's a man in a hood behind you." "There's nobody behind me."* |
+| P2.45 | R1.01 beach / R2.13 Pier 2 / Pier 4 | **[CANON idea (b); design PROPOSAL]** Evidence on film: a tourist's Polaroid catches PSY-CORP doing something evil: scientists pouring glowing neon jars into the sea off the Sea Lab, the night after `W_CRATE` | `W_TOURISTS_n` after `W_SCI_2`; Eye the tourists' snapshots board (they pin duplicates at the Market) or trade the tourist a Jelly Joy for it | `I.psycorp_photo` + `J.psycorp_photo`. **Uses:** (1) item-gated question in P2.23 (Rummage explains what the jars do to the sea); (2) shown to the searching scientists, they back off (ends `W_SCI_n` pestering) [PROPOSAL]; (3) Act 3 evidence alongside the jars and badge [carryover approved] | H1 *"A tourist photographed the Sea Lab at night. Something green was going into the water."* | Tourist: *"Is that part of the tour?"* |
+| P2.46 | R1.01, R2.09, R2.02 (shoreline) | **[CANON]** Bottles along the shore: collect Brother Octopus's notes across Act 2 | `W_BOTTLE_n` (one per 2nd Day, at a different shore spot each time; the journal marks where the tide is "posting") | `J.octo_note_2..5` (journal only; the empty PSY-CORP lab bottles stay on the beach, so no inventory cost). Notes describe tanks, "brass-eyed men", the glowing jars being brewed, a window that sees the pier lights | H1 *"Another letter from under the glass. Someone is counting on the tide being a postman."* | Fifth bottle: *"PS. Please hurry. PPS. Bring snacks."* |
+| P2.47 | R1.03 | **[CANON reveal]** The ink she knows: show Librarian Rowena the notes; she recognises her brother's handwriting and ink | ≥ 3 `J.octo_note_*` + P1.05 done; Mouth → "Do you know this ink?" (Item-gated, journal) | Her surname comes out: **Rowena Mantleby** [CANON v13]; "Brother Octopus" (how the player thinks of him until now) = her brother **Oliver Mantleby** [CANON v13], trapped at the PSY-CORP Sea Lab. `F_ROWENA_BROTHER`, `J.mantleby`. She asks the Revenant to keep watch for more bottles. Lens view of the Sea Lab (P2.17) now shows a faint tentacle at one window [PROPOSAL]. **No Sea Lab visit in v1** [CANON]; rescue is part two | H1 *"The Librarian keeps ink in jars. The bottles are written in ink like hers."* | Rowena: *"He always did press too hard on the downstrokes."* |
+| P2.48 | outdoors → R2.05 | **[CANON]** Frog rain: shelter, and follow the Watcher to the Arcade, where he plays skee ball; overhear him | `W_FROG_RAIN`; follow the Watcher (he heads for the Arcade with his coat over his head) | Overheard while he plays skee ball with the cashier [PROPOSAL content]: (1) *"Hawthorne locked himself out of his own light, the fool"* → seeds P2.25; (2) *"PSY-CORP rains frogs when a test goes wrong. Last time it was sardines."* → `J.frog_tests`; (3) *"I need more blankets. Don't ask."* → seeds `J.watcher_supplies` (P2.37). All into the journal | H1 *"It's raining frogs. Everyone's going indoors. I should hear what indoors says."* | Frog lands on the Revenant: passes straight through. *"Rude."* |
+| P2.49 | R2.06, R1.03, R1.04 | **[CANON structure; clues PROPOSAL]** Three more shelters: during the rain, visit 3 indoor places to learn clues (least build: existing interiors) | P2.48 done; any order | **Tavern:** Hiram and Morwenna: frogs smell of the Sea Lab outflow; the frogs came from the east, where the Sea Lab sits → `J.frog_tavern`. **Pier Library:** Rowena's records: frog rain in 1903 and 1919, both the week PSY-CORP *"expanded"*; plus a damp line about her brother (*"he hated rain"*) → `J.frog_library`. **Bureau of Sand:** crabs file Form 23, "Act of Frog"; gossip that one frog escaped a tagged batch, "Specimen 23", and is hiding under the beach booth → `J.frog_bureau`. All 3 → rain clears; `J.frog_pattern` | H1 *"The Tavern, the Library, the Bureau: everyone's sheltering somewhere, and everyone's talking."* | Bureau: *"Frogs are not a recognised weather category. File under Fish, Vertical."* |
+| P2.50 | R1.01 (under the beach booth) | **[CANON]** The surviving frog: a frog tested on at the PSY-CORP Sea Lab (tag "SPECIMEN 23") who answers questions | `J.frog_pattern` (or `J.frog_bureau`); Q&A puzzle: questions are Item-gated choices built from journal entries; right question → real answer, vague question → *"Ribbit."* | Answers [PROPOSAL]: the jars are "Better Living" (a calm-maker, the same as Jelly Joy, only stronger) → `J.frog_answers`; *"The one with eight arms writes letters at night. They don't know."* (counts toward P2.47); the Sea Lab has a tank room with a window to the pier lights. **Kept open:** what PSY-CORP is making it all *for*, who runs it, how to get in: the frog doesn't know (*"I'm a frog."*) | H1 *"A frog with a number on its leg. It's been somewhere a frog shouldn't."* | *"Can you talk?" "Can you be dead? We all have our things."* |
+| P2.51 | R2.05 | **[CANON games; economy PROPOSAL; optional]** GHA tokens and tickets: change Groten for tokens, play, win tickets, redeem prizes | `I.groten` → coin machine → 4 `I.gha_token`. Each game costs 1 token and pays tickets by performance | `I.gha_ticket` (a counter, not slots); prizes below; all minigames skippable: a "Let the machine play" option pays the minimum tickets | H1 *"Four tokens for a Groten. Grey Harbour has a lot of ways to lose a coin happily."* | Pinball tilt: the MEAT Clown face says *"Ingredients: yes."* |
+| P2.52 | R2.05 | **[CANON idea; name PROPOSAL]** The Salvoltar addict: **Ambrose Crowley** (maps tarot to harbour currents; a sailor hooked on Salvoltar) does favours and gives information for tokens | 2 `I.gha_token` per favour (max 3 favours) | Favours [PROPOSAL]: (1) the stolen pirate ship's new name and mooring → `J.rummage_ship` early; (2) the Hooded Echoes' dig night → skips one Anchor for P2.12; (3) he plays Salvoltar for you and hands over the fortune (alternative to P2.07 if you'd rather spend tokens) | H1 *"That man feeds Salvoltar like it owes him a future. Maybe it does."* | *"The cards say the tide turns at four. Salvoltar says three. I'm going with Salvoltar."* |
+| P2.53 | R2.06 Tavern | **[CANON character; trigger PROPOSAL]** The investigator who sees ghosts: **Magdalene Corvus** sets up her spirit gauge in the Tavern; it twitches near the Revenant, but she isn't sure | `W_CORVUS`; show her `I.ghost_photo` (P2.44), **or** Hand on her gauge so the needle points straight at you | She can see and talk to the Revenant [CANON] → `F_CORVUS_ALLY`; new verb option "Ask Magdalene about…" (she interviews NPCs the Watcher can't or won't) → **CS.13** | H1 *"A woman with a brass gauge is measuring the Tavern's ghosts. It's me. I'm the ghosts."* | *"Either you're a spirit or a very cold draught with opinions."* |
+| P2.54 | R1.02, R2.06 | **[PROPOSAL]** Ask Magdalene to interview **Giles Weatherwax** (PSY-CORP staff won't talk to the Watcher) | `F_CORVUS_ALLY` + P2.02 done; she poses as a "wellness journalist" | `J.giles_slip`: *"Tank Room B is off-limits. Something in there writes on the glass."* (points toward Oliver; no way in, Sea Lab stays closed) | H1 *"PSY-CORP's men clam up around the Watcher. Not around a lady with a notebook."* | Giles: *"Better living! Also, no comment."* |
+| P2.55 | R2.03 | **[PROPOSAL]** Ask Magdalene to talk to the **Atlanteans** (they ignore the Watcher, who's hiding Selkie and won't go near them) | `F_CORVUS_ALLY` + P2.39 | `J.atlantean_word`: *"She was promised. A promise in Atlantis outlives the sea."* (half an answer; the full reason stays open) | H1 *"The green men won't speak to a man who looks guilty. Magdalene looks curious."* | *"Have you seen her?" "I've seen a lot of things." "That is not a no."* |
+| P2.56 | R2.05 | **[PROPOSAL]** A séance at Salvoltar: Magdalene reads the machine itself (the Watcher refuses: *"I don't take advice from furniture."*) | `F_CORVUS_ALLY` + P2.07 done; 2 `I.groten` or 8 `I.gha_token` | `J.salvoltar_reading`: a second fortune aimed at the Watcher, *"The watched one is watching back."* (flavour; mysteries untouched) | H1 *"Salvoltar talks to everyone. Magdalene thinks it might listen, too."* | Salvoltar: *"Salvoltar says so."* |
+| P2.57 | R1.01, R2.06 | **[PROPOSAL]** Canvass the tourists and Tavern regulars for photos and sightings | `F_CORVUS_ALLY` + `W_TOURISTS_n` | Her file `I.corvus_report` (signed testimony + 3 sightings); alternative route to `I.psycorp_photo` (P2.45); counts for Ending 3 | H1 *"Witnesses talk to an investigator. They just stare at a ghost."* | Tourist: *"I'll tell you everything if you're on the telly."* |
+| P2.58 | R2.12 → R1.02 | **[CANON ravens; trigger PROPOSAL]** Two ravens: the Watcher catches the Revenant leaving the cave, decides to trust him, and lends Huginn and Muninn | P2.38 | `F_RAVENS`: "Send a raven" option (§1.5) | H1 *"He knows I found the cave. He's handing me his birds instead of a lecture."* | Huginn: *"Why's he see-through?"* Muninn: *"He always was."* |
+| P2.59 | R2.12 (by raven) | **[PROPOSAL]** A note for the cave: warn Selkie when the Atlanteans reach the Market | `F_RAVENS` + P2.39; send Muninn with `J.siren_buoy` | Selkie's reply `J.selkie_reply` (*"They won't find me. Tell him thank you for the blankets."*) + **I.atlantean_pearl** (one pearl from her hair, for safekeeping) → Ending 2 | H1 *"She can't come out. A raven can go in."* | Huginn: *"Why can't I go? I'm faster." "She likes Muninn."* |
+| P2.60 | R2.10, R2.08 (by raven) | **[PROPOSAL]** Letters to the Lookout and the whale: ask Vane and Rummage what they know about the stolen ship | `F_RAVENS` + `J.rummage_ship`; send Huginn to each | `J.vane_reply` (the night the ship was cut loose) + `J.rummage_reply` (the ship's old name, carved on a feather tag) → Ending 5 | H1 *"Two men who never leave their posts. One bird who never sits still."* | Rummage: *"Tell the ghost the bounty's still open. And to stop sending birds into my whale."* |
+| P2.61 | (by raven, off-map) | **[PROPOSAL]** Write to Magdalene after she leaves | Magdalene gone (after P2.26) + `F_RAVENS`; send Huginn with any `J.*` she asked about | `J.corvus_postscript` (her conclusions; *"Your harbour's haunted by more than you."*); counts as **I.corvus_report** for Ending 3 if the report was missed | H1 *"She left her card. Ravens read cards."* | — |
+| P2.62 | (by raven, Sea Lab; never visited) | **[CANON idea; PROPOSAL]** Under the glass: send Muninn to Oliver Mantleby with Rowena's letter and the pier-light count | `F_RAVENS` + `J.mantleby` (P2.47) + Rowena's letter (asked for in her tree) | Muninn returns late, wet, with an ink-stained feather: `J.oliver_reply` (cryptic [CANON for the cliffhanger]: *"Count the lights. Not yet. They hear the glass."*). **Required for Ending 4** → **CS.14** | H1 *"Rowena can't swim out. The glass can't be opened. But it has a window, and Muninn remembers windows."* | Muninn: *"It was dark. Something knocked back."* |
+| P2.63 | anywhere (optional) | **[CANON idea]** Muninn remembers: replay any journal entry or skipped cutscene | `F_RAVENS` | Recap / replay menu (Journal "Scenes" page) | H1 *"Muninn never forgets. Useful, for a bird. Tiring, for a ghost."* | Muninn: *"You've asked me that four times."* |
+| P2.37 | R2.11 | Which bush? Find the one hiding the cave | `J.blanket_buyer` (or `J.keeper_tale`) + `J.watcher_supplies`; hint chain: (1) crumbs leading along the row, (2) a blanket thread snagged on one bush, (3) torch smoke curling out of the leaves, (4) Eye it: a low gap | Cave entrance found; duck and climb in | H1 *"Blankets and bread, every few days, at the bush row."* H2 *"Bread leaves crumbs; wool leaves threads."* H3 *"Smoke from a bush. Bushes don't smoke."* | Wrong bush: *"A bush. Thoroughly a bush."* |
+| P2.38 | R2.12 | **[CANON]** The torch-lit hallway: explore the cave | P2.37 | Blankets, food bowls, a scrap of white wedding lace (`I.white_lace`); the inner chamber is empty for now | H1 *"Someone lives here. Someone the Watcher feeds."* | Hand on a torch: *"Warm. I miss warm."* |
+| P2.39 | R2.03 | **[CANON event]** Three men from the sea: three neon light-green Atlantean men with fins on their arms go booth to booth asking if anyone has seen an Atlantean woman. They want to take her back to Atlantis and won't say why | `W_ATLANTEANS` = the first Market Day after P2.38 | Overheard [CANON]: a bystander asks *"Is she the Siren who sings on the buoy under the Moonlight?"* → `J.siren_buoy`. **This is a false lead [CANON: Sirena is not Selkie]:** the bystander confuses the two green women. **Misdirect [PROPOSAL]:** the Atlanteans head off to the buoy at moonlight; the journal first suspects the buoy too | H1 *"Three green men are looking for a woman. They didn't say why. That's the loudest part."* | Ask them: *"Have you seen her?" "I've seen a lot of things." "That is not a no."* |
+| P2.41 | R1.02 lens view / buoy (moonlight) | **[PROPOSAL]** The wrong green woman: at `T_NIGHT` after P2.39, look through the Watcher's lenses at the buoy: the Atlanteans surround **Sirena** (tail, shell top, darker green hair, 20s), realise she's a mermaid, not their Atlantean, and swim off empty-handed. Sirena's song continues | P2.39 + `F_LENSES` + `T_NIGHT` | `J.not_sirena` (journal strikes out the buoy theory: *"Wrong green. She has a tail. The one they want has toes."*); Sirena's lyrics entry for later use | H1 *"The green men went to the buoy. Watch what they find."* | The Watcher: *"Don't stare. She charges for encores."* |
+| P2.40 | R2.12 | **[CANON reveal; timing PROPOSAL]** The Swim-away Bride: the Watcher has been hiding **Selkie** (§8), an older Atlantean in the white wedding gown she swam away from her wedding in. He found her on Grey Harbour's beaches and brings her food and blankets | P2.38 + `J.not_sirena` (+ `I.white_lace`); return to the cave at night; or show the lace to the Watcher | Reveal scene; `F_SELKIE_KNOWN`; she becomes an Act 3 thread [PROPOSAL] | H1 *"Not the buoy. Webbed toes, white lace, a cave the Watcher feeds. I know where."* | Selkie: *"You're a ghost." "You're a bride." "We both left something behind."* |
+
+#### Act 2: Washed ashore
+| id | room(s) | goal | needs | gives | hint lines (journal) | optional gag |
+|---|---|---|---|---|---|---|
+| P2.16 | R1.01 | **[CANON]** Open the PSY-CORP Pharmaceuticals crate that washes ashore | Washes up at the first `T_DAY_n` of Act 2; `I.crate_code` (P1.07) on its combination lock | `I.neon_jar` ×3 (glowing neon-green jars, **toxic**) [CANON]. Uses: 1 barters with Rummage (P2.22); 1 cleans the seahorse plaque (P2.19); 1 carries into Act 3 as lamp/evidence [CANON-approved]. Triggers `W_SCI_n` (scientists hunting the jars) | H1 *"PSY-CORP's Sea Lab dropped something. Its lock wants the number from the window."* | Mouth (drink): *"It's toxic. I'm dead, not reckless."* |
+| P2.19 | R1.01 | **[CANON statue; puzzle PROPOSAL]** Read the embossed inscription on the tall pearl seahorse statue that washed up | `W_SEAHORSE`; Eye: plaque is crusted green-black; Hand with `I.neon_jar` cleans the metal so the carved letters show | `I.inscription` (text TBD; proposed: a line naming the lighthouse's first keeper, used as a specific question for Rummage in P2.23) | H1 *"The seahorse has something to say, under the crust."* H2 *"PSY-CORP's poison would eat anything. Even tarnish."* | Hand without jar: *"Pearls don't scrub. They sulk."* |
+| P2.17 | R1.02 | **[CANON views; ship tie-in PROPOSAL]** New lens views once Act 2 starts: the **PSY-CORP Sea Lab** from afar only (scientists, the crate's empty cradle; **no visiting the Sea Lab in v1** [CANON]), the **inside of the blimp**, and **pirates on a pirate ship**. After P2.21, the pirate ship is recognisable as **Rummage's stolen ship** (his peg-leg carving on the figurehead), and aboard is something of his: proposed **his engraved brass compass**, hanging by the wheel | `F_LENSES`; ship tie-in needs P2.21 | `J.rummage_ship` journal entry (ship's new name, where it docks, the compass). Telling Rummage (P2.23) earns his trust: a specific Act 3 answer and a promise *"when I buy her back, you ride free"* | H1 *"The Watcher sees further than he lets on. Ask him to look again."* H2 (after P2.21) *"A peg leg carved on that ship's figurehead. I know a man with one of those."* | Pirates wave back. The Watcher lowers the lenses, embarrassed |
+
+#### Convergence and hand-off
+| id | room(s) | goal | needs | gives | hint lines (journal) | optional gag |
+|---|---|---|---|---|---|---|
+| P2.20 | R2.02 → R2.07 | Launch the canoe from Pier 5 at dawn | KEY A + KEY B + KEY C; Anchor at the launch | Trip; whale surfaces (`W_WHALE`) and settles alongside Pier 5 [PROPOSAL]; fishermen take Polaroids → `I.polaroid_whale` | H1 *"A permit, two anglers and a clear dawn."* | *"You paddled in 1919."* |
+| P2.21 | R2.08 | **[CANON]** Meet Rummage, the peg-legged man in the whale | `W_WHALE`; the whale keeps its mouth open by the pier; walk straight in [CANON] | He **can see the Revenant** (the only one besides the Watcher) [CANON]. Rules: collects **unique** objects, **barters**, answers only **specific** questions. Backstory [CANON]: he sailed one of Grey Harbour's pirate ships; it was stolen; he's saving Groten to buy it back and never leaves the whale. Gives the mission → P2.27 | H1 *"A man lives in the whale with a wooden leg and very particular tastes."* | *"Mind the peg. Mind the acid. Mind your manners."* |
+| P2.22 | R2.08 | Barter for something he values (still works as in v2) | One unique object: `I.neon_jar` (best), or as a fallback `I.polaroid_whale` ("a picture of my house from outside!"), **or** finishing his bounty (P2.27) [PROPOSAL alt route]. Non-unique items (Groten, Jelly Joy) are refused with a gag | `F_RUMMAGE_TRADE`; `I.lighthouse_key` [CANON: Rummage can give it] | H1 *"He trades only in one-of-a-kinds. What do I have that nobody else does?"* | Offer Jelly Joy: *"I have nine hundred of those. They fall in the blowhole."* Offer Groten: *"That's for the ship fund, not for trade. Find me more."* |
+| P2.23 | R2.08 | Ask a specific question | `F_RUMMAGE_TRADE`; Item-gated question choices built from journal entries (lamp number, fortune ticket, badge, `I.inscription`, `J.rummage_ship`, `J.psycorp_photo`). Vague questions get vague answers | Act 3 clues (what the light is for, the rig) [content = open question]; Rummage points out the key on his hook if it hasn't been traded yet | H1 *"He answers exactly what you ask. Ask exactly."* | "What's the meaning of life?" *"Specific, please."* |
+| P2.27 | R2.08 → R1.01, R2.09, under Piers 3/5 | **[CANON mission; numbers PROPOSAL]** Rummage's Groten bounty: he lends his metal detector to sweep certain areas | Talk after P2.21; `I.metal_detector` (loaned, takes 1 inventory slot; returned when you hand in the coins or Anchor back in the whale). Glowing sweep spots: beach dunes, Lighthouse Beach sand, under Pier 3, under Pier 5 | **Detector Groten are a separate pool:** 1 per spot, 4 total, one-time, only findable with the detector. Hand in **3** → `F_BOUNTY_DONE` (alt route to the key in P2.22) + he lets you keep the 4th. Never conflicts with Thread B: Salvoltar (2) + Nuggets (1) are paid before the canoe from the daily sources (P2.05/06/15), and the detector can't reach Act 2 spots until after P2.21 | H1 *"A man saving for a ship he can't sail. He hears coins in the sand; I can carry the ears."* H2 *"The detector hums near metal. The dunes hum loudest."* | Detector over the Watcher's journal: *beep*. *"Paperclip."* |
+| P2.24 | R2.07 → R2.09 or piers | Go back to the piers, or go on to the lighthouse beach | Choice; returning is safe (relaunch any dawn) | Lighthouse Beach: fishermen dig for worms; **clues hidden in the bushes and on the beach** around the lighthouse [CANON] (proposed: the digits of Hawthorne's number, one in a bush, one in a footprint, one under the worm spot) | H1 *"Home is behind me. The light is in front."* | *"These worms are union."* |
+| P2.25 | R2.09 | **[CANON]** Read Hawthorne Melody's note on the lighthouse door: he locked it and lost the key; phone him from a telephone booth once it's found | Eye on the door (the key doesn't open it yet: the Revenant won't break in on a man's light [PROPOSAL]) | `F_NOTE_READ`; number from the P2.24 clues | H1 *"The light's keeper locked himself out. He'd like a call."* | Hand on the lock: *"It's his key to turn."* |
+| P2.18 | R2.01 | **[CANON]** Phone Hawthorne Melody from the Pier 1 booth | `I.lighthouse_key` + `F_NOTE_READ` + the number | He asks to meet at the lighthouse | H1 *"Found: one key. Owed: one phone call."* | Wrong number: the Midnight Caller, *"...shhh..."* |
+| P2.26 | R2.09 | **[CANON]** Meet Hawthorne Melody, give him the key, take the tour | P2.18 | He opens the lighthouse, gives a tour inside, says *"Come back any time."* → **HAND-OFF**: `Globals.set_act(3)` | H1 *"The lighthouse key came from inside a whale. Naturally."* | *"Mind the stairs. They're older than me, and crankier."* |
+
+#### Optional
+| id | room(s) | goal | needs | gives | hint lines (journal) | optional gag |
+|---|---|---|---|---|---|---|
+| P2.30 | R1.01 → R2.06 | MEAT Clown Convention (rare surprise) | `W_FLYER`: flyer washes up the Day after the whale | One-time Tavern event | H1 *"A flyer, wet and grinning."* | *"Ask me about our Angel Wings. No, don't."* |
+| P2.31 | R2.03 | **[CANON]** Market Day: the MEAT Clown sometimes walks the Market pier with his sign, *"Squid-like MEAT Food Available NOW!"* | `W_MARKET_DAY` | Gag dialogue; can sell `I.meat_nuggets` as an alternative to P2.08 [PROPOSAL] | H1 *"It's Market Day. Something squid-like is for sale."* | *"Is it squid?" "It's squid-LIKE."* |
+| P2.32 | R1.04 | **[CANON]** The Bureau-Crabs' 83rd Annual Company Party at the Bureau of Sand (replaces the dropped 3rd Annual Company Party) | After P2.04 [PROPOSAL] | One-time party scene; the widower's first smile | H1 *"Eighty-three years of paperwork. They're celebrating with more paperwork."* | *"Grog? It's stamped."* |
+
+---
+
+### 3.4 Arcade minigames and prizes (P2.51) [games CANON; numbers PROPOSAL]
+| Game | Play | Tickets | Build cost note |
+|---|---|---|---|
+| Skee ball | Timing bar for power + angle (2 inputs), 6 balls | 0–10 | Small: one 2D scene, 3 sprites |
+| Bowling | Same timing-bar code as skee ball, different lane art | 0–10 | Very small (reuses skee ball) |
+| Pinball: MEAT Clown | Two flippers, one bumper set, ball physics in a 2D scene | 0–15 | Medium (physics tuning) |
+| Pinball: Sea Serpent | Second table layout, same code | 0–15 | Small (reuses MEAT Clown table) |
+| Videogame 1: "Gull Dodge" | Move left/right, dodge falling fish | 0–8 | Small |
+| Videogame 2: "Tide Rush" | One-button jump | 0–8 | Small |
+| Salvoltar | Fortune machine (P2.07), no tickets | — | Exists in the plan |
+Every game can be skipped ("Let the machine play" = minimum tickets). Nothing required is behind a score.
+
+**Prize counter (tickets):**
+| Prize | Tickets | Use |
+|---|---|---|
+| Rubber squid | 5 | Gag; MEAT Clown reacts |
+| MEAT Clown whistle | 10 | Gag; calls the MEAT Clown on Market Day (P2.31) |
+| Finkman's "Wonder Kazoo" | 15 | Gag; Finkman wants it back (bonus Bottle of Laughter, alternative for P2.34) |
+| Toy telescope | 20 | Gag (*"Everything is slightly bigger. Except my hopes."*) |
+| **Tide-proof pouch** | 30 | **Tool: +1 inventory slot** |
+| Mystery box | 25 | Surprise: one random gag item, or a 1922 Groten |
+
+**Saving tokens:** spare tokens pay Ambrose's favours (P2.52) or the Salvoltar alternative (P2.07); they don't expire.
+
+## 4. Item inventory
+
+| id | Item | Found | Used | Consumable? |
+|---|---|---|---|---|
+| I.journal | Watcher's journal [CANON], soggy | R1.02, by the Pier Library (P1.01); can't be returned until his questions are answered | Always; P1.02, P1.06 | No |
+| I.binoculars | Watcher's binoculars [CANON]: **not carried**; `F_LENSES` view while he raises them | R1.02 (P1.02) | P1.04, P1.07, P2.10, P2.17 | n/a |
+| I.jelly_joy | Jelly Joy [CANON] | R1.01 Jelly Joy event, 3/Day | P1.04, P2.03, P2.11, P2.34; later update PL.01 (pirate guard) | Yes, respawns daily, so a spare is always available |
+| I.crate_code | Crate combination [CANON beat] | Blimp window (P1.07) | P2.16 | No |
+| I.tide_table | Tide table [PROPOSAL] | R1.03 (P1.05) | P1.06 | No |
+| I.groten_bookmark | 1922 Groten [PROPOSAL] | R1.03 (P1.05) | P2.05 | Yes |
+| I.harbour_pass | Form 8 [PROPOSAL] | R1.04 (P1.06) | Map | No |
+| I.groten | Groten [CANON] | P2.05 (one-off); P2.06, P2.15 ×2 (1/Day each); detector spots ×4 (P2.27, one-time) | P2.07 (2), P2.08 (1), Rummage's ship fund (3, P2.27) | Yes, repeatable |
+| I.metal_detector | Rummage's metal detector [CANON] | Loaned by Rummage (P2.27) | Sweep spots (P2.27); returned to him | Loan; takes a slot |
+| I.brass_compass | Rummage's engraved brass compass [CANON, later update] | RL.01 pirate ship (PL.01) | PL.02, returned to Rummage | Yes (returned) |
+| I.bottle_of_laughter | Bottle of Laughter [CANON goods] | The Marvelous Finkman (P2.34, or free via P2.43) | P2.34 | Yes |
+| I.ghost_photo | Tourist Polaroid with the Revenant in it | Tourist (P2.44) | Show Vane Brackett | No (journal copy `J.ghost_photo`, so it can be dropped for space) |
+| I.psycorp_photo | Tourist Polaroid of PSY-CORP dumping jars | Tourist (P2.45) | P2.23, scientists, Act 3 | No (journal copy `J.psycorp_photo`) |
+| J.vane_dream | Vane's submerged-city dream (journal) | P2.44 → Vane | Selkie thread / Act 3 | No |
+| I.lookout_key | Stair-gate key [PROPOSAL] | R2.03 lantern merchant (P2.34) | P2.35 | Kept |
+| I.brother_lantern | Lantern merchant's peace-offering lantern | R2.03 (P2.34) | P2.42, ends on the Lookout flagpole | Yes |
+| J.keeper_tale | Keeper's tale (journal) | P2.42 | P2.37 (second rumour source); Rummage ship hint | No |
+| I.white_lace | Scrap of white wedding lace | R2.12 (P2.38) | P2.40 | No |
+| J.blanket_buyer | Market rumour (journal) | P2.33 | P2.37 | No |
+| J.watcher_supplies | Telescope sighting (journal) | P2.36 | P2.37 | No |
+| J.siren_buoy | Overheard line (journal); **false lead** | P2.39 | P2.41 | No |
+| J.not_sirena | Buoy theory struck out (journal) + Sirena's lyrics | P2.41 | P2.40 | No |
+| J.rummage_ship | Rummage's stolen ship + compass (journal entry) | Lens view (P2.17) | P2.23 | No |
+| I.shell_anklet | Anklet [PROPOSAL] | R1.02 (P2.03) | P2.04 | Yes |
+| I.psycorp_badge | PSY-CORP badge [PROPOSAL] | R1.02 (P2.03) | P2.23 question; Act 3 [CANON] | No |
+| I.canoe_permit | Canoe permit [PROPOSAL] | R1.04 (P2.04) | P2.20 | No |
+| I.gha_token | GHA Tokens [CANON] | Coin machine, 4 per Groten (P2.51) | Games, Salvoltar (8), Ambrose (P2.52) | Yes (one slot for the whole stack) |
+| I.gha_ticket | Arcade tickets | Games (P2.51) | Prize counter | Counter, no slot |
+| I.tide_pouch | Tide-proof pouch (prize) | Prize counter, 30 tickets | +1 inventory slot | No |
+| J.frog_tests / J.frog_tavern / J.frog_library / J.frog_bureau / J.frog_pattern / J.frog_answers | Frog-rain clues (journal) | P2.48–P2.50 | P2.50, P2.47, P2.25, P2.37 | No |
+| I.corvus_report | Magdalene's signed report + sightings | P2.57 | Ending 3; alt route to I.psycorp_photo | No |
+| J.giles_slip / J.atlantean_word / J.salvoltar_reading | Magdalene's interviews (journal) | P2.54–P2.56 | Endings 4 and 2; flavour | No |
+| I.atlantean_pearl | Pearl from Selkie's hair | Raven reply (P2.59) | Ending 2 | No |
+| J.selkie_reply / J.vane_reply / J.rummage_reply / J.corvus_postscript / J.oliver_reply | Raven replies (journal) | P2.59–P2.62 | Endings 2, 5, 3, 4 | No |
+| I.fortune_ticket | Fortune ticket | R2.05 (P2.07) | P2.09, P2.23 | No |
+| I.meat_nuggets | MEAT Clown Ocean Nuggets | R2.05 (P2.08) | P2.09 | Yes |
+| I.lamp_number | Lighthouse number [PROPOSAL] | P2.10 | P2.14 | No |
+| J.octo_note_1..6 | Brother Octopus's (Oliver Mantleby's) notes from PSY-CORP lab bottles (journal) | Bottles (P1.08, P2.46, Act 3 final) | P2.47 | No (journal only) |
+| J.mantleby | Rowena's surname + brother (journal) | P2.47 | Ending cliffhanger | No |
+| I.neon_jar | Glowing neon-green jars ×3 [CANON] | PSY-CORP crate off the Sea Lab (P2.16); toxic | 1 → P2.22; 1 → P2.19; 1 → Act 3 [CANON] | Partly |
+| I.inscription | Seahorse inscription (journal entry) | R1.01 (P2.19) | P2.23 | No |
+| I.polaroid_whale | Whale Polaroid (the fishermen's camera; tourists use the same Polaroids, so photos are a known thing in town) | R2.07 (P2.20) | Fallback trade in P2.22 | Yes if traded |
+| I.lighthouse_key | Lighthouse key [CANON] | Rummage (P2.22: jar, Polaroid, or bounty) | P2.18, given to Hawthorne in P2.26 | Yes |
+
+---
+
+## 5. Open questions for CEC (all 13 resolved Oct 16, 2026)
+1. ~~Pier mapping~~ **Resolved:** 1–5 west to east; mapping stands (§2.0).
+2. ~~Market~~ **Resolved:** enterable booths/tents, Market Day MEAT Clown (R2.03, P2.31).
+3. ~~Journal and binoculars~~ **Resolved:** journal found soggy near the Library, kept; binoculars stay with the Watcher (P1.01, P1.02, P2.17); inventory cap added.
+4. ~~Rummage~~ **Resolved:** he can give the key; office/lab in the whale, walk in through the open mouth from the pier (v3) (P2.21–22). *Still open: his possessions and his Act 3 answers.*
+5. ~~Neon jars~~ **Resolved:** toxic; trade + lamp/evidence + seahorse cleaning (P2.16, P2.19). Plant-growing kept as a spare use.
+6. ~~Jelly Joy vs. crate~~ **Resolved:** crate falls off the Sea Lab, scientists escalate (`W_SCI_n`); Jelly Joy is a separate crowd event (P1.03).
+7. ~~Lighthouse~~ **Resolved:** Hawthorne Melody (he) locked it and lost the key; note, phone call, meeting, tour (P2.25, P2.18, P2.26).
+8. ~~Crab wife~~ **Resolved:** Juniper; close-ups/crunch/satisfaction, nearly forgotten (P2.02–03).
+9. ~~Fishermen~~ **Resolved:** found in the Tavern; friends with the pier fishermen.
+10. ~~Echoes' dig~~ **Resolved:** the telephone wire (P2.12).
+11. ~~Act 3~~ **Resolved:** carry over the badge, the jars, the rig.
+12. ~~MEAT Clown events~~ **Resolved:** 3rd Annual Company Party dropped; Bureau-Crabs' 83rd Annual Company Party instead (P2.32).
+13. ~~Slang~~ **Resolved:** period sea slang (§1.2, §6).
+
+**v3 Rummage canon applied:** metal detector, sees the Revenant, walk-in whale mouth, stolen pirate ship / ship fund, never leaves the whale, Groten bounty (P2.21, P2.22, P2.27, P2.17).
+
+**v12 still open:** frog-rain timing; the overheard Watcher lines and shelter clues are proposals; ticket prices and prizes; whether the Watcher's skee ball partner is the cashier; Ambrose's favours; minigame build budget.
+
+**v10 still open:** Finkman's look and his other gadgets; tourist counts and the every-3rd-Day rhythm; who the photo tourists are (name bank?); whether the PSY-CORP photo stops the scientists or just proves things.
+
+**v6 still open:**
+- ~~Selkie vs. Sirena~~ **resolved v7:** different characters (§8); the buoy line is a bystander's mistake (P2.39 → P2.41 misdirect).
+- Why the Atlanteans want Selkie back; whether Selkie stays in Act 3.
+- ~~Staircase reference image~~ **resolved v8:** it's the built cliff stairs + lookout (`world-expansion-v6/ZONES.md` zones 12–14).
+- ~~Market pier label~~ **resolved v7:** Market along the building pier (Pier 3); ~~westmost cave pier~~ resolved (not modelled). ~~Pier 5 build~~ **resolved v9:** Boathouse slipway (smaller pier later if crowded). ~~Lookout keeper / lantern merchant~~ **canon-approved v8.** Named v9: Vane and Alistair Brackett. Open: the ship-thief hint details.
+- Where exactly the bush row and cave sit at the stair foot (needs a cave mesh and torch lights).
+
+**Still open (new):** Rummage's possessions on his shelves; ~~whether the compass is ever retrieved~~ **resolved v4:** yes, in a later update (§7, PL.01–PL.02); ~~where the ship docks~~ **resolved v5:** off the NW cliff at the end of the building pier; ~~is the building pier Pier 2?~~ **resolved v6:** building pier = PierMain (Pier 3), placed by built geometry; bounty size (3 of 4) and sweep spots; the ship's new name and who stole it; the seahorse inscription text (P2.19); Hawthorne's phone number and clue placement (P2.24); Market tent interiors and what they sell to the plot; Market Day frequency; inventory slot count; how the key gets to Rummage (backstory).
+
+---
+
+## 6. Slang glossary (dialogue) [CANON list]
+Fit each word to who's speaking and where: sailors and fishermen use the water words; Tavern regulars the drink words; Bureau-Crabs the stiff, legalistic ones (*sea lawyer*, *toe the line*); Rummage the salvage words; pirates the *freebooter* lot.
+
+| Group | Words | Best speakers / places |
+|---|---|---|
+| On the water | three sheets to the wind, splice the main brace, scuttlebutt, dead reckoning, taken aback, know the ropes, cut and run, by the mark, bitter end, hard up | Fishermen, Watcher, piers |
+| People | old salt, Jack tar, sea lawyer, landlubber, blowhard, swab, nipper, loblolly boy, freebooter, crimp | Tavern, Bureau, pirates on Piers 2/4 |
+| Actions | go on the account, shanghaiing, press gang, peach, strike colours, clap in irons, toe the line, flogging a dead horse, pipe down, belay that | Bureau-Crabs, pirates, Hooded Echoes (*pipe down*, *peach*) |
+| Drink and mischief | grog, blue ruin, stingo, wallop, bamboozle, hornswoggle, flimflam, bilge, blind pig, son of a gun | Tavern, MEAT Clown, Market merchants |
+| Things and places | scupper, jury-rigged, dunnage, deadlight (eyes), rummage (salvage, water-damaged goods), slops, hooker (an old fishing boat), oakum, lobscouse, smashed to flinders | Rummage, Market, Watcher (*deadlights* for the binoculars) |
+
+---
+
+## 7. Later updates (post-launch content) [CANON idea; details PROPOSAL]
+In a later update, part of **Rummage's stolen pirate ship** becomes a visitable area. These ids are reserved now so nothing renumbers later.
+
+| id | Room | Key hotspots | NPCs |
+|---|---|---|---|
+| RL.01 | **Rummage's stolen ship (deck section)**, docked **off the NW cliff at the far end of the building pier** [CANON, resolved v5; see `reference/maps/cec-pier-map-2026-10-16.jpg`]: the longer pier that continues behind the building toward the ship | Gangplank entrance; deck; the wheel with the **brass compass** hanging by it; crates | **Pirate guard** blocking the entrance [CANON]; pirates (ambient) |
+
+| id | room(s) | goal | needs | gives | hint lines (journal) | optional gag |
+|---|---|---|---|---|---|---|
+| PL.01 | RL.01 | **[CANON]** Sneak past the pirate guard and grab Rummage's compass | `J.rummage_ship` (P2.17) + `I.jelly_joy` given to the guard. Two paths [CANON]: **A** he falls asleep and you sneak aboard; **B** he becomes friendlier and lets you aboard to find something for Rummage | `I.brass_compass` (either path) | H1 *"That pirate guards the plank like it owes him money. PSY-CORP sweets make everyone generous."* | Without candy: *"No ghosts aboard. Ship's rules. ...Since when are there ghosts?"* |
+| PL.02 | R2.08 | **[PROPOSAL payoff]** Return the compass to Rummage | `I.brass_compass` | Big Rummage payoff: a unique gift from his shelves (TBD), and he logs the ship-fund progress | H1 *"Something of his came home before he did."* | *"She still points to the whale. Good girl."* |
+
+**Reaching the dock [CANON v7].** The building pier is **PierMain = Pier 3**, with the Market along it. In the later update a back path opens from the Market / far end of Pier 3, past the pier shack, out to RL.01 (galleon water, `ZONES.md` zone 2). CEC's map labels this "pier 2"; per CEC's "place where easiest" we keep the built layout and our numbering.
+
+**PL.01 two paths [CANON].** After eating the Jelly Joy the guard either:
+- **A, asleep:** dozes off, and the Revenant sneaks aboard and takes the compass.
+- **B, friendlier:** grows chatty and lets the Revenant aboard "to find something for Rummage", and the compass is that something.
+Which path happens: proposed by dialogue choice when giving the candy (Gag "Sweet dreams" → A, Flavor "Share it with a friend" → B), so both are reachable on replay. Both give `I.brass_compass`.
+
+**Jelly Joy check:** Jelly Joy is used in P1.04, P2.03, P2.11, P2.34 and PL.01. Every one of these is safe because the Jelly Joy event (P1.03) repeats every Day; a player who has run out just Anchors to the next Day. No dead end.
+
+```mermaid
+flowchart TD
+  JS[/"J.rummage_ship (P2.17)"/]
+  JJ[/"I.jelly_joy (P1.03, daily)"/]
+  MK["R1.02 Pier 3 end, past the pier shack"]
+  PL01["PL.01 Give the pirate guard a Jelly Joy"]
+  PA["Path A: guard falls asleep, sneak aboard"]
+  PB["Path B: guard turns friendly, lets you aboard"]
+  IC[/"I.brass_compass"/]
+  PL02["PL.02 Return the compass to Rummage"]
+  JS --> PL01
+  JJ --> PL01
+  MK --> PL01
+  PL01 --> PA --> IC
+  PL01 --> PB --> IC
+  IC --> PL02
+```
+
+---
+
+## 8. Character sheet (v7) [CANON]
+| Character | Who | Look | Notes |
+|---|---|---|---|
+| **Sirena** | A Siren / mermaid who sings on the buoy under the moonlight | Younger (20s); sea-foam-green skin; darker green hair; mermaid tail/fin instead of feet; two arms; shell top | **Not Selkie.** Her lyrics are journal entries (§1.1). Seen through the Watcher's lenses at night (P2.41) |
+| **Selkie** | An Atlantean "Swim-away Bride"; the Watcher has been hiding her in the torch-lit cave, bringing food and blankets; he found her on Grey Harbour's beaches | Older; light neon-green skin; Atlantean pearls around her neck and in her hair; the white wedding gown she wore the day she swam away from her wedding; fins on neck, arms and possibly back; humanoid arms; webbed fingers and toes | Revealed in P2.40. Sought by three Atlantean men (P2.39) |
+| **Vane Brackett**, lookout keeper [CANON-approved] | Keeper type with waking dreams of submerged cities (seeds the Atlantis/Selkie thread); keeps the Lookout because Hawthorne Melody keeps the lighthouse; fell out with his brother | TBD | P2.42 |
+| **Alistair Brackett**, lantern merchant [CANON-approved] | Vane's gloomy brother: melancholic poet who writes on sea-salt parchment; Market booth | TBD | P2.34. Name bank lists "Alistair Vane"; surname changed to Brackett so the brothers match |
+| **The Marvelous Finkman** [CANON] | Snake-oil salesman; sells the Bottles of Laughter; roams: Market, a random pier with a crowd watching a new gadget, or the beach selling to tourists | TBD | P2.34, P2.43; `W_FINKMAN_n` |
+| **Tourists** [CANON] | Arrive every few days, take lots of Polaroids; more each act | TBD | P2.44, P2.45 |
+| **Librarian Rowena** (octopus) | Pier Library's librarian; stores ink in glass jars. Known as just "Rowena" at first; later revealed as **Rowena Mantleby** [CANON v13] | TBD | P1.05, P2.47 |
+| **Oliver Mantleby** ("Brother Octopus") [CANON v13] | Rowena's brother, trapped at the PSY-CORP Sea Lab, sending notes in stoppered PSY-CORP laboratory bottles hoping for rescue. The player knows him only as "Brother Octopus" until P2.47 reveals his name with the surname | Not seen in v1, except a tentacle at a window | P1.08, P2.46–P2.47; part two |
+| **Specimen 23** [CANON] | The surviving frog, tested on at the PSY-CORP Sea Lab; answers questions (P2.50) | Small frog, faint green glow, numbered leg tag | Knows a lot, not everything |
+| **The buoy voice** [CANON] | Calm HAL 9000-like announcer on the big buoy; PSY-CORP sticker ad | — | §1.4 |
+| **Ambrose Crowley** [PROPOSAL, name bank] | Sailor addicted to Salvoltar; does favours for tokens | TBD | P2.52 |
+| **Magdalene Corvus** [CANON role; name PROPOSAL] | Paranormal investigator passing through; can see the Revenant [CANON] and interviews people for him | 1910s field-investigator look: long charcoal-grey coat over a dark plum walking suit, brass spirit gauge on a strap, wire-rim tinted spectacles, black hair pinned under a narrow-brim hat with a gull feather, leather satchel of glass plates. Muted greys with one colour pop (plum), to match the archive palette | Arrives `W_CORVUS` (after frog rain); leaves the morning after P2.26, before the finale, leaving her card in the journal. Brisk, curious, sceptical-amused; asks direct questions where the Watcher answers in riddles |
+| **Huginn** [CANON] | The Watcher's raven of thought (left shoulder [PROPOSAL]); messenger | Black raven, restless, one ruffled crest feather | Quick, cheeky, asks "why?"; P2.58–P2.61 |
+| **Muninn** [CANON] | The Watcher's raven of memory (right shoulder); messenger; replays the journal | Black raven, greyer beak, still as a statue | Slow, solemn, never forgets; only one who flies to the Sea Lab (P2.62) |
+| **The three Atlanteans** | Men searching the Market for Selkie, to take her back to Atlantis (reason unstated) | Neon light-green skin; humanoid; fins on their arms | P2.39, P2.41 |
+
+---
+
+## 9. NPC name bank (CEC) [CANON list]
+For future characters and dialogue chains. **Used** = assigned in this doc; CEC approved the assignments (v10). The laughter merchant is canon **The Marvelous Finkman** (not from the list), so Orson Blight is free again. Existing canon names (Hawthorne Melody, Rummage, Salvoltar, Juniper, Sirena, Selkie) stay as they are; no list name clashes with them. Note: the townsfolk file `world-expansion-v6/personalities.json` already has an "Abel Crane"; Ignatius Crane is left unused to avoid confusion.
+
+**Assignments (v9, CEC-approved v10):**
+| Name | Role in this doc |
+|---|---|
+| Vane Brackett | Lookout keeper (P2.42) |
+| Alistair Brackett (list: Alistair Vane) | Lantern merchant, Vane's brother (P2.34) |
+| Hiram Skiff | Canoe fisherman #1, Tavern regular (P2.09, P2.20) |
+| Morwenna Tide | Canoe fisherman #2, Tavern regular (P2.09, P2.20) |
+| Clementine Pike | Pier fisherman, friend of the canoe pair (Pier 2) |
+| Gideon Slake | Pier 2 crate loader who talks in maritime code (P2.33 gossip) |
+| Giles Weatherwax | The PSY-CORP scientist who eats the crab (P2.02–P2.03) |
+| Rowena (list: Rowena Brackett) | Librarian Rowena, the octopus; list surname dropped [CANON v11], real surname revealed later: Mantleby [CANON v13]. Her brother Oliver Mantleby is CEC's name (not from the list). Brackett now belongs only to Vane and Alistair |
+| Thomasina Pâris | Bureau of Sand receptionist crab (R1.04) |
+| Vespera Thoms | Grey Harbour Tavern bartender (P2.06) |
+| Ambrose Crowley | Salvoltar addict in the Arcade (P2.52) [v12 proposal] |
+| Magdalene Corvus | Paranormal investigator (P2.53–P2.57) [v14 proposal] |
+| Thistle Mallow | Market witches'-charms herbalist (P2.33) |
+
+**Full list (verbatim from CEC; ✓ = used):**
+
+*Female*
+- Aveline Cloutier — Kafkaesque record-keeper whose ledgers record tides that never happened.
+- Thomasin Vane — Bradbury-esque autumn child who listens to foghorns for messages from the dead.
+- Cressida Grote — Henson-textured salt-maker, fingers stained blue-grey.
+- Isolde Crown — Jodorowsky tarot mystic living in an abandoned lighthouse.
+- ✓ Vespera Thoms — Lynchian diner owner, coffee tastes of copper and secrets.
+- Maud Scurlock — Gilliam-esque clockmaker's daughter trapped in a cathedral of gears.
+- Cornelia Finch — Serling-style archivist who cataloged an erased day of the week.
+- ✓ Thomasina Pâris — low-level bureaucrat buried under damp maritime permits.
+- Elspeth Quade — gothic matriarch with mourning lockets.
+- Zelda Kestrel — sideshow automaton operator.
+- Gwendolyn Shroud — Gilded Age socialite who vanished during an eclipse.
+- Opaline Gormley — puppet-maker whose creations whisper when cold.
+- Bernice Hallowell — dark-carnival fortune teller, only warning cards.
+- ✓ (first name only) Rowena Brackett — librarian storing forbidden ink in glass jars.
+- ✓ Thistle Mallow — folk-horror marsh herbalist.
+- ✓ Magdalene Corvus — occultist studying geometry of coastal mists.
+- ✓ Clementine Pike — wharf laborer with prophetic intuitions.
+- Grizelda Krogh — boiler-room operator of Grey Harbour's steam pipes.
+- Helena Vesper — late-night radio operator intercepting signals from beneath the seabed.
+- Prudence Clack — census taker counting residents with no shadows.
+- Sylphide Morvath — alchemist's apprentice, amber and deep-sea brine.
+- Lavinia Shiver — recluse who won't open shutters after dusk.
+- ✓ Morwenna Tide — fisherwoman said to be half-drowned.
+- Octavia Skaggs — Victorian inventor obsessed with electrical spirit-cathodism.
+- Sybilla Gorse — moorland hermit whose tea leaves spell blueprints of ruin.
+
+*Male*
+- Barnaby Kropotkin — Kafkaesque inspector checking permits for invisible cargo.
+- Enoch Gasket — steam engineer with wrist fused to a valve.
+- Ignatius Crane — Lynchian townsman motionless at every crossroads.
+- ✓ Ambrose Crowley — esotericist mapping tarot spreads to harbour currents.
+- Orson Blight — melancholy carnival barker, burnt sugar and ozone.
+- Thaddeus Crotch — grease-monkey maintaining mechanical leviathans.
+- Jonas Quill — Serlingesque narrator and lighthouse keeper with an impossible memory.
+- Percival Wormwood — gothic archivist of decaying parish registers.
+- ✓ Gideon Slake — salt-crusted wharf laborer who speaks only in maritime code.
+- Bartholomew Pox — grotesque carnival oddity, philosophical.
+- ✓ Alistair Vane — melancholic poet writing on sea-salt parchment.
+- Cornelius Callow — office drone trapped in a bureaucratic loop between piers.
+- Zephaniah Crouch — doomsday preacher warning of the grey tide.
+- Barnaby Gault — sheriff investigating crimes that haven't happened yet.
+- Mortimer Gorm — deep-sea diver, brass helmet echoes whispers.
+- Phineas Sallow — apothecary selling phosphorescent-kelp tinctures.
+- Silas Rune — watchmaker whose clocks run backward in storms.
+- Ignatius Pith — boiler-tender burning unholy driftwood.
+- Ezekiel Crow — maker of scarecrows that move overnight.
+- ✓ Vane Brackett — lighthouse keeper with waking dreams of submerged cities.
+- Tobias Grist — grindstone operator whose blades sharpen themselves.
+- Remington Shroud — undertaker measuring coffins for the living.
+- Kasper Kroll — court bailiff presiding over trials of the uncanny.
+- ✓ Giles Weatherwax — meteorologist predicting drops in human sanity.
+- ✓ Hiram Skiff — old fisherman who caught something wearing a human coat.
+
+---
+
+## 10. Ending & cliffhanger (version 1) [CANON frame; lists PROPOSAL]
+Version 1 ends with **most mysteries solved and quite a few deliberately left unanswered** for part two [CANON]. **The PSY-CORP Sea Lab is not visitable in v1** [CANON]; it's seen only from afar (lens views, tourist photo). No v1 puzzle requires entering it (checked v11).
+
+**Resolved in v1:**
+- The Watcher's journal, his binoculars, and the light: the lighthouse key, Hawthorne Melody's tour, and the Act 3 climax.
+- Juniper's fate (P2.01–P2.04).
+- The Midnight Caller and the Echoes' cut telephone wire (Thread C).
+- The crate and the jars, Rummage's bounty and the key (P2.16–P2.27).
+- Selkie's hiding place and the Swim-away Bride reveal; Sirena is not Selkie (P2.39–P2.41).
+- The Brackett brothers reconcile (P2.42).
+- Rowena's surname and her brother's fate (P2.47).
+
+**Left open for part two [PROPOSAL list]:**
+- **Brother Octopus's rescue** and **the PSY-CORP Sea Lab** itself [CANON]. Final shot: the last bottle (Act 3) reads *"They're moving me tonight."* and a light goes out at the Sea Lab.
+- **Why the Atlanteans want Selkie back**, and whether they return.
+- **Rummage's stolen ship**: who stole it, and his buy-back (the compass return is the later update, §7).
+- What PSY-CORP is brewing in the neon jars, and what Jelly Joy really does.
+- The 1840s blimp's scientist and his number (P1.07): who is he signalling?
+- Vane Brackett's submerged-city dreams: Atlantis, or something else?
+- Sirena's song: who is she singing to?
+
+---
+
+## 11. Game structure (pointer)
+Unlock order, scene list (≈ 70 scenes in v1, trimmed in favour of conversation depth), dialogue-chain budget (≈ 175 chains), hours per act (≈ 10 h critical path, ≈ 14.5 h with optional content), endings and replay hooks, build-cost notes, and the *Thimbleweed Park* patterns adopted (hint line on the phones, casual mode, gated/exhausting topics) are in **`STRUCTURE.md`** (same folder). It uses the ids in this doc.
+
+**Easter eggs:** world-building details per room, drawn from the series archives, are in **`EASTER_EGGS.md`** (same folder).
+
+**Lore dialogue:** starter NPC topic trees and overheard exchanges drawn from the archives are in **`DIALOGUE_LORE.md`** (same folder).
