@@ -30,6 +30,12 @@
      "trigger": "overheard:Tavern", "puzzle": "P2.06", "gates": ["interrogation:splice"], "status": "slang (PUZZLES 1.2)"},
     {"id": "bureau_shell_note", "page": "Debts", "title": "A note under a shell",
      "code": "", "text": "A Bureau-Crab hid it under a scallop by the lunch table: the Bureau counts the people the sand forgets. Form 9-T is a lien, not a receipt. Where do the Tuesday grains go?",
-     "trigger": "find:bureau_shell_note", "puzzle": "Bureau of Sand", "gates": [], "status": "final (CEC approved 16 Oct)"}
+     "trigger": "find:bureau_shell_note", "puzzle": "Bureau of Sand", "gates": [], "status": "final (CEC approved 16 Oct)"},
+    {"id": "wrong_number_lookout", "page": "Faces", "title": "A wrong number",
+     "code": "", "text": "A salesman rang the Pier 1 booth for the lookout man, about a shanty. Someone should tell him.",
+     "trigger": "call:wrong_number_lookout", "puzzle": "Lookout errand (CEC 16 Oct)", "gates": ["lookout_open"], "status": "PLACEHOLDER"},
+    {"id": "lookout_open", "page": "Faces", "title": "The lookout man",
+     "code": "", "text": "Vane Brackett, the lookout man, heard Plume's message on the wind and laughed for the first time in years. The Lookout is open to me now: bench, flag and telescope.",
+     "trigger": "lookout:message_delivered", "puzzle": "Lookout errand (CEC 16 Oct)", "gates": [], "status": "PLACEHOLDER"}
   ]
 }

@@ -1,0 +1,314 @@
+{
+ "_doc": "Soft hints (CEC 16 Oct): townsfolk nudge gently and indirectly toward the next goal. Goal = the 'until' journal id of the first unsolved helpline_lines.json hint row (same progress table as the booth pirate). goal -> kind -> [{id,text}]. kinds: crab, librarian, townsfolk (talk), patron (overheard on Look in the Tavern), market (no market NPCs yet; lines kept for later). ~1 in 3 talks swap the usual chatter for one of these. One voice clip per id.",
+ "status": "PLACEHOLDER, CEC to approve",
+ "goals": {
+  "lookout_open": {
+   "crab": [
+    {
+     "id": "soft_lookout_open_crab_1",
+     "text": "Messages for the lookout? Not our department. Try the cliff. Take a form, take the stairs."
+    }
+   ],
+   "librarian": [
+    {
+     "id": "soft_lookout_open_librarian_1",
+     "text": "Someone left a message unreturned. Like a book. Overdue things weigh on the cliff, dear."
+    }
+   ],
+   "townsfolk": [
+    {
+     "id": "soft_lookout_open_townsfolk_1",
+     "text": "Old Vane up on the lookout hasn't had a visitor in years. Somebody ought to climb those stairs."
+    },
+    {
+     "id": "soft_lookout_open_townsfolk_2",
+     "text": "Those cliff stairs creak like gossip. Somebody's been told something, I'd wager."
+    }
+   ],
+   "patron": [
+    {
+     "id": "soft_lookout_open_patron_1",
+     "text": "Brackett up the cliff? He'd come down for news. Not for us, mind. For news."
+    }
+   ],
+   "market": [
+    {
+     "id": "soft_lookout_open_market_1",
+     "text": "Plume was round here selling 'sea shanties' again. Wanted the lookout man. Didn't find him, did he?"
+    }
+   ]
+  },
+  "crate_code": {
+   "crab": [
+    {
+     "id": "soft_crate_code_crab_1",
+     "text": "Airship's slow today. Fellow in the window writes slower. Some of us count. Professionally."
+    }
+   ],
+   "librarian": [
+    {
+     "id": "soft_crate_code_librarian_1",
+     "text": "Numbers in high windows are just stories told slowly, dear. A glass helps the eyes."
+    }
+   ],
+   "townsfolk": [
+    {
+     "id": "soft_crate_code_townsfolk_1",
+     "text": "That PSY-CORP blimp's got a man in the window scribbling all day. What's he writing, I wonder."
+    }
+   ],
+   "patron": [
+    {
+     "id": "soft_crate_code_patron_1",
+     "text": "Saw a spyglass on the pier. Point it up, you'd see the blimp clerk's whole ledger."
+    }
+   ],
+   "market": [
+    {
+     "id": "soft_crate_code_market_1",
+     "text": "Spyglasses! Half price! See what the blimp's writing, ha. Not that you'd want to."
+    }
+   ]
+  },
+  "sirena_receipt": {
+   "crab": [
+    {
+     "id": "soft_sirena_receipt_crab_1",
+     "text": "The singer on the buoy files her complaints in verse. We can't stamp verse."
+    }
+   ],
+   "librarian": [
+    {
+     "id": "soft_sirena_receipt_librarian_1",
+     "text": "The buoy singer keeps the tide's receipts in her songs. She only sings them for quiet listeners."
+    }
+   ],
+   "townsfolk": [
+    {
+     "id": "soft_sirena_receipt_townsfolk_1",
+     "text": "You hear her? Out on the buoy. My nan said the sea tells her what it owes."
+    }
+   ],
+   "patron": [
+    {
+     "id": "soft_sirena_receipt_patron_1",
+     "text": "Mermaid out past the pier sang something about receipts last night. Strange tune for a mermaid."
+    }
+   ],
+   "market": [
+    {
+     "id": "soft_sirena_receipt_market_1",
+     "text": "Fishmonger swears the buoy girl sings the tide tables. Gets close, he says, and hushes."
+    }
+   ]
+  },
+  "bureau_shell_note": {
+   "crab": [
+    {
+     "id": "soft_bureau_shell_note_crab_1",
+     "text": "Our lunch table is tidy. Very tidy. Suspiciously... I mean, regulation tidy."
+    },
+    {
+     "id": "soft_bureau_shell_note_crab_2",
+     "text": "Don't move the shells. Particularly not the neat one. Did I say neat? I said nothing."
+    }
+   ],
+   "librarian": [
+    {
+     "id": "soft_bureau_shell_note_librarian_1",
+     "text": "Crabs hide notes the way I hide bookmarks: under the prettiest thing in sight."
+    }
+   ],
+   "townsfolk": [
+    {
+     "id": "soft_bureau_shell_note_townsfolk_1",
+     "text": "Those Bureau crabs are forever fussing with the shells by their table. Hiding something, if you ask me."
+    }
+   ],
+   "patron": [
+    {
+     "id": "soft_bureau_shell_note_patron_1",
+     "text": "A crab clerk dropped a note once. Ran off and put a shell on it. I swear on this rum."
+    }
+   ],
+   "market": [
+    {
+     "id": "soft_bureau_shell_note_market_1",
+     "text": "I sold the Bureau a scallop. Lovely one. Their clerk tucked it by the table like a secret."
+    }
+   ]
+  },
+  "slang_scuttlebutt": {
+   "crab": [
+    {
+     "id": "soft_slang_scuttlebutt_crab_1",
+     "text": "For local idioms, consult the Pier Library. Under the pier. Mind the drip."
+    }
+   ],
+   "librarian": [
+    {
+     "id": "soft_slang_scuttlebutt_librarian_1",
+     "text": "Words have a home, dear. This one. Sit. Listen. Ask me about the word they whisper at the water barrel."
+    }
+   ],
+   "townsfolk": [
+    {
+     "id": "soft_slang_scuttlebutt_townsfolk_1",
+     "text": "If you don't know what the sailors mean half the time, the octopus under the pier keeps a dictionary."
+    },
+    {
+     "id": "soft_slang_scuttlebutt_townsfolk_2",
+     "text": "Scuttle-what? Ask the librarian. Under the market pier. Quietly."
+    }
+   ],
+   "patron": [
+    {
+     "id": "soft_slang_scuttlebutt_patron_1",
+     "text": "Them old sailors' words? Library's under the pier. Octopus. Don't laugh, she'll hear you."
+    }
+   ],
+   "market": [
+    {
+     "id": "soft_slang_scuttlebutt_market_1",
+     "text": "Lost? Go under the pier, there's a library down there. Lovely lady. Lots of arms."
+    }
+   ]
+  },
+  "slang_hard_up": {
+   "crab": [
+    {
+     "id": "soft_slang_hard_up_crab_1",
+     "text": "Lunch is a private matter. Very private. Speaking of which, the sign's going up soon."
+    }
+   ],
+   "librarian": [
+    {
+     "id": "soft_slang_hard_up_librarian_1",
+     "text": "The Bureau clerks talk shop over lunch. Debts, mostly. Their sandwiches are mostly debt as well."
+    }
+   ],
+   "townsfolk": [
+    {
+     "id": "soft_slang_hard_up_townsfolk_1",
+     "text": "Ever hear the crabs at lunch? Tiny voices, big troubles. They don't hush for anybody."
+    },
+    {
+     "id": "soft_slang_hard_up_townsfolk_2",
+     "text": "When the Out To Lunch card's up, those crabs gossip worse than my sister."
+    }
+   ],
+   "patron": [
+    {
+     "id": "soft_slang_hard_up_patron_1",
+     "text": "Bureau crabs drink here on payday. Always say they're 'hard up'. Whatever that means. Ha."
+    }
+   ],
+   "market": [
+    {
+     "id": "soft_slang_hard_up_market_1",
+     "text": "The crab clerks buy one sandwich and split it five ways. Listen at lunch, you'll hear why."
+    }
+   ]
+  },
+  "lamp_number": {
+   "crab": [
+    {
+     "id": "soft_lamp_number_crab_1",
+     "text": "The lighthouse submits its count nightly. In blinks. We have not yet approved the format."
+    }
+   ],
+   "librarian": [
+    {
+     "id": "soft_lamp_number_librarian_1",
+     "text": "The lamp has been counting something since before my first ink. Watch it after dark, dear."
+    }
+   ],
+   "townsfolk": [
+    {
+     "id": "soft_lamp_number_townsfolk_1",
+     "text": "My lad counts the lighthouse blinks at night. Says it's always the same number. Gives me shivers."
+    }
+   ],
+   "patron": [
+    {
+     "id": "soft_lamp_number_patron_1",
+     "text": "Lighthouse keeper's lamp blinks like it's keeping a tab. Same tally every night."
+    }
+   ],
+   "market": [
+    {
+     "id": "soft_lamp_number_market_1",
+     "text": "Night stall's best spot: you can see the lighthouse count out its fours and threes."
+    }
+   ]
+  },
+  "sirena_booth": {
+   "crab": [
+    {
+     "id": "soft_sirena_booth_crab_1",
+     "text": "The beach booth's line is not a Bureau line. Its storm is not a Bureau storm. Ask the buoy."
+    }
+   ],
+   "librarian": [
+    {
+     "id": "soft_sirena_booth_librarian_1",
+     "text": "Two booths, one storm, one song with two verses. The singer knows the second, if you ask kindly."
+    }
+   ],
+   "townsfolk": [
+    {
+     "id": "soft_sirena_booth_townsfolk_1",
+     "text": "The beach phone went dead the night of the big storm. The singing girl was there, so they say."
+    }
+   ],
+   "patron": [
+    {
+     "id": "soft_sirena_booth_patron_1",
+     "text": "That drowned phone booth on the sand? The mermaid sings about the night it died."
+    }
+   ],
+   "market": [
+    {
+     "id": "soft_sirena_booth_market_1",
+     "text": "Nobody repairs the beach booth. The mermaid says it's not broken, it's listening."
+    }
+   ]
+  },
+  "slang_splice": {
+   "crab": [
+    {
+     "id": "soft_slang_splice_crab_1",
+     "text": "Tavern songs are not legally binding. Most of them are orders for rum."
+    }
+   ],
+   "librarian": [
+    {
+     "id": "soft_slang_splice_librarian_1",
+     "text": "Tavern songs are a code that forgot it was one. Learn the words and the room answers."
+    }
+   ],
+   "townsfolk": [
+    {
+     "id": "soft_slang_splice_townsfolk_1",
+     "text": "The Tavern's singing again. Old sailors say every verse means 'another round'."
+    }
+   ],
+   "patron": [
+    {
+     "id": "soft_slang_splice_patron_1",
+     "text": "Sing the right verse and Barnacle pours. Wrong verse and you're washing glasses."
+    },
+    {
+     "id": "soft_slang_splice_patron_2",
+     "text": "Splice the... no, you have to sing it. That's the rule."
+    }
+   ],
+   "market": [
+    {
+     "id": "soft_slang_splice_market_1",
+     "text": "Rum's cheaper at the Tavern if you know the songs. Don't ask me which. I hum."
+    }
+   ]
+  }
+ }
+}

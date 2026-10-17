@@ -18,13 +18,18 @@ extends Node
 
 signal ring_started(booth_id: String)
 signal ring_stopped(booth_id: String, answered: bool)
+## Voice cue per spoken line of a call (Cornelius): line_id = clip id in helpline_lines.json, speaker "pirate" |
+## "caller" | "salesman" | "player". call_type "hint" | "wrong_number_lookout".
+signal call_line(line_id: String, speaker: String)
+signal call_started(booth_id: String, call_type: String)
+signal call_ended(booth_id: String, call_type: String)
 
 const RING_S := 20.0
 const COOLDOWN := Vector2(150.0, 240.0)
 const STALL_S := 240.0          # this long without a new journal entry -> the next ring comes twice as fast
 const BEACH_BOOTH := Vector3(39.5, 0.0, 25.5)
 ## Lines live in helpline_lines.json (one id per voice clip, for Cornelius's batch voicing). The caller is a
-## gritty old pirate on a crackly line. All PLACEHOLDER until CEC approves.
+## gritty old pirate on a crackly line. Pirate lines approved by CEC 16 Oct.
 const LINES_PATH := "res://game/npc/helpline_lines.json"
 static var _lines: Dictionary = {}
 
@@ -49,6 +54,7 @@ var since_progress := 0.0
 var _journal_n := -1
 var _rng := RandomNumberGenerator.new()
 var forced_period := ""          # tests / previews
+var booth: GHPierBooth            # the walk-in Pier 1 booth with its hinged door
 
 static func enabled() -> bool:
 	return bool(ProjectSettings.get_setting("grey_harbour/booth_helpline", true))
@@ -67,7 +73,8 @@ func _build(world: Node3D) -> void:
 	var pb := main.get_node_or_null("Harbour/GH_TelephoneBooth") as MeshInstance3D
 	if pb:
 		var c := (pb.global_transform * pb.get_aabb()).get_center()
-		_add_booth("pier", c, pb, world)
+		booth = GHPierBooth.build(main, pb)
+		_add_booth("pier", c, booth.shaker, world)
 	_add_booth("beach", BEACH_BOOTH + Vector3(0, 1.2, 0), null, world)
 
 func _add_booth(id: String, centre: Vector3, shaker: Node3D, world: Node3D) -> void:
@@ -180,6 +187,7 @@ func _animate(_dt: float) -> void:
 ## {id, text} of the first unsolved hint (or all_done).
 static func hint_for_progress(has: Callable) -> Dictionary:
 	for row in hints():
+		if row.has("after") and not has.call(String(row.after)): continue
 		if not has.call(String(row.until)): return row
 	return line("all_done")
 
@@ -188,9 +196,29 @@ func hint() -> Dictionary:
 
 ## Answer the ringing booth. {answered, lines: Array[String], ids: Array[String]} - the voice on the line, in order
 ## (ids name the voice clips).
+## Story call (CEC 16 Oct): a wrong number on the Pier 1 booth, once, Acts 1-2, after at least one pirate call, while
+## the lookout is still shut. Hanging up writes journal wrong_number_lookout (Faces).
+func _act() -> int:
+	var g := get_tree().root.get_node_or_null("Globals") if is_inside_tree() else null
+	return int(g.get("act")) if g and g.get("act") != null else 1
+
+func story_call_due(id: String) -> String:
+	if id != "pier" or not flag("booth_rang") or _act() > 2: return ""
+	if flag("lookout_unlocked") or GHJournal.has_entry("wrong_number_lookout") or GHJournal.has_entry("lookout_open"): return ""
+	return "wrong_number_lookout"
+
 func answer(id: String) -> Dictionary:
 	if ringing == "" or ringing != id:
 		return {"answered": false, "lines": [], "ids": []}
+	var story := story_call_due(id)
+	if story != "":
+		var c: Dictionary = lines().get("calls", {}).get(story, {})
+		stop_ring(true)
+		call_started.emit(id, story)
+		var o := {"answered": true, "lines": [], "ids": [], "speakers": [], "call": story}
+		for d in c.get("lines", []):
+			o.lines.append(String(d.text)); o.ids.append(String(d.id)); o.speakers.append(String(d.speaker))
+		return o
 	var seq := []
 	if id == "beach" and _period() == "dark":
 		seq.append(line("caller_whisper")); seq.append(line("caller_cut_in"))
@@ -199,6 +227,14 @@ func answer(id: String) -> Dictionary:
 	seq.append(hint())
 	_set_flag("booth_rang")
 	stop_ring(true)
-	var out := {"answered": true, "lines": [], "ids": []}
-	for d in seq: out.lines.append(String(d.text)); out.ids.append(String(d.id))
+	call_started.emit(id, "hint")
+	var out := {"answered": true, "lines": [], "ids": [], "speakers": [], "call": "hint"}
+	for d in seq:
+		out.lines.append(String(d.text)); out.ids.append(String(d.id))
+		out.speakers.append("caller" if String(d.id) == "helpline_caller_whisper" else "pirate")
 	return out
+
+## Hang up: emits call_ended; a story call inks its journal entry.
+func hang_up(id: String, call: String) -> void:
+	if call == "wrong_number_lookout": GHJournal.trigger("call:wrong_number_lookout")
+	call_ended.emit(id, call)

@@ -44,7 +44,7 @@ func _run() -> void:
 	ok(GHBoothHelpline.hint_for_progress(func(_id): return true).id == "helpline_all_done", "all solved -> no messages")
 	var ids := {}
 	for row in GHBoothHelpline.hints(): ids[row.id] = String(row.text)
-	ok(ids.size() >= 8 and GHBoothHelpline.lines().status.contains("PLACEHOLDER"), "%d unique hint ids in helpline_lines.json, marked PLACEHOLDER" % ids.size())
+	ok(ids.size() >= 8 and GHBoothHelpline.lines().status.begins_with("approved") and not String(GHBoothHelpline.lines()._doc).contains("All lines PLACEHOLDER"), "%d unique hint ids in helpline_lines.json, pirate lines approved" % ids.size())
 	ok(not ids.values().any(func(t): return t == ""), "every hint has text")
 	# night beach booth = Midnight Caller first
 	h.forced_period = "dark"

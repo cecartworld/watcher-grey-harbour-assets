@@ -17,6 +17,29 @@ const LIBRARIAN_LINE := "Shh. Quiet voices under the pier, please. Returns go in
 const EXTRA := {"OctopusLibrarian": {"display": "Octopus Librarian", "kind": "librarian", "talkable": true,
 	"overheard": [LIBRARIAN_LINE], "act3": [LIBRARIAN_LINE]}}
 
+## Soft hints (CEC 16 Oct): townsfolk sometimes nudge, gently and indirectly, toward the same next goal the
+## booth pirate would name (GHBoothHelpline.hint_for_progress). Lines: soft_hints.json, goal (the row's "until") ->
+## kind -> [{id, text}]. Kinds: crab, librarian, townsfolk, patron (overheard on Look), market (no market NPCs yet).
+const SOFT_PATH := "res://game/npc/soft_hints.json"
+const SOFT_KINDS := ["crab", "librarian", "townsfolk"]
+static var soft_chance := 0.34
+static var _soft: Dictionary = {}
+
+static func soft_lines() -> Dictionary:
+	if _soft.is_empty():
+		var f := FileAccess.open(SOFT_PATH, FileAccess.READ)
+		_soft = JSON.parse_string(f.get_as_text()) if f else {}
+	return _soft
+
+## Pure: {goal, id, text} for this NPC kind; text "" when nothing fits (all done / no line for the kind).
+static func soft_hint(kind: String, has: Callable, pick := 0) -> Dictionary:
+	var row := GHBoothHelpline.hint_for_progress(has)
+	var goal := String(row.get("until", ""))
+	var arr: Array = soft_lines().get("goals", {}).get(goal, {}).get(kind, [])
+	if arr.is_empty(): return {"goal": goal, "id": "", "text": ""}
+	var d: Dictionary = arr[pick % arr.size()]
+	return {"goal": goal, "id": String(d.id), "text": String(d.text)}
+
 static func data() -> Dictionary:
 	if _data.is_empty():
 		var f := FileAccess.open(LINES_PATH, FileAccess.READ)
@@ -85,6 +108,7 @@ static func attach(world: Node3D) -> Array:
 		for k in b.crabs:
 			made.append(_rider(world, b.crabs[k]["node"], String(k), "crab", Vector3(0.25, 0.2, 0.25), 0.08))
 	if GHBoothHelpline.enabled(): GHBoothHelpline.attach(world)   # CEC 16 Oct: ringing booths, hint line
+	GHLookout.attach(world)   # CEC 16 Oct: cliff stairs gate + Vane Brackett
 	var buoy = main.get_meta("layout_buoy") if main.has_meta("layout_buoy") else null
 	if buoy and buoy.get("sirena"):
 		made.append(sirena_hook(world, buoy))
@@ -128,12 +152,30 @@ static func handle(room: Node, hs: Node, cmd: int) -> bool:
 			await _psay(room, "It's ringing. For me? Nobody here can see me." if hl and hl.ringing == bid else String(hs.get("look_text")))
 			return true
 		if not cmd in [V.USE, V.PICK_UP, V.OPEN, V.TALK_TO]: return false
+		var world = room.get("world")
+		var walk_in: bool = hl != null and hl.booth != null and bid == "pier" and world != null and hl.ringing == bid
+		if walk_in: await hl.booth.enter(world)   # CEC 16 Oct: step in, door shuts, call inside
 		var r: Dictionary = hl.answer(bid) if hl else {"answered": false, "lines": []}
 		if not r.answered:
 			await _psay(room, "I lift the receiver. Only the sea, breathing down the wire.")
 			return true
-		await _psay(room, "I lift the receiver. Someone on the other end can hear me.")
-		for l in r.lines: await _psay(room, String(l))
+		var story: bool = String(r.get("call", "")) != "hint"
+		await _psay(room, "I lift the receiver. A voice is already talking." if story else "I lift the receiver. Someone on the other end can hear me.")
+		var sp: Array = r.get("speakers", [])
+		for i in r.lines.size():
+			var who := String(sp[i]) if i < sp.size() else "pirate"
+			hl.call_line.emit(String(r.ids[i]), who)
+			await _psay(room, String(r.lines[i]) if who == "player" else "\"%s\"" % r.lines[i])
+		hl.hang_up(bid, String(r.get("call", "hint")))
+		if walk_in: await hl.booth.leave(world)
+		return true
+	if kind == "lookout_gate" or kind == "lookout_keeper":   # CEC 16 Oct: GHLookout errand
+		var lk = hs.get_meta("lookout")
+		if cmd == V.LOOK_AT:
+			await _psay(room, lk.look_line(kind))
+			return true
+		if not cmd in [V.USE, V.TALK_TO, V.OPEN, V.PICK_UP, V.WALK_TO]: return false
+		for l in lk.interact(kind): await _psay(room, String(l))
 		return true
 	if kind == "shell_note":   # CEC 16 Oct: the Bureau shell hiding a crab's note (GHBureauBeach)
 		if cmd == V.LOOK_AT:
@@ -153,10 +195,16 @@ static func handle(room: Node, hs: Node, cmd: int) -> bool:
 		return true
 	if cmd == V.LOOK_AT:
 		await _psay(room, String(hs.get("look_text")))
+		if kind == "patron" and randf() < soft_chance:   # overheard at the next table: a soft nudge
+			var sh := soft_hint("patron", func(e): return GHJournal.has_entry(e), randi())
+			if sh.text != "": await _psay(room, "(overheard) \"%s\"" % sh.text)
 		return true
 	if cmd != V.TALK_TO: return false
 	var world = room.get("world")
 	var r := respond(id, kind, world != null and bool(world.get("act3")), randi())
+	if r.talkable and kind in SOFT_KINDS and randf() < soft_chance:
+		var sh := soft_hint(kind, func(e): return GHJournal.has_entry(e), randi())
+		if sh.text != "": r.text = sh.text
 	var tf = world.main.get_node_or_null("Townsfolk") if world else null
 	var body = tf.get("npcs").get(id) if tf and tf.get("npcs") is Dictionary else null
 	if r.text != "":
