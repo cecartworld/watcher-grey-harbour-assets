@@ -54,6 +54,13 @@ const BUREAU_UNIT := 1.1
 var _whale: AudioStreamPlayer
 var _sirenas: Array[AudioStreamPlayer3D] = []
 var _bureaus: Array = []          # {loop, shot, timer, base_db}
+var _helpline_hooked := false
+var _ring_players := {}            # booth_id -> AudioStreamPlayer3D on BellLamp
+var _call_voice: AudioStreamPlayer
+var _line_hum: AudioStreamPlayer
+var _sfx_cache := {}
+const HELPLINE_VOICE_DIR := "res://audio/voice/helpline/"
+const HELPLINE_SFX_DIR := "res://audio/ambience/helpline/"
 var _ballad: AudioStreamPlayer3D
 var _ballad_index := 0
 var _ballad_muted: Array = []   # loop players we paused while a ballad plays
@@ -189,6 +196,13 @@ func _late_setup() -> void:
 	while get_tree().current_scene == null:
 		await get_tree().process_frame
 	_hook_gulls()
+	_hook_helpline_audio()
+	# BoothHelpline / Lookout may attach a frame later via GHNpcHooks — retry briefly.
+	for _i in 30:
+		if _helpline_hooked:
+			break
+		await get_tree().process_frame
+		_hook_helpline_audio()
 	# config-defined box zones (skipped when the scene already has a MusicZone with that name)
 	var have := {}
 	for n in get_tree().get_nodes_in_group("music_zone"):
@@ -630,6 +644,195 @@ func _on_bureau_shot(entry: Dictionary) -> void:
 	timer.start(gap)
 
 
+
+## Booth helpline + Pier booth door + Lookout stairs/gate SFX and pirate voice clips.
+func _scene_root() -> Node:
+	var s := get_tree().current_scene
+	if s:
+		return s
+	return get_tree().root
+
+
+func _find_in_world(name: String) -> Node:
+	var root := _scene_root()
+	if root == null:
+		return null
+	var n := root.find_child(name, true, false)
+	if n:
+		return n
+	# SceneTree -s tests parent demo_world under /root without setting current_scene.
+	return get_tree().root.find_child(name, true, false)
+
+
+func _hook_helpline_audio() -> void:
+	if _helpline_hooked or not ambience_enabled:
+		return
+	var hl := _find_in_world("BoothHelpline")
+	if hl == null:
+		return
+	_helpline_hooked = true
+	if hl.has_signal("ring_started") and not hl.ring_started.is_connected(_on_helpline_ring_started):
+		hl.ring_started.connect(_on_helpline_ring_started)
+		hl.ring_stopped.connect(_on_helpline_ring_stopped)
+		hl.call_line.connect(_on_helpline_call_line)
+		hl.call_started.connect(_on_helpline_call_started)
+		hl.call_ended.connect(_on_helpline_call_ended)
+	var booth := _find_in_world("PierBooth")
+	if booth and booth.has_signal("door_opened"):
+		if not booth.door_opened.is_connected(_on_booth_door_opened):
+			booth.door_opened.connect(_on_booth_door_opened)
+			booth.door_closed.connect(_on_booth_door_closed)
+	var lookout := _find_in_world("Lookout")
+	if lookout and lookout.has_signal("stair_creak"):
+		if not lookout.stair_creak.is_connected(_on_stair_creak):
+			lookout.stair_creak.connect(_on_stair_creak)
+			lookout.gate_opened.connect(_on_gate_opened)
+	print("[audio] helpline / booth / lookout SFX hooked")
+
+
+func _sfx(name: String) -> AudioStream:
+	var path := HELPLINE_SFX_DIR + name + ".ogg"
+	if _sfx_cache.has(path):
+		return _sfx_cache[path]
+	var s: AudioStream = load(path) as AudioStream
+	if s and "loop" in s:
+		s.set("loop", name.ends_with("_loop") or name == "line_hum")
+	_sfx_cache[path] = s
+	return s
+
+
+func _play_sfx_at(node: Node3D, stream: AudioStream, vol_db := -6.0, pitch := 1.0) -> AudioStreamPlayer3D:
+	if stream == null or node == null:
+		return null
+	var p := AudioStreamPlayer3D.new()
+	p.bus = "Ambience"
+	p.stream = stream
+	p.unit_size = 4.0
+	p.max_distance = 28.0
+	p.volume_db = vol_db + (INDOOR_OUTDOOR_DB if indoors else 0.0)
+	p.pitch_scale = pitch
+	node.add_child(p)
+	p.play()
+	p.finished.connect(func(): p.queue_free())
+	return p
+
+
+func _bell_lamp(booth_id: String) -> Node3D:
+	var hl := _find_in_world("BoothHelpline")
+	if hl and hl.get("main"):
+		var lamp: Node3D = hl.main.get_node_or_null("BellLamp_" + booth_id) as Node3D
+		if lamp:
+			return lamp
+	return _find_in_world("BellLamp_" + booth_id) as Node3D
+
+
+func _on_helpline_ring_started(booth_id: String) -> void:
+	_on_helpline_ring_stopped(booth_id, false)
+	var lamp := _bell_lamp(booth_id)
+	if lamp == null:
+		return
+	var st := _sfx("phone_bell_loop")
+	if st == null:
+		return
+	if "loop" in st:
+		st.set("loop", true)
+	var p := AudioStreamPlayer3D.new()
+	p.name = "PhoneBell"
+	p.bus = "Ambience"
+	p.stream = st
+	p.unit_size = 5.0
+	p.max_distance = 40.0
+	p.volume_db = -4.0 + (INDOOR_OUTDOOR_DB if indoors else 0.0)
+	p.autoplay = true
+	lamp.add_child(p)
+	_ring_players[booth_id] = p
+
+
+func _on_helpline_ring_stopped(booth_id: String, _answered: bool) -> void:
+	if _ring_players.has(booth_id):
+		var p: AudioStreamPlayer3D = _ring_players[booth_id]
+		_ring_players.erase(booth_id)
+		if is_instance_valid(p):
+			p.stop(); p.queue_free()
+
+
+func _on_helpline_call_started(booth_id: String, _call_type: String) -> void:
+	# handset pickup + line hum
+	var host := _bell_lamp(booth_id)
+	if host:
+		_play_sfx_at(host, _sfx("handset_pickup"), -8.0)
+	if _line_hum == null:
+		_line_hum = AudioStreamPlayer.new()
+		_line_hum.bus = "Ambience"
+		add_child(_line_hum)
+	var hum := _sfx("line_hum")
+	if hum:
+		if "loop" in hum:
+			hum.set("loop", true)
+		_line_hum.stream = hum
+		_line_hum.volume_db = -18.0
+		_line_hum.play()
+
+
+func _on_helpline_call_ended(_booth_id: String, _call_type: String) -> void:
+	if _line_hum:
+		_line_hum.stop()
+	if _call_voice:
+		_call_voice.stop()
+
+
+func _on_helpline_call_line(line_id: String, speaker: String) -> void:
+	if speaker != "pirate":
+		return
+	var path := HELPLINE_VOICE_DIR + line_id + ".ogg"
+	if not (ResourceLoader.exists(path) or FileAccess.file_exists(path)):
+		push_warning("[audio] missing helpline voice " + path)
+		return
+	if _call_voice == null:
+		_call_voice = AudioStreamPlayer.new()
+		_call_voice.bus = "Voice"
+		add_child(_call_voice)
+	var st: AudioStream = load(path) as AudioStream
+	if st == null:
+		return
+	if "loop" in st:
+		st.set("loop", false)
+	_call_voice.stop()
+	_call_voice.stream = st
+	_call_voice.volume_db = -2.0
+	_call_voice.play()
+	print("[audio] helpline pirate: ", line_id)
+
+
+func _on_booth_door_opened() -> void:
+	var booth := _find_in_world("PierBooth") as Node3D
+	if booth:
+		_play_sfx_at(booth, _sfx("booth_door_open"), -6.0, randf_range(0.96, 1.04))
+
+
+func _on_booth_door_closed() -> void:
+	var booth := _find_in_world("PierBooth") as Node3D
+	if booth:
+		_play_sfx_at(booth, _sfx("booth_door_close"), -6.0, randf_range(0.96, 1.04))
+
+
+func _on_stair_creak(step: int, pos: Vector3) -> void:
+	var host := _find_in_world("Lookout") as Node3D
+	if host == null:
+		return
+	var idx := (absi(step) % 4) + 1
+	var st := _sfx("stair_creak_%02d" % idx)
+	var p := _play_sfx_at(host, st, -10.0, randf_range(0.94, 1.06))
+	if p:
+		p.global_position = pos
+
+
+func _on_gate_opened() -> void:
+	var lookout := _find_in_world("Lookout") as Node3D
+	if lookout:
+		_play_sfx_at(lookout, _sfx("gate_chain_drop"), -5.0)
+
+
 ## Play Sirena ballad `index` (1..3) positionally from `buoy_or_node`.
 ## Replaces the 30 s buoy loop while it plays, and ducks area music via duck_for_dialogue
 ## (Music only; Ambience stays so the ballad itself is not ducked). Song 3 is the moonlit/night one.
@@ -794,6 +997,15 @@ func _on_gull() -> void:
 func _exit_tree() -> void:
 	# release the streams so quitting doesn't report leaked OGG playbacks
 	_stop_sirena_ballad(false)
+	for k in _ring_players.keys():
+		var rp = _ring_players[k]
+		if is_instance_valid(rp):
+			rp.stop(); rp.stream = null
+	_ring_players.clear()
+	if _call_voice:
+		_call_voice.stop(); _call_voice.stream = null
+	if _line_hum:
+		_line_hum.stop(); _line_hum.stream = null
 	for e in _bureaus:
 		for k in ["loop", "shot"]:
 			var p = e.get(k)

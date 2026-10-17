@@ -1,0 +1,114 @@
+{
+  "base_seed": 71,
+  "instruct": "A gritty, gravelly old sea pirate voice. Weathered, salty, warm but rough, like an old sailor speaking into a telephone. Low-mid pitch, amused and cryptic, English with a salty coastal accent. Not cartoonish, not theatrical, natural gravel.",
+  "lines": [
+    {
+      "id": "helpline_pickup",
+      "seed": 80,
+      "ok": true,
+      "ratio": 0.9473684210526315,
+      "hyp": "R. You picked up. Most don't.  Listen sharp. The line's older than I am, and I'm older than Salt.",
+      "text": "Arr. Ye picked up. Most don't. Listen sharp, the line's older than I am, and I'm older than salt.",
+      "path": "game/audio/voice/helpline/helpline_pickup.ogg",
+      "strict_missing": []
+    },
+    {
+      "id": "helpline_caller_cutin",
+      "seed": 71,
+      "ok": true,
+      "ratio": 1.0,
+      "hyp": "Off the line, ye hooded bilge whisperer.  Sorry, matey. Night shift's crowded.  Now then...",
+      "text": "Off the line, ye hooded bilge-whisperer! ...Sorry, matey. Night shift's crowded. Now then:",
+      "path": "game/audio/voice/helpline/helpline_caller_cutin.ogg"
+    },
+    {
+      "id": "helpline_all_done",
+      "seed": 72,
+      "ok": true,
+      "ratio": 0.9473684210526315,
+      "hyp": "Nothin' more on the wire tonight, matey.  Ye've heard all the harbor'll tell.  Ring off and mind the tide.",
+      "text": "Nothin' more on the wire tonight, matey. Ye've heard all the harbour'll tell. Ring off, an' mind the tide.",
+      "path": "game/audio/voice/helpline/helpline_all_done.ogg"
+    },
+    {
+      "id": "helpline_crate_code",
+      "seed": 71,
+      "ok": true,
+      "ratio": 0.9152542372881356,
+      "hyp": "That airship's got a window and a PSY core and it scribbles numbers slow as a sinking anchor.  Put your eye to a spyglass, matey. Count what he writes.",
+      "text": "That airship's got a window, and a PSY-CORP gull in it scribbles numbers slow as a sinkin' anchor. Put yer eye to a spyglass, matey. Count what he writes.",
+      "path": "game/audio/voice/helpline/helpline_crate_code.ogg",
+      "strict_missing": []
+    },
+    {
+      "id": "helpline_sirena_receipt",
+      "seed": 71,
+      "ok": true,
+      "ratio": 0.9056603773584906,
+      "hyp": "There's a lass on the buoys singing what the sea won't say out loud.  Get close and hush your boots.  She don't sing encores for land lovers.",
+      "text": "There's a lass on the buoy singin' what the sea won't say out loud. Get close an' hush yer boots. She don't sing encores for landlubbers.",
+      "path": "game/audio/voice/helpline/helpline_sirena_receipt.ogg",
+      "strict_missing": []
+    },
+    {
+      "id": "helpline_bureau_shell",
+      "seed": 72,
+      "ok": true,
+      "ratio": 1.0,
+      "hyp": "Shells by the Bureau of Sand, aye?  One sits too neat, crabs only tidy when they're hiding plunder.  Lift it.",
+      "text": "Shells by the Bureau o' Sand, aye? One sits too neat. Crabs only tidy when they're hidin' plunder. Lift it.",
+      "path": "game/audio/voice/helpline/helpline_bureau_shell.ogg",
+      "strict_missing": []
+    },
+    {
+      "id": "helpline_library",
+      "seed": 71,
+      "ok": true,
+      "ratio": 0.8928571428571429,
+      "hyp": "Under the market pier, in the dark, with a stiltz drip,  there's a librarian with more arms than a kraken.  Talk soft, she files loud folk under overdue.",
+      "text": "Under the Market pier, in the dark where the stilts drip, there's a librarian with more arms than a kraken. Talk soft. She files loud folk under 'Overdue'.",
+      "path": "game/audio/voice/helpline/helpline_library.ogg",
+      "strict_missing": []
+    },
+    {
+      "id": "helpline_crab_lunch",
+      "seed": 71,
+      "ok": true,
+      "ratio": 0.9629629629629629,
+      "hyp": "Them crab clerks' jaw at their lunch table, tiny voices, big debts, hang about when the sign says out to lunch.  Here's open, hands off the sandwiches.",
+      "text": "Them crab clerks jaw at their lunch table, tiny voices, big debts. Hang about when the sign says Out To Lunch. Ears open, hands off the sandwiches.",
+      "path": "game/audio/voice/helpline/helpline_crab_lunch.ogg"
+    },
+    {
+      "id": "helpline_lamp_number",
+      "seed": 80,
+      "ok": true,
+      "ratio": 1.0,
+      "hyp": "The lighthouse blinks after dark, fours and threes like a drunk-keeping tally.  Watch it at night, matey, and write down what it's countin'.",
+      "text": "The lighthouse blinks after dark, fours an' threes, like a drunk keepin' tally. Watch it at night, matey, an' write down what it's countin'.",
+      "path": "game/audio/voice/helpline/helpline_lamp_number.ogg",
+      "strict_missing": []
+    },
+    {
+      "id": "helpline_sirena_booth",
+      "seed": 83,
+      "ok": true,
+      "ratio": 0.9642857142857143,
+      "hyp": "This here booth's got a twin, and the twins share a storm.  The buoy last knows the second verse.  Ask her about the night the line went dead.",
+      "text": "This here booth's got a twin, an' the twins share a storm. The buoy lass knows the second verse. Ask her about the night the line went dead.",
+      "path": "game/audio/voice/helpline/helpline_sirena_booth.ogg",
+      "strict_missing": [],
+      "asr_note": "faster-whisper consistently hears 'lass' as 'last' on this gravelly take; booth/twin/storm/buoy/verse verified; seed 83 kept"
+    },
+    {
+      "id": "helpline_tavern",
+      "seed": 72,
+      "ok": true,
+      "ratio": 0.8461538461538461,
+      "hyp": "When the tavern sings, it's ordering rum and code.  Learn the words and the next rounds on ya.  Ah, now hang up, the gulls are listening.",
+      "text": "When the Tavern sings, it's orderin' rum in code. Learn the words an' the next round's on you. Har! Now hang up, the gulls are listenin'.",
+      "path": "game/audio/voice/helpline/helpline_tavern.ogg",
+      "strict_missing": []
+    }
+  ]
+}
