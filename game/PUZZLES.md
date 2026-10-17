@@ -767,6 +767,7 @@ flowchart TD
 ---
 
 ## 8. Character sheet (v7) [CANON]
+- **The Revenant** [CANON 2026-10-16]: in life, Hawthorne Melody's great-grandfather, the lighthouse's first lamp-maker. How he died and the rest of his story are Act 3 proposals (`BRAINSTORM.md`).
 | Character | Who | Look | Notes |
 |---|---|---|---|
 | **Sirena** | A Siren / mermaid who sings on the buoy under the moonlight | Younger (20s); sea-foam-green skin; darker green hair; mermaid tail/fin instead of feet; two arms; shell top | **Not Selkie.** Her lyrics are journal entries (§1.1). Seen through the Watcher's lenses at night (P2.41) |
@@ -892,6 +893,8 @@ Version 1 ends with **most mysteries solved and quite a few deliberately left un
 
 ## 11. Game structure (pointer)
 Unlock order, scene list (≈ 70 scenes in v1, trimmed in favour of conversation depth), dialogue-chain budget (≈ 175 chains), hours per act (≈ 10 h critical path, ≈ 14.5 h with optional content), endings and replay hooks, build-cost notes, and the *Thimbleweed Park* patterns adopted (hint line on the phones, casual mode, gated/exhausting topics) are in **`STRUCTURE.md`** (same folder). It uses the ids in this doc.
+
+**Act 3 spine:** **[CANON, CEC 2026-10-16] the Revenant in life was Hawthorne Melody's great-grandfather, the lighthouse's first lamp-maker.** The rest (the spirit-box mechanic, the Revenant's origin, inventor options and the birds-and-newspaper finale are drafted in **`BRAINSTORM.md`** ("Act 3 spine"). Everything else there is still a proposal.
 
 **Easter eggs:** world-building details per room, drawn from the series archives, are in **`EASTER_EGGS.md`** (same folder).
 

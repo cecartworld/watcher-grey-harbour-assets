@@ -27,3 +27,52 @@ Status: **DRAFT v1 (Oct 16, 2026)**. Not committed. Nothing here is canon until 
 - 9, 11: Muninn/Huginn barks.
 - 10: one beach hotspot near the dig.
 - 12: int_times front-page swaps per milestone.
+
+---
+
+## Act 3 spine: the voice in the box (PROPOSALS ONLY, CEC idea v1)
+Act 3 should emerge organically; everything below is a draft to pick from. Proposed ids `P3.xx` / `J.evp_xx` are placeholders and can be renumbered. Guard rails: **why PSY-CORP does it** and **Oliver Mantleby's rescue** stay unresolved; the Sea Lab is never entered.
+
+### 1. The spirit-box mechanic
+**Magdalene Corvus** hears the Revenant through an **EVP spirit box** (a brass, valve-lit box with a tuning dial, a 1910s "Spiritophone" [PROPOSAL name]). Late Act 2 / Act 3 she returns (by raven invitation, P2.61) and runs sessions at the harbour's haunted and cryptid hotspots:
+| Hotspot (existing) | Best time | Why it's "loud" (archive) |
+|---|---|---|
+| Beach phone booth (TELLEFONE + dead tree) | `T_NIGHT` | Impossible calls (Ep67 "Saltwater Calling", Ep93 "1912") |
+| Pier 1 booth | `T_DEEP_NIGHT` | "You, only earlier" (Ep376) |
+| The unmarked grave by the Echoes' dig | `T_DEEP_NIGHT`, fog | Unnamed grave of hooded echoes (Ep23) |
+| Lookout (flagpole) | Dusk | Vane's dreams of "the ones beneath" (Ep384) |
+| Lighthouse lamp room | Any, after P2.26 | The lamp drags yesterday behind it (Ep327 "Memory Keeper") |
+| Torch-lit cave | Night | Echo chamber; Selkie hears it too |
+
+**Puzzle loop:** (1) choose a hotspot and time (journal hints which are loud); (2) **tune the box**: the dial needs a number the player already knows (the lamp number, 23, the crate code, the Pier 1 directory joke numbers); the right one turns static into a voice; (3) a broken **fragment** comes through (`J.evp_01..08`, 1–4 words each, half-masked by static); (4) on the Journal's new **"Voices" page**, drag fragments into order to form sentences; a correct pair unlocks the next hotspot hint.
+**The twist (not realized at first):** the fragments use the Revenant's own Eye lines from Acts 1–2 (*"Tastes of salt and regret"*, *"I'm dead, not reckless"*). When the player matches the third pair, Magdalene looks up from the box at the Revenant: *"…It's you. It's been you the whole time."* (**CS.16** [PROPOSAL]). Muninn confirms: *"He always talks like that."*
+
+### 2. The fragment chain: how the Revenant died, and why it's here
+Proposed 8 fragments, assembled in order (exact words TBD):
+1. *"…storm faster than steam…"* (the hurricane phone, Ep359, logged as October 15, 1893 in the Bible; note the transcript ASR reads "1993", verify before use)
+2. *"…the light was mine…"*
+3. *"…a door nailed from the inside…"* (Ep263 "Philadelphia Incident": "Some doors were never meant…")
+4. *"…I turned the dial too far…"*
+5. *"…half of me on the other side…"* (trapped between worlds; the body is elsewhere, in another dimension)
+6. *"…the fog lets me through…"*
+7. *"…they bought the plans…"* (PSY-CORP; **no why**, just that they have them)
+8. *"…tell them what it was for…"*
+**Reading:** the Revenant was an inventor whose device (see options) opened a door between worlds during the 1893 storm; its body went through and is held there; its consciousness drifts through Grey Harbour's fog, learning who it was. It helps the townsfolk because one of them is its family, and because people must learn what its invention was **for**, before PSY-CORP finishes what they bought.
+
+### 3. Who is the inventor? [CANON choice: Option A, CEC 2026-10-16]
+**Option A [CANON, CEC 2026-10-16]: the first lamp-maker of the Grey Harbour lighthouse, Hawthorne Melody's great-grandfather.** The lamp is a "memory keeper" that drags yesterday across the tide (Ep327). The inventor built it to let the drowned be seen again; on the storm night of 1893 he turned it too far and stepped half out of the world. Hawthorne keeps the light without knowing what it really does; the Revenant's pull toward the lighthouse since Act 1 finally makes sense. *Strongest fit for the existing spine (lighthouse, key, tour, Ending 1).*
+**Option B [unused alternative]: Octavia Skaggs, Victorian inventor of electrical spirit-cathodism** (unused, CEC name bank §9), **Magdalene Corvus's great-grandmother**. She built the first spirit box, the very model Magdalene carries; a storm-night test made her the ghost her own machine was built to hear. Magdalene came to Grey Harbour "chasing frog rain" but was really following family papers. *Strongest emotional twist for the spirit-box mechanic; ties Magdalene's ending role (Evidence).* (Note: the Revenant is "he" in the docs; this would make the Revenant a woman, or make the Revenant **Octavia's assistant/son**, keeping "he".)
+**Option C [unused alternative]: the real inventor behind the Marvelous Finkman's gadgets, his grandfather "Barnaby Finkman"** [PROPOSAL name]. Finkman sells copies of inventions he doesn't understand (Spectral Revealing Spectacles, P2.43, which worked once, on the Revenant); the "pier keeps inventing spectacles" (Ep24). The grandfather's last machine opened the door. *Funniest and most LucasArts; gives Finkman depth (snake-oil heir of a genius).*
+**Decision:** **A** is canon. Magdalene's box stays a **Skaggs patent** as flavour only (Octavia Skaggs is not the Revenant). The rest of this Act 3 section (spirit box, fragments, finale) is still a proposal. The Ep359 date stays flagged: Bible says 1893-10-15, transcript ASR reads "1993"; verify.
+
+### 4. The finale: the Grey Harbour Times and the birds
+- The Revenant (with Magdalene's transcripts and whatever evidence the player holds) gets the **Grey Harbour Times** (built `int_times`) to print the story of the invention: what it was for, and that PSY-CORP bought the plans.
+- The press runs all night; the Revenant calls the birds: **Huginn and Muninn** lead, then **pigeons** (Bureau tower, Ep65), **gulls** (SEAGULL LOCAL 7 finally agrees to work, Ep173), **crows/ravens** (dockhands, Ep114/141), **pelicans** (the pelican on a tower of paper, Ep24), **flamingos** (Ep24, Ep37), **storks**. Each species carries papers to a different place (inland, along the coast, out to sea, up to the blimp, down to the buoy).
+- **Ending tie-ins:** the front-page headline and which birds fly depend on the ending chosen (STRUCTURE.md §5A):
+  1. *Keeper's Light:* "THE LIGHT WAS NEVER FOR SHIPS"; gulls and pelicans carry it along the coast.
+  2. *Bride Hidden:* the paper says nothing of Selkie; storks carry a decoy edition out to sea for the Atlanteans.
+  3. *Evidence:* "HARBOUR CALM TRIAL" with Pages' memo; every bird flies; the blimp turns away.
+  4. *Letters from Under the Glass:* Muninn carries a single copy to the Sea Lab window; something taps back.
+  5. *Brothers' Flag:* crows follow the GREY MERCY out past the Sea Lab.
+- **Cliffhanger kept:** in every ending, the last paper lands, the last PSY-CORP lab bottle arrives (*"They're moving me tonight."*), a light goes out at the Sea Lab, and the Revenant's other half is still on the other side. Why PSY-CORP wants the invention is never printed.
+- **CS.17** [PROPOSAL]: the night of the birds (~2 min, skippable, replays from the Journal).
