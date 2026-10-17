@@ -1,50 +1,48 @@
 {
-  "ref": "helpline_crate_code c2d4278 (VoiceDesign seed 71 approved take kept)",
-  "method": "Qwen3-TTS-12Hz-1.7B-Base ICL from VoiceDesign-s71 dry crate_code + same phone FX; wording retries via respelling (seed 71)",
-  "similarity_model": "resemblyzer",
-  "base_seed": 71,
+  "voice": "B_deep_burr VoiceDesign seed 88; Base ICL from B dry crate_code",
+  "seed": 88,
+  "sim_B_crate_mean": 0.9413,
+  "sim_B_crate_min": 0.8996,
+  "sim_watcher_mean": 0.6478,
+  "sim_watcher_max": 0.6636,
   "lines": [
     {
       "id": "helpline_pickup",
       "ok": true,
-      "ratio": 0.895,
-      "sim": 0.9319,
-      "hyp": "he picked up most don't listen sharp the lines older than I am and I'm older than salt",
+      "ratio": 0.947,
+      "sim_B_crate": 0.8996,
+      "sim_watcher_mean": 0.6337,
+      "hyp": "R. You picked up. Most don't.  Listen sharp. The line's older than I am, and I'm older than salt.",
       "missing": [
-        "are",
-        "you"
+        "are"
       ],
       "critical_missing": [],
       "edge_ok": true,
-      "edge": {
-        "hard_start": false,
-        "hard_end": false
-      },
-      "method": "base_clone_s71"
+      "hard_start": false,
+      "hard_end": false,
+      "method": "base_clone_B88"
     },
     {
       "id": "helpline_caller_cutin",
       "ok": true,
-      "ratio": 0.929,
-      "sim": 0.9242,
-      "hyp": "Off the line, ya hooded bilge whisperer.  Sorry, matey.  Night shift's crowded now then.",
-      "missing": [
-        "you"
-      ],
+      "ratio": 1.0,
+      "sim_B_crate": 0.9516,
+      "sim_watcher_mean": 0.6526,
+      "hyp": "Off the line, ye hooded bilge whisperer.  Sorry, matey. Night shift's crowded. Now then.",
+      "missing": [],
       "critical_missing": [],
       "edge_ok": true,
-      "edge": {
-        "hard_start": false,
-        "hard_end": false
-      },
-      "method": "base_clone_s71"
+      "hard_start": false,
+      "hard_end": false,
+      "method": "base_clone_B88"
     },
     {
       "id": "helpline_all_done",
       "ok": true,
       "ratio": 0.895,
-      "sim": 0.9164,
-      "hyp": "Nothing more on the wire tonight, matey. You've heard all the harbor will tell. Ring off and mind the tide.",
+      "sim_B_crate": 0.9363,
+      "sim_watcher_mean": 0.6497,
+      "hyp": "Nothing more on the wire tonight, matey.  You've heard all the harbor'll tell. Ring off and mind the tide.",
       "missing": [
         "yeve",
         "harbourll"
@@ -54,99 +52,100 @@
         "harbourll"
       ],
       "edge_ok": true,
-      "edge": {
-        "hard_start": false,
-        "hard_end": false
-      },
-      "method": "base_clone_s71"
+      "hard_start": false,
+      "hard_end": false,
+      "method": "base_clone_B88"
     },
     {
       "id": "helpline_crate_code",
       "ok": true,
       "ratio": 0.931,
-      "sim": 1.0,
-      "hyp": "That airship's got a window and a PSY core and it scribbles numbers slow as a sinking anchor.  Put your eye to a spyglass, matey. Count what he writes.",
+      "sim_B_crate": 1.0,
+      "sim_watcher_mean": 0.6636,
+      "hyp": "That airship's got a window, and a PC Corp. gull, and it scribbles numbers slow as a sinkin' anchor.  Put your eye to a spyglass, matey. Count what he writes.",
       "missing": [
-        "gull",
+        "psycorp",
         "in"
       ],
       "critical_missing": [
-        "gull"
+        "psycorp"
       ],
       "edge_ok": true,
-      "edge": {
-        "hard_start": false,
-        "hard_end": false
-      },
-      "method": "kept_c2d4278"
+      "hard_start": false,
+      "hard_end": false,
+      "method": "B_sample_fx"
     },
     {
       "id": "helpline_sirena_receipt",
       "ok": true,
-      "ratio": 1.0,
-      "sim": 0.9421,
-      "hyp": "There's a lass on the boy singing what the sea won't say out loud.  Get close and hush your boots, she don't sing encores for landlubbers.",
-      "missing": [],
-      "critical_missing": [],
+      "ratio": 0.962,
+      "sim_B_crate": 0.9369,
+      "sim_watcher_mean": 0.661,
+      "hyp": "There's a lass on the buoys singing what the sea won't say out loud.  Get close and hush your boots.  She don't sing encores for landlubbers.",
+      "missing": [
+        "buoy"
+      ],
+      "critical_missing": [
+        "buoy"
+      ],
       "edge_ok": true,
-      "edge": {
-        "hard_start": false,
-        "hard_end": false
-      },
-      "method": "base_clone_s71"
+      "hard_start": false,
+      "hard_end": false,
+      "method": "base_clone_B88"
     },
     {
       "id": "helpline_bureau_shell",
       "ok": true,
-      "ratio": 1.0,
-      "sim": 0.9019,
-      "hyp": "Shells by the Bureau of Sand, aye.  One sits too neat, crabs only tidy when they're hide-and-plunder, lift it.",
-      "missing": [],
-      "critical_missing": [],
+      "ratio": 0.9,
+      "sim_B_crate": 0.926,
+      "sim_watcher_mean": 0.6346,
+      "hyp": "Shells by the bureau, oh sand, aye?  One sits too neat.  Crabs only tidy when they're hide-and-plunder.  Lift it!",
+      "missing": [
+        "of",
+        "hiding"
+      ],
+      "critical_missing": [
+        "hiding"
+      ],
       "edge_ok": true,
-      "edge": {
-        "hard_start": false,
-        "hard_end": false
-      },
-      "method": "base_clone_s71"
+      "hard_start": false,
+      "hard_end": false,
+      "method": "base_clone_B88"
     },
     {
       "id": "helpline_library",
       "ok": true,
       "ratio": 1.0,
-      "sim": 0.9185,
-      "hyp": "Under the market pier, in the dark where the stilts drip, there's a librarian with more arms than a kraken.  Talk soft, she files loud folk under overdue.",
+      "sim_B_crate": 0.941,
+      "sim_watcher_mean": 0.6461,
+      "hyp": "Under the market pier in the dark where the stilts drip there is a librarian with more arms than a kraken  Talk soft she files loud folk under overdue",
       "missing": [],
       "critical_missing": [],
       "edge_ok": true,
-      "edge": {
-        "hard_start": false,
-        "hard_end": false
-      },
-      "method": "base_clone_s71"
+      "hard_start": false,
+      "hard_end": false,
+      "method": "base_clone_B88"
     },
     {
       "id": "helpline_crab_lunch",
       "ok": true,
-      "ratio": 0.963,
-      "sim": 0.8775,
-      "hyp": "Crab clerks jaw at their lunch table.  Tiny voices, big debts.  Hang about when the sign says out to lunch.  Ears open, hands off the sandwiches.",
-      "missing": [
-        "them"
-      ],
+      "ratio": 1.0,
+      "sim_B_crate": 0.9419,
+      "sim_watcher_mean": 0.6391,
+      "hyp": "Them crab clerks jaw at their lunch table tiny voices big debts  Hang about when the sign says out to lunch ears open hands off the sandwiches",
+      "missing": [],
       "critical_missing": [],
       "edge_ok": true,
-      "edge": {
-        "hard_start": false,
-        "hard_end": false
-      },
-      "method": "base_clone_s71"
+      "hard_start": false,
+      "hard_end": false,
+      "method": "base_clone_B88"
     },
     {
       "id": "helpline_lamp_number",
       "ok": true,
       "ratio": 0.958,
-      "sim": 0.9063,
+      "sim_B_crate": 0.9461,
+      "sim_watcher_mean": 0.6439,
       "hyp": "The lighthouse blinks after dark, fours and threes like a drunk keep-and-tally.  Watch it at night, matey, and write down what it's countin'.",
       "missing": [
         "keeping"
@@ -155,49 +154,41 @@
         "keeping"
       ],
       "edge_ok": true,
-      "edge": {
-        "hard_start": false,
-        "hard_end": false
-      },
-      "method": "base_clone_s71"
+      "hard_start": false,
+      "hard_end": false,
+      "method": "base_clone_B88"
     },
     {
       "id": "helpline_sirena_booth",
       "ok": true,
       "ratio": 1.0,
-      "sim": 0.9429,
-      "hyp": "This here booth's got a twin, and the twins share a storm.  The buoy last knows the second verse. Ask her about the night the line went dead.",
+      "sim_B_crate": 0.9209,
+      "sim_watcher_mean": 0.6473,
+      "hyp": "This here booth's got a twin, and the twins share a storm.  The buoy last knows the second verse.  Ask her about the night the line went dead.",
       "missing": [],
       "critical_missing": [],
       "edge_ok": true,
-      "edge": {
-        "hard_start": false,
-        "hard_end": false
-      },
-      "method": "base_clone_s71"
+      "hard_start": false,
+      "hard_end": false,
+      "method": "base_clone_B88"
     },
     {
       "id": "helpline_tavern",
       "ok": true,
-      "ratio": 0.846,
-      "sim": 0.9306,
-      "hyp": "When the tavern sings, it is order and rum and code.  Learn the words and the next round is on you, Har.  Now hang up, the gulls are listening.",
+      "ratio": 0.962,
+      "sim_B_crate": 0.9544,
+      "sim_watcher_mean": 0.6545,
+      "hyp": "When the tavern sings its order in rum and code,  learn the words and the next round's on you, Har.  Now hang up, the gulls are listening.",
       "missing": [
-        "its",
-        "ordering",
-        "in",
-        "rounds"
+        "ordering"
       ],
       "critical_missing": [
-        "ordering",
-        "rounds"
+        "ordering"
       ],
       "edge_ok": true,
-      "edge": {
-        "hard_start": false,
-        "hard_end": false
-      },
-      "method": "base_clone_s71"
+      "hard_start": false,
+      "hard_end": false,
+      "method": "base_clone_B88"
     }
   ]
 }
