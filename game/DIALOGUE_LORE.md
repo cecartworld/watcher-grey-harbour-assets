@@ -53,6 +53,13 @@ Lines are **original writing** that nods to the series; short quoted phrases are
 - **"Specific question."** [needs J.psycorp_photo / J.inscription / J.rummage_ship] → P2.23 answers
 - **"Bye."** → *"Mind the peg. Mind the acid. Mind your manners."*
 
+**Topic: "The one that got away"** (after P2.21; 3 levels) [CANON v19, paraphrased]
+- **"Ever been in love?"** (1x) → *"Once. Brandy. Pours at the Tavern. Sweetest girl on the coast."*
+  - **"Why didn't you stay?"** → *"She's a fine girl. What a good wife she'd be. But I am married to the sea."* (CEC's line)
+  - **"Does she know?"** → *"She knows. She kept my ship's token. I let her."* → unlocks Brandy's "That token" (P2.75)
+  - **"The sea's a jealous wife."** (Gag) → *"And she floods the bedroom."*
+- **"Brandy's token."** [needs I.ship_token] (1x) → P2.75 payoff: *"Keep it. Somebody ashore should."*
+
 ### 1.3 Librarian Rowena (Pier Library)
 **Opener:** *"Shh. Everything here is catalogued in silence."* (quote-title {Ep357})
 - **"Overdue cards."** (P1.05) → Salvoltar's century-late card
@@ -118,6 +125,13 @@ Lines are **original writing** that nods to the series; short quoted phrases are
 - **"The scientists."** [after W_SCI_2] → *"Had a skirmish in here once. Clapped 'em in irons, metaphorically. Then literally."* {Ep154} (slang)
 - **"Gossip."** (P, changes per milestone) → *"Scuttlebutt says…"* (rotating rumours; hooks J.blanket_buyer)
 
+### 1.11b Brandy (Tavern bartender)
+**Opener:** *"What'll it be, love? We've got grog, stingo, and something Vespera calls 'the regret'."* (slang)
+- **"How long have you worked here?"** (P) → *"Long enough to know every sailor's order and none of their excuses."*
+- **"That token."** [needs Rummage's topic] (1x) → *"A sailor gave it to me. Said he'd come back for it. He went and married the sea instead."* → P2.75
+- **"Rummage says hello."** [after P2.75] (1x) → *"Does he? …Tell him the token's still warm."* (no reunion)
+- **"Bye."** → *"Mind the harpoon sign, love."*
+
 ### 1.12 Hiram Skiff & Morwenna Tide (canoe fishermen)
 - **"Row us?"** → P2.09
 - **"Strange catches?"** (1x) → Hiram: *"Caught something in a human coat once. Threw it back. It waved."* (name bank)
@@ -147,7 +161,7 @@ Lines are **original writing** that nods to the series; short quoted phrases are
 
 ---
 
-## 2. Overheard exchanges (NPC to NPC, 26)
+## 2. Overheard exchanges (NPC to NPC, 27)
 Format: location / trigger: lines {source} → hook.
 
 1. **Beach, day:** Crab A: *"Do they file, I wonder?"* Crab B: *"Many pages a day."* Crab A: *"But do they FILE?"* {Ep127} → FL
@@ -162,6 +176,7 @@ Format: location / trigger: lines {source} → hook.
 10. **Market, Finkman:** Finkman: *"Uncork the day!"* Heckler: *"Last one uncorked my wallet."* {Bible Ep176} → P2.34
 11. **Market, lantern booth:** Thistle: *"Your brother lit the flag."* Alistair: *"…It still lights."* → after P2.42
 12. **Tavern:** Vespera: *"Harold? Is that you? You've been gone thirty-seven years."* Harold: *"Traffic."* {Ep250} → FL
+12b. **Tavern, closing time:** Vespera: *"You're looking at that token again."* Brandy: *"It's looking at me."* → P2.75 (CEC canon)
 13. **Tavern:** Hiram: *"Saw the Sea Lab glow last night."* Morwenna: *"Bitter end of the world, that place."* (slang) → PSY-CORP mood
 14. **Tavern, after W_SCI_2:** Patron: *"Scientists in here again?"* Vespera: *"Not since the skirmish."* {Ep154} → FL
 15. **Tavern:** Gideon (maritime code): *"Red over white, fisherman at night."* Clementine: *"He means the canoe lads are in."* → P2.09

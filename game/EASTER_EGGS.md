@@ -94,6 +94,8 @@ Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript befor
 | Door sign **NO HARPOONS ALLOWED INSIDE**; outside sign misspelled **GREY HABOUR TAVERN** | Ep201; Bible §3 | FL | Built tavern sign |
 | Chalkboard: **Angel Wings, 10 Groten**; **MEAT Clown Industries, 20% off** | Ep71, Ep136 | FL (ties P2.30/P2.31 MEAT Clown) | Chalkboard decal |
 | A scuff-marked doorway labelled "Where the scientists left" | Ep154 (tavern ejection of scientists) | FL (W_SCI_n gag) | Decal |
+| Behind the bar, a little brass ship's token on a hook by Brandy's station, polished thin | PUZZLES v19 canon (Brandy, Rummage) | PZ: P2.75 | Small prop |
+| A chalk line on the staff board in Brandy's hand: *"Married to the sea? Then the sea can buy the next round."* | PUZZLES v19 canon | FL | Chalkboard decal |
 | A bottle of **JOE'S KETCHUP** on every table | Ep273–291, Ep423 | FL | Small prop ×N |
 
 ## Grey Harbour Arcade (R2.05)
