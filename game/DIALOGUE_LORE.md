@@ -1,0 +1,181 @@
+# The Watcher of Grey Harbour: Lore Dialogue (starter set)
+
+Status: **DRAFT v1 (Oct 16, 2026)**. Not committed. Matches `PUZZLES.md` v13, `STRUCTURE.md` v2, `EASTER_EGGS.md` v1.
+Lines are **original writing** that nods to the series; short quoted phrases are marked "quote".
+
+**Format (STRUCTURE.md §7):** each NPC tree = topics with **3–5 choices**. Tags: **(P)** persistent, **(1x)** one-time (exhausts), **[needs J.x / I.x]** gated by a journal entry or item, **→** journal/puzzle hook. Source tag `{EpNN}` = series episode (`lore-of-grey-harbour/transcripts/epNNN-*.txt`), `{Bible}` = `GREY-HARBOUR-BIBLE.md` (visual-only watch notes), `{FTF}` = *Folding The Fog* strand (`lore-pdfs/STRANDS.md`), `{EE}` = `EASTER_EGGS.md`.
+**Guard rails:** never answer the Employer, who the Watcher watches FOR, the coordinates, CHECK THE WAT, or Oliver's rescue / the Sea Lab (part two). Characters deflect with wit.
+
+## 0. Transcript verification (grep, Oct 16)
+| Ep | Transcript says (ASR) | Canon fix | Used for |
+|---|---|---|---|
+| 7 | "Tide straight favor" (Sirena's trade-favors song) | — | Sirena |
+| 18 | "Salvatore says so!" | **Salvoltar** | Ambrose, Salvoltar |
+| 34 | "I only read Atlantian… tax your Atlantian pearls" | **Atlantean** | Bureau, Selkie |
+| 52 | title "Heavy With Silver" | (Salvoltar, visual) | Arcade |
+| 61 | title "Hits The Target" | — | Salvoltar |
+| 67 | title "Saltwater Calling" | — | Beach booth |
+| 93 | "You left something in 1912" | — | Watcher, booth |
+| 107 | "2 grotin and Salvoltar will grant you…" | **Groten** | Salvoltar price (matches canon 2 Groten) |
+| 115 | title "Chance of Frog Rain" | — | Buoy voice |
+| 127 | title "Observation Fee"; "many pages a day. Do they file?" | — | Bureau |
+| 135 | title "I am The NEWS!" | — | Watcher |
+| 137 | "the Atlantines were here looking for me at the market. They won't find you." | **Atlanteans** | Selkie, Watcher (P2.39/P2.40) |
+| 154 | "you cycorp scientists are causing a skirmish" | **PSY-CORP** | Tavern, Giles |
+| 157 | "Have you seen Selky, the swimaway bride? … Splashband 500 … three Grogan" | **Selkie**, **Splashman 500**, **Groten** | Market |
+| 220 | "I watch the tide and the tide watches back" | — | Watcher (quote) |
+| 250 | "Is that you Harold? You've been gone 37…" | — | Tavern |
+| 253 | "a frozen Atlantean" | — | Times, tourists |
+| 259 | "every name you set back to the sea. It remembers…" | — | Hiram, Sirena |
+| 295 | title "Runaway Bride" | — | Selkie |
+| 326, 327, 357, 376, 384, 422, 435 | titles match ("…Key", "Memory Keeper", "Catalogued In Silence", "You, Only Earlier", "The Ones Beneath", "Whale Man", "Breathe While You Can") | — | various |
+| 71, 121, 173, 176, 201, 415 | **no speech in transcript** (silent/music) | cite as visual `{Bible}` | MEAT Clown, blimp, Local 7, Finkman, harpoons, trident coin |
+
+---
+
+## 1. NPC topic trees (16)
+
+### 1.1 The Watcher (talks to the Revenant)
+**Opener:** *"You again. The fog keeps lousy company."*
+- **"Who are you, really?"** (P) → *"They call me the Watcher of Grey Harbour."* (quote {Ep261}) → sub: "Watching for what?" → *"For the tide to blink first."* (deflects the mystery) / "Who pays you?" → *"Payday's a rumour, like Atlantis."* / "Never mind."
+- **"The journal."** (P) → *"Keep it, until some of my questions are answered."* (canon, P1.01)
+- **"What's in the paper?"** (1x) → *"I am the news."* (quote {Ep135}) *"The Times just hasn't caught up."*
+- **"The phone booths."** [needs J.lamp_number] → *"One rang once and said I'd left something in 1912. I haven't been back for it."* {Ep93} → seeds P2.14
+- **"Blankets."** [needs J.watcher_supplies] (1x) → *"My feet get cold. Sixteen blankets cold."* (Gag; P2.37) → later [needs F_SELKIE_KNOWN]: *"They won't find her. Not while I've got eyes."* {Ep137}
+- **"Goodbye."** → *"I watch the tide, and the tide watches back."* (quote {Ep220})
+
+### 1.2 Rummage (whale belly)
+**Opener:** *"A ghost! Wipe your feet. You haven't got feet. Wipe something."*
+- **"This place."** (P) → *"Before it was an office, I just sat in the mouth and watched. Folk called me the Whale Man."* {Ep422} *"Then I added shelves."*
+- **"Your ship."** (P) → *"Stolen. Some freebooter's sailing her three sheets to the wind. I'm saving every Groten."* (slang; P2.21)
+- **"That coin."** (1x, on shelf) → *"Trident, bitten. From a city that sank before it was born. Don't ask me how that works."* {Bible Ep415 visual} (no answer)
+- **"That brass key."** (1x) → *"1920s. Tag says 'what door kept shut'. Not your lighthouse. Red herring. Lovely colour though."* {Bible Ep429}
+- **"Specific question."** [needs J.psycorp_photo / J.inscription / J.rummage_ship] → P2.23 answers
+- **"Bye."** → *"Mind the peg. Mind the acid. Mind your manners."*
+
+### 1.3 Librarian Rowena (Pier Library)
+**Opener:** *"Shh. Everything here is catalogued in silence."* (quote-title {Ep357})
+- **"Overdue cards."** (P1.05) → Salvoltar's century-late card
+- **"Harbour Memoirs B-2."** (1x) → *"Memoirs of people who never left. It's a short shelf. Damp."* {Bible Ep40}
+- **"A wet copy of *Folding The Fog*."** (1x) → *"Returned by crabs. In their claws. Again."* {Ep40, Ep132; FTF}
+- **"This ink."** [needs ≥3 J.octo_note] → P2.47 reveal (Rowena Mantleby, Oliver)
+- **"Frog rain records."** [W_FROG_RAIN] → *"1903. 1919. Both the week PSY-CORP 'expanded'."* (P2.49)
+- **"Bye."** → *"Return what you borrow. Even the silence."*
+
+### 1.4 The Marvelous Finkman (roaming)
+**Opener:** *"Ladies, gentlemen, and the recently deceased!"*
+- **"What are you selling?"** (P) → *"Laughter in a Bottle! Uncork the day!"* {Bible Ep176 visual; title "Uncork The Day"} → P2.34
+- **"Where'd you come from?"** (1x) → *"A zeppelin, a cart, a misunderstanding with the Bureau. In that order."* {Bible Ep176}
+- **"Does it work?"** (P) → *"Every bottle is guaranteed to contain a bottle."*
+- **"The spectacles."** [W_FINKMAN on a pier] → P2.43
+- **"Bye."** → *"Tell your friends! Tell your enemies! They're cheaper!"*
+
+### 1.5 Vane Brackett (Lookout keeper)
+**Opener (before the lantern):** *"Lookout's closed. I'm looking out."*
+- **"Your brother."** [needs I.brother_lantern] → P2.42
+- **"Your dreams."** [needs I.ghost_photo] → *"Cyan streets under the water. The ones beneath, waving."* {Ep384 "The Ones Beneath"} → J.vane_dream
+- **"The clouds."** (1x) → *"Yesterday they spelled TURN AROUND. I didn't. Never do."* {Bible Ep334}
+- **"The ship."** (1x, after P2.42) → *"Saw a freebooter cut her loose one foggy night. Peg-leg's ship. Not my business."* (P2.42 hint)
+- **"Bye."** → *"Keep your deadlights open."* (slang: eyes)
+
+### 1.6 Alistair Brackett (lantern merchant)
+**Opener:** *"Lanterns. For people who'd rather not see."*
+- **"Why so glum?"** (P) → *"I write poems on sea-salt parchment. They dissolve. Like brothers."* (name bank)
+- **"Your brother."** (1x) → *"He took the Lookout. I took the dark. Fair trade."*
+- **"Laughter."** [needs I.bottle_of_laughter] → P2.34
+- **"Bye."**
+
+### 1.7 Hawthorne Melody (lighthouse)
+**Opener (Act 2 end):** *"You found my key? In a whale? Naturally."*
+- **"The light."** (P) → *"I keep its memory. Some nights it shows yesterday on the wall."* {Ep327 "Memory Keeper"}
+- **"The numbers by the lamp."** (1x) → *"Coordinates. Somebody scratched them before my time. I polish around them."* {Bible Ep378} (unsolved)
+- **"The tour."** → P2.26
+- **"Bye."** → *"Come back any time."* (canon)
+
+### 1.8 Selkie (cave)
+**Opener:** *"You're a ghost." "You're a bride." "We both left something behind."* (P2.40)
+- **"Why did you run?"** (1x) → *"There was an altar, and a tide I didn't choose."* {Ep295 "Runaway Bride"} (reason stays vague)
+- **"The men at the Market."** (P) → *"They were here looking for me at the market."* (quote {Ep137}) *"He says they won't find me."*
+- **"The pearls."** (1x) → *"The Bureau tried to tax them. I only read Atlantean."* {Ep34}
+- **"Will you go back?"** (1x) → *"I said I'd never return. I keep my promises badly."* {Bible Ep89} (left open)
+- **"Bye."**
+
+### 1.9 Sirena (buoy, by lens view / night)
+- **Song fragment:** *"You scratch my back, I'll scratch yours, tide-straight favour…"* {Ep7}
+- **"Who do you sing to?"** (1x) → *"Breathe while you can."* (quote-title {Ep435}) (left open)
+- **"The green men came by."** [needs J.not_sirena] → *"They wanted toes. I have fins. Disappointed everyone."* (P2.41)
+
+### 1.10 Bureau-Crabs (lunch table + interior; Thomasina Pâris at reception)
+- **"Library hours."** [needs I.jelly_joy] → P1.04
+- **"Observation fee?"** (1x) → *"Twenty Groten for standing and observing, five minutes. You've been observing for six."* {Ep127 "Observation Fee"; EE}
+- **"Atlantean pearl tax."** (1x) → *"Form 34-A. Reads Atlantean only. Very efficient: nobody can file it."* {Ep34}
+- **"Complaints."** (P) → *"Redirected. Including this one."* {Bible Ep10}
+- **"The picnic."** [P2.32] → *"Eighty-third annual. The volleyball is mandatory."* {Bible Ep257}
+
+### 1.11 Vespera Thoms (Tavern bartender)
+- **"What's good?"** (P) → *"Angel Wings, ten Groten. Don't ask what angel."* {Bible Ep71 visual}
+- **"That sign."** (1x) → *"NO HARPOONS ALLOWED INSIDE. Learned that the hard way."* {Bible Ep201 visual}
+- **"The scientists."** [after W_SCI_2] → *"Had a skirmish in here once. Clapped 'em in irons, metaphorically. Then literally."* {Ep154} (slang)
+- **"Gossip."** (P, changes per milestone) → *"Scuttlebutt says…"* (rotating rumours; hooks J.blanket_buyer)
+
+### 1.12 Hiram Skiff & Morwenna Tide (canoe fishermen)
+- **"Row us?"** → P2.09
+- **"Strange catches?"** (1x) → Hiram: *"Caught something in a human coat once. Threw it back. It waved."* (name bank)
+- **"The sea."** (1x) → Morwenna: *"Every name you set back to the sea, it remembers."* (quote {Ep259})
+- **"The pier lot?"** (P) → *"Clementine and Gideon. Old salts. Good for a tow, bad for a secret."*
+
+### 1.13 Ambrose Crowley (Arcade)
+- **"Salvoltar?"** (P) → *"It is all gonna change! Salvoltar says so!"* (quote {Ep18}, name fixed)
+- **"Favours."** [needs I.gha_token ×2] → P2.52
+- **"Tarot and tides."** (1x) → *"The cards say the tide turns at four. Salvoltar says three. I'm going with Salvoltar."*
+- **"Out of order?"** (1x) → *"Out of order. Last fortune: a ship heavy with silver. Hasn't been right since."* {Ep52}
+
+### 1.14 Salvoltar (machine)
+- **Coin slot:** *"Two Groten, and Salvoltar grants your future."* {Ep107} → P2.07
+- **Idle bark:** *"Salvoltar always hits the target."* {Ep61}
+
+### 1.15 Giles Weatherwax (PSY-CORP scientist)
+- **"Lunch?"** (P2.02) → *"Mm. Crunchy. Better living."*
+- **"The jars."** [needs I.neon_jar] (1x) → *"Never seen them. Also, give them back."*
+- **"The balloon."** (1x) → *"Atmospheric sampling. Pills? What pills."* {Bible Ep28, Ep33}
+
+### 1.16 Specimen 23 (frog, P2.50)
+- **"Where'd you come from?"** → *"East. Glass. Numbers on my leg."*
+- **"The rain?"** → *"PSY-CORP sponsored the forecast. Twenty-three percent."* {Ep115 "Chance of Frog Rain"}
+- **"The one with eight arms?"** [needs J.octo_note_1] → *"Writes letters at night. They don't know."* (P2.50)
+- **"What are they making?"** → *"I'm a frog."* (cliffhanger kept)
+
+---
+
+## 2. Overheard exchanges (NPC to NPC, 26)
+Format: location / trigger: lines {source} → hook.
+
+1. **Beach, day:** Crab A: *"Do they file, I wonder?"* Crab B: *"Many pages a day."* Crab A: *"But do they FILE?"* {Ep127} → FL
+2. **Beach, Jelly Joy drop:** Tourist: *"Free candy from the sky!"* Local: *"Nothing's free from that sky."* {Bible Ep121 visual} → P1.03
+3. **Beach booth, night:** Echo 1: *"Did it ring?"* Echo 2: *"It isn't ringing."* Echo 1: *"Don't answer anyway."* → P2.13
+4. **Beach booth, day:** Gull: *"Squawk."* Gull 2 (with megaphone): *"Local Seven does not squawk for free."* {Bible Ep173 visual} → FL
+5. **Pier 3:** Tourist: *"Is it true, a frozen Atlantean?"* Watcher: *"Rumour, told by dramatists."* {Ep253, Bible Ep205} → seeds Thread D
+6. **Pier 3, picnic:** Scientist to colleague: *"Lost a whole crate off the Lab."* Colleague: *"Lost? Or let go?"* → W_CRATE
+7. **Market:** Splashman seller: *"Have you seen Selkie, the swim-away bride?"* Customer: *"No, but I'll take the radio. Three Groten?"* {Ep157} → P2.33
+8. **Market, Market Day:** MEAT Clown: *"Squid-like MEAT Food Available NOW!"* Merchant: *"Is it squid?"* MEAT Clown: *"It's squid-LIKE."* (canon sign) → P2.31
+9. **Market, W_ATLANTEANS:** Atlantean: *"An Atlantean woman. Pearls. White dress."* Bystander: *"Is she the Siren who sings on the buoy under the Moonlight?"* (canon) → J.siren_buoy, P2.39
+10. **Market, Finkman:** Finkman: *"Uncork the day!"* Heckler: *"Last one uncorked my wallet."* {Bible Ep176} → P2.34
+11. **Market, lantern booth:** Thistle: *"Your brother lit the flag."* Alistair: *"…It still lights."* → after P2.42
+12. **Tavern:** Vespera: *"Harold? Is that you? You've been gone thirty-seven years."* Harold: *"Traffic."* {Ep250} → FL
+13. **Tavern:** Hiram: *"Saw the Sea Lab glow last night."* Morwenna: *"Bitter end of the world, that place."* (slang) → PSY-CORP mood
+14. **Tavern, after W_SCI_2:** Patron: *"Scientists in here again?"* Vespera: *"Not since the skirmish."* {Ep154} → FL
+15. **Tavern:** Gideon (maritime code): *"Red over white, fisherman at night."* Clementine: *"He means the canoe lads are in."* → P2.09
+16. **Arcade:** Kid: *"Salvoltar says it's all gonna change!"* Cashier: *"Salvoltar says that every Tuesday."* {Ep18} → FL
+17. **Arcade, frog rain:** Watcher (skee ball): *"Hawthorne locked himself out of his own light."* Cashier: *"Again?"* → P2.48
+18. **Arcade:** Ambrose: *"Two Groten, four futures."* Tourist: *"I'll be rich like my future self!"* {Ep107} → P2.07
+19. **Library:** Little crab: *"Book fair's cancelled."* Rowena: *"Postponed. In silence."* {Bible Ep147, Ep357} → FL
+20. **Bureau interior:** Thomasina: *"Atlantean tax form?"* Clerk: *"Nobody can read it."* Thomasina: *"Then it's working."* {Ep34} → seeds Selkie
+21. **Times (int_times):** Hawker: *"Watcher in the paper again!"* Reader: *"He says he IS the paper."* {Ep135} → FL
+22. **Lookout:** Vane (alone, to flag): *"Clouds keep watch same as me."* {Bible Ep434} → FL
+23. **Lighthouse Beach:** Fisherman: *"These worms are union."* Fisherman 2: *"Local Seven?"* *"Local Seven."* {Bible Ep173} → P2.24 gag
+24. **Pier 1 booth:** Phone (no one there): *"You, only earlier."* Clementine: *"Don't pick that up."* {Ep376} → FL (don't resolve)
+25. **Buoy speaker:** *"Today's weather forecast: there is a twenty-three percent chance of frog rain today."* Fisherman: *"Twenty-three's a lot."* {Ep115; canon} → W_FROG_RAIN
+26. **Cave mouth, dusk:** Watcher (to the dark): *"They won't find you."* Voice: *"They were here looking for me at the market."* {Ep137} → P2.37/P2.40 (overheard before reveal)
+
+---
+**Counts:** 16 NPC trees (~70 topics), 26 overheard exchanges. Starter set toward STRUCTURE.md's ~175-chain budget.

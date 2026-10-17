@@ -1,0 +1,160 @@
+# The Watcher of Grey Harbour: Easter Eggs (scenery & interiors)
+
+Status: **DRAFT v1 (Oct 16, 2026)**. Not committed. Matches `PUZZLES.md` v13 and `STRUCTURE.md` v2.
+Purpose [CANON request]: small examine-able details that show world-building from the series archives, layered into the murky, moody world. Every egg is an **Eye** (sometimes Hand/Mouth) line on a hotspot.
+
+**Archive sources (all local, read-only):**
+- `lore-of-grey-harbour/GREY-HARBOUR-BIBLE.md` (episode-cited summary of public eps 1–439), `INDEX.md`, `transcripts/` (434), `CANON.md`
+- `lore-pdfs/STRANDS.md` (Folding The Fog poetry book, EYE SEE THEM margins, PSY-CORP essay)
+- `lore/LORE.md`, `lore/CITIZENS.md`, `notes/WORLD-BIBLE-SUMMARY.md`
+Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript before writing final lines (ASR can garble names).
+
+**Tags:** **[PZ]** = ties to a puzzle or journal entry (id given); **[FL]** = pure flavour. **Reuse** = cheap existing prop/asset to dress.
+**Canon guard:** eggs reference the series; they never answer the series' open mysteries (the Employer, who the Watcher watches FOR, the coordinates, CHECK THE WAT).
+
+---
+
+## Beach (R1.01)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Letters dug in the wet sand: **WAIT**. Next tide they're gone; another day, **STAY** in gull footprints | Ep118 (sand WAIT), Ep258 (gulls spell STAY) | FL | Decal on the beach mesh |
+| A gull with a tiny megaphone on a post: **SEAGULL LOCAL 7**, on strike again | Ep173 | FL (gag; ties to the gull "union" worm gag, P2.24) | Existing gull models (`world-expansion-v6/gulls`) |
+| A flamingo's abandoned unicycle half-buried by the bench | Ep24 | FL | Small prop |
+| A washed-up typewriter; the paper reads **STORMS KEEP SECRET / YOU HOLD THE KEY** | Ep326 | PZ: journal flavour on the lighthouse key (P2.22/P2.25) | One prop + paper close-up |
+| Paper boats in the tide line, each with a faded photo of "a boy I used to be" | Ep223 | FL | Particle/decal |
+
+## Beach phone booth (R1.01)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| The sign is misspelled **TELLEFONE**; a dead tree grows through the roof | Ep19 | FL (matches built booth + dead tree) | Built |
+| Scratched in the shelf: *"You left something in 1912."* | Ep93 | FL | Decal |
+| A torn notice: *"Storm warning, October 15, 18—"* (rest washed off) | Ep359 | FL | Decal |
+| Receiver smells of salt water: Eye: *"Someone called from the ocean's throat."* | Ep67 | PZ: mood for Midnight Caller (P2.11) | — |
+
+## Pier 3 / Watcher's spot (R1.02)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| A bench plaque: *"I watch the tide, and the tide watches back."* | Ep220 | FL | Built pier bench |
+| A soggy *The Old Man and the Sea* left on the picnic table (the flamingo's?) | Ep37 | FL | Book prop |
+| Carved in the rail: a birthday note, *"800 more years of Watching"* | Ep270 | FL | Decal |
+| A spyglass-eyed double far down Pier 2 who lowers his binoculars when you look | Ep382 (binocular doppelgänger) | FL (lens view gag, P1.02) | Townsfolk model, greyed |
+
+## Pier Library (R1.03)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Shelf label **Harbour Memoirs B-2**; a wet copy of *Folding The Fog* with crab-claw dents | Ep40, Ep132; STRANDS (A) | PZ: the soggy journal echo (P1.01) | Book props |
+| Vault door stencil: **CATALOGUED IN SILENCE** | Ep357 | FL | Decal |
+| A faded **Book Fair** banner | Ep147 | FL | Banner prop |
+| Shelf **Sea-Life Studies**, one book with an octopus bookplate: *"R.M."* | Ep244 | PZ: Rowena Mantleby reveal (P2.47) | Book prop |
+| Ink in glass jars along the counter, one labelled "for letters" | CITIZENS/name bank (Rowena), Ep373 (sea's ink ledger) | PZ: ink match (P2.47) | Market specimen jars |
+
+## Bureau of Sand (R1.04)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Framed receipt: **20 GROTEN, for standing and observing (5 min)** | Ep127 | FL (gag: "observation is billable") | Frame prop |
+| A form: *Atlantean Pearl Tax, reads Atlantean only* | Ep34 | PZ: seeds Selkie (P2.38–P2.40) | Paper close-up |
+| Volleyball net and trophy from the annual picnic | Ep257 | PZ: 83rd Annual Company Party (P2.32) | Small props |
+| Complaints window sign: *"All complaints redirected. Including this one."* | Ep10, Ep168 ("above my paygrade") | FL | Decal |
+| A pigeon in a tiny tower, filing | Ep65 | FL | Bird model |
+
+## Pier 1 (R2.01)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| The dial-out booth's sign spelled **TELEHONE**; it trembles slightly | Ep430 | FL | Booth prop variant |
+| Booth directory (close-up) joke entries: *Clam & Kelp Pie, Bay Bottom*; *Ketchup Joe, refills* | Ep353, Ep291 | FL (directory, STRUCTURE §7 pattern 10) | Directory close-up |
+| Twin booth silhouette on the horizon that isn't there tomorrow | Ep322 | FL | Billboard sprite |
+
+## Pier 2 / Pier 4 (R2.13)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| A stencilled crate: **PHILADELPHIA EXPERIMENT 1943** | Ep263 | FL | Crate props |
+| Boats named **MIRABEL** and **MARINERS FOLLY** | Ep31, Ep70 | FL | Boat name decals on built sloops |
+| A wharf loader (Gideon Slake) answering only in flag/maritime code | CEC NPC name bank (Gideon Slake), PUZZLES §9 | PZ: P2.33 gossip | Townsfolk model |
+| A raven in a dockhand cap, counting crates like an accountant | Ep114, Ep141, Ep187 | FL | Bird model |
+
+## Pier 5 / Boathouse slipway (R2.02)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Pocket watches tangled in a net, all stopped at different times | Bible §6F (watches hauled from sea) | FL | Net racks (built) |
+| Barnacles in the shape of a monk's hood: *"wrong decade"* | Ep339 | FL | Decal on piles |
+| A fishing journal on a hook: *"It remembers."* | Ep259 (green-siren fishing journal) | PZ: Sirena thread (P2.41) | Book prop |
+
+## Market (R2.03) and tents
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Stall signs: **A. HUSON MARKET** (abyss pearls), **RADIOS & MORE** (a *Splashman 500*), **MESSAGES**, **AMPHIBIAN HANDS**, **PET EELS**, **FARMER CORN** popcorn | Ep207, Ep157, Ep129; Bible §5 | FL (except below) | Name boards on the 7 built booths |
+| The Splashman 500 seller asks, *"Seen Selkie, the swim-away bride?"* | Ep157 | PZ: seeds Thread D (P2.33) | Booth NPC line |
+| Finkman's cart sign: **LAUGHTER IN A BOTTLE** (from his zeppelin days) | Ep176 | PZ: P2.34 | Booth sign |
+| Hidden Cove fortune tickets for sale (fakes) | Ep85 | FL | Ticket prop |
+| Tent interior: a necklace "like Selkie's family crest" | Ep62 | PZ: P2.40 | Tent prop swap |
+
+## Grey Harbour Tavern (R2.06)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Door sign **NO HARPOONS ALLOWED INSIDE**; outside sign misspelled **GREY HABOUR TAVERN** | Ep201; Bible §3 | FL | Built tavern sign |
+| Chalkboard: **Angel Wings, 10 Groten**; **MEAT Clown Industries, 20% off** | Ep71, Ep136 | FL (ties P2.30/P2.31 MEAT Clown) | Chalkboard decal |
+| A scuff-marked doorway labelled "Where the scientists left" | Ep154 (tavern ejection of scientists) | FL (W_SCI_n gag) | Decal |
+| A bottle of **JOE'S KETCHUP** on every table | Ep273–291, Ep423 | FL | Small prop ×N |
+
+## Grey Harbour Arcade (R2.05)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| The **Salvoltar** fortune machine, sometimes out of order, muttering: *"A ship heavy with silver..."* (CEC: this is Salvoltar) | Ep52 | FL | Salvoltar model |
+| **CLAWS R US** claw machine full of ships-in-bottles | Ep5, Ep87 | FL | Cabinet prop |
+| Neon flicker reads **GREY HACADE** | Ep103 | FL | Built neon sign |
+| A ghostly sea shanty from an empty cabinet at night | Ep97 | FL (audio) | Existing audio |
+| Salvoltar fan-club queue rope and a sign *"Salvoltar always hits the target"* | Ep61, Ep85–94 | PZ: P2.07 / P2.52 (Ambrose) | Rope props |
+
+## Grey Harbour Times (int_times, built)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Framed front page: grey-coat with lapel "Watcher": **"I AM THE NEWS."** | Ep135 | FL | Built interior frame |
+| Headline: *Reporters Ask About Frozen Atlantean* | Ep253 | PZ: Selkie/Atlantean seed | Paper prop |
+| Clipping: *Harold Returns After 37 Years, Muddy* | Ep250 | FL | Paper prop |
+
+## Whale belly (R2.08, Rummage)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| A framed sketch of a younger Rummage sitting in the whale's mouth, signed *"The Whale Man, before the office"* | Ep422 (Whale Man) | FL (Rummage's home has history) | Frame |
+| On a shelf: a bitten trident coin "from a sunk city" | Ep415 | FL (Atlantis echo; not explained) | Coin prop |
+| A brass 1920s key on a hook, tag: *"what door kept shut"* (not the lighthouse key) | Ep429 | FL (red herring gag) | Key prop |
+| Ankle-deep water on the floor; a hammock bed; papers pegged on lines to dry; a brass diving helmet with "R" scratched on it | PUZZLES v18 canon (Rummage's wet office/bedroom, diving attire) | FL (hint for P2.72: why he wants the mouth shut) | Reuse whale interior + water plane |
+| A peg-legged "lunar mariner" figurine | Bible §4 (peg-legged lunar mariner) | PZ: his stolen ship (P2.17) | Figurine |
+
+## Cliff stairs & Lookout (R2.10)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Telescope view: clouds that form a face keeping watch | Ep434, Ep325 | FL | Telescope close-up image |
+| Clouds briefly spell **TURN AROUND** | Ep334 | FL | Sky sprite |
+| Vane's logbook entry: *"Dreamt of the ones beneath again. Cyan streets."* | Ep384 | PZ: J.vane_dream (P2.44) | Shed prop |
+| A gull ring on the flagpole stamped with coordinates (unreadable/smudged) | Ep386 | FL (don't solve) | Flagpole (built) |
+
+## Foot of the rock wall & cave (R2.11–R2.12)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| A wilted bridal bouquet behind the third bush | Ep295 (runaway bride) | PZ: P2.37 hint chain | Bush prop |
+| Cave wall: chalk tally marks and *"They won't find you."* in the Watcher's hand | Ep137 | PZ: P2.38/P2.40 | Decal |
+| A pearl on the floor that glows faintly, like the under-pier glow | Ep304 | PZ: I.white_lace companion clue | Small prop |
+| A dog-eared *Folding The Fog* she's been reading | Ep27 (Selkie reads with grey-coat) | FL | Book prop |
+
+## Lighthouse & Lighthouse Beach (R2.09, Act 3)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Hawthorne's projector that shows "yesterday" on the wall | Ep327 (lighthouse memory keeper) | FL (Act 3 flavour) | Projector prop |
+| Coordinates scratched by the lamp: **47°52'N 3°04'W** | Ep378 | FL (don't solve) | Decal |
+| Worm tin labelled *"Union worms. Seagull Local 7 approved."* | Ep173 | FL (P2.24 gag) | Tin prop |
+
+## Buoy / Sirena (lens view)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Seals lounging on the buoy beside Sirena | Ep219 | FL | Lens close-up |
+| A barnacle chorus that hums along | Ep7 | FL (audio) | — |
+
+## Blimp (lens view)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Hull lettering **PSY-CORP JELLY JOY**; an eye logo on a barrel of glowing pills in the window | Ep121, Ep28, Ep33 | PZ: P1.07 / P2.16 | Lens close-up |
+
+---
+
+**Counts:** 18 locations, **68 eggs**: **20 [PZ]** (tie to puzzles/journal), **48 [FL]** (pure flavour). Most reuse built props, decals, or the existing lens/telescope close-ups.

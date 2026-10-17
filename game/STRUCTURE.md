@@ -71,9 +71,9 @@ Time moves from walking to **talking**: fewer scenes, longer conversations.
 | Act | Critical path | With optional content | Of which dialogue |
 |---|---|---|---|
 | Act 1 | 1.5 h | 2 h | ~40% |
-| Act 2 | 6.5 h | 10 h | ~45% |
+| Act 2 | 7 h | 10.5 h | ~45% (incl. dual play and eavesdrops, §5B) |
 | Act 3 | 2 h | 2.5 h | ~35% |
-| **Total** | **≈ 10 h** | **≈ 14.5 h** | Under the 15 h cap |
+| **Total** | **≈ 10.5 h** | **≈ 15 h** | At the 15 h cap |
 
 ## 5. Multiple endings and replay hooks [PROPOSAL] (superseded by §5A for endings)
 **Ending variants (all end on the part-two cliffhanger: the last PSY-CORP lab bottle, "They're moving me tonight.", and a light going out at the Sea Lab [CANON frame]):**
@@ -100,7 +100,7 @@ Each ending unlocks only when its **dialogue chain** is completed and its **key 
 | 2 | **The Bride Hidden** | Selkie: "Why did you run?" → "The men at the Market" → "Will you go back?" (P2.40), then the Watcher: "Blankets" | *"Atlanteans don't hunt runaways. They hunt heirs."* (why they want her, half-told; the full reason stays open) | J.watcher_supplies, J.siren_buoy, J.not_sirena; I.white_lace; F_SELKIE_KNOWN; **J.selkie_reply + I.atlantean_pearl** (P2.59) | Selkie stays hidden; she hears the bottle land and says *"Your octopus friend writes like a prisoner."* |
 | 3 | **Evidence** | Grey Harbour Times hawker (int_times): "A story for the paper" → shows photos; Watcher: "I am the news"; **Magdalene Corvus** signs as witness | PSY-CORP is dumping glowing jars into the harbour, on film, and the Professor's memo proves it's a planned "Harbour Calm Trial" | J.psycorp_photo, J.ghost_photo; I.psycorp_photo (kept); I.neon_jar ×1; **I.corvus_report** (P2.57) or J.corvus_postscript by raven (P2.61); **I.pages_memo** (P2.66) | Front page runs; the PSY-CORP blimp turns away; the Sea Lab goes dark (they're moving Oliver) |
 | 4 | **Letters from Under the Glass** | Rowena: "This ink" (P2.47) → "My brother" → Specimen 23: "The one with eight arms?" (P2.50) | Oliver is alive and has been counting the pier lights to signal (the notes are a code) | J.mantleby, J.octo_note_1..5, J.frog_answers, **J.oliver_reply** (raven to the Sea Lab, P2.62); optional J.pages_memo adds the line *"Relocation of Subject B: approved"* | Rowena lights a lantern answer at the Library window; the last bottle replies *"They're moving me tonight."* |
-| 5 | **The Brothers' Flag** | Vane Brackett: "Your brother" → "The ship" (P2.42); Alistair: "Your brother"; Rummage: "Your ship" | The freebooter who stole Rummage's ship sails for PSY-CORP | J.keeper_tale, J.rummage_ship, J.vane_dream, **J.vane_reply, J.rummage_reply** (P2.60); I.brother_lantern hung (P2.42) | The brothers' flag-lantern signals Rummage; the stolen ship is seen leaving the Sea Lab; then the bottle |
+| 5 | **The Brothers' Flag** | Vane Brackett: "Your brother" → "The ship" (P2.42); Alistair: "Your brother"; Rummage: "Your ship" | The freebooter who stole Rummage's ship sails for PSY-CORP | J.keeper_tale, J.rummage_ship, J.vane_dream, **J.vane_reply, J.rummage_reply** (P2.60), **J.rummage_final** (P2.72); I.brother_lantern hung (P2.42) | The brothers' flag-lantern signals Rummage; the stolen ship is seen leaving the Sea Lab; then the bottle |
 
 **Magdalene's role:** she leaves before the finale (the morning after P2.26) but her report is required for Ending 3, and her interviews (J.giles_slip, J.atlantean_word) add lines to Endings 4 and 2. Her card stays in the journal.
 
@@ -126,6 +126,18 @@ Prerecorded scenes between characters that show a new discovery. **Every cutscen
 | CS.15 | P2.65 (Tavern ejection) | Professor Pages, Vespera, Harold, Hiram, Morwenna, regulars | His questions go too far; the regulars bristle; Vespera bundles him out; papers everywhere; he gathers them, counts, nods, leaves. Camera lingers on one sheet sliding into the spittoon | ~2 min |
 | CS.12 | Act 3 finale (any ending) | Ending cast + last lab bottle | The chosen ending, then *"They're moving me tonight."* and a light out at the Sea Lab | ~2 min |
 
+## 5B. Dual-character play and the Watcher's tools (v3) [CANON idea; design PROPOSAL]
+- **Acts 1–2a:** play the Revenant; the Watcher is an ally you ask to act (fetch the journal, raise binoculars, send ravens, use his tools).
+- **Hand-off (P2.68):** once Rummage's key is won, switch freely between the two (Maniac Mansion-style). Each keeps his own inventory. Revenant: walls, doors, unseen, short water floats. Watcher: heavy/wet things, tools, people who can't see ghosts, rowing.
+- **Eavesdropping [CANON v18]:** when the player controls the Watcher, the Revenant stays **visible but silent** when nearby. Core loop: the Watcher wants information about someone → switch to the Revenant → **sit silently** (Anchor) near people sharing secrets → overhear → switch back; the Revenant passes it on and it becomes a journal entry. Before the hand-off the same works by reporting to the Watcher in conversation. Puzzles: P2.70, P2.73, P2.74.
+- **Two-places puzzles:** P2.69 (booth + bushes), P2.70 (talk + search), P2.71 (the Watcher rows the Boathouse rowboat to the lighthouse; the Revenant drifts ahead).
+- **Act 3:** stays **open and organic** [CANON]: dual play carries over by default, with the Watcher in front; no forced structure yet.
+- **Tools:** binoculars, brass lie compass, very bright light, knot-tying dictionary, journal (`PUZZLES.md` §1.6), plus Rummage's metal detector, **lent to the Watcher** (P2.27).
+- **Build note:** the switch is one Popochiu "active character" toggle; both characters already exist; no new rooms.
+- **Hours:** dual play and eavesdrops add ~0.5 h to Act 2 (≈ 7 h critical / 10.5 h full); total ≈ 10.5 h critical, ≈ 15 h full (§4).
+
+**Brainstorm:** symbolic and lore connections are in **`BRAINSTORM.md`** (proposals only).
+
 ## 6. Build-cost notes (least-token) [PROPOSAL]
 - **Reuse first.** Exterior base rooms come from the existing 3D harbour (`main.tscn`, `world-expansion-v6`): a new Popochiu room is mostly a camera, walkable area and hotspots, not new art.
 - **Alt views = state variants**, not new rooms: night, Market Day, frog rain (particle overlay + NPC umbrella pose), tourist crowds. One room script, several looks.
@@ -146,7 +158,7 @@ Public sources only; patterns, not content.
 | 5 | **Dialog trees ("dialog puzzles"): 3–5 choices**, the conversation itself moves forward; written as plain text | "Dialog Puzzles", https://blog.thimbleweedpark.com/dialog_puzzles.html | Chains of 3–5 choices (§3.1); dialogue written in plain-text files (`game/dialogue/`), Direct/Flavor/Gag/Item-gated choices, persistent vs one-time topics (`PUZZLES.md` §1) |
 | 6 | **Topics gate and exhaust**: new choices appear from items/knowledge, used ones close | same | Topics unlock from journal entries (`J.*`) and items; one-time topics vanish; Interrogation slang matches (§1.2 of PUZZLES) |
 | 7 | **Revisit NPCs with new info** | Hardcore Gaming 101 (to-do list / open tasks) | Each main NPC has 2–3 revisit variants keyed to milestones (§3.1); the journal acts as the to-do list (auto-updating clue board) |
-| 8 | **Free, context-aware hint line on the in-game phone** (TWP added a hint number you dial from any phone; it knows where you are, can be disabled) | "Dialogs, Hints and more...", https://blog.thimbleweedpark.com/hints_and_dialogs.html | Grey Harbour has phones (beach booth, Pier 1 booth): dial a hint number [PROPOSAL: the "Harbour Advice Line", voiced by the buoy's calm announcer]; reads the same H1–H3 journal hint state; free; option to switch off |
+| 8 | **Free, context-aware hint line on the in-game phone** (TWP added a hint number you dial from any phone; it knows where you are, can be disabled) | "Dialogs, Hints and more...", https://blog.thimbleweedpark.com/hints_and_dialogs.html | Grey Harbour has phones (beach booth, Pier 1 booth): booths ring at random and **a gritty old pirate on a crackly line** gives the next hint [CANON v18: CEC's pick; already in the build]; reads the same H1–H3 journal hint state; free; option to switch off |
 | 9 | **Casual and hard modes**, tutorial only in easy | "Tutorials"; Hardcore Gaming 101 | **Casual:** fewer steps (e.g. P2.37 bush chain shows smoke at once; Groten 2 needed not 3; no Interrogation fails), tutorial prompts in Act 1. **Standard:** full design |
 | 10 | **Phone as content** (TWP: calling numbers solves things) | Hardcore Gaming 101 | Thread C (lamp number, P2.14), Hawthorne (P2.18), plus a booth directory close-up with joke numbers and the hint line |
 | 11 | **Examine-everything humor** | (LucasArts tradition; seen throughout TWP) | Every hotspot gets an Eye line, many get Mouth/Hand gags (already in every PUZZLES table row) |
