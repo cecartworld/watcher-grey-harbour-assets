@@ -55,6 +55,11 @@ func _mat(c: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new(); m.albedo_color = c; m.roughness = 0.95
 	return m
 
+## The cave dark: unshaded + unfogged so the harbour haze doesn't lift it to mid-grey (a value step, not a colour).
+func _deep() -> StandardMaterial3D:
+	var m := _mat(Color("#141210")); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.disable_fog = true
+	return m
+
 func _bush(parent: Node3D, at: Vector3, r: float, h: float, ci: int) -> MeshInstance3D:
 	var sm := SphereMesh.new(); sm.radius = 1.0; sm.height = 2.0; sm.radial_segments = 7; sm.rings = 3
 	var mi := MeshInstance3D.new(); mi.mesh = sm; mi.material_override = _mats[ci % _mats.size()]
@@ -105,17 +110,37 @@ func _build() -> void:
 	mouth = Node3D.new(); mouth.name = "CaveMouth"; add_child(mouth); mouth.position = CAVE_POS
 	var dark := _mat(Color("#0c0b0a"))
 	var hole := BoxMesh.new(); hole.size = Vector3(1.3, 1.15, 0.12)
-	var hm := MeshInstance3D.new(); hm.name = "Hole"; hm.mesh = hole; hm.material_override = dark; hm.position = Vector3(0, 0.575, -0.02); mouth.add_child(hm)
+	var hm := MeshInstance3D.new(); hm.name = "Hole"; hm.mesh = hole; hm.material_override = _deep(); hm.position = Vector3(0, 0.575, -0.02); mouth.add_child(hm)
 	var hol := BoxMesh.new(); hol.size = Vector3(1.5, 0.02, 0.9)
 	var hl := MeshInstance3D.new(); hl.mesh = hol; hl.material_override = _mat(Color("#191612")); hl.position = Vector3(0, 0.02, -0.45); mouth.add_child(hl)
 	var lip := BoxMesh.new(); lip.size = Vector3(1.6, 0.18, 0.2)
 	var lm := MeshInstance3D.new(); lm.mesh = lip; lm.material_override = _mat(Color("#3d3a36")); lm.position = Vector3(0, 1.2, -0.08); mouth.add_child(lm)
+	# readability (CEC 22 Oct): a weathered pale-stone surround + worn sill frame the dark opening, so the mouth
+	# reads by gentle value contrast through the telescope (murky greys, no colour accents, no light)
+	var stone := _mat(Color("#77716a")); var stone2 := _mat(Color("#5a564e"))
+	for sx in [-1.0, 1.0]:
+		var jb := BoxMesh.new(); jb.size = Vector3(0.24, 1.25, 0.26)
+		var jm := MeshInstance3D.new(); jm.name = "Jamb"; jm.mesh = jb; jm.material_override = stone if sx < 0 else stone2
+		jm.position = Vector3(sx * 0.78, 0.62, 0.0); jm.rotation_degrees.z = -sx * 4.0; mouth.add_child(jm)
+	var ab := BoxMesh.new(); ab.size = Vector3(1.85, 0.22, 0.28)
+	var am := MeshInstance3D.new(); am.name = "Arch"; am.mesh = ab; am.material_override = stone; am.position = Vector3(0, 1.32, 0.0); mouth.add_child(am)
+	# from the rail above the mouth's face can't be seen, so it reads on the ground: a deep shadow pool under the
+	# overhang ringed by a half-circle of pale weathered stones (gentle value step, no colour accent)
+	var pool := CylinderMesh.new(); pool.top_radius = 0.95; pool.bottom_radius = 0.95; pool.height = 0.02; pool.radial_segments = 14
+	var pmm := MeshInstance3D.new(); pmm.name = "ShadowPool"; pmm.mesh = pool; pmm.material_override = _deep()
+	pmm.scale = Vector3(1.0, 1.0, 0.7); pmm.position = Vector3(0, 0.035, -0.35); mouth.add_child(pmm)
+	var rock := SphereMesh.new(); rock.radius = 0.2; rock.height = 0.26; rock.radial_segments = 6; rock.rings = 2
+	for k in 9:
+		var ang := PI * (0.06 + 0.88 * k / 8.0)
+		var rm := MeshInstance3D.new(); rm.name = "RingStone"; rm.mesh = rock; rm.material_override = stone if k % 2 else stone2
+		rm.position = Vector3(cos(ang) * 1.15, 0.07, -sin(ang) * 0.95 - 0.05); rm.scale = Vector3.ONE * (0.85 + 0.3 * float(k % 3) / 2.0)
+		mouth.add_child(rm)
 	# the path: trodden earth through the parted bushes, with flanking low shrubs
 	path = Node3D.new(); path.name = "CavePath"; add_child(path); path.position = CAVE_POS
 	var pm := BoxMesh.new(); pm.size = Vector3(0.75, 0.02, 2.6)
-	var pmi := MeshInstance3D.new(); pmi.mesh = pm; pmi.material_override = _mat(Color("#4a3f33")); pmi.position = Vector3(0.15, 0.015, -1.9); path.add_child(pmi)
-	_bush(path, Vector3(-0.95, 0, -0.8), 0.6, 0.65, 3)
-	_bush(path, Vector3(1.05, 0, -0.9), 0.6, 0.6, 1)
+	var pmi := MeshInstance3D.new(); pmi.mesh = pm; pmi.material_override = _mat(Color("#5a4e40")); pmi.position = Vector3(0.15, 0.015, -1.9); path.add_child(pmi)
+	_bush(path, Vector3(-1.55, 0, -1.45), 0.6, 0.65, 3)
+	_bush(path, Vector3(1.65, 0, -1.5), 0.6, 0.6, 1)
 	# ground hotspot (live only once unlocked)
 	hook = GHHotspot.new()
 	hook.setup("Gap in the bushes", Vector3.ZERO, Vector3(1.4, 1.3, 1.6), LOOK_GAP, "", true)
