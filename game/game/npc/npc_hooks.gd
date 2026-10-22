@@ -111,6 +111,7 @@ static func attach(world: Node3D) -> Array:
 	GHLookout.attach(world)   # CEC 16 Oct: cliff stairs gate + Vane Brackett
 	GHLens.attach(world)      # CEC 17 Oct: the Watcher's binoculars (airship window, lighthouse at night)
 	GHCrate.attach(world)     # CEC 17 Oct: the PSY-CORP crate (Act 2+)
+	GHOldManCover.attach(world)   # CEC 22 Oct: old_man_cover_cutscene (CS.18), first sighting of the Watcher reading
 	var buoy = main.get_meta("layout_buoy") if main.has_meta("layout_buoy") else null
 	if buoy and buoy.get("sirena"):
 		made.append(sirena_hook(world, buoy))
