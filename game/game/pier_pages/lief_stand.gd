@@ -333,7 +333,7 @@ func _visits_and_mutters(dt: float) -> void:
 	elif _in_visit and d >= VISIT_OUT_M:
 		_in_visit = false
 	if not _in_visit or d > VISIT_IN_M or flag("echo_provoked") or _mutters_this_visit >= MUTTERS_PER_VISIT: return
-	_idle_t = _idle_t + dt if _player_idle() else 0.0
+	_idle_t = _idle_t + minf(dt, 0.1) if _player_idle() else 0.0  # frame-time cap: a slow frame must not count as idling
 	if _idle_t >= MUTTER_IDLE_S / time_scale:
 		_idle_t = 0.0
 		mutter()

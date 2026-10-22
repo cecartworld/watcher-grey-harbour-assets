@@ -8,7 +8,7 @@ func ok(c: bool, m: String) -> void:
 	if not c: fails += 1
 func _init() -> void: _run.call_deferred()
 func _frames(n: int) -> void:
-	for i in n: await physics_frame
+	for i in n: await process_frame   # _ballads runs in _process; physics ticks can all land inside one slow idle frame
 func _run() -> void:
 	OS.set_environment("GH_SIRENA", "1")
 	var w: Node3D = load("res://rooms/demo/demo_world.gd").new()
@@ -18,6 +18,9 @@ func _run() -> void:
 	var b: Node3D = m.get_meta("layout_buoy")
 	var pl: CharacterBody3D = m.get_node("Player")
 	b.session_played.clear()
+	# The test teleports the player over open water. With physics on, a slow frame lets the capsule drop below
+	# y -3 and main.gd's fall guard snaps it back to the last safe floor spot (the 0,0,24 reset). Hold it in place.
+	pl.set_physics_process(false); pl.velocity = Vector3.ZERO
 	# Isolated state: other tests (and other agents' runs on this shared box) write user://watcher_dialogue_state.json,
 	# and any story flag choose_ballad() reads (booth_rang, sirena_next_ballad_*) changes which ballad comes next.
 	# So: no persistence for this run, and start from an empty in-memory flag set.
