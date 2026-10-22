@@ -274,6 +274,39 @@ watcher: I know where the money washes up.
 -> exit
 ```
 
+### 1.21 Vance (stranger) and Ezra Quill (chandler) [PROPOSAL; P2.90–P2.93]
+*Vance: terse, knowing, never surprised. Ezra: genial haggler, salty trade talk.*
+```
+:ezra_stairs
+ezra: Warehouse stairs? Ha! Rotten as a purser's conscience. Bring me planks, a tin of nails, a coil of good line, and I'll have her standing by teatime.
+1 Where do I find planks? -> ezra_planks
+2 Can't the crew do it? -> ezra_crew
+3 Good day. -> exit
+:ezra_planks
+ezra: Crate boards wash up handsome, if you ask me. Or the slipway scrap.
+-> ezra_stairs
+:ezra_crew
+ezra: Them? They'll lift a hammer the day the Bureau lifts a stamp.
+-> ezra_stairs
+```
+```
+:vance_open
+vance: You found the stairs. Took you long enough.
+watcher: You were watching me.
+vance: Watching the harbour. You're in it.
+:main
+1 Who are you? -> vance_who [showonce]
+2 What are you looking at? -> vance_look
+3 I'll go. -> exit
+:vance_who
+vance: Vance. Just passing. For a while now.
+-> main
+:vance_look
+vance: The same things you do. I just look longer.
+!vance_dialogue_chain = 1
+-> main
+```
+
 ### 1.12 Hiram Skiff & Morwenna Tide (canoe fishermen)
 - **"Row us?"** → P2.09
 - **"Strange catches?"** (1x) → Hiram: *"Caught something in a human coat once. Threw it back. It waved."* (name bank)

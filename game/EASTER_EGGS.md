@@ -138,6 +138,11 @@ Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript befor
 | Ankle-deep water on the floor; a hammock bed; papers pegged on lines to dry; a brass diving helmet with "R" scratched on it | PUZZLES v18 canon (Rummage's wet office/bedroom, diving attire) | FL (hint for P2.72: why he wants the mouth shut) | Reuse whale interior + water plane |
 | A peg-legged "lunar mariner" figurine | Bible §4 (peg-legged lunar mariner) | PZ: his stolen ship (P2.17) | Figurine |
 
+## Warehouse No. 3 roof (Vance)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Brass telescope with an engraved plate: *"For seeing what looks back"* | Ep434 (clouds keeping watch) | FL | Existing telescope close-up |
+
 ## Cliff stairs & Lookout (R2.10)
 | Egg | Source | Tag | Reuse |
 |---|---|---|---|

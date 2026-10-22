@@ -112,6 +112,7 @@ static func attach(world: Node3D) -> Array:
 	GHLens.attach(world)      # CEC 17 Oct: the Watcher's binoculars (airship window, lighthouse at night)
 	GHCrate.attach(world)     # CEC 17 Oct: the PSY-CORP crate (Act 2+)
 	GHLiefStand.attach(world)     # CEC 22 Oct: CS.19 Pages' Liquid Lief stand (slot 1: Market pier deck)
+	GHLibraryLoop.attach(world)   # CEC 22 Oct: Octopus Librarian book loop, reading sightings 2-3, MISSING signs
 	GHOldManCover.attach(world)   # CEC 22 Oct: old_man_cover_cutscene (CS.18), first sighting of the Watcher reading
 	var buoy = main.get_meta("layout_buoy") if main.has_meta("layout_buoy") else null
 	if buoy and buoy.get("sirena"):

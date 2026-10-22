@@ -27,6 +27,7 @@ I="*uid://0h7nuwxb3nhl"
 D="*uid://b66bkw50c3dq2"
 A="*uid://brb0sqatn2gok"
 G="*uid://blk6nfpfiqrd2"
+LibraryState="*res://game/library/library_state.gd"
 T="*uid://30lm6k5s368s"
 
 [display]

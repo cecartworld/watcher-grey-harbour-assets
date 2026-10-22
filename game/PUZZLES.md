@@ -424,6 +424,16 @@ flowchart TD
   P280 --> P289
   P289 --> P247
 
+  subgraph TVS["Vance and the broken stairs"]
+    P290["P2.90 Someone watching back"] --> P291["P2.91 Out of order stairs"]
+    P291 --> R1V["Route 1: Ezra Quill + parts"] --> P292["P2.92 stairs_open"]
+    P291 --> R2V["Route 2: Form 12 + 2 Groten"] --> P292
+    P292 --> P293["P2.93 Vance's opening"]
+  end
+  P102 --> P290
+  P216 -. "crate planks" .-> R1V
+  P106 --> R2V
+
   subgraph TPP["Professor Pages"]
     P264["P2.64 The Professor's questionnaire"]
     P265["P2.65 Last orders for the Professor"]
@@ -609,6 +619,10 @@ Optional for the Act 2 canoe (not a key thread), but it sets up the Selkie revea
 | P2.87 | R1.02 Pier 3 end bench | **[PROPOSAL]** Sighting 2: a Bureau-Crab fines the Watcher a Groten a day and hands him a late notice | P2.86 | `know_late_fee_and_groten` (teaches P2.82 before it's needed) | H1 *"One Groten a day. Two stamps. Even for him."* | — |
 | P2.88 | R2.03 Pages' table, off-hours | **[PROPOSAL]** Sighting 3: the crab taps his shoe with a claw, fines him again, points to where Groten can be earned | P2.87 + P2.77 seen | `reinforced_late_loop`, `groten_locations` (journal `J.groten_map`: Market Day, Tavern, Arcade, shore) | H1 *"His note lists where money washes up."* | — |
 | P2.89 | R1.03 returns slot | **[CANON fact; PROPOSAL]** The missing brother pamphlet | Hand on the returns slot after P2.80 → `find_missing_brother_pamphlet`; + ≥1 `J.octo_note` or Sea Lab seen | `librarian_brother_thread` (feeds P2.47; Tank Room B noted) | H1 *"Someone has been looking for him a long time."* | Rowena (if shown early): *"Put that back, dear. Gently."* |
+| P2.90 | R1.02 lens view (aim point 5) | **[CANON idea; PROPOSAL]** Someone watching back: aim the binoculars at Warehouse No. 3's roof; Vance looks straight at us through a telescope | F_LENSES | `vance_seen_watching`; journal `J.vance_roof` (*"He wasn't surprised to be seen."*) | H1 *"Try the binoculars in every direction."* | Watcher: *"He's been there before."* |
+| P2.91 | R2.04 Stair Alley | **[PROPOSAL]** The warehouse stairs: sign OUT OF ORDER – UNDER REPAIR, a barricade and a loafing two-crab crew | P2.90 | `stairs_problem_known` | H1 *"Broken stairs want parts or paper."* | Barricade: *"Rotten tread. Rotten luck."* |
+| P2.92 | R2.04, chandlery / R1.04 Bureau | **[PROPOSAL]** Fix the stairs: Route 1 (Ezra Quill + planks, nails, rope) **or** Route 2 (Form 12 stamped + 2 Groten to the crew) | P2.91 | `stairs_open` | H1 *"The chandler mends things for a price, or a story."* H2 *"The crew waits for a stamp."* | Crew: *"No paper, no stairs."* |
+| P2.93 | Warehouse No. 3 roof | **[PROPOSAL]** Vance's opening exchange (DIALOGUE_LORE §1.21); Act 3 untouched | `stairs_open` | `vance_dialogue_chain` | — | — |
 | P2.37 | R2.11 | Which bush? Find the one hiding the cave | `J.blanket_buyer` (or `J.keeper_tale`) + `J.watcher_supplies`; hint chain: (1) crumbs leading along the row, (2) a blanket thread snagged on one bush, (3) torch smoke curling out of the leaves, (4) Eye it: a low gap | Cave entrance found; duck and climb in | H1 *"Blankets and bread, every few days, at the bush row."* H2 *"Bread leaves crumbs; wool leaves threads."* H3 *"Smoke from a bush. Bushes don't smoke."* | Wrong bush: *"A bush. Thoroughly a bush."* |
 | P2.38 | R2.12 | **[CANON]** The torch-lit hallway: explore the cave | P2.37 | Blankets, food bowls, a scrap of white wedding lace (`I.white_lace`); the inner chamber is empty for now | H1 *"Someone lives here. Someone the Watcher feeds."* | Hand on a torch: *"Warm. I miss warm."* |
 | P2.39 | R2.03 | **[CANON event]** Three men from the sea: three neon light-green Atlantean men with fins on their arms go booth to booth asking if anyone has seen an Atlantean woman. They want to take her back to Atlantis and won't say why | `W_ATLANTEANS` = the first Market Day after P2.38 | Overheard [CANON]: a bystander asks *"Is she the Siren who sings on the buoy under the Moonlight?"* → `J.siren_buoy`. **This is a false lead [CANON: Sirena is not Selkie]:** the bystander confuses the two green women. **Misdirect [PROPOSAL]:** the Atlanteans head off to the buoy at moonlight; the journal first suspects the buoy too | H1 *"Three green men are looking for a woman. They didn't say why. That's the loudest part."* | Ask them: *"Have you seen her?" "I've seen a lot of things." "That is not a no."* |
@@ -660,6 +674,22 @@ P2.85 | P2.01 + P2.80                                | missing_juniper_signs | s
 | 3 | 2 Days later, dawn | Pier 5 slipway (R2.02) | Fishermen take jars "for the cold" |
 | 4 | Every Day after `W_FROG_RAIN` | rotates 1 → 2 → 3 | NPC barks treat it as routine: *"Is it Lief day?"* (`lief_custom`) |
 The Echo comes every time; Pages never misses a day. If the player is mid-thread at a spot, the table appears beside it, never on top of a hotspot (no soft-lock).
+
+**Vance the stranger and the broken stairs (P2.90–P2.93) [CANON idea v25; details PROPOSAL]:** Canon check: no prior "Vance" (not to be confused with **Vane** Brackett, the Lookout keeper; voice and silhouette must differ). The cliff stairs to the Lookout are already gated by the chain (P2.35), so Vance's high spot is a **different** height: the **Warehouse No. 3 rooftop** (look-only building, SCOPE.md), reached by the outside **warehouse stairs** off Stair Alley. Later he takes the Tavern stranger spot (3rd tread, `interior_tavern.STRANGER_SPOT`) for repeat talk.
+
+**Binocular aim points (no time gating for the new ones; F_LENSES):** (1) lighthouse (lamp number at night, P2.10), (2) airship window (crate code), (3) Sea Lab (Act 2, P2.17), (4) Lookout flagpole (Vane), (5) **Warehouse No. 3 roof: Vance, telescope raised, looking straight back** → `vance_seen_watching`.
+
+**Route 1 (repair it yourself), merchant = Ezra Quill, ship's chandler [NEW, PROPOSAL]** (chandlery front by Warehouse No. 3; crafty, genial, a haggler; 1840–1920 voice). Parts, any order: **planks** (boards of the PSY-CORP crate once opened, P2.16, or the Pier 5 slipway scrap pile), **a tin of nails** (Brandy, Tavern, for 1 record played right, P2.06; or Ezra's own shelf for 1 Groten), **rope** (Hiram & Morwenna's spare line, Pier 5). Ezra fits them: `repair_parts_delivered`.
+**Route 2 (make the crew finish it):** Bureau of Sand **Form 12, Stair Repair** (needs `I.harbour_pass`, P1.06) stamped at reception, **plus 2 Groten** "crew tea money" to the idle repair crew on the barricade → next Anchor: `repair_permit_stamped` → crew finish. Both routes always available; parts and Groten respawn (Thread B), so no soft-lock.
+
+**PDC lines (Master Bible §7):**
+```
+id    | REQ                                             | UNLOCK               | CLUE
+P2.90 | F_LENSES (binoculars)                           | vance_seen_watching  | aim point 5: a man on the warehouse roof, telescope pointed at you
+P2.91 | F_LENSES + vance_seen_watching                  | stairs_problem_known | sign OUT OF ORDER – UNDER REPAIR + barricade at the warehouse stairs
+P2.92 | repair_parts_delivered OR repair_permit_stamped | stairs_open          | Ezra's parts list / crew: "No paper, no stairs"
+P2.93 | stairs_open                                     | vance_dialogue_chain | the telescope still turned toward the pier
+```
 
 **Pier Echo fragments (P2.78) [PROPOSAL]:**
 | id | Fragment (Echo, terse) | Who / which visit catches it | Flag | Decodes against |
@@ -791,6 +821,8 @@ Every game can be skipped ("Let the machine play" = minimum tickets). Nothing re
 | I.late_notice | Late notice, two stamp boxes | Bureau-Crab (P2.82) | P2.82 | Yes |
 | I.brother_pamphlet | MISSING: Oliver Mantleby pamphlet | R1.03 (P2.89) | P2.47, P2.89 | No |
 | I.juniper_poster | MISSING: JUNIPER poster (one tears loose) | R1.01 (P2.85) | Thread A | No |
+| I.planks / I.nails / I.rope | Stair repair parts (Route 1) | crate or Pier 5; Brandy or Ezra; Pier 5 fishermen | P2.92 | Yes |
+| I.form_12 | Stair Repair form (Route 2) | R1.04 Bureau | P2.92 | Yes |
 | I.liquid_lief | Liquid Lief sample jar [CANON product] | Pages' table (P2.77); cache (P2.79) | Optional restorative (one NPC calm, once); Mouth = drink (`lief_drunk`), else `lief_kept` | Yes (drink consumes it) |
 | J.liquid_lief / J.echo_fragments / J.echo_payroll | Liquid Lief; Echo fragments EF1–EF6; Echo payroll ledger (journal) | P2.77–P2.79 | P2.79; Endings 2, 3 | No |
 | I.fortune_ticket | Fortune ticket | R2.05 (P2.07) | P2.09, P2.23 | No |
