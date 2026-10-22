@@ -22,6 +22,9 @@ const MUTTERS_PER_VISIT := 2
 const PAGES_YAW_MIN := -60.0      # Pages turns toward you within [MIN, MAX] off the table front: the crate (front-left)
 const PAGES_YAW_MAX := 15.0       # stays in front of him, the Echo (back-right) stays behind his shoulder
 const MUTTER_SHOW_S := 4.0
+## CEC 22 Oct canon: the FIRST sighting of Pages' table is through Vane's coin telescope ("pages_stand" view).
+## Until telescope_saw_pages_stand the stand (Pages, table, crate, Echo) is not on the pier and CS.19 can't run.
+const FLAG_SCOPE := "telescope_saw_pages_stand"
 
 const LOOK_PAGES := "A gentleman in a white laboratory coat and spectacles, a sheaf of loose papers under one arm, smiling at everyone as though they owed him a kindness."
 const LOOK_TABLE := "A folding table with neat rows of little jars, each glowing a sickly green. No sign. No price. Just jars, and a smile."
@@ -177,7 +180,24 @@ func _build() -> void:
 	_hot("Jars of tonic", "lief_jar", table.global_position + Vector3(0, 0.85, 0), Vector3(1.4, 0.3, 0.7), LOOK_TABLE)
 	_hot("Crate", "lief_crate", crate.global_position + Vector3(0, 0.25, 0), Vector3(0.7, 0.55, 0.55), LOOK_CRATE)
 	_hot("Hooded figure", "echo", echo.global_position + Vector3(0, 0.9, 0), Vector3(0.7, 1.8, 0.7), LOOK_ECHO, true)
-	set_flag("lief_table_seen")
+	_hooks = get_children().filter(func(c): return String(c.name).begins_with("Hook_"))
+	_apply_gate()
+
+var _hooks: Array = []
+var _open := false
+var lens_reveal := false
+static func revealed() -> bool: return flag(FLAG_SCOPE)
+
+## Visible + live only once seen through the telescope (lens_reveal: shown, not live, during that view).
+func _apply_gate() -> void:
+	_open = revealed()
+	visible = _open or lens_reveal
+	for h in _hooks:
+		if is_instance_valid(h): (h as CollisionObject3D).collision_layer = (1 << (int(world.get("HOTSPOT_LAYER")) - 1) if world.get("HOTSPOT_LAYER") != null else 2) if _open else 0
+	if _open: set_flag("lief_table_seen")
+
+func set_lens_reveal(on: bool) -> void:
+	lens_reveal = on; _apply_gate()
 
 func _face_crate() -> void:
 	var t := crate.global_position; t.y = echo.global_position.y
@@ -187,6 +207,9 @@ func _face_crate() -> void:
 func _player() -> Node3D: return world.get("player")
 
 func _process(dt: float) -> void:
+	if not _open:
+		if revealed(): _apply_gate()
+		if not _open: return
 	_face_crate()
 	_turn_pages()
 	_visits_and_mutters(dt)

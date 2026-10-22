@@ -10,6 +10,7 @@ func _init() -> void: _run.call_deferred()
 func _run() -> void:
 	var store := {}
 	GHLiefStand.store_override = store
+	GHLiefStand.set_flag(GHLiefStand.FLAG_SCOPE)   # CEC 22 Oct canon: the stand is on the pier only after the telescope sighting
 	GHOldManCover.store_override = {"old_man_cover_cutscene": true}
 	var w: Node3D = load("res://rooms/demo/demo_world.gd").new()
 	root.add_child(w)

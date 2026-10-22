@@ -26,8 +26,8 @@ const VIEWS := ["blimp", "lighthouse"]
 const VIEW_NAMES := {"blimp": "The airship", "lighthouse": "The lighthouse"}
 ## Vane's coin telescope (top of the cliff stairs, beside GHLookout.KEEPER_POS); eye just past the rail.
 const TELESCOPE_EYE := Vector3(-9.0, 14.8, 48.2)   # coin telescope at the lookout rail, leaning out over the stairs
-const TELESCOPE_VIEWS := ["selkie_cave", "blimp"]
-const TELESCOPE_NAMES := {"selkie_cave": "Down, below the stairs", "blimp": "The airship, close"}
+const TELESCOPE_VIEWS := ["selkie_cave", "pages_stand", "blimp"]
+const TELESCOPE_NAMES := {"selkie_cave": "Down, below the stairs", "pages_stand": "Out over the Market pier", "blimp": "The airship, close"}
 ## Planned telescope views (TODO stubs, not offered yet): id -> note.
 const TELESCOPE_TODO := {
 	"moon": "TODO: the moon, close: crashed pirate ship, peg-leg pirate, a phone booth on the regolith.",
@@ -36,6 +36,7 @@ const TELESCOPE_TODO := {
 	"warehouse_roof": "TODO: Warehouse No. 3 roof, the broken stairs (P2.90-P2.92).",
 	"pier_watcher": "TODO: the Watcher at the pier end, telescope still turned toward the pier (P2.93).",
 }
+const SCOPE_PAGES := "Out on the Market pier: a gentleman in a white coat at a folding table, pressing little green jars into passing hands. A crate at his elbow. A hooded figure stands very still nearby."
 const SCOPE_CAVE := "Down below the stairs, the bushes part: a trodden path to a low dark mouth in the rock. Crumbs. A blanket thread."
 const SCOPE_SKY := "Just sky. Cloud, and more cloud. The airship isn't up."
 const BLIMP_PERIOD := 240.0      # s per Day-cycle loop; it drifts across for BLIMP_CROSS of them
@@ -280,6 +281,7 @@ func view(id: String) -> Dictionary:
 	var r: Dictionary
 	if id == "blimp": r = await _view_blimp()
 	elif id == "selkie_cave": r = await _view_scope_cave()
+	elif id == "pages_stand": r = await _view_scope_pages()
 	elif id == "scope_blimp": r = await _view_scope_blimp()
 	else: r = await _view_lighthouse()
 	viewing = ""
@@ -327,6 +329,30 @@ func _view_scope_cave() -> Dictionary:
 	_unpin(saved)
 	fol.set_lens_reveal(false)
 	return {"inked": [], "line": SCOPE_CAVE, "flags": [GHCaveFoliage.FLAG_SAW, GHCaveFoliage.FLAG_PATH]}
+
+## CEC 22 Oct: first sighting of Pages' Liquid Lief table (CS.19 stand) is through the telescope. Sets
+## telescope_saw_pages_stand, which puts the stand on the pier (GHLiefStand gate).
+func _view_scope_pages() -> Dictionary:
+	var st = main.get_node_or_null("LiefStand")
+	if st == null: return {"inked": [], "line": SCOPE_SKY}
+	st.set_lens_reveal(true)
+	var pg: Node3D = st.get("pages")
+	var jar := MeshInstance3D.new(); jar.name = "ScopeSampleJar"
+	var jm := CylinderMesh.new(); jm.top_radius = 0.05; jm.bottom_radius = 0.05; jm.height = 0.12; jar.mesh = jm
+	jar.material_override = _mat(Color("#7f9a52"), 1.2)
+	if pg: pg.add_child(jar); jar.position = Vector3(0.28, 1.05, 0.38)   # held out: handing out a sample
+	var at: Vector3 = (st as Node3D).global_position + Vector3(0, 0.9, 0)
+	var saved := _pin(TELESCOPE_EYE, at, 9.0)
+	var cl := _mask_layer(); overlay = cl
+	_mask(cl)
+	_caption(cl, SCOPE_PAGES)
+	await _wait(2.6)
+	GHLiefStand.set_flag(GHLiefStand.FLAG_SCOPE)
+	cl.queue_free(); overlay = null
+	_unpin(saved)
+	jar.queue_free()
+	st.set_lens_reveal(false)
+	return {"inked": [], "line": SCOPE_PAGES, "flags": [GHLiefStand.FLAG_SCOPE]}
 
 ## Telescope on the airship: same gondola interior as the binoculars (gull scientist at the slate).
 ## TODO(crew): more airship crew in the painted cabin (pilot gull at the wheel, a second figure by the hatch);

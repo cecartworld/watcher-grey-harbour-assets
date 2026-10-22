@@ -12,6 +12,7 @@ func _run() -> void:
 	var o: String = OS.get_cmdline_user_args()[0]
 	root.size = Vector2i(1280, 720)
 	GHLiefStand.store_override = {}
+	GHLiefStand.set_flag(GHLiefStand.FLAG_SCOPE)   # CEC 22 Oct canon: stand only after the telescope sighting
 	GHOldManCover.store_override = {"old_man_cover_cutscene": true}
 	var w: Node3D = load("res://rooms/demo/demo_world.gd").new()
 	root.add_child(w)

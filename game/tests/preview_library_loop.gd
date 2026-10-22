@@ -13,6 +13,7 @@ func _run() -> void:
 	var LS = load("res://game/library/library_state.gd")
 	var store := {}
 	LS.store_override = store; GHLiefStand.store_override = store; GHOldManCover.store_override = store
+	GHLiefStand.set_flag(GHLiefStand.FLAG_SCOPE)   # CEC 22 Oct canon: stand only after the telescope sighting
 	var w: Node3D = load("res://rooms/demo/demo_world.gd").new()
 	root.add_child(w)
 	for i in 60: await process_frame

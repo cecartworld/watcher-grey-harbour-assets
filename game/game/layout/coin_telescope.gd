@@ -30,7 +30,9 @@ static func attach(w: Node3D) -> GHCoinTelescope:
 	t._build()
 	return t
 
-static func first_used() -> bool: return bool(LS.flags().get(FLAG_FREE_USED, false))
+## The first look at each story view (Selkie cave, Pages' stand) is free, so neither can be soft-locked by money.
+const FREE_VIEWS := ["selkie_cave", "pages_stand"]
+static func first_used(id := "selkie_cave") -> bool: return bool(LS.flags().get(FLAG_FREE_USED if id == "selkie_cave" else FLAG_FREE_USED + "_" + id, false))
 
 func lookout() -> Node: return main.get_node_or_null("Lookout")
 func lens() -> Node: return main.get_node_or_null("Lens")
@@ -40,10 +42,10 @@ func reachable() -> bool:
 	return lk != null and (bool(lk.get("gate_open")) or lk.unlocked())
 
 ## {ok: bool, free: bool, line: String}; charges nothing unless ok.
-func pay() -> Dictionary:
+func pay(id := "selkie_cave") -> Dictionary:
 	if not reachable(): return {"ok": false, "free": false, "line": CLOSED_LINE}
-	if not first_used():
-		LS.flags()[FLAG_FREE_USED] = true
+	if id in FREE_VIEWS and not first_used(id):
+		LS.flags()[FLAG_FREE_USED if id == "selkie_cave" else FLAG_FREE_USED + "_" + id] = true
 		return {"ok": true, "free": true, "line": FREE_LINE}
 	if LS.groten() < COST: return {"ok": false, "free": false, "line": REFUSE_LINE}
 	LS.add_groten(-COST)
@@ -57,7 +59,7 @@ func use(id := "") -> Dictionary:
 	if id == "": id = String(views[0]) if views.size() == 1 else await choose(views)
 	if id == "": return {"lines": [], "view": {}}   # stepped back: nothing charged
 	if not id in views: return {"lines": [NOTHING_LINE], "view": {}}
-	var p := pay()
+	var p := pay(id)
 	if not p.ok: return {"lines": [p.line], "view": {}}
 	var r: Dictionary = await l.view_telescope(id)
 	return {"lines": [p.line, String(r.get("line", ""))], "view": r}
@@ -98,9 +100,11 @@ func _build() -> void:
 	var tb := MeshInstance3D.new(); tb.name = "Barrel"; tb.mesh = tube; tb.material_override = brass
 	tb.position = Vector3(0, 1.36, 0.12); tb.rotation_degrees = Vector3(78, 0, 0); add_child(tb)
 	# stamped plate on the coin box, facing the viewer standing behind the scope (+z local)
-	var pm := BoxMesh.new(); pm.size = Vector3(0.38, 0.06, 0.006)
-	var pl := MeshInstance3D.new(); pl.name = "StampPlate"; pl.mesh = pm; pl.material_override = _mat(Color("#a89870"), 0.7, 0.45)
-	pl.position = Vector3(0, 1.2, -0.133); pl.rotation_degrees.y = 180.0; add_child(pl)
+	var pm := BoxMesh.new(); pm.size = Vector3(0.36, 0.065, 0.006)
+	var pl := MeshInstance3D.new(); pl.name = "StampPlate"; pl.mesh = pm; pl.material_override = _mat(Color("#c4b183"), 0.3, 0.5)
+	pl.position = Vector3(0, 0.98, -0.125); pl.rotation_degrees.y = 180.0; add_child(pl)
+	var brk := BoxMesh.new(); brk.size = Vector3(0.08, 0.05, 0.1)
+	var bk := MeshInstance3D.new(); bk.name = "PlateBracket"; bk.mesh = brk; bk.material_override = iron; bk.position = Vector3(0, 0.98, -0.07); add_child(bk)
 	plate = Label3D.new(); plate.name = "PlateText"; plate.text = PLATE_TEXT
 	plate.set_meta("reads", PLATE_TEXT)
 	plate.font_size = 32; plate.pixel_size = 0.00068; plate.outline_size = 0; plate.modulate = Color("#231c14")
