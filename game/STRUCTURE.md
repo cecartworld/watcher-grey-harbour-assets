@@ -124,6 +124,8 @@ Prerecorded scenes between characters that show a new discovery. **Every cutscen
 | CS.13 | P2.53 (Magdalene arrives) | Magdalene Corvus, Revenant, Vespera, Tavern regulars | Her brass gauge swings to the Revenant; she looks right at him: *"Well. You're new."* | ~2 min |
 | CS.14 | P2.62 (Under the glass) | Muninn, Huginn, the Watcher, Rowena (waiting at the Library window) | Muninn flies out over the fog to the Sea Lab window (seen from outside only); a tentacle taps the glass; she returns wet with an ink-stained feather and a reply that says almost nothing | ~2 min |
 | CS.15 | P2.65 (Tavern ejection) | Professor Pages, Vespera, Harold, Hiram, Morwenna, regulars | His questions go too far; the regulars bristle; Vespera bundles him out; papers everywhere; he gathers them, counts, nods, leaves. Camera lingers on one sheet sliding into the spittoon | ~2 min |
+| CS.18 | `sighting_1_beach_bench` (= `first_watcher_reading_sighting`; the Watcher seen reading on the **beach bench**, moved from the Pier 3 bench v23) → `book_recognized` | Watcher, Revenant | Short close-up: the soggy cover of *The Old Man and the Sea* in the Watcher's hands (Ep37 reading prop); the Revenant recognises it; control returns in place; foreshadows the Library book loop (P2.80–P2.85) | ~20 s, skippable |
+| CS.19 | P2.77 (first visit to the Liquid Lief table; optional) | Professor Pages, Hooded Echo | Pages offers (never sells); the Echo's hood turns to the crate, never to Pages; returns control in place | ~30 s, skippable |
 | CS.12 | Act 3 finale (any ending) | Ending cast + last lab bottle | The chosen ending, then *"They're moving me tonight."* and a light out at the Sea Lab | ~2 min |
 
 ## 5B. Dual-character play and the Watcher's tools (v3) [CANON idea; design PROPOSAL]

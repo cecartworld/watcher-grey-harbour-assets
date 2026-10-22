@@ -1,6 +1,6 @@
 # The Watcher of Grey Harbour: Puzzle Design (Acts 1–2)
 
-Status: **DRAFT v20** (COO-EE-OH, the stolen ship's old name, P2.76; Brandy, P2.75; eavesdropping P2.73–P2.74, detector to the Watcher, whale-mouth rework, pirate hint line; Watcher's tools, journal pickup, dual play P2.68–P2.71, Squid-Like Ocean Loaf + whale P2.72, whale build-up; brainstorm in `BRAINSTORM.md`; Professor Pages, P2.64–P2.67; ravens Huginn & Muninn, P2.58–P2.63; investigator Magdalene Corvus, P2.53–P2.57) on top of **v13 (Oct 16, 2026)**: Rowena and Oliver Mantleby canon, PSY-CORP lab bottles, section order fixed, on top of v1–v12. Not committed. Game structure (unlock order, scene counts, hours, endings): see `STRUCTURE.md`.
+Status: **DRAFT v21** (Liquid Lief + the pier Echo, P2.77–P2.79; COO-EE-OH, the stolen ship's old name, P2.76; Brandy, P2.75; eavesdropping P2.73–P2.74, detector to the Watcher, whale-mouth rework, pirate hint line; Watcher's tools, journal pickup, dual play P2.68–P2.71, Squid-Like Ocean Loaf + whale P2.72, whale build-up; brainstorm in `BRAINSTORM.md`; Professor Pages, P2.64–P2.67; ravens Huginn & Muninn, P2.58–P2.63; investigator Magdalene Corvus, P2.53–P2.57) on top of **v13 (Oct 16, 2026)**: Rowena and Oliver Mantleby canon, PSY-CORP lab bottles, section order fixed, on top of v1–v12. Not committed. Game structure (unlock order, scene counts, hours, endings): see `STRUCTURE.md`.
 Owner: puzzle design. Builders: Watcher bot (code), Harbour Finish (art).
 
 **How to read this doc**
@@ -388,6 +388,42 @@ flowchart TD
   P247 --> P262
   P239 --> P259
 
+  subgraph TLL["Liquid Lief and the pier Echo"]
+    P277["P2.77 Free samples (Liquid Lief)"]
+    P278["P2.78 The Echo who keeps count"]
+    P279["P2.79 The Echoes' hideout path"]
+    OPL{{"observe_pier_long_enough"}}
+    HEP[/"hooded_echo_hideout_path"/]
+    P277 --> P278 --> OPL --> P279 --> HEP
+  end
+  P216 --> P277
+  P238 --> P279
+  P240 -. "or F_SELKIE_KNOWN" .-> P279
+  P212 -. "dig nights" .-> P278
+  P266 -. "batch 23 / Harbour Calm" .-> P278
+
+  subgraph TLB["Library book loop"]
+    P280["P2.80 Recess book haul"] --> P281["P2.81 Borrow / return"]
+    P281 --> P283["P2.83 Margin readings"]
+    P282["P2.82 Late chain"] --> P281
+    P283 --> P284["P2.84 Cross-reference (optional)"]
+    P280 --> P285["P2.85 MISSING: Juniper signs"]
+  P201 --> P285
+  end
+  P268 --> P280
+  P284 -. "shortcut" .-> P279
+  P238 -. "context" .-> P283
+
+  subgraph TRS["Watcher reading sightings + brother pamphlet"]
+    P286["P2.86 Sighting 1 (CS.18)"] --> P287["P2.87 Sighting 2: late notice"] --> P288["P2.88 Sighting 3: Groten map"]
+    P289["P2.89 MISSING: Oliver pamphlet"]
+  end
+  P286 --> P280
+  P287 --> P282
+  P277 --> P288
+  P280 --> P289
+  P289 --> P247
+
   subgraph TPP["Professor Pages"]
     P264["P2.64 The Professor's questionnaire"]
     P265["P2.65 Last orders for the Professor"]
@@ -560,13 +596,94 @@ Optional for the Act 2 canoe (not a key thread), but it sets up the Selkie revea
 | P2.74 | R1.02 picnic table | **[CANON mechanic; puzzle PROPOSAL]** Lunch with PSY-CORP: Giles and Professor Pages share a sandwich and secrets at the picnic table; the Revenant sits on the bench end, unseen | P2.64 + `W_SCI_2`; Anchor (sit) at the picnic table at noon | `J.tank_b_overheard`: *"Subject B tapped the glass in rhythm again. Counting, Pages. It's counting."* (feeds Ending 4; no rescue) | H1 *"Men who whisper over sandwiches always say the important thing with their mouth full."* | Giles, mid-chew: *"Better living."* |
 | P2.75 | R2.06 ↔ R2.08 | **[CANON characters; puzzle PROPOSAL, gentle]** The one that got away: carry a keepsake between Rummage and Brandy. Rummage talks about Brandy ("a fine girl… what a good wife she'd be, but I am married to the sea"); Brandy still keeps his **ship's token**. The token reads **COO-EE-OH** [PROPOSAL, see P2.76]. | Rummage's topic "The one that got away" (after P2.21) + Brandy's topic "That token"; she asks the Revenant to send it back by raven (`F_RAVENS`) or carry it (before the whale leaves, P2.72) | Rummage holds it a long time, then sends it back with a note: *"Keep it. Somebody ashore should."* No romance resolved. Reward: the token is carved with the ship's **old name** → `J.rummage_reply` (alternate route to P2.60) + `J.brandy_token` | H1 *"A man married to the sea, and a woman who kept his token. I'm only the postman."* | Huginn: *"Why don't they just talk?"* Muninn: *"They are."* |
 | P2.76 | R2.06 | **[CANON ship; name PROPOSAL]** "She's a proud one": in the Tavern, **Mortimer Gorm**, the GREY MERCY's diver (an unknowing crewman, not the thief), talks fondly about "Coo-ee-oh" as if she were a sweetheart, until the reveal that she's his ship | After P2.21 (Rummage met); sit by him at the bar or buy him a grog (1 Groten via Brandy); chain in `DIALOGUE_LORE.md` §1.17 | `J.cooeeoh`: the ship's **old name was COO-EE-OH**; the crew still call her that because renaming a ship is bad luck; she's moored off the **NW cliff beyond the end of Pier 3** and runs to the PSY-CORP Sea Lab every new moon; the gangway guard *"would sell his mother for a sweet"*. → Tips off Rummage's quest (P2.60/P2.75/P2.72) and the later pirate-ship visit (RL.01, the Jelly Joy guard in PL.01) | H1 *"A diver in love with someone called Coo-ee-oh. Rummage carved a name on a token once."* | Mortimer, helmet on the bar: *"She hums when the tide turns. Like a hymn."* |
+| P2.77 | R2.03 Market pier deck (open stretch beside the empty booths, far end away from the Pier Library, above it) [Watcher-placed; table decision v22: no canon puts a crab-leg scientist's table here (the scientists' picnic table is on Pier 3 end, R1.02), so Pages uses **his own folding table** on this spot; reusing the scientists' table on a non-picnic Day stays a CEC alternative] | **[CANON product; scene PROPOSAL]** Free samples: **Professor Pages** hands out free jars of **Liquid Lief** from a crate stamped LIQUID LIEF; a **Hooded Echo** stands by, silent, supervising | `W_SCI_2` (after the crate, P2.16); Mouth on Pages (dialogue `pages_lief_table`, DIALOGUE_LORE §1.18) | `I.liquid_lief` (optional minor restorative: one sip calms a rattled NPC once, e.g. Pages after P2.65, or steadies the Revenant in frog rain; **never required**; flags `lief_taken`, `lief_drunk` / `lief_kept`, `lief_refused`) + `J.liquid_lief` (*"PSY-CORP's tonic, brewed from the glowing jars"*). Pocketing an extra jar makes the Echo step closer (Gag; no penalty). Optional **CS.19** (skippable) | H1 *"Free tonic for tired nerves, from a man who never turns his back on his crate."* | Pages: *"One per customer! Two per ghost, if ghosts drank."* (he can't see the Revenant) |
+| P2.78 | R2.03 (same spot) | **[CANON idea; PROPOSAL]** The Echo who keeps count: linger near the Hooded Echo without aggression (Anchor beside the crate); each visit it mutters 1–2 coded fragments. Different characters and visits catch different ones (fragment table below) | P2.77 active; Anchor near the Echo ≥ 1 milestone without Hand/Mouth on it; repeat on later visits (Revenant, Watcher after P2.68, Magdalene after P2.53) | Persistent flags `echo_frag_*`; any **2** fragments → `observe_pier_long_enough`. Fragments are journal entries (`J.echo_fragments` page); the knot dictionary (`I.knot_book`) decodes the knot fragment; the lie compass stays still on every fragment (they're true) | H1 *"It says almost nothing. What it does say, it says to the crate."* | Hand on the Echo: it turns its hood, once. Nothing else. |
+| P2.79 | R2.12 → beyond the second torch | **[PROPOSAL; Selkie thread]** The Echoes' hideout path: decode the fragments against the cave and Selkie's story to find the Echoes' cache past the cave's second torch, where PSY-CORP's Liquid Lief crates are hidden | **REQ:** `observe_pier_long_enough` + (`P2.38` cave found **or** `F_SELKIE_KNOWN`) → **UNLOCK:** `hooded_echo_hideout_path` | `J.echo_payroll`: a damp Groten ledger, *"PSY-CORP: Echoes paid to bury, unbury, hide, carry"*, with dig nights matching P2.12; the cache sits one wall from Selkie's chamber, so the Watcher moves her blankets (Ending 2 line: *"They were digging next door."*); I.liquid_lief crate stash (optional) | H1 *"Three turns, the tide book, the second echo, the one with the seals. It's a route, not a riddle."* | Revenant at the cache: *"Buried, unburied, buried again. Busy for a cult."* |
+| P2.80 | R1.01 → R1.03 | **[CANON idea; PROPOSAL]** Recess book haul: student crabs gather washed-up books near the Bureau; Rowena dries and lends them | P2.68 (Watcher playable) | `library_borrowing` (3 books, one at a time) | H1 *"The crabs carry books like they carry crumbs: proudly, and sideways."* | Crab: *"Book! Wet book!"* |
+| P2.81 | R1.03 | **[PROPOSAL]** Borrow, read, return (B1 → B3 any order) | `library_borrowing`; previous book returned **or** `late_chain_complete` | `I.book_B1/B2/B3`; borrow_next_book | H1 *"She lends one at a time."* | *"Your card shows a book already out, dear."* |
+| P2.82 | R1.01 Bureau + R1.03 | **[PROPOSAL]** The late chain: fine (1 Groten/Day, cap 5) → `I.late_notice` → Library stamp → Bureau 2 Groten processing fee + stamp | overdue book | `late_chain_complete`; extra margin note legible if ≥ 3 Days late | H1 *"Two stamps, and the paper lets you go."* | Bureau-Crab: *"Fee is fee."* |
+| P2.83 | anywhere (Eye on a book) | **[PROPOSAL]** Margin readings (see book table) | examine_book_N + context | `clue_fragment_1..3` (journal `J.margins`) | H1 *"Someone read this before you, and argued with it."* | *"Damp. Words run like the tide."* |
+| P2.84 | journal | **[OPTIONAL]** Cross-reference all three borrower lists | all 3 `clue_fragment_*` | `cross_reference`: enriches Endings; may substitute for `later_cave_or_selkie_context` (P2.79 shortcut) | H1 *"Same initial, three books."* | — |
+| P2.85 | R1.01, R1.02, R2.03 | **[CANON idea; PROPOSAL]** MISSING signs for **Juniper**, the missing crab wife [CANON name; P2.01–P2.04] | P2.01 (widower heard) + P2.80 | readable posters (*"MISSING: JUNIPER. Crab. Wife. Went for a walk on the pier. Please bring her home."*); supports Thread A (P2.02–P2.04), her fate stays a cliffhanger | — | — |
+| P2.86 | R1.01 beach bench | **[PROPOSAL]** Sighting 1: the Watcher reads on the beach bench (**CS.18**) | first sighting (Act 1/2, any Day) | `know_pier_library`, `book_recognized` | H1 *"A library stamp. Under Pier 3, it says."* | Revenant: *"Reading. In this weather."* |
+| P2.87 | R1.02 Pier 3 end bench | **[PROPOSAL]** Sighting 2: a Bureau-Crab fines the Watcher a Groten a day and hands him a late notice | P2.86 | `know_late_fee_and_groten` (teaches P2.82 before it's needed) | H1 *"One Groten a day. Two stamps. Even for him."* | — |
+| P2.88 | R2.03 Pages' table, off-hours | **[PROPOSAL]** Sighting 3: the crab taps his shoe with a claw, fines him again, points to where Groten can be earned | P2.87 + P2.77 seen | `reinforced_late_loop`, `groten_locations` (journal `J.groten_map`: Market Day, Tavern, Arcade, shore) | H1 *"His note lists where money washes up."* | — |
+| P2.89 | R1.03 returns slot | **[CANON fact; PROPOSAL]** The missing brother pamphlet | Hand on the returns slot after P2.80 → `find_missing_brother_pamphlet`; + ≥1 `J.octo_note` or Sea Lab seen | `librarian_brother_thread` (feeds P2.47; Tank Room B noted) | H1 *"Someone has been looking for him a long time."* | Rowena (if shown early): *"Put that back, dear. Gently."* |
 | P2.37 | R2.11 | Which bush? Find the one hiding the cave | `J.blanket_buyer` (or `J.keeper_tale`) + `J.watcher_supplies`; hint chain: (1) crumbs leading along the row, (2) a blanket thread snagged on one bush, (3) torch smoke curling out of the leaves, (4) Eye it: a low gap | Cave entrance found; duck and climb in | H1 *"Blankets and bread, every few days, at the bush row."* H2 *"Bread leaves crumbs; wool leaves threads."* H3 *"Smoke from a bush. Bushes don't smoke."* | Wrong bush: *"A bush. Thoroughly a bush."* |
 | P2.38 | R2.12 | **[CANON]** The torch-lit hallway: explore the cave | P2.37 | Blankets, food bowls, a scrap of white wedding lace (`I.white_lace`); the inner chamber is empty for now | H1 *"Someone lives here. Someone the Watcher feeds."* | Hand on a torch: *"Warm. I miss warm."* |
 | P2.39 | R2.03 | **[CANON event]** Three men from the sea: three neon light-green Atlantean men with fins on their arms go booth to booth asking if anyone has seen an Atlantean woman. They want to take her back to Atlantis and won't say why | `W_ATLANTEANS` = the first Market Day after P2.38 | Overheard [CANON]: a bystander asks *"Is she the Siren who sings on the buoy under the Moonlight?"* → `J.siren_buoy`. **This is a false lead [CANON: Sirena is not Selkie]:** the bystander confuses the two green women. **Misdirect [PROPOSAL]:** the Atlanteans head off to the buoy at moonlight; the journal first suspects the buoy too | H1 *"Three green men are looking for a woman. They didn't say why. That's the loudest part."* | Ask them: *"Have you seen her?" "I've seen a lot of things." "That is not a no."* |
 | P2.41 | R1.02 lens view / buoy (moonlight) | **[PROPOSAL]** The wrong green woman: at `T_NIGHT` after P2.39, look through the Watcher's lenses at the buoy: the Atlanteans surround **Sirena** (tail, shell top, darker green hair, 20s), realise she's a mermaid, not their Atlantean, and swim off empty-handed. Sirena's song continues | P2.39 + `F_LENSES` + `T_NIGHT` | `J.not_sirena` (journal strikes out the buoy theory: *"Wrong green. She has a tail. The one they want has toes."*); Sirena's lyrics entry for later use | H1 *"The green men went to the buoy. Watch what they find."* | The Watcher: *"Don't stare. She charges for encores."* |
 | P2.40 | R2.12 | **[CANON reveal; timing PROPOSAL]** The Swim-away Bride: the Watcher has been hiding **Selkie** (§8), an older Atlantean in the white wedding gown she swam away from her wedding in. He found her on Grey Harbour's beaches and brings her food and blankets | P2.38 + `J.not_sirena` (+ `I.white_lace`); return to the cave at night; or show the lace to the Watcher | Reveal scene; `F_SELKIE_KNOWN`; she becomes an Act 3 thread [PROPOSAL] | H1 *"Not the buoy. Webbed toes, white lace, a cave the Watcher feeds. I know where."* | Selkie: *"You're a ghost." "You're a bride." "We both left something behind."* |
 
-**The missed paper (`I.pages_memo`) [PROPOSAL contents]:** a PSY-CORP internal memo, coffee- and spittoon-stained: *"HARBOUR CALM TRIAL, PHASE 3. (1) Jelly Joy dosage via blimp: on schedule. (2) Buoy broadcast: maintain calm cadence between announcements. (3) Batch 23 runoff: amphibian precipitation expected; recover tagged specimens. (4) Tank Room B subject (cephalopod, literate): restrict glass access; confiscate writing materials. (5) Disposal: offshore jar release per schedule. (6) Relocation of Subject B: approved, date pending. Distribution: [torn away]."* Ties the frog rain (Specimen 23), Tank Room B and Oliver, the buoy speaker, and the dumping jars together, but says nothing about **why**, **who signed it** (torn), or **where Subject B goes**; item (6) foreshadows the cliffhanger bottle *"They're moving me tonight."*
+**The missed paper (`I.pages_memo`) [PROPOSAL contents]:** a PSY-CORP internal memo, coffee- and spittoon-stained: *"HARBOUR CALM TRIAL, PHASE 3. (1) Jelly Joy dosage via blimp: on schedule. (2) Buoy broadcast: maintain calm cadence between announcements. (3) Batch 23 runoff: amphibian precipitation expected; recover tagged specimens. (4) Tank Room B subject (cephalopod, literate): restrict glass access; confiscate writing materials. (5) Disposal: offshore jar release per schedule. (6) Relocation of Subject B: approved, date pending. (7) Liquid Lief sampling, Market pier: continue; Echo handlers paid in Groten. (8) Method: no signs, no officials. Offer, never sell; a refusal must feel rude. Stated reason: a refreshing tonic for the fog. Actual targets: fatigue, loneliness, belonging. The table *is* the event; the Professor's title is the credential. (9) Recur on new piers and days until it is custom. Cf. Bernays, *Propaganda* (1928): *"The conscious and intelligent manipulation of the organized habits and opinions of the masses is an important element in democratic society."* Distribution: [torn away]."* Ties the frog rain (Specimen 23), Tank Room B and Oliver, the buoy speaker, and the dumping jars together, but says nothing about **why**, **who signed it** (torn), or **where Subject B goes**; item (6) foreshadows the cliffhanger bottle *"They're moving me tonight."*
+
+**Liquid Lief [CANON v21]:** PSY-CORP's tonic, made from the glowing toxic green jars in the crate (P2.16); crates stamped **LIQUID LIEF**. Proposal tie-in: it's the **calming agent of the "Harbour Calm Trial"** in Pages' spittoon memo (P2.66): Jelly Joy is the candy form dropped from the blimp, Liquid Lief the tonic form handed out on the pier, the buoy's cadence the delivery rhythm. Some **Hooded Echoes** are paid by PSY-CORP to bury, unbury, hide and distribute it (P2.79). Optional for the player; never blocks a thread.
+
+**Octopus Librarian book loop (P2.80–P2.84) [CANON idea v22; details PROPOSAL]:** merged with the Pier Library (R1.03, Rowena, P1.05). Rowena collects soggy washed-up books; the **student crabs** (her little crabs) gather them on the shore near the Bureau at recess. Once the Watcher is playable (P2.68), three books can be borrowed, **one at a time**. Each Eye shows: cover, inside-cover borrower names (NPCs met or still to meet), margin notes. CS.18 (the Watcher reading *The Old Man and the Sea*) foreshadows the loop.
+
+| Book | Borrowers (inside cover) | Margin clue (on time) | Extra note legible when very late | Context → `clue_fragment_N` |
+|---|---|---|---|---|
+| B1 *The Old Man and the Sea* (soggy; Ep37 prop) | Mortimer Gorm, Hawthorne Melody, "S., seal-side" | Pencilled fathom line: *"Line holds at 23"* → batch 23 / crate code (P1.07, P2.66, EF4) | *"She hides with the seals, past the second echo."* (Selkie; EF3/EF5) | + `echo_frag_23` or P2.66 → `clue_fragment_1` |
+| B2 *Twenty Thousand Leagues Under the Sea* (Verne, 1870) | Oliver Mantleby, Giles Weatherwax, Vane Brackett | Three tally strokes **III** beside a sketched torch → cave markings (P2.38, EF1) | Purple-black ink: *"The Lab sits on the old wreck's ribs."* (supports P2.47, Sea Lab cliffhanger kept) | + P2.38 or `echo_frag_knot` → `clue_fragment_2` |
+| B3 *Tide Tables & Tenancies of Grey Harbour, 1911* (in-world, Bureau of Sand) | Thomasina Pâris, Salvoltar, Professor Pages | Bureau stamp *FORM 23 – RELOCATION* on the Market pier lease page → Bureau paperwork / memo item (6) | Pages' hand: *"Market deck, Thursdays. Echo carries."* (EF6, P2.77) | + P2.77 seen → `clue_fragment_3` |
+
+**Late chain (never destroys a book, never closes the Library):** 1 Groten per Day late, **capped at 5**. A Bureau-Crab hands over `I.late_notice` and collects the fine → Rowena takes the book back and stamps the notice → Bureau reception charges a **2 Groten** processing fee and stamps it again → two stamps close the case (`late_chain_complete`) → next borrow. Very late = more cost and the extra margin note becomes legible. **No soft-lock:** max total 7 Groten; Thread B's three daily sources apply (P2.06 Victrola tip, Pier 5 barnacle, P2.05), plus a guaranteed fallback: Rowena pays **1 Groten per Day** for shelving returns (Hand on the returns slot, repeatable).
+
+**PDC lines (Master Bible §7):**
+```
+id    | REQ                                          | UNLOCK              | CLUE
+P2.80 | P2.68                                        | library_borrowing   | student crabs carrying soggy books from the shore at recess
+P2.81 | library_borrowing + (return_book_or_complete_late_chain) | borrow_next_book | Rowena: "One at a time, dear, like grief."
+P2.82 | overdue_book                                 | late_chain_complete | I.late_notice with two empty stamp boxes (Library, Bureau)
+P2.83 | examine_book_N + context (table)             | clue_fragment_N     | margin notes; very-late extra notes
+P2.84 | all_3 (optional)                             | cross_reference     | "S." in B1 + seal note + III → counts as later_cave_or_selkie_context for P2.79 (shortcut only)
+P2.85 | P2.01 + P2.80                                | missing_juniper_signs | student crabs hang MISSING: JUNIPER posters
+```
+
+**Watcher reading sightings (P2.86–P2.88) [PROPOSAL v23]:** three sightings of the Watcher reading *The Old Man and the Sea* teach the library and late-fee rules before P2.80–P2.82 need them. Each shows a different passage (paraphrased, never quoted at length) and a note readable over his shoulder (Eye) with no borrowing needed.
+
+| id | Where | Passage on the open page (paraphrase) | Readable over his shoulder | UNLOCK |
+|---|---|---|---|---|
+| P2.86 / CS.18 | R1.01 beach bench | Opening: an old fisherman has gone weeks without a catch, and the boy's parents have sent the boy to a luckier boat | Library stamp on the flyleaf: *"PIER LIBRARY, beneath Pier 3. Ask for Rowena. One book at a time."* No fee | `know_pier_library` (+ `book_recognized`) |
+| P2.87 | R1.02 Pier 3 end bench | Far out: the great fish hooked and towing the skiff seaward while the old man holds the line across his back | A Bureau-Crab fines him; he tucks a pink **late notice** (*"1 GROTEN PER DAY. TWO STAMPS REQUIRED."*) into the page | `know_late_fee_and_groten` |
+| P2.88 | R2.03 Market pier deck, Pages' table (off-hours, P2.77 spot) | Homeward: sharks come for the lashed fish and he fights them off with what he has | Folded note in his own hand: *"Groten: Market Day booths. Tavern (play the right record). Arcade. Barnacles under Pier 5."* | `reinforced_late_loop` + `groten_locations` |
+
+**Missing brother pamphlet (P2.89) [CANON fact; puzzle PROPOSAL]:** an old, sun-faded pamphlet tucked behind the Library returns slot: *"MISSING: OLIVER MANTLEBY. Octopus, eight arms, ink-stained. Last seen near the Sea Lab."* He is Brother Octopus, held in **Tank Room B** at the PSY-CORP Sea Lab, the sender of the bottle notes. Rescue stays a cliffhanger.
+
+**The method (Bernays, *Propaganda*, 1928) [CANON v24]:** PSY-CORP never advertises. No signs, no officials: Pages **offers** jars, so refusing feels rude. Stated reason: *"a refreshing tonic for the fog."* Real targets: **fatigue, loneliness, belonging**. The table, crate and Echo are a staged event; Pages' title (Professor) lends credibility, the Echo adds unspoken threat. The spelling **"Lief"** is never explained by anyone; it reappears in the Echoes' hideout ledger (P2.79, `J.echo_payroll`: *"LIEF: 40 jars, buried, cave wall 3"*) and chalked on the hideout cave wall beside the III tally, so the misspelling itself marks PSY-CORP's route (`lief_spelling_seen`).
+
+**Recurrence schedule (the table becomes custom) [PROPOSAL]:**
+| Order | When | Where | Note |
+|---|---|---|---|
+| 1 | First Day after `W_SCI_2` | R2.03 Market pier deck (Watcher spot) | First appearance, CS.19 |
+| 2 | Next Market Day | Pier 3 end, by the picnic table (R1.02) | Bureau-Crabs queue on lunch break |
+| 3 | 2 Days later, dawn | Pier 5 slipway (R2.02) | Fishermen take jars "for the cold" |
+| 4 | Every Day after `W_FROG_RAIN` | rotates 1 → 2 → 3 | NPC barks treat it as routine: *"Is it Lief day?"* (`lief_custom`) |
+The Echo comes every time; Pages never misses a day. If the player is mid-thread at a spot, the table appears beside it, never on top of a hotspot (no soft-lock).
+
+**Pier Echo fragments (P2.78) [PROPOSAL]:**
+| id | Fragment (Echo, terse) | Who / which visit catches it | Flag | Decodes against |
+|---|---|---|---|---|
+| EF1 | *"Three turns of the Apology."* | Watcher, 1st visit (after P2.68) | `echo_frag_knot` | Knot dictionary p. 9, *Hangman's Apology* (`I.knot_book`) → three chalk marks **III** on the cave wall (P2.38) |
+| EF2 | *"Where the tide book used to sit."* | Revenant, 1st visit | `echo_frag_tidebook` | The empty shelf where the tide table lay (P1.05, Pier Library) → the path runs under the Library pilings, then up into the cave |
+| EF3 | *"Past the second echo."* | Revenant, 2nd visit; or Magdalene, any visit | `echo_frag_second_echo` | The cave hallway's second torch, where your voice comes back twice (R2.12) |
+| EF4 | *"Twenty-three. Keep it under."* | Watcher, 2nd visit | `echo_frag_23` | Batch 23 in the Harbour Calm memo (P2.66), Form 23 / Specimen 23, the crate combination (P1.07), and the Midnight Caller's dig nights (P2.12) |
+| EF5 | *"The one who hides with the seals."* | Magdalene (her spirit gauge twitches), any visit | `echo_frag_seals` | Selkie (P2.40); misdirect: Sirena's buoy seals (Ep219) |
+| EF6 | *"Bury Thursday. Raise Sunday. Ask no fog."* | Any character, 3rd visit | `echo_frag_schedule` | The memo's distribution schedule; Echo dig nights (P2.12) |
+Rules: fragments repeat on later visits until caught (no miss); flags persist; 2 fragments = `observe_pier_long_enough`. Lock: `REQ: observe_pier_long_enough + later_cave_or_selkie_context → UNLOCK: hooded_echo_hideout_path`.
+
+**PDC lines (Master Bible §7 format):**
+```
+id    | REQ                                   | UNLOCK                    | CLUE (must exist before the obstacle)
+P2.77 | P2.16                                 | liquid_lief_table         | crate stamped LIQUID LIEF on the Market pier; Pages calls out "free tonic"
+P2.78 | P2.77                                 | observe_pier_long_enough  | the Echo never looks away from the crate; journal: "It talks to the crate"
+P2.79 | P2.78 + (P2.38 or F_SELKIE_KNOWN)     | hooded_echo_hideout_path  | cave chalk III, second torch's double echo, Selkie's seals
+P2.86 | (Watcher reading on beach bench)           | know_pier_library   | Library stamp on the flyleaf
+P2.87 | P2.86 + P2.68                                | know_late_fee_and_groten | late notice tucked in the page
+P2.88 | P2.87 + P2.77                                | reinforced_late_loop + groten_locations | folded Groten note
+P2.89 | find_missing_brother_pamphlet + (≥1 J.octo_note or Sea Lab seen) | librarian_brother_thread | pamphlet behind the returns slot; feeds P2.47
+CS.18 | sighting_1_beach_bench (= first_watcher_reading_sighting) | book_recognized + know_pier_library | Watcher seen reading on the beach bench (moved from Pier 3 bench, v23)
+```
 
 #### Act 2: Washed ashore
 | id | room(s) | goal | needs | gives | hint lines (journal) | optional gag |
@@ -670,6 +787,12 @@ Every game can be skipped ("Let the machine play" = minimum tickets). Nothing re
 | J.pages_questions / J.pages_memo / J.giles_panic | Pages thread (journal) | P2.64–P2.67 | P2.65; endings 3 and 4 | No |
 | I.ship_token | Rummage's ship's token, kept by Brandy | R2.06 (Brandy) | P2.75 (carried/sent and returned) | No (returned to Brandy) |
 | J.brandy_token | The token's old ship name + Rummage's note (journal) | P2.75 | Ending 5 flavour | No |
+| I.book_B1 / I.book_B2 / I.book_B3 | Library books (one out at a time) | R1.03 (P2.81) | P2.83 | Returned |
+| I.late_notice | Late notice, two stamp boxes | Bureau-Crab (P2.82) | P2.82 | Yes |
+| I.brother_pamphlet | MISSING: Oliver Mantleby pamphlet | R1.03 (P2.89) | P2.47, P2.89 | No |
+| I.juniper_poster | MISSING: JUNIPER poster (one tears loose) | R1.01 (P2.85) | Thread A | No |
+| I.liquid_lief | Liquid Lief sample jar [CANON product] | Pages' table (P2.77); cache (P2.79) | Optional restorative (one NPC calm, once); Mouth = drink (`lief_drunk`), else `lief_kept` | Yes (drink consumes it) |
+| J.liquid_lief / J.echo_fragments / J.echo_payroll | Liquid Lief; Echo fragments EF1–EF6; Echo payroll ledger (journal) | P2.77–P2.79 | P2.79; Endings 2, 3 | No |
 | I.fortune_ticket | Fortune ticket | R2.05 (P2.07) | P2.09, P2.23 | No |
 | I.meat_nuggets | MEAT Clown Ocean Nuggets | R2.05 (P2.08) | P2.09 | Yes |
 | I.lamp_number | Lighthouse number [PROPOSAL] | P2.10 | P2.14 | No |

@@ -88,6 +88,21 @@ Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript befor
 | Hidden Cove fortune tickets for sale (fakes) | Ep85 | FL | Ticket prop |
 | Tent interior: a necklace "like Selkie's family crest" | Ep62 | PZ: P2.40 | Tent prop swap |
 
+## Market pier: Liquid Lief table (P2.77)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Under the LIQUID LIEF stencil, an older, half-scraped label: *PSY PHARMCUM: Jolly Joy Mood Stabilizer* | Bible: Ep22 foil fragment (PSY PHARMCUM / Jolly Joy) | PZ: ties Liquid Lief to Jelly Joy (P2.77) | Crate decal |
+| A jar in the crate glows the same cyan as the jars hauled up in a fishing net | Ep167 (net-haul cyan jars) | FL | Existing neon jar material |
+
+## Pier Library loop (P2.80–P2.85)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Library spine on the Sea-Life shelf, misfiled: *Propaganda*, E. L. Bernays, 1928, bookmark at the chapter on public opinion; Pages' memo footnote cites the same book | Bernays (public domain) | PZ: PSY-CORP method (P2.77) | Book prop |
+| B1's soggy cover is the same copy left on the Pier 3 picnic table | Ep37 | PZ: CS.18 → P2.81 | Book prop |
+| Faded MISSING: OLIVER MANTLEBY pamphlet behind the returns slot, a tank-room letter "B" circled | P2.89; bottle notes | PZ: librarian_brother_thread | Paper prop |
+| A torn MISSING: JUNIPER poster pinned under the newer ones | P2.85 | PZ: Thread A | Poster decal |
+| Date-due slip in B3 reads *"Salvoltarr, Jul 30, 1922"* again | P1.05 card | FL | Card decal |
+
 ## Grey Harbour Tavern (R2.06)
 | Egg | Source | Tag | Reuse |
 |---|---|---|---|

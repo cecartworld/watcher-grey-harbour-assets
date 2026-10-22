@@ -146,6 +146,134 @@ Lines are **original writing** that nods to the series; short quoted phrases are
 - **"Bye."** → *"If you see her, tell her Mortimer's ashore. She'll pretend not to care."*
 → `J.cooeeoh`. Shown to Rummage: *"Coo-ee-oh. They kept her name. Good. Then she still knows me."* (P2.60/P2.72)
 
+### 1.18 Professor Pages' Liquid Lief table + the Hooded Echo (Market pier) [PROPOSAL; P2.77–P2.78]
+*Spot: Market pier deck, the open stretch beside the empty booths, at the far end away from the Pier Library (above it) [Watcher-placed]. Pages never looks at the Echo and never turns his back on the crate. The Echo never explains.*
+```
+:pages_lief_table
+!lief_table_seen = 1
+pages: Oh, good morning! Do have one. A refreshing tonic for the fog. It's free, of course.
+:main
+1 What's in the jar? -> lief_what [showonce]
+2 Why free? -> lief_free
+3 Who's your quiet friend? -> lief_echo
+4 I'll take one. -> lief_take [once]
+6 No, thank you. -> lief_refuse
+5 Walk away. -> exit
+:lief_what
+watcher: What's in the jar, Professor?
+pages: Calm, sir! Bottled calm. Brewed, steeped, approved, and very nearly patented.
+pages: One sip and the fog feels like a blanket instead of a question.
+-> main
+:lief_free
+watcher: Nothing on this pier is free.
+pages: Free? Goodness, it's simply a kindness. Everyone looks so tired lately. So many of us walk the piers alone.
+pages: The fishermen had theirs this morning. The Bureau takes theirs at lunch. One hates to be the only one without.
+-> main
+:lief_refuse
+!lief_refused = 1
+pages: Oh. Well. Of course. Nobody minds, really. Most people do, that's all.
+-> main
+:lief_echo
+watcher: And him?
+pages: Who? Lovely fog today. Have you tried the tonic?
+-> main
+:lief_take
+!has_liquid_lief = 1
+!lief_taken = 1
+pages: Splendid! One per customer. Do return the jar; we're terribly sentimental about jars.
+-> main
+```
+Echo reactions (one-shot, not a tree; Master Bible §7 reaction script):
+```
+script echo-watches-crate {
+  wait-until (player-pockets liquid-lief-extra)
+  actor hooded-echo walk-to crate-side
+  wait-for-actor hooded-echo
+  say-line hooded-echo "...Count."
+  stop-script
+}
+```
+Linger fragments (P2.78; terse, 1840–1920 register; 1–2 per visit, see PUZZLES.md fragment table):
+```
+:echo_linger
+!++echo_visits
+hooded_echo: whispering Three turns of the Apology. [echo_visits == 1 and pc == watcher]
+hooded_echo: whispering Where the tide book used to sit. [echo_visits == 1 and pc == revenant]
+hooded_echo: whispering Past the second echo. [echo_visits == 2 and pc == revenant or pc == magdalene]
+hooded_echo: whispering Twenty-three. Keep it under. [echo_visits == 2 and pc == watcher]
+hooded_echo: whispering The one who hides with the seals. [pc == magdalene]
+hooded_echo: whispering Bury Thursday. Raise Sunday. Ask no fog. [echo_visits >= 3]
+-> exit
+```
+Drinking (Mouth on `I.liquid_lief`):
+```
+:lief_drink
+!lief_drunk = 1
+watcher: Tastes of peppermint and pennies. I feel... less alone. I don't like that.
+-> exit
+```
+Keeping it (any time it's not drunk): `!lief_kept = 1`. Nobody ever explains the spelling; if asked, Pages: *"Spelling? It's on the crate, dear."*
+Pages' idle bark loop (overheard, every few seconds): *"Tired, madam? This fog does that. Do have one."* / *"Free, of course. Just a kindness."* / *"Everyone's having one this morning."*
+
+### 1.19 Library book loop: Rowena, a Bureau-Crab, student crabs [PROPOSAL; P2.80–P2.85]
+```
+:rowena_lend
+rowena: Ah, a reader! The sea returns a great many things, dear, and only the books ask to be read.
+:main
+1 May I borrow one? -> lend_pick [borrowed == 0]
+2 I'm returning this. -> lend_return [borrowed == 1]
+3 About this late notice. -> lend_stamp [has_late_notice == 1]
+4 Goodbye. -> exit
+:lend_pick
+rowena: One at a time, dear, like grief. Mind the margins; other hands have argued in them.
+!borrowed = 1
+-> main
+:lend_return
+rowena: Returned, and only a little more damp than it left. Splendid.
+!borrowed = 0
+-> main
+:lend_stamp
+rowena: Late, but loved. That is the better kind of late. There: my stamp. The Bureau will want theirs.
+!library_stamp = 1
+-> main
+```
+```
+:bureau_late
+bureau_crab: Book. Late. One Groten per day. Notice.
+!has_late_notice = 1
+-> exit
+:bureau_process
+bureau_crab: Processing fee. Two Groten. [library_stamp == 1]
+bureau_crab: Stamped. Case closed. Next.
+!late_chain_complete = 1
+-> exit
+```
+Student crabs at recess (barks): *"Book! Wet book!"* / *"This one has a fish in it."* / *"Miss Rowena says carry flat."* Later (P2.85): *"Miss Juniper lost. We made signs."* / *"Her name is J-U-N... we ran out of paper."*
+Under the pier (ambient, Library loop): *"Return your books on time!"*
+
+### 1.20 Watcher reading sightings (P2.86–P2.88) [PROPOSAL]
+*The Watcher: few words, dry, never explains himself. Passages are paraphrased in the Eye text only.*
+```
+:sighting_beach
+!know_pier_library = 1
+revenant: What are you reading?
+watcher: An old man. A boat. No fish.
+revenant: Library stamp. Pier 3?
+watcher: She lends one at a time. Don't keep her waiting.
+-> exit
+:sighting_pier
+bureau_crab: Book. Late. One Groten per day. Notice.
+watcher: grumbling The fish took longer than the book did.
+!know_late_fee_and_groten = 1
+-> exit
+:sighting_market
+bureau_crab: taps his shoe with a claw Late. Again. Groten: Market Day. Tavern. Arcade. Shore.
+watcher: I know where the money washes up.
+!reinforced_late_loop = 1
+!groten_locations = 1
+-> exit
+```
+
 ### 1.12 Hiram Skiff & Morwenna Tide (canoe fishermen)
 - **"Row us?"** → P2.09
 - **"Strange catches?"** (1x) → Hiram: *"Caught something in a human coat once. Threw it back. It waved."* (name bank)
