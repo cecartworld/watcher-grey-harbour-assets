@@ -338,7 +338,7 @@ static func frags_caught() -> int:
 ## REQ observe_pier_long_enough + later_cave_or_selkie_context -> UNLOCK hooded_echo_hideout_path (P2.79).
 static func check_unlock() -> bool:
 	if frags_caught() >= 2: set_flag("observe_pier_long_enough")
-	if flag("P2.38") or flag("cave_found") or flag("F_SELKIE_KNOWN"): set_flag("later_cave_or_selkie_context")
+	if flag("P2.38") or flag("cave_found") or flag("F_SELKIE_KNOWN") or flag("telescope_saw_selkie_cave"): set_flag("later_cave_or_selkie_context")
 	if flag("observe_pier_long_enough") and flag("later_cave_or_selkie_context"): set_flag("hooded_echo_hideout_path")
 	return flag("hooded_echo_hideout_path")
 

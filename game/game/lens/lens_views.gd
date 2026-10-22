@@ -10,6 +10,12 @@ extends Node3D
 ##    count -> GHJournal.trigger("lens:lighthouse_night") -> lamp_number. By day: "It's sleeping."
 ## Both codes are read from journal_entries.json ("code" of crate_code / lamp_number): the one place to swap them.
 ## Signals for Cornelius: lens_raised(view_id), lens_lowered, blimp_digit(i, digit), lamp_blink(on).
+## Vane's coin telescope (Cliff Lookout, P2.94; CEC 22 Oct) shares this node: view_telescope(id), TELESCOPE_VIEWS.
+##  * "selkie_cave": looking down at the bush row under the cliff stairs, the cave mouth and its path just readable.
+##    Seeing it: REQ telescope_saw_selkie_cave -> UNLOCK selkie_cave_path (GHCaveFoliage; the ground gap appears).
+##  * "blimp": the same gondola window as the binoculars, zoomed from the telescope; ONLY while the airship is
+##    actually crossing (blimp_passing()), otherwise the telescope just shows the empty sky.
+## Alternates left alone on purpose: the EF2 Library-pilings path and STRUCTURE's "bushes around the lighthouse".
 
 signal lens_raised(view_id: String)
 signal lens_lowered
@@ -18,6 +24,20 @@ signal lamp_blink(on: bool)
 
 const VIEWS := ["blimp", "lighthouse"]
 const VIEW_NAMES := {"blimp": "The airship", "lighthouse": "The lighthouse"}
+## Vane's coin telescope (top of the cliff stairs, beside GHLookout.KEEPER_POS); eye just past the rail.
+const TELESCOPE_EYE := Vector3(-3.6, 14.3, 50.4)
+const TELESCOPE_VIEWS := ["selkie_cave", "blimp"]
+const TELESCOPE_NAMES := {"selkie_cave": "Down, below the stairs", "blimp": "The airship, close"}
+## Planned telescope views (TODO stubs, not offered yet): id -> note.
+const TELESCOPE_TODO := {
+	"moon": "TODO: the moon, close: crashed pirate ship, peg-leg pirate, a phone booth on the regolith.",
+	"lighthouse_details": "TODO: lantern-room details (keeper's window, gallery rail, the lamp mechanism by day).",
+	"sealab_rig": "TODO: the PSY-CORP Sea Lab rig offshore (P2.94): crane, lit portholes, a figure on the deck.",
+	"warehouse_roof": "TODO: Warehouse No. 3 roof, the broken stairs (P2.90-P2.92).",
+	"pier_watcher": "TODO: the Watcher at the pier end, telescope still turned toward the pier (P2.93).",
+}
+const SCOPE_CAVE := "Down below the stairs, the bushes part: a trodden path to a low dark mouth in the rock. Crumbs. A blanket thread."
+const SCOPE_SKY := "Just sky. Cloud, and more cloud. The airship isn't up."
 const BLIMP_PERIOD := 240.0      # s per Day-cycle loop; it drifts across for BLIMP_CROSS of them
 const BLIMP_CROSS := 120.0
 const BLIMP_Y := 46.0
@@ -259,6 +279,8 @@ func view(id: String) -> Dictionary:
 	lens_raised.emit(id)
 	var r: Dictionary
 	if id == "blimp": r = await _view_blimp()
+	elif id == "selkie_cave": r = await _view_scope_cave()
+	elif id == "scope_blimp": r = await _view_scope_blimp()
 	else: r = await _view_lighthouse()
 	viewing = ""
 	lens_lowered.emit()
@@ -279,6 +301,49 @@ func _eye(target := LAMP_FALLBACK) -> Vector3:
 	var base := (watcher.global_position if watcher else Vector3(-0.35, 0, -43.6)) + Vector3(0, 1.8, 0)
 	var d := (target - base) * Vector3(1, 0, 1)
 	return base + (d.normalized() * 0.9 if d.length() > 0.1 else Vector3.ZERO)
+
+## Telescope views on offer right now: the airship only while it is crossing.
+func telescope_views() -> Array:
+	var out := []
+	for id in TELESCOPE_VIEWS:
+		if id == "blimp" and not blimp_passing(): continue
+		out.append(id)
+	return out
+
+## Look through Vane's coin telescope. {inked, line, flags}.
+func view_telescope(id: String) -> Dictionary:
+	return await view("scope_blimp" if id == "blimp" else id)
+
+func _view_scope_cave() -> Dictionary:
+	var fol := GHCaveFoliage.attach(world)
+	fol.set_lens_reveal(true)
+	var saved := _pin(TELESCOPE_EYE, GHCaveFoliage.CAVE_POS + Vector3(0, 0.4, -0.6), 22.0)
+	var cl := _mask_layer(); overlay = cl
+	_mask(cl)
+	_caption(cl, SCOPE_CAVE)
+	await _wait(2.6)
+	GHCaveFoliage.telescope_saw()
+	cl.queue_free(); overlay = null
+	_unpin(saved)
+	fol.set_lens_reveal(false)
+	return {"inked": [], "line": SCOPE_CAVE, "flags": [GHCaveFoliage.FLAG_SAW, GHCaveFoliage.FLAG_PATH]}
+
+## Telescope on the airship: same gondola interior as the binoculars (gull scientist at the slate).
+## TODO(crew): more airship crew in the painted cabin (pilot gull at the wheel, a second figure by the hatch);
+## TODO(clues): clue spots in the cabin (manifest on the wall, a Sea Lab rig chart, the crate stencil).
+func _view_scope_blimp() -> Dictionary:
+	if not blimp_passing():
+		var saved := _pin(TELESCOPE_EYE, Vector3(TELESCOPE_EYE.x, BLIMP_Y, BLIMP_Z), 9.0)
+		var cl0 := _mask_layer(); overlay = cl0; _mask(cl0); _caption(cl0, SCOPE_SKY)
+		await _wait(2.2)
+		cl0.queue_free(); overlay = null; _unpin(saved)
+		return {"inked": [], "line": SCOPE_SKY}
+	var gon := blimp.global_position + Vector3(0.6, -4.15, 0)
+	var saved2 := _pin(TELESCOPE_EYE, gon, 2.0)
+	await _wait(0.8)
+	var r := await _view_blimp()
+	_unpin(saved2)
+	return r
 
 func _view_lighthouse() -> Dictionary:
 	var saved := _pin(_eye(lamp_pos), lamp_pos + Vector3(0, -9.0, 0), 13.0)

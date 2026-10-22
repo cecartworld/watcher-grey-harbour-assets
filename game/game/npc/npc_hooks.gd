@@ -109,6 +109,7 @@ static func attach(world: Node3D) -> Array:
 			made.append(_rider(world, b.crabs[k]["node"], String(k), "crab", Vector3(0.25, 0.2, 0.25), 0.08))
 	if GHBoothHelpline.enabled(): GHBoothHelpline.attach(world)   # CEC 16 Oct: ringing booths, hint line
 	GHLookout.attach(world)   # CEC 16 Oct: cliff stairs gate + Vane Brackett
+	GHCaveFoliage.attach(world)   # CEC 22 Oct: bush row + gated Selkie cave mouth under the cliff stairs
 	GHLens.attach(world)      # CEC 17 Oct: the Watcher's binoculars (airship window, lighthouse at night)
 	GHCrate.attach(world)     # CEC 17 Oct: the PSY-CORP crate (Act 2+)
 	GHLiefStand.attach(world)     # CEC 22 Oct: CS.19 Pages' Liquid Lief stand (slot 1: Market pier deck)

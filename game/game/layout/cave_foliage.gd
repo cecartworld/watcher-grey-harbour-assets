@@ -1,0 +1,145 @@
+class_name GHCaveFoliage
+extends Node3D
+## Selkie's cave entrance (PUZZLES R2.11 / P2.36-P2.38 / P2.94; CEC 22 Oct, yellow area on CEC_cave_area_yellow.jpg):
+## a row of bushes, shrubs and small trees along the foot of the rock wall at and under the cliff stairs.
+## New nodes only (no build geometry touched); no colliders, so the stairs and their colliders stay clear.
+## Phone-light: procedural low-poly spheres/cones with 3 shared murky materials (no external assets, so license-safe).
+## GATING [CEC 22 Oct]: before the unlock the ground shows ONLY bushes (no mouth, no gap, no path, nothing clickable).
+##   Vane's coin telescope "selkie_cave" view (GHLens.view_telescope) shows the cave + path, which sets
+##   REQ telescope_saw_selkie_cave -> UNLOCK selkie_cave_path (GHLiefStand flag store = Globals.watcher_flags).
+##   Once unlocked: the plug bush parts, the trodden path + cave mouth appear and the "Gap in the bushes" hotspot is live.
+## TODO(art): swap the sphere bushes for painted billboard cards / a low-poly kit when CEC picks one (CC0 only).
+
+const CAVE_POS := Vector3(-11.0, 0.0, 47.25)    # cave mouth at the wall foot, under the switchback stairs
+const FACE_Z := 47.3                             # GH_COL_Land wall face for x -14.5 .. -4.5
+const X_RANGE := Vector2(-19.5, -4.6)
+const STAIR_X := Vector2(-14.2, -5.8)            # GHLookout.STAIR_ZONE footprint (x)
+const FLAG_SAW := "telescope_saw_selkie_cave"
+const FLAG_PATH := "selkie_cave_path"
+const LOOK_GAP := "A gap in the bushes, low down. Crumbs on the path. Someone comes this way with his arms full."
+const COLS := [Color("#2f3528"), Color("#3a3b2c"), Color("#2a302c"), Color("#41402f")]
+
+var world: Node3D
+var bushes: Node3D
+var plug: Node3D
+var mouth: Node3D
+var path: Node3D
+var hook: GHHotspot
+var lens_reveal := false
+var _shown := -1
+var _mats: Array = []
+
+static func attach(w: Node3D) -> GHCaveFoliage:
+	var m: Node3D = w.main
+	if m.has_node("CaveFoliage"): return m.get_node("CaveFoliage")
+	var f := GHCaveFoliage.new(); f.name = "CaveFoliage"; f.world = w
+	m.add_child(f)
+	f._build()
+	return f
+
+static func unlocked() -> bool: return GHLiefStand.flag(FLAG_PATH)
+
+## The telescope saw the cave: REQ telescope_saw_selkie_cave -> UNLOCK selkie_cave_path.
+static func telescope_saw() -> void:
+	GHLiefStand.set_flag(FLAG_SAW)
+	check_unlock()
+
+static func check_unlock() -> bool:
+	if GHLiefStand.flag(FLAG_SAW): GHLiefStand.set_flag(FLAG_PATH)
+	return unlocked()
+
+static func face_z(x: float) -> float:
+	return FACE_Z if x > -14.6 else lerpf(44.75, 46.65, clampf((x + 20.0) / 2.5, 0.0, 1.0))
+
+func _mat(c: Color) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new(); m.albedo_color = c; m.roughness = 0.95
+	return m
+
+func _bush(parent: Node3D, at: Vector3, r: float, h: float, ci: int) -> MeshInstance3D:
+	var sm := SphereMesh.new(); sm.radius = 1.0; sm.height = 2.0; sm.radial_segments = 7; sm.rings = 3
+	var mi := MeshInstance3D.new(); mi.mesh = sm; mi.material_override = _mats[ci % _mats.size()]
+	mi.scale = Vector3(r, h, r * 0.85); mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(mi); mi.position = at + Vector3(0, h * 0.8, 0)
+	return mi
+
+func _tree(at: Vector3, s: float) -> void:
+	var t := Node3D.new(); t.name = "Tree"; bushes.add_child(t); t.position = at
+	var tr := CylinderMesh.new(); tr.top_radius = 0.07 * s; tr.bottom_radius = 0.11 * s; tr.height = 1.6 * s; tr.radial_segments = 5
+	var tm := MeshInstance3D.new(); tm.mesh = tr; tm.material_override = _mat(Color("#2b241e")); tm.position.y = 0.8 * s; t.add_child(tm)
+	for k in 2:
+		var c := CylinderMesh.new(); c.top_radius = 0.0; c.bottom_radius = (0.9 - k * 0.3) * s; c.height = 1.3 * s; c.radial_segments = 6
+		var cm := MeshInstance3D.new(); cm.mesh = c; cm.material_override = _mats[k]; cm.position.y = (1.6 + k * 0.7) * s; t.add_child(cm)
+
+func _ground_ok(sp: PhysicsDirectSpaceState3D, x: float, z: float) -> bool:
+	# skip anywhere a stair collider sits low over the ground
+	var h := sp.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(x, 3.0, z), Vector3(x, -2.0, z)))
+	return h.is_empty() or h.position.y < 0.3
+
+func _build() -> void:
+	for c in COLS: _mats.append(_mat(c))
+	bushes = Node3D.new(); bushes.name = "Bushes"; add_child(bushes)
+	var sp := world.get_world_3d().direct_space_state if world.is_inside_tree() else null
+	var rng := RandomNumberGenerator.new(); rng.seed = 2210
+	var x := X_RANGE.x
+	var i := 0
+	while x <= X_RANGE.y:
+		var fz := face_z(x)
+		var under := x > STAIR_X.x and x < STAIR_X.y
+		for row in 2:
+			var z := fz - 0.55 - row * 0.9 - rng.randf() * 0.25
+			if under and z < 46.0: continue                       # keep the stair foot / climb line clear
+			if absf(x - CAVE_POS.x) < 1.1 and row == 0: continue  # the plug bush covers this slot
+			if sp and not _ground_ok(sp, x, z): continue
+			var r := rng.randf_range(0.55, 0.9)
+			var h := rng.randf_range(0.55, 0.85) if under else rng.randf_range(0.6, 1.05)
+			_bush(bushes, Vector3(x, 0.0, z), r, h, i); i += 1
+		x += rng.randf_range(0.7, 1.0)
+	for tp in [Vector3(-18.6, 0, 44.6), Vector3(-16.4, 0, 45.6), Vector3(-5.2, 0, 46.3), Vector3(-15.1, 0, 46.5)]:
+		_tree(tp, 1.0 + rng.randf() * 0.25)
+	# plug: before the unlock, solid bushes right over the mouth (no gap, nothing to read)
+	plug = Node3D.new(); plug.name = "CavePlug"; add_child(plug)
+	_bush(plug, CAVE_POS + Vector3(-0.45, 0, -0.55), 0.85, 0.8, 1)
+	_bush(plug, CAVE_POS + Vector3(0.5, 0, -0.6), 0.8, 0.75, 2)
+	_bush(plug, CAVE_POS + Vector3(0.0, 0, -1.25), 0.75, 0.6, 0)
+	# the cave mouth: dark recess at the wall foot + a shadowed hollow in front (readable from above)
+	mouth = Node3D.new(); mouth.name = "CaveMouth"; add_child(mouth); mouth.position = CAVE_POS
+	var dark := _mat(Color("#0c0b0a"))
+	var hole := BoxMesh.new(); hole.size = Vector3(1.3, 1.15, 0.12)
+	var hm := MeshInstance3D.new(); hm.name = "Hole"; hm.mesh = hole; hm.material_override = dark; hm.position = Vector3(0, 0.575, -0.02); mouth.add_child(hm)
+	var hol := BoxMesh.new(); hol.size = Vector3(1.5, 0.02, 0.9)
+	var hl := MeshInstance3D.new(); hl.mesh = hol; hl.material_override = _mat(Color("#191612")); hl.position = Vector3(0, 0.02, -0.45); mouth.add_child(hl)
+	var lip := BoxMesh.new(); lip.size = Vector3(1.6, 0.18, 0.2)
+	var lm := MeshInstance3D.new(); lm.mesh = lip; lm.material_override = _mat(Color("#3d3a36")); lm.position = Vector3(0, 1.2, -0.08); mouth.add_child(lm)
+	# the path: trodden earth through the parted bushes, with flanking low shrubs
+	path = Node3D.new(); path.name = "CavePath"; add_child(path); path.position = CAVE_POS
+	var pm := BoxMesh.new(); pm.size = Vector3(0.75, 0.02, 2.6)
+	var pmi := MeshInstance3D.new(); pmi.mesh = pm; pmi.material_override = _mat(Color("#4a3f33")); pmi.position = Vector3(0.15, 0.015, -1.9); path.add_child(pmi)
+	_bush(path, Vector3(-0.95, 0, -0.8), 0.6, 0.65, 3)
+	_bush(path, Vector3(1.05, 0, -0.9), 0.6, 0.6, 1)
+	# ground hotspot (live only once unlocked)
+	hook = GHHotspot.new()
+	hook.setup("Gap in the bushes", Vector3.ZERO, Vector3(1.4, 1.3, 1.6), LOOK_GAP, "", true)
+	hook.name = "Hook_selkie_cave"
+	hook.collision_mask = 0; hook.monitoring = false
+	add_child(hook); hook.global_position = CAVE_POS + Vector3(0, 0.65, -0.8)
+	hook.walk_to = CAVE_POS + Vector3(0, 0, -2.6)
+	hook.set_meta("npc_id", "selkie_cave"); hook.set_meta("npc_kind", "selkie_cave"); hook.set_meta("talkable", false)
+	refresh()
+
+func clickable() -> bool: return hook.visible and hook.collision_layer != 0 and hook.monitorable
+
+## Visible state: cave + path for the telescope view or once unlocked; the ground hotspot only once unlocked.
+func refresh() -> void:
+	var u := unlocked()
+	var show := u or lens_reveal
+	mouth.visible = show; path.visible = show; plug.visible = not show
+	hook.visible = u; hook.monitorable = u; hook.input_ray_pickable = u
+	hook.collision_layer = (1 << (world.HOTSPOT_LAYER - 1)) if u else 0
+	_shown = 1 if show else 0
+
+func set_lens_reveal(on: bool) -> void:
+	lens_reveal = on; refresh()
+
+func _process(_dt: float) -> void:
+	var want := 1 if (unlocked() or lens_reveal) else 0
+	if want != _shown or hook.visible != unlocked(): refresh()
