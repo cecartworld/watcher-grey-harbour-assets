@@ -111,6 +111,7 @@ static func attach(world: Node3D) -> Array:
 	GHLookout.attach(world)   # CEC 16 Oct: cliff stairs gate + Vane Brackett
 	GHCaveFoliage.attach(world)   # CEC 22 Oct: bush row + gated Selkie cave mouth under the cliff stairs
 	GHLens.attach(world)      # CEC 17 Oct: the Watcher's binoculars (airship window, lighthouse at night)
+	GHCoinTelescope.attach(world)   # CEC 22 Oct: Vane's coin telescope (1 Groten a look, first free)
 	GHCrate.attach(world)     # CEC 17 Oct: the PSY-CORP crate (Act 2+)
 	GHLiefStand.attach(world)     # CEC 22 Oct: CS.19 Pages' Liquid Lief stand (slot 1: Market pier deck)
 	GHLibraryLoop.attach(world)   # CEC 22 Oct: Octopus Librarian book loop, reading sightings 2-3, MISSING signs
@@ -212,6 +213,19 @@ static func handle(room: Node, hs: Node, cmd: int) -> bool:
 		if v == "": return true
 		var r: Dictionary = await lens.view(v)
 		await _psay(room, String(r.line))
+		return true
+	if kind == "coin_telescope":   # CEC 22 Oct: GHCoinTelescope
+		var sc = hs.get_meta("scope")
+		if cmd == V.LOOK_AT:
+			await _psay(room, String(hs.get("look_text")))
+			return true
+		if not cmd in [V.USE, V.PICK_UP, V.OPEN, V.PULL]: return false
+		if not sc.reachable():
+			await _psay(room, GHCoinTelescope.CLOSED_LINE)
+			return true
+		var r: Dictionary = await sc.use()
+		for l in r.lines:
+			if String(l) != "": await _psay(room, String(l))
 		return true
 	if kind == "psycorp_crate":   # CEC 17 Oct: GHCrate + GHCrateLock (P2.16)
 		var crate = hs.get_meta("crate")
