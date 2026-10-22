@@ -11,7 +11,7 @@ const CAVE_CLEAR := 7.0
 const HOTSPOT_CLEAR := 1.6
 const PROP_CLEAR := 0.55
 const BAND := 2.6                            # foliage hugs the wall: never further than this from the face
-const COLS := [Color("#2f3528"), Color("#3a3b2c"), Color("#2a302c"), Color("#41402f"), Color("#33392f")]
+const COLS := [Color("#2c3226"), Color("#33362a"), Color("#282e29"), Color("#38382c"), Color("#2f342b")]   # retoned 22 Oct: no pale blobs
 
 var world: Node3D
 var bush_mm: MultiMeshInstance3D
@@ -121,7 +121,7 @@ func _mm(nm: String, mesh: Mesh, count: int) -> MultiMeshInstance3D:
 	var mmi := MultiMeshInstance3D.new(); mmi.name = nm
 	var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = true; mm.mesh = mesh
 	mm.instance_count = count; mmi.multimesh = mm
-	var mat := StandardMaterial3D.new(); mat.vertex_color_use_as_albedo = true; mat.roughness = 0.95
+	var mat := StandardMaterial3D.new(); mat.vertex_color_use_as_albedo = true; mat.roughness = 1.0; mat.metallic_specular = 0.1
 	mmi.material_override = mat; mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mmi)
 	return mmi
