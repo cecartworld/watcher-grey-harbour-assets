@@ -15,6 +15,9 @@ func _run() -> void:
 	root.add_child(w)
 	for i in 60: await process_frame
 	var c := GHOldManCover.attach(w)
+	var wa: Node3D = c.watcher; var fw := wa.global_transform.basis.z
+	w.set_camera(wa.global_position + fw * 2.6 + Vector3(1.2, 0.9, 0), wa.global_position + Vector3(0, 0.3, 0), 50.0)
+	await _grab(o + "/old_man_cover_bench_wide.png")
 	c.time_scale = 0.25    # slow, so the frames land inside each shot
 	c.play()
 	while c.last_shot != "pages": await process_frame

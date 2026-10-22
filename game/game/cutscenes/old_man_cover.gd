@@ -7,27 +7,32 @@ extends Node
 ##   3) hold, 4) hand control back on the same spot, position and inventory unchanged.
 ## REQ first_watcher_reading_sighting -> PLAY old_man_cover_cutscene -> UNLOCK book_recognized. Plays once; click skips.
 ## Never interrupts: deferred until the player has been idle IDLE_S (no walk, no verb busy, no talk, no lens view).
-## Reuses the pier Watcher (scenes/main.tscn "Watcher"); the book is a small procedural prop held in his hands.
+## Sighting 1 (canon 22 Oct): the Watcher sits reading on the existing BEACH bench (GH_PF_BeachBench) in an additive
+## seated, book-holding pose (GHReadingWatcher). His pier post (binoculars, lens anchors) is hidden, never moved, until the
+## cutscene ends (or you reach the post first); then he is back at his post. Book: a procedural prop in his hands.
+## Text rule: the cover shows only title + author; pages are generic printed lines (no quoted text) + his own margin notes.
 ## Ambient harbour keeps playing; no music sting fits (only full tracks exist), no new voice.
-## The Watcher stands at his pier-end post: there is no bench there yet; canon reading spot is the Pier 3 bench (not built yet, flagged).
 
 const ID := "old_man_cover_cutscene"
 const CS := "CS.18"
 const REQ := "first_watcher_reading_sighting"
 const UNLOCK := "book_recognized"
+const UNLOCK2 := "know_pier_library"
+const BENCH_SEAT := Vector3(36.5, 0.5, 30.6)   # GH_PF_BeachBench seat top (GHLayoutV3.BENCH)
+const BENCH_YAW := 180.0                        # faces the sea
+const POST_NEAR_M := 12.0                        # reach his post before seeing him read: he is simply back there
 const SIGHT_M := 16.0            # within this range and on screen = he's been seen
-const READ_HIDE_M := 3.2         # he tucks the book away when you come close to talk
 const IDLE_S := 1.5
 const LENGTH_S := 7.2
 const T_COVER := 3.0             # cut to the cover
 const T_FADE := 6.6              # card fades, camera returns at LENGTH_S
 const MARGIN_NOTES := [
-	"the sea keeps no ledger,\nyet I am ever in arrears.",
-	"Mem: tuppence to the Octopus.\nTuesday. Tide permitting. -W.",
+	"the sea keeps no ledger, yet I am ever in arrears.",
+	"Mem: 1 Groten to the Octopus. -W.",
 ]
 const COVER_TITLE := "THE OLD MAN\nAND THE SEA"
 const COVER_AUTHOR := "ERNEST HEMINGWAY"
-const COVER_STAMP := "PIER LIBRARY of GREY HARBOUR\nDue back by the Tuesday tide.\nA farthing per tide overdue."
+const COVER_STAMP := "PIER LIBRARY of GREY HARBOUR\nDue back on the day stamped.\nLate: 1 Groten per day."
 const INK := Color("#2b2723")
 const COVER_COL := Color("#3d4a55")    # murky harbour blue
 const SPINE_COL := Color("#4b3f38")    # damp brown
@@ -38,7 +43,9 @@ static var store_override = null
 
 var main: Node3D
 var world: Node3D
-var watcher: Node3D
+var watcher: Node3D               # the reading Watcher on the bench (GHReadingWatcher)
+var reader: GHReadingWatcher
+var post: Node3D
 var book: Node3D
 var open_book: Node3D
 var closed_book: Node3D
@@ -60,7 +67,7 @@ static func _flags() -> Dictionary:
 static func flag(f: String) -> bool: return bool(_flags().get(f, false))
 static func set_flag(f: String) -> void: _flags()[f] = true
 static func reset() -> void:
-	for f in [REQ, ID, UNLOCK]: _flags().erase(f)
+	for f in [REQ, ID, UNLOCK, UNLOCK2]: _flags().erase(f)
 
 static func attach(w: Node3D) -> GHOldManCover:
 	var m: Node3D = w.main
@@ -89,23 +96,13 @@ func _label(parent: Node3D, text: String, px: float, pos: Vector3, col: Color, s
 	parent.add_child(l)
 	return l
 
-func _hands_mid() -> Vector3:
-	var sk := watcher.find_children("*", "Skeleton3D", true, false)
-	if sk.size() > 0:
-		var k := sk[0] as Skeleton3D
-		var l := k.find_bone("hand_l"); var r := k.find_bone("hand_r")
-		if l >= 0 and r >= 0:
-			var g := (k.global_transform * k.get_bone_global_pose(l).origin + k.global_transform * k.get_bone_global_pose(r).origin) * 0.5
-			return watcher.global_transform.affine_inverse() * g
-	return Vector3(0, 1.12, 0.25)
-
 func _build() -> void:
-	watcher = main.get_node_or_null("Watcher") as Node3D
-	if watcher == null: return
+	post = main.get_node_or_null("Watcher") as Node3D
+	reader = GHReadingWatcher.make(main, BENCH_SEAT, BENCH_YAW, true, "ReadingWatcher_Beach")
+	watcher = reader
 	book = Node3D.new(); book.name = "OMATS_Book"
 	watcher.add_child(book)
-	var mid := _hands_mid()
-	book.position = Vector3(0.0, mid.y + 0.04, maxf(mid.z, 0.0) + 0.2)
+	book.position = reader.hands_mid_local()
 	# open: two pages in a shallow V, tilted up toward his eyes
 	open_book = Node3D.new(); open_book.name = "Open"; book.add_child(open_book)
 	open_book.rotation_degrees = Vector3(-50, 0, 0)
@@ -116,12 +113,14 @@ func _build() -> void:
 		_box(pg, Vector3(0.14, 0.006, 0.2), Vector3(s * 0.074, 0.002, 0), PAPER)          # paper block
 		for i in 12:   # printed lines (unreadable at this size; no quoted text)
 			_box(pg, Vector3(0.088 if i % 5 != 4 else 0.05, 0.001, 0.0035), Vector3(s * 0.066, 0.0056, -0.082 + i * 0.0135), Color("#5d5750"))
-		var note := _label(pg, MARGIN_NOTES[0 if s < 0 else 1], 0.00028, Vector3(s * 0.128, 0.0062, 0.0), Color("#47505a"), 24)
+		var note := _label(pg, MARGIN_NOTES[0 if s < 0 else 1], 0.0002, Vector3(s * 0.074, 0.0062, 0.084), Color("#2c3c50"), 30)
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD; note.width = 0.12 / 0.0002
 		note.name = "MarginNote_%s" % ("L" if s < 0 else "R")
-		note.rotation_degrees = Vector3(-90, 90 * -s, 0)   # pencilled up the outer margin
+		note.rotation_degrees = Vector3(-90, 180, 0)   # pencilled across the head of the page, facing the reader
 	# closed: the front cover, shown to camera in the cover shot
 	closed_book = Node3D.new(); closed_book.name = "Closed"; book.add_child(closed_book)
 	closed_book.visible = false
+	closed_book.position = Vector3(0, 0.06, 0.08)   # held up, in front of his fingers, for the cover shot
 	_box(closed_book, Vector3(0.15, 0.21, 0.028), Vector3.ZERO, COVER_COL, "Cover")
 	_box(closed_book, Vector3(0.012, 0.212, 0.03), Vector3(-0.075, 0, 0), SPINE_COL, "Spine")
 	_box(closed_book, Vector3(0.13, 0.002, 0.024), Vector3(0.002, 0.1055, 0), PAPER)   # page edges
@@ -132,21 +131,27 @@ func _build() -> void:
 
 ## Reading = Acts 1-2, he isn't the player body, and you aren't close enough to be talking with him.
 func reading() -> bool:
-	if watcher == null or bool(world.get("act3")): return false
-	var p: Node3D = world.get("player")
-	if p == null: return true
-	var d := p.global_position - watcher.global_position
-	return Vector2(d.x, d.z).length() > READ_HIDE_M
+	return reader != null and reader.visible and not bool(world.get("act3"))
 
+## On the bench until the cutscene has played (or you got to his post first); otherwise at his post.
 func update_reading() -> void:
-	if book and not playing: book.visible = reading()
+	if reader == null or playing: return
+	var on_bench := not flag(ID) and not bool(world.get("act3"))
+	if on_bench and post:
+		var p: Node3D = world.get("player")
+		if p and Vector2(p.global_position.x - post.global_position.x, p.global_position.z - post.global_position.z).length() < POST_NEAR_M and not flag(REQ):
+			_flags()["missed_bench_reading"] = true
+		if flag("missed_bench_reading"): on_bench = false
+	reader.visible = on_bench
+	if on_bench: reader.hide_post(main)
+	else: reader.restore_post(main)
 
 # ------------------------------------------------------------ trigger
 func sighted() -> bool:
 	if not reading(): return false
 	var p: Node3D = world.get("player"); var cam: Camera3D = world.get("cam")
 	if p == null or cam == null: return false
-	var head := watcher.global_position + Vector3(0, 1.4, 0)
+	var head := reader.head_world()
 	return p.global_position.distance_to(watcher.global_position) <= SIGHT_M and cam.is_position_in_frustum(head)
 
 func _room() -> Node:
@@ -298,7 +303,7 @@ func _finish(p: CharacterBody3D, snap: Dictionary, cam: Camera3D, cam_xf: Transf
 		p.global_position = snap.pos; p.velocity = Vector3.ZERO
 		p.set_physics_process(true)
 	if _layer: _layer.queue_free(); _layer = null
-	set_flag(ID); set_flag(UNLOCK)
+	set_flag(ID); set_flag(UNLOCK); set_flag(UNLOCK2)
 	if room: room.set("_busy", false)
 	playing = false
 	last_shot = ""
