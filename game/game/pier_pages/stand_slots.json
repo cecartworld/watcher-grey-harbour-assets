@@ -1,0 +1,6 @@
+{
+ "_doc": "GHLiefStand slots: the Liquid Lief stand is a 'continuous effort' custom (P2.66 memo item 9: recur on new piers and days). Each slot = where/when it stands. days: list of Market-day / weekday names or 'any'. periods: day_night periods ('day','twilight','dark') or 'any'. pos = table centre on the deck; yaw = the way Pages faces (degrees, Godot Y).",
+ "slots": [
+  {"id": "market_pier_1", "pier": "Main/Market pier, Market branch deck (R2.03), west end away from the Pier Library", "days": ["any"], "periods": ["any"], "pos": [3.0, 0.35, 6.0], "yaw": -90.0}
+ ]
+}

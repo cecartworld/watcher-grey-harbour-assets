@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://game/inventory_items/liquid_lief/liquid_lief_icon.png" id="2_icon"]
+[ext_resource type="Script" path="res://game/inventory_items/liquid_lief/inventory_item_liquid_lief.gd" id="1_script"]
+
+[node name="ItemLiquidLief" type="TextureRect"]
+texture_filter = 1
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 0
+stretch_mode = 5
+script = ExtResource("1_script")
+script_name = "LiquidLief"
+description = "Liquid Lief (a tonic for the fog)"
+max_quantity = 6
+texture = ExtResource("2_icon")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

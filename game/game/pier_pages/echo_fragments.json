@@ -1,0 +1,63 @@
+{
+ "source": "Inspira handoff inspira_echo_fragments.json (22 Oct)",
+ "fragments": [
+  {
+   "id": "EF1",
+   "text": "Three turns of the Apology.",
+   "flag_id": "echo_frag_knot",
+   "caught_by": "watcher",
+   "visit": 1,
+   "decodes_against": "Knot dictionary p.9 Hangman's Apology -> cave chalk III (P2.38)"
+  },
+  {
+   "id": "EF2",
+   "text": "Where the tide book used to sit.",
+   "flag_id": "echo_frag_tidebook",
+   "caught_by": "revenant",
+   "visit": 1,
+   "decodes_against": "Empty tide-table shelf, Pier Library (P1.05) -> path under Library pilings"
+  },
+  {
+   "id": "EF3",
+   "text": "Past the second echo.",
+   "flag_id": "echo_frag_second_echo",
+   "caught_by": "revenant (visit 2) or magdalene (any)",
+   "visit": 2,
+   "decodes_against": "Cave hallway second torch, double echo (R2.12)"
+  },
+  {
+   "id": "EF4",
+   "text": "Twenty-three. Keep it under.",
+   "flag_id": "echo_frag_23",
+   "caught_by": "watcher",
+   "visit": 2,
+   "decodes_against": "Batch 23 in Harbour Calm memo (P2.66), crate combination (P1.07), Midnight Caller dig nights (P2.12)"
+  },
+  {
+   "id": "EF5",
+   "text": "The one who hides with the seals.",
+   "flag_id": "echo_frag_seals",
+   "caught_by": "magdalene",
+   "visit": "any",
+   "decodes_against": "Selkie (P2.40); misdirect Sirena's seals (Ep219)"
+  },
+  {
+   "id": "EF6",
+   "text": "Bury Thursday. Raise Sunday. Ask no fog.",
+   "flag_id": "echo_frag_schedule",
+   "caught_by": "any",
+   "visit": "3+",
+   "decodes_against": "Memo distribution schedule; Echo dig nights (P2.12)"
+  }
+ ],
+ "unlock_rule": {
+  "req": [
+   "observe_pier_long_enough",
+   "later_cave_or_selkie_context"
+  ],
+  "unlock": "hooded_echo_hideout_path",
+  "observe_pier_long_enough": "any 2 echo_frag_* flags",
+  "later_cave_or_selkie_context": "P2.38 cave found or F_SELKIE_KNOWN",
+  "puzzle": "P2.79"
+ }
+}
