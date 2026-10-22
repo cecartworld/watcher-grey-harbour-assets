@@ -25,7 +25,7 @@ signal lamp_blink(on: bool)
 const VIEWS := ["blimp", "lighthouse"]
 const VIEW_NAMES := {"blimp": "The airship", "lighthouse": "The lighthouse"}
 ## Vane's coin telescope (top of the cliff stairs, beside GHLookout.KEEPER_POS); eye just past the rail.
-const TELESCOPE_EYE := Vector3(-3.6, 14.3, 50.4)
+const TELESCOPE_EYE := Vector3(-9.0, 14.8, 48.2)   # coin telescope at the lookout rail, leaning out over the stairs
 const TELESCOPE_VIEWS := ["selkie_cave", "blimp"]
 const TELESCOPE_NAMES := {"selkie_cave": "Down, below the stairs", "blimp": "The airship, close"}
 ## Planned telescope views (TODO stubs, not offered yet): id -> note.
@@ -317,7 +317,7 @@ func view_telescope(id: String) -> Dictionary:
 func _view_scope_cave() -> Dictionary:
 	var fol := GHCaveFoliage.attach(world)
 	fol.set_lens_reveal(true)
-	var saved := _pin(TELESCOPE_EYE, GHCaveFoliage.CAVE_POS + Vector3(0, 0.4, -0.6), 22.0)
+	var saved := _pin(TELESCOPE_EYE, GHCaveFoliage.CAVE_POS + Vector3(0, 0.3, -1.25), 24.0)
 	var cl := _mask_layer(); overlay = cl
 	_mask(cl)
 	_caption(cl, SCOPE_CAVE)
