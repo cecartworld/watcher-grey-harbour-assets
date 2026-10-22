@@ -278,12 +278,12 @@ watcher: I know where the money washes up.
 *Vance: terse, knowing, never surprised. Ezra: genial haggler, salty trade talk.*
 ```
 :ezra_stairs
-ezra: Warehouse stairs? Ha! Rotten as a purser's conscience. Bring me planks, a tin of nails, a coil of good line, and I'll have her standing by teatime.
+ezra: A voice with no hat. Well, I've had worse customers. Warehouse stairs? Rotten as a purser's conscience. Bring me a tin of nails and a coil of good line; tell me where there's timber and my boy will haul it. Standing by teatime.
 1 Where do I find planks? -> ezra_planks
 2 Can't the crew do it? -> ezra_crew
 3 Good day. -> exit
 :ezra_planks
-ezra: Crate boards wash up handsome, if you ask me. Or the slipway scrap.
+ezra: Crate boards wash up handsome. Knock 'em loose and say where; the lad's got the back for it.
 -> ezra_stairs
 :ezra_crew
 ezra: Them? They'll lift a hammer the day the Bureau lifts a stamp.
@@ -292,10 +292,13 @@ ezra: Them? They'll lift a hammer the day the Bureau lifts a stamp.
 ```
 :vance_open
 vance: You found the stairs. Took you long enough.
-watcher: You were watching me.
+revenant: You were watching me.
 vance: Watching the harbour. You're in it.
+revenant: You can see me?
+vance: I see where people stand. Same thing.
 :main
 1 Who are you? -> vance_who [showonce]
+4 May I look? -> vance_scope [vance_dialogue_chain == 1]
 2 What are you looking at? -> vance_look
 3 I'll go. -> exit
 :vance_who
@@ -304,6 +307,14 @@ vance: Vance. Just passing. For a while now.
 :vance_look
 vance: The same things you do. I just look longer.
 !vance_dialogue_chain = 1
+-> main
+:vance_scope
+vance: Go on. It stays with me.
+vance: The ship, closer. The lamp. The rig on the water.
+vance: Now look down. Left of the bushes.
+!telescope_saw_selkie_cave = 1
+revenant: There's a path. And a door in the rock.
+vance: There always was. Someone keeps it swept.
 -> main
 ```
 
