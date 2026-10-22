@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/inventory_items/late_notice/inventory_item_late_notice_state.gd" id="1_state"]
+
+[resource]
+resource_name = "LateNotice"
+script = ExtResource("1_state")
+script_name = "LateNotice"
+scene = "res://game/inventory_items/late_notice/inventory_item_late_notice.tscn"

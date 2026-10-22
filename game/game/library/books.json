@@ -1,0 +1,25 @@
+{
+ "_source": "Inspira PUZZLES.md v21-v24 (P2.80-P2.89 book table, sightings table). Borrowers / clues are Inspira PROPOSAL text; book titles are real-world titles shown as title + author only (no quoted text).",
+ "books": [
+  {"id": "B1", "item": "BookB1", "title": "The Old Man and the Sea", "author": "Ernest Hemingway", "cover": "#3d4a55",
+   "borrowers": ["Mortimer Gorm", "Hawthorne Melody", "\"S., seal-side\""],
+   "margin": "Pencilled fathom line: \"Line holds at 23\"",
+   "very_late": "\"She hides with the seals, past the second echo.\"",
+   "clue_flag": "clue_fragment_1", "context_any": ["echo_frag_23", "P2.66"]},
+  {"id": "B2", "item": "BookB2", "title": "Twenty Thousand Leagues Under the Sea", "author": "Jules Verne, 1870", "cover": "#4b3f38",
+   "borrowers": ["Oliver Mantleby", "Giles Weatherwax", "Vane Brackett"],
+   "margin": "Three tally strokes, III, beside a sketched torch",
+   "very_late": "In purple-black ink: \"The Lab sits on the old wreck's ribs.\"",
+   "clue_flag": "clue_fragment_2", "context_any": ["P2.38", "echo_frag_knot"]},
+  {"id": "B3", "item": "BookB3", "title": "Tide Tables & Tenancies of Grey Harbour, 1911", "author": "The Bureau of Sand", "cover": "#5a5246",
+   "borrowers": ["Thomasina P\u00e2ris", "Salvoltar", "Professor Pages"],
+   "margin": "A Bureau stamp, FORM 23 - RELOCATION, on the Market pier lease page",
+   "very_late": "In Pages' hand: \"Market deck, Thursdays. Echo carries.\"",
+   "clue_flag": "clue_fragment_3", "context_any": ["lief_table_seen"]}
+ ],
+ "sightings": [
+  {"n": 1, "where": "beach bench (CS.18)", "page": "Opening: an old fisherman has gone weeks without a catch, and the boy's parents have sent the boy to a luckier boat.", "note": "Library stamp on the flyleaf: \"PIER LIBRARY. Ask for Rowena. One book at a time.\"", "flags": ["know_pier_library"]},
+  {"n": 2, "where": "Main pier bench", "page": "Far out: the great fish is hooked and towing the skiff seaward while the old man holds the line across his back.", "note": "A pink late notice tucked in the page: \"1 GROTEN PER DAY. TWO STAMPS REQUIRED.\"", "flags": ["know_late_fee_and_groten"]},
+  {"n": 3, "where": "Pages' table, Market pier (off-hours)", "page": "Homeward: the sharks come for the lashed fish and he fights them off with whatever he has.", "note": "A folded note in his own hand: \"Groten: Market Day booths. Tavern (play the right record). Arcade. Barnacles under Pier 5.\"", "flags": ["reinforced_late_loop", "groten_locations"]}
+ ]
+}
