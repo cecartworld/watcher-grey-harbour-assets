@@ -111,6 +111,7 @@ static func attach(world: Node3D) -> Array:
 	GHLookout.attach(world)   # CEC 16 Oct: cliff stairs gate + Vane Brackett
 	GHLens.attach(world)      # CEC 17 Oct: the Watcher's binoculars (airship window, lighthouse at night)
 	GHCrate.attach(world)     # CEC 17 Oct: the PSY-CORP crate (Act 2+)
+	GHLiefStand.attach(world)     # CEC 22 Oct: CS.19 Pages' Liquid Lief stand (slot 1: Market pier deck)
 	GHOldManCover.attach(world)   # CEC 22 Oct: old_man_cover_cutscene (CS.18), first sighting of the Watcher reading
 	var buoy = main.get_meta("layout_buoy") if main.has_meta("layout_buoy") else null
 	if buoy and buoy.get("sirena"):
@@ -156,6 +157,13 @@ static func _await_voice(room: Node, limit := 20.0) -> void:
 static func handle(room: Node, hs: Node, cmd: int) -> bool:
 	if not hs.has_meta("npc_id"): return false
 	var id := String(hs.get_meta("npc_id")); var kind := String(hs.get_meta("npc_kind"))
+	if hs.has_meta("handler"):   # generic: CS.19 Liquid Lief stand (and later stands) answer interact(kind, verb)
+		var verb: String = {V.LOOK_AT: "look", V.TALK_TO: "talk", V.PICK_UP: "take", V.USE: "use", V.OPEN: "use", V.PULL: "use"}.get(cmd, "")
+		if verb == "": return false
+		var lines: Array = hs.get_meta("handler").interact(kind, verb)
+		if lines.is_empty(): return false
+		for l in lines: await _psay(room, String(l))
+		return true
 	if kind == "phone_booth":   # CEC 16 Oct: GHBoothHelpline
 		var hl = hs.get_meta("helpline")
 		var bid := String(hs.get_meta("booth_id"))
