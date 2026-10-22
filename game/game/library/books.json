@@ -18,7 +18,7 @@
    "clue_flag": "clue_fragment_3", "context_any": ["lief_table_seen"]}
  ],
  "sightings": [
-  {"n": 1, "where": "beach bench (CS.18)", "page": "Opening: an old fisherman has gone weeks without a catch, and the boy's parents have sent the boy to a luckier boat.", "note": "Library stamp on the flyleaf: \"PIER LIBRARY. Ask for Rowena. One book at a time.\"", "flags": ["know_pier_library"]},
+  {"n": 1, "where": "beach bench (CS.18)", "page": "Opening: an old fisherman has gone weeks without a catch, and the boy's parents have sent the boy to a luckier boat.", "note": "Library stamp on the flyleaf: \"PIER LIBRARY, beneath the Market pier. Ask for Rowena. One book at a time.\"", "flags": ["know_pier_library"]},
   {"n": 2, "where": "Main pier bench", "page": "Far out: the great fish is hooked and towing the skiff seaward while the old man holds the line across his back.", "note": "A pink late notice tucked in the page: \"1 GROTEN PER DAY. TWO STAMPS REQUIRED.\"", "flags": ["know_late_fee_and_groten"]},
   {"n": 3, "where": "Pages' table, Market pier (off-hours)", "page": "Homeward: the sharks come for the lashed fish and he fights them off with whatever he has.", "note": "A folded note in his own hand: \"Groten: Market Day booths. Tavern (play the right record). Arcade. Barnacles under Pier 5.\"", "flags": ["reinforced_late_loop", "groten_locations"]}
  ]

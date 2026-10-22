@@ -32,7 +32,7 @@ const MARGIN_NOTES := [
 ]
 const COVER_TITLE := "THE OLD MAN\nAND THE SEA"
 const COVER_AUTHOR := "ERNEST HEMINGWAY"
-const COVER_STAMP := "PIER LIBRARY of GREY HARBOUR\nDue back on the day stamped.\nLate: 1 Groten per day."
+const COVER_STAMP := "PIER LIBRARY, beneath the Market pier\nDue back on the day stamped.\nLate: 1 Groten per day."
 const INK := Color("#2b2723")
 const COVER_COL := Color("#3d4a55")    # murky harbour blue
 const SPINE_COL := Color("#4b3f38")    # damp brown
