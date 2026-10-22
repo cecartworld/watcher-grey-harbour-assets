@@ -149,6 +149,8 @@ Resolved: the booth is on Pier 1 and the Library under Pier 3. **v7 [CANON]:** t
 | R2.08 | **Whale Belly** | Rummage's little office/lab **and bedroom, permanently wet**: water flows steadily in through the open mouth, so the floor is ankle-deep, the bed is a hammock, papers are pegged on lines to dry, and Rummage wears **deep-sea diving attire** (brass helmet under his arm) [CANON v18]; shelves of unique objects to look at (contents TBD), a barter counter, an armchair, a lamp, a Groten jar labelled "SHIP FUND", the lighthouse key on a hook, the metal detector by the door. **The whale patiently keeps its mouth open; you walk straight in from the pier** [CANON] | **Rummage** [CANON]: can see the Revenant; never leaves the whale |
 | R2.10 | **Cliff stairs & Lookout** [built: `world-expansion-v6/ZONES.md` zones 12–14, Stair Alley → Cliff stairs (y 0–13.2) → Lookout (bench, shed, flagpole, y ≈ 13)] | Stair gate (chained); coin telescope at the top; view over the harbour, the buoy and the bush row | **Lookout keeper** [CANON-approved], present at the top: by the shed and the bench, minding the flagpole. His brother, the **lantern merchant** [CANON-approved], runs a Market booth |
 | R2.11 | **Foot of the rocky wall** (base of the cliff stairs) | A row of bushes along the bottom of the rock wall; behind one, a small cave entrance you duck and climb into | — |
+| R2.12a | **Selkie's room** [v24] (inner chamber) | Driftwood settee and table, shell lamp, barnacled chart, tide clock (23), III by the door | Selkie (night, after P2.40) |
+| R2.12b | **Echo hideout** [v24] (dark side, past the second torch; Watcher only) | Robe pegs, Lief crates, damp ledger | — (Echoes away by day) |
 | R2.12 | **Torch-lit cave hallway** | Hallway lit by burning torches; blankets, food bowls, a scrap of white lace; deeper chamber (Selkie, later) | Selkie (after the reveal) |
 | R2.13 | **Pier 2** (and **Pier 4**, same setup, R2.13b) | Crate loading; fishermen; mooring posts | Pirates, sailors, fishermen |
 | R2.09 | **Lighthouse Beach** | Worm-digging spot; locked lighthouse door with **Hawthorne Melody's note**; bushes and sand around the lighthouse hiding clues [CANON] | Fishermen (looking for worms); later Hawthorne Melody |
@@ -431,15 +433,22 @@ flowchart TD
     P292 --> P293["P2.93 Vance's opening"] --> P294["P2.94 Vance's telescope"]
     TSC{{"telescope_saw_selkie_cave"}}
     P294 --> TSC
-    P295["P2.95 STUB Watcher cave revisit"]
-    P296["P2.96 STUB Watcher at the cache wall"]
   end
+  subgraph TCR["Selkie's room, the hideout and the robe (v24)"]
+    P297["P2.97 Selkie's living room"] --> P298["P2.98 Watcher visits"] --> P299["P2.99 Dark hideout: I.echo_robe"]
+    P299 --> P2100["P2.100 Robe disguise"]
+    P299 --> P2101["P2.101 Pocket number 2-3-0-3"]
+    P2100 --> P2102["P2.102 Safe under the dead tree"]
+    P2101 --> P2102
+  end
+  TSC --> P297
   P102 --> P290
   TSC --> P237
   TSC -. "cave context" .-> P279
-  P268 --> P295
-  P238 --> P295
-  P279 --> P296
+  P268 --> P298
+  P238 --> P297
+  P279 --> P299
+  P227 -. "metal detector" .-> P2102
   P216 -. "crate planks" .-> R1V
   P106 --> R2V
 
@@ -633,8 +642,14 @@ Optional for the Act 2 canoe (not a key thread), but it sets up the Selkie revea
 | P2.92 | R2.04, chandlery / R1.04 Bureau | **[PROPOSAL]** Fix the stairs (Revenant): Route 1 (Ezra + nails, line; planks knocked loose from the crate, hauled by Ezra's boy) **or** Route 2 (Form 12 stamped + 2 Groten; eavesdrop the crew for the hint) | P2.91 | `stairs_open` | H1 *"The chandler mends things for a price, or a story."* H2 *"The crew waits for a stamp."* | Crew: *"No paper, no stairs."* |
 | P2.93 | Warehouse No. 3 roof | **[PROPOSAL]** Vance's opening exchange (DIALOGUE_LORE §1.21); Act 3 untouched | `stairs_open` | `vance_dialogue_chain` | — | — |
 | P2.94 | Warehouse No. 3 roof | **[CANON v26]** Vance's telescope: closer airship, lighthouse, Sea Lab rig; looking down, Selkie's cave behind the bushes with the path | P2.93 | `telescope_saw_selkie_cave` → next time on the ground P2.37/P2.38 open directly; counts as `later_cave_or_selkie_context` | H1 *"The beach shows bushes. The roof shows what's behind them."* | Telescope at the sky: *"Clouds. Watching. Same as him."* |
-| P2.95 | R2.12 | **[STUB]** Watcher revisits the cave: Selkie's new need (placeholder, ties P2.40) | F_DUAL + P2.38 | TBD | — | — |
-| P2.96 | R2.12 → hideout | **[STUB]** Watcher at the Echoes' cache wall (placeholder, ties P2.79) | F_DUAL + `hooded_echo_hideout_path` | TBD | — | — |
+| P2.95 | — | **[SUPERSEDED v24 → P2.98]** | — | — | — | — |
+| P2.96 | — | **[SUPERSEDED v24 → P2.99]** | — | — | — | — |
+| P2.97 | R2.12a Selkie's room | **[CANON idea v24; PROPOSAL]** Selkie's living room: a small chamber set up like an Atlantean parlour, driftwood settee and table. Props that seed later clues: **shell lamp** (lit only when she's home), **barnacled chart** (a pencil ring "past the second echo", EF3), **tide clock stopped at 23** (batch 23 / Specimen 23 / EF4), **III** scratched by the door (cave tally, EF1), and through the back wall a muffled scrape and a jar shard stencilled **LIEF** (the hideout next door) | `telescope_saw_selkie_cave` + P2.38 (Revenant). Canon reconcile: this **is** P2.38's inner chamber; by day it's empty (lamp dark, props readable), at night after P2.40 Selkie is home and talks | `selkie_room_seen`; `J.selkie_room` (5 prop notes); short Selkie exchange (DIALOGUE_LORE §1.22) | H1 *"She has made a home of a hole. Everything in it is pointing somewhere."* | Hand on the tide clock: *"Stopped. Or waiting."* |
+| P2.98 | R2.12a | **[PROPOSAL]** The Watcher visits (replaces P2.95): Selkie asks him to find out what scrapes behind her wall at night | F_DUAL + `selkie_room_seen` | `selkie_wall_worry` | H1 *"The noise comes from the dark side of the cave."* | — |
+| P2.99 | R2.12 → dark entrance | **[PROPOSAL]** The Echoes' dark hideout entrance (replaces P2.96): a robe-curtained gap past the second torch; **Watcher only** (the Revenant feels "a cold that isn't mine" and turns back) | F_DUAL + `hooded_echo_hideout_path` + `selkie_wall_worry`; play as the Watcher | `I.echo_robe` (a druid's hooded wrap, warm as a blanket) on a peg; Lief crates; `J.echo_payroll` (P2.79) | H1 *"The Echoes keep spare robes. Cults need laundry."* | Watcher: *"Smells of tallow and lies."* |
+| P2.100 | anywhere in town (day or night) | **[PROPOSAL]** The robe disguise: the Watcher wears `I.echo_robe` (Use on self; take off any time). Townsfolk treat him as a Hooded Echo; alt dialogue chains (DIALOGUE_LORE §1.23). Puzzle: at Pages' table he's handed the week's order without a word | `I.echo_robe` worn (`robe_worn`) | `J.psycorp_orders` (overheard: Lief carries, dig nights, "the tree that doesn't grow"); `psycorp_orders_heard` | H1 *"Dress as a cultist and the town tells you its errands."* | Revenant: *"Suits you. Horribly."* |
+| P2.101 | R2.01 Pier 1 dial-out booth | **[PROPOSAL]** The number in the pocket: `I.robe_slip` (a folded paper in the robe pocket: **2-3-0-3**). Dial it at the Pier 1 booth: a coded PSY-CORP line | `I.echo_robe` (Eye the pocket) | `robe_number_known`; `J.psycorp_line`: *"Harbour Calm desk. Carry by Thursday. The tree keeps the rest. Same figures."* | H1 *"A number in a cult's pocket wants a telephone."* | Wrong number: the gritty pirate hint line picks up instead |
+| P2.102 | R1.01 beach booth, under the dead tree | **[PROPOSAL]** The tree that doesn't grow: sweep the dead tree's roots with Rummage's metal detector (P2.27, Watcher) → a buried iron safe; same figures **2-3-0-3** open it | `robe_number_known` + `psycorp_orders_heard` (either clue points to the tree) + `I.metal_detector` | `safe_opened`; inside: 3 Groten, a Lief stencil, a PSY-CORP order *"Relocation of Subject B: Tank Room B, date pending"* (`J.safe_order`; Oliver's rescue stays a cliffhanger) | H1 *"A dead tree beside a telephone. Someone liked the landmark."* | Detector at the trunk: *"Ping. Of course."* |
 | P2.37 | R2.11 | Which bush? Find the one hiding the cave | `J.blanket_buyer` (or `J.keeper_tale`) + `J.watcher_supplies`, **or** `telescope_saw_selkie_cave` (P2.94, opens the path directly); hint chain: (1) crumbs leading along the row, (2) a blanket thread snagged on one bush, (3) torch smoke curling out of the leaves, (4) Eye it: a low gap | Cave entrance found; duck and climb in | H1 *"Blankets and bread, every few days, at the bush row."* H2 *"Bread leaves crumbs; wool leaves threads."* H3 *"Smoke from a bush. Bushes don't smoke."* | Wrong bush: *"A bush. Thoroughly a bush."* |
 | P2.38 | R2.12 | **[CANON]** The torch-lit hallway: explore the cave | P2.37 | Blankets, food bowls, a scrap of white wedding lace (`I.white_lace`); the inner chamber is empty for now | H1 *"Someone lives here. Someone the Watcher feeds."* | Hand on a torch: *"Warm. I miss warm."* |
 | P2.39 | R2.03 | **[CANON event]** Three men from the sea: three neon light-green Atlantean men with fins on their arms go booth to booth asking if anyone has seen an Atlantean woman. They want to take her back to Atlantis and won't say why | `W_ATLANTEANS` = the first Market Day after P2.38 | Overheard [CANON]: a bystander asks *"Is she the Siren who sings on the buoy under the Moonlight?"* → `J.siren_buoy`. **This is a false lead [CANON: Sirena is not Selkie]:** the bystander confuses the two green women. **Misdirect [PROPOSAL]:** the Atlanteans head off to the buoy at moonlight; the journal first suspects the buoy too | H1 *"Three green men are looking for a woman. They didn't say why. That's the loudest part."* | Ask them: *"Have you seen her?" "I've seen a lot of things." "That is not a no."* |
@@ -709,8 +724,12 @@ P2.92 | repair_parts_delivered OR repair_permit_stamped | stairs_open           
 P2.93 | stairs_open                                     | vance_dialogue_chain       | the telescope still turned toward the pier
 P2.94 | vance_dialogue_chain                            | telescope_saw_selkie_cave  | Vance: "Look down. Left of the bushes."
 P2.37 | (J.blanket_buyer + J.watcher_supplies) OR telescope_saw_selkie_cave | cave_path_open | bush path seen from above
-P2.95 | F_DUAL + P2.38 (Watcher revisit)                | STUB                       | [placeholder: Selkie's new need, ties P2.40]
-P2.96 | F_DUAL + hooded_echo_hideout_path               | STUB                       | [placeholder: the Echoes' cache through the cave wall, ties P2.79]
+P2.97 | telescope_saw_selkie_cave + P2.38           | selkie_room_seen           | shell lamp, chart ring, clock at 23, III, LIEF shard
+P2.98 | F_DUAL + selkie_room_seen                       | selkie_wall_worry          | Selkie: "Something scrapes behind my wall."
+P2.99 | F_DUAL + hooded_echo_hideout_path + selkie_wall_worry | I.echo_robe        | robe-curtained gap past the second torch
+P2.100| I.echo_robe (robe_worn)                         | psycorp_orders_heard       | townsfolk talk to "an Echo"
+P2.101| I.echo_robe (pocket slip 2-3-0-3) + Pier 1 booth | robe_number_known         | J.psycorp_line: "The tree keeps the rest. Same figures."
+P2.102| robe_number_known + psycorp_orders_heard + I.metal_detector | safe_opened     | dead tree by the beach booth; detector ping
 ```
 
 **Pier Echo fragments (P2.78) [PROPOSAL]:**
@@ -845,6 +864,9 @@ Every game can be skipped ("Let the machine play" = minimum tickets). Nothing re
 | I.juniper_poster | MISSING: JUNIPER poster (one tears loose) | R1.01 (P2.85) | Thread A | No |
 | I.nails / I.rope | Stair repair parts (Route 1; small, Revenant-carryable; planks stay in the world, hauled by Ezra's boy) | Brandy or Ezra; Pier 5 fishermen | P2.92 | Yes |
 | I.form_12 | Stair Repair form (Route 2) | R1.04 Bureau | P2.92 | Yes |
+| I.echo_robe | Hooded Echo robe (druid-style wrap) | R2.12 hideout (P2.99) | P2.100, P2.101 | No (worn/removed) |
+| I.robe_slip | Folded slip: 2-3-0-3 | robe pocket | P2.101, P2.102 | No |
+| J.selkie_room / J.psycorp_orders / J.psycorp_line / J.safe_order | Journal entries (v24) | P2.97, P2.100–P2.102 | Act 3 hooks | No |
 | I.liquid_lief | Liquid Lief sample jar [CANON product] | Pages' table (P2.77); cache (P2.79) | Optional restorative (one NPC calm, once); Mouth = drink (`lief_drunk`), else `lief_kept` | Yes (drink consumes it) |
 | J.liquid_lief / J.echo_fragments / J.echo_payroll | Liquid Lief; Echo fragments EF1–EF6; Echo payroll ledger (journal) | P2.77–P2.79 | P2.79; Endings 2, 3 | No |
 | I.fortune_ticket | Fortune ticket | R2.05 (P2.07) | P2.09, P2.23 | No |

@@ -318,6 +318,51 @@ vance: There always was. Someone keeps it swept.
 -> main
 ```
 
+### 1.22 Selkie in her room (P2.97–P2.98) [PROPOSAL]
+*Selkie: soft, old-fashioned, a little wry; Atlantean courtesy.*
+```
+:selkie_room
+selkie: You've let in the draught. Sit, if ghosts sit. The settee was a ship's rail once.
+:main
+1 The clock's stopped. -> selkie_clock [showonce]
+2 This chart? -> selkie_chart [showonce]
+3 What's that noise? -> selkie_wall
+4 Good night. -> exit
+:selkie_clock
+selkie: It stopped at twenty-three the night I came ashore. I haven't the heart to wind it.
+-> main
+:selkie_chart
+selkie: He marked it for me. "Past the second echo, keep left." I never go right.
+-> main
+:selkie_wall
+selkie: Scraping. Most nights. Someone is digging where no one lives.
+!selkie_wall_worry = 1
+-> main
+```
+
+### 1.23 The Watcher in the Echo robe (P2.100) [PROPOSAL]
+*Townsfolk speak to "an Echo": deference, fear, errands. The Watcher answers in one or two words or not at all; staying silent is always a safe choice.*
+```
+:pages_robed
+pages: [robe_worn == 1] Ah. You. Thursday's carry is in the third crate; mind the stencil.
+pages: The tree keeps the overflow. Same figures as always. Don't tell me them.
+!psycorp_orders_heard = 1
+-> exit
+:bureau_robed
+bureau_crab: [robe_worn == 1] Hooded party. No form. Not my desk. Next.
+-> exit
+:rowena_robed
+rowena: [robe_worn == 1] We don't lend to the cloth, dear. Your sort return books with soil in them.
+-> exit
+:ezra_robed
+ezra: [robe_worn == 1] Shovels again? Cash first, prayers after. Your lot still owes me for the last four.
+-> exit
+:gorm_robed
+gorm: [robe_worn == 1] Sit elsewhere, brother. The last of you that drank here asked about the Mercy's hold, and I didn't care for the asking.
+-> exit
+```
+Watcher (to the Revenant, robe on): *"Warm. Itches like guilt."*
+
 ### 1.12 Hiram Skiff & Morwenna Tide (canoe fishermen)
 - **"Row us?"** → P2.09
 - **"Strange catches?"** (1x) → Hiram: *"Caught something in a human coat once. Threw it back. It waved."* (name bank)

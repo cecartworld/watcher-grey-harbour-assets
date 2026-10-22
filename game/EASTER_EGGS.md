@@ -151,6 +151,13 @@ Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript befor
 | Vane's logbook entry: *"Dreamt of the ones beneath again. Cyan streets."* | Ep384 | PZ: J.vane_dream (P2.44) | Shed prop |
 | A gull ring on the flagpole stamped with coordinates (unreadable/smudged) | Ep386 | FL (don't solve) | Flagpole (built) |
 
+## Selkie's room & the Echo hideout (R2.12a–b, v24)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| A wedding-cake topper of two fish, one swimming away, on the driftwood table | Ep295 "Runaway Bride" | PZ: Selkie (P2.40) | Small prop |
+| Robe peg labels in the hideout read *"For the ones beneath"* | Ep384 (Vane's dreams) | FL | Decal |
+| Tide clock face stamped *PSY-CORP: Better Timing* | Buoy sticker ad (PSY-CORP slogan) | PZ: clock at 23 (P2.97) | Clock prop |
+
 ## Foot of the rock wall & cave (R2.11–R2.12)
 | Egg | Source | Tag | Reuse |
 |---|---|---|---|
