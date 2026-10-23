@@ -268,6 +268,34 @@ Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript befor
 | A wren nests in the umbrella-rib aerial | Bird naming (v32) | FL | Prop |
 | Vane's star named for her: *"Parva Vox"* on his chart | P2.187a | FL | Chart |
 
+## Lynn, Valiant, Ingrid, the Moon line, Mr. Nimbus & the overdue book (v33)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Lynn's apron pocket embroidery: a rosemaling flower, a tiny eye sewn in its middle | CEC Lynn ref + PSY-CORP eye logo | PZ: Jelly Joy (P2.152) | Texture |
+| Tavern staff board, old chalk: *"TERRIBLE LYNN: 6 plates"*, later *"TERRIFIC LYNN: 2"* | v33 | FL | Chalkboard |
+| Booth exchange card: *"Far Exchanges (by arrangement): CRATER, SATURN (disconnected), 1912 (no longer in service)"* | EGGS beach booth "left something in 1912" + Vane's Saturn number | PZ: P2.191 | Card prop |
+| Moon booth sign (binoculars): **TELLEFONE**, spelled like the beach one | EGGS R1.01 Ep19 | FL | Decal |
+| Valiant's tunic button: a five-pointed star with eight points on the back | Valiant ref 03 | FL (Act 3 open) | Prop |
+| Valiant's boot prints on the beach the first dawn start out of nowhere, in a circle of silver-white shells | P2.207 early clue | PZ: P2.207 | Decal |
+| Vane's almanac margin (P2.188): *"Small voice says silver ones Thursday. A red coat on the beach, also Thursday."* | P2.188 + P2.207 | PZ: P2.207 | Prop |
+| The spliced beach wire, bound in Mrs. Crumb's twine with a bowline (Gorm's knot, v32) | P2.205 | FL | Prop |
+| Ingrid's cart sign: *"Blumen · Flowers · Fleurs — no ghosts please"* (the "no ghosts" painted over after P2.198) | v33 | FL | Sign |
+| Ravenhill's soaked Times page: H12 *"Silversliver Seen Over the Fog Again"* | DIALOGUE §1A H12 | FL | Paper prop |
+| Little Rook's collar: a ship's anchor chain with a brass tag *"If found, return to Pier 2, Rookby"* | sea-creature-puppy/04 roped | FL | Model detail |
+| Salvoltar's ticket in Cookie's apron: *"YOUR FORTUNE IS COMING. INSERT 2 GROTEN."* | Salvoltar P2.07 | FL | Prop |
+| A crow on the Watcher's bench with a Groten in its beak and a Jelly Joy wrapper in its nest | P2.197 + P2.152 | FL | Bird anim |
+| Rowena's overdue board: a tally in chalk under *"W. (Pier 3)"*, the marks grouped in feather shapes | P2.209 + CORVID ref §V.2 | FL | Board prop |
+| The returns-slot card in the book: *"T. (Pier 3 bench)"*, then *"W."*, then *"W."*, *"W."*, *"W."*... | P2.208 | FL | Card prop |
+| A Bureau-Crab overdue slip pinned to his bench, stamped twice (P2.87) | P2.87 | FL | Decal |
+| Muninn (memory) perched on the book on the bench; Huginn pecks at the overdue slip | Huginn/Muninn canon + CORVID ref §III | FL | Bird pose |
+| Tobias's book open at the page the Watcher underlined (P2.180 margins) | ref video + P2.180 | PZ: P2.180 | Book prop |
+| Nimbus's calling card, left on the bench: blank, except one printed word, *"AM."* | ref video | FL | Card prop |
+| Two lamps on the Pier 3 rail lit at once only when Nimbus passes (Eyes in Pairs) | CORVID ref §V.7 | FL | Lamp state |
+| Papers scatter on the boards as he walks, with no wind (Sound of Wings Without Birds) | CORVID ref §V.6 | FL | Ambient |
+| On fog nights after P2.204, a cloud over Pier 3 holds a faint eye for one second | P2.204 | FL (Act 3 open) | Sky billboard |
+| Ingrid, the first time she sees him: *"Ach. Even the weather walks here."* | v33 Ingrid | FL | Bark |
+| The Times small ads: *"Wanted, facts. Apply in person, Pier 3. No rumours."* | v33b | FL | Paper prop |
+
 ## Lighthouse great glass & far views (v26b)
 | Egg | Source | Tag | Reuse |
 |---|---|---|---|
