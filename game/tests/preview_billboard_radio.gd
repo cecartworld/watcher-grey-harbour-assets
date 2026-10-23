@@ -28,6 +28,10 @@ func _run() -> void:
 	# billboard texture coords -> world: u right (from viewer), v down. face spans 6 x 3
 	var uv := func(u: float, v: float) -> Vector3: return face - bx * (u - 0.5) * 6.0 + Vector3(0, (0.5 - v) * 3.0, 0)
 	var small: Vector3 = uv.call(0.664, 0.86); var eye: Vector3 = uv.call(0.164, 0.47)
+	var sky := {
+		"billboard_sky_far": [face + fz * 26.0 + bx * 6.0 + Vector3(0, -0.8, 0), face + Vector3(0, 1.2, 0), 50.0],
+		"billboard_sky_up": [face + fz * 7.0 + Vector3(0, -2.6, 0), face + Vector3(0, 2.4, 0), 60.0],
+		"billboard_sky_low": [face + fz * 12.0 + Vector3(0, -1.6, 0), face + Vector3(0, 1.8, 0), 55.0]}
 	var angles := {
 		"billboard_wide": [face + fz * 13.0 + bx * 4.0 + Vector3(0, 0.2, 0), face, 55.0],
 		"billboard_front": [face + fz * 6.5, face, 50.0],
@@ -41,4 +45,7 @@ func _run() -> void:
 		m.day_night.set_period(period, true)
 		for i in 20: await process_frame
 		for k in angles: await _shot(world, "%s/%s_%s.png" % [o, k, period], angles[k])
+		for k in sky:
+			p.set_murk(0.0); await _shot(world, "%s/%s_%s_before.png" % [o, k, period], sky[k])
+			p.set_murk(1.0); await _shot(world, "%s/%s_%s_after.png" % [o, k, period], sky[k])
 	quit()

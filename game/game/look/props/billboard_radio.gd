@@ -45,10 +45,32 @@ func _ground(w: Node3D, p: Vector3) -> float:
 		ex.append(h.rid)
 	return 0.0
 
-func _mat(c: Color, metal := 0.0, rough := 0.9, tex: String = "") -> StandardMaterial3D:
-	var m := StandardMaterial3D.new(); m.albedo_color = c; m.metallic = metal; m.roughness = rough
-	if tex != "": m.albedo_texture = load(DIR + tex); m.uv1_triplanar = tex == "wood_weathered.png"
-	return m
+## Murk material (prop_murk.gdshader): scene-fog colour fade + slight desaturation; all props share the list so
+## _process can follow day_night's fog colour. strength 0 = the pre-fix look (previews only).
+var murk_mats: Array[ShaderMaterial] = []
+var murk_strength := 1.0
+func _mat(c: Color, metal := 0.0, rough := 0.9, tex: String = "") -> ShaderMaterial:
+	var m := ShaderMaterial.new(); m.shader = load(DIR + "prop_murk.gdshader")
+	m.set_shader_parameter("tint", c); m.set_shader_parameter("metal", metal); m.set_shader_parameter("rough", rough)
+	m.set_shader_parameter("use_tex", tex != "")
+	if tex != "": m.set_shader_parameter("albedo_tex", load(DIR + tex)); m.set_shader_parameter("triplanar", tex == "wood_weathered.png")
+	murk_mats.append(m); return m
+
+func _fog_color() -> Color:
+	var env: Environment = null
+	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
+	if cam and cam.environment: env = cam.environment
+	elif is_inside_tree() and get_world_3d() and get_world_3d().environment: env = get_world_3d().environment
+	if env and env.fog_enabled: return env.fog_light_color
+	return Color(0.62, 0.63, 0.66)
+
+func set_murk(k: float) -> void:
+	murk_strength = k
+	for m in murk_mats: m.set_shader_parameter("strength", k)
+
+func _process(_d: float) -> void:
+	var c := _fog_color()
+	for m in murk_mats: m.set_shader_parameter("murk_color", c)
 
 func _box(par: Node3D, nm: String, size: Vector3, pos: Vector3, mat: Material) -> MeshInstance3D:
 	var mi := MeshInstance3D.new(); var bm := BoxMesh.new(); bm.size = size; mi.mesh = bm
@@ -62,8 +84,8 @@ func _cyl(par: Node3D, nm: String, r: float, h: float, pos: Vector3, mat: Materi
 ## Readable face: unshaded-ish textured quad, no hatch, sits just proud of its backing.
 func _face(par: Node3D, nm: String, tex: String, size: Vector2, pos: Vector3) -> MeshInstance3D:
 	var mi := MeshInstance3D.new(); var qm := QuadMesh.new(); qm.size = size; mi.mesh = qm
-	var m := StandardMaterial3D.new(); m.albedo_texture = load(DIR + tex); m.roughness = 1.0; m.metallic_specular = 0.1
-	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	var m := _mat(Color(1, 1, 1), 0.0, 1.0, tex)
+	m.set_shader_parameter("rim", 0.0)   # flat card: no fringe term, distance murk only
 	mi.material_override = m; mi.position = pos; mi.name = nm
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; mi.add_to_group("gh_no_hatch")
 	par.add_child(mi); return mi
@@ -85,6 +107,7 @@ func _billboard(w: Node3D) -> void:
 	f.rotation.y = PI   # quad front faces +z; turn it to face the town (-z side of the board)
 
 func _radio(w: Node3D) -> void:
+	var first := murk_mats.size()
 	radio = Node3D.new(); radio.name = "Aetherphone"; add_child(radio)
 	radio.position = RADIO_POS + Vector3(0, _ground(w, RADIO_POS), 0); radio.rotation.y = RADIO_YAW + PI
 	var wood := _mat(Color(1, 1, 1), 0.0, 1.0, "wood_weathered.png")
@@ -114,6 +137,8 @@ func _radio(w: Node3D) -> void:
 	_cyl(radio, "AerialMast", 0.008, 1.1, Vector3(0.22, top + 0.97, -0.08), brass)
 	_cyl(radio, "AerialSpreader", 0.006, 0.42, Vector3(0.22, top + 1.45, -0.08), brass, Vector3(0, 0, PI / 2))
 	_cyl(radio, "AerialCoil", 0.03, 0.08, Vector3(0.22, top + 0.48, -0.08), _mat(Color("#6e4a2c"), 0.6, 0.5))
+	for i in range(first, murk_mats.size()):   # alley set, seen close: same murk, a touch less desaturation
+		murk_mats[i].set_shader_parameter("desat", 0.12); murk_mats[i].set_shader_parameter("near_clear", 2.5)
 
 func report() -> Dictionary:
 	return {"billboard": billboard.global_position if billboard else null, "radio": radio.global_position if radio else null,
