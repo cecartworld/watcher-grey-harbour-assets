@@ -23,6 +23,7 @@ func _run() -> void:
 	GHNpcHooks.attach(world)
 	for i in 10: await physics_frame
 	var a: GHAlleyMood = GHAlleyMood.attach(world)
+	for i in 3: await process_frame
 	print("[alley] ", a.report())
 	var withb := []
 	for s in a.strip:
@@ -50,6 +51,7 @@ func _run() -> void:
 			for i in 3: await process_frame
 			var l0 := await _shot(world, "%s/%s_%s_before.png" % [o, k, period], angles[k])
 			GHAlleyMood.attach(world)
+			for i in 3: await process_frame
 			var l1 := await _shot(world, "%s/%s_%s_after.png" % [o, k, period], angles[k])
 			print("[alley] %s %s lum before %.4f after %.4f (%+.1f%%)" % [k, period, l0, l1, (l1 - l0) / max(l0, 0.0001) * 100.0])
 	quit()

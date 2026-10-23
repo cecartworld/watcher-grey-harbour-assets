@@ -11,6 +11,9 @@ const DIR := "res://game/look/alley/"
 const TREE_COLS := [Color("#1f2622"), Color("#232a27"), Color("#262b24"), Color("#1d2324")]
 const SCRAPS := ["scrap_frog.png", "scrap_h35.png", "scrap_h36.png", "scrap_bill.png"]
 const GLOW := Color("#a9c7bd")
+const WIN_CLEAR := 2.6                  # no pine this close (xz) to any of Watcher's cliff windows
+const GLOW_CLEAR := Vector2(-45.0, -30.0)   # open clearing so the Woods glow reads from the path
+var built := false
 var world: Node3D
 var fol: GHCliffFoliage
 var strip: Array = []    # [{x, face: Vector3, n: Vector3, back: Vector3 or null}]
@@ -24,7 +27,8 @@ static func attach(w: Node3D) -> GHAlleyMood:
 	if m.has_node("AlleyMood"): return m.get_node("AlleyMood")
 	if not m.has_node("CliffFoliage"): return null
 	var a := GHAlleyMood.new(); a.name = "AlleyMood"; a.world = w; a.fol = m.get_node("CliffFoliage")
-	m.add_child(a); a._build()
+	m.add_child(a)
+	a._build.call_deferred()   # after GHCliffWindows / GHPropDressing attach, so pines can keep clear of their windows
 	return a
 
 static func remove(w: Node3D) -> void:
@@ -50,7 +54,19 @@ func _build() -> void:
 			n = n.normalized() if n.length() > 0.1 else Vector3(0, 0, -1)
 			strip.append({"x": x, "face": h.position, "n": n, "back": _back(h.position, n)})
 		x += 3.0
-	_trees(); _fog(); _glow(); _scraps()
+	_trees(); _fog(); _glow(); _scraps(); built = true
+
+## Watcher's GHCliffWindows (if attached): keep every window + its lamplight clear of pines.
+func _blocks_window(p: Vector3) -> bool:
+	var cw = world.main.get_node_or_null("CliffWindows")
+	if cw == null or cw.get("windows") == null: return false
+	for w in cw.windows:
+		var wp: Vector3 = w.pos
+		if Vector2(p.x - wp.x, p.z - wp.z).length() < WIN_CLEAR: return true
+		# also off the window's line of sight out across the alley (3 m in front of it)
+		var f: Vector3 = wp + (w.normal as Vector3) * 3.0
+		if Vector2(p.x - f.x, p.z - f.z).length() < WIN_CLEAR: return true
+	return false
 
 func _trees() -> void:
 	var rng := RandomNumberGenerator.new(); rng.seed = 1840
@@ -59,6 +75,7 @@ func _trees() -> void:
 	for s in strip:
 		if rng.randf() > 0.55: continue
 		var p: Vector3 = s.face + s.n * rng.randf_range(1.6, 2.4) + Vector3(rng.randf_range(-1.0, 1.0), 0, 0); p.y = 0.0
+		if _blocks_window(p) or (p.x > GLOW_CLEAR.x and p.x < GLOW_CLEAR.y): continue
 		if fol.spot_ok(p, 0.6, hp): pts.append([p, rng.randf_range(1.8, 2.6)])
 	var cone := CylinderMesh.new(); cone.top_radius = 0.0; cone.bottom_radius = 0.9; cone.height = 2.2; cone.radial_segments = 7; cone.rings = 1
 	var tr := CylinderMesh.new(); tr.top_radius = 0.08; tr.bottom_radius = 0.14; tr.height = 1.0; tr.radial_segments = 5; tr.rings = 1
