@@ -122,6 +122,7 @@ static func attach(world: Node3D) -> Array:
 	GHPropDressing.attach(world)  # CEC 22 Oct: the 39 free shortlist props (MultiMesh, no shadows, keep-out zones; typewriters hidden)
 	GHTroupeCamp.attach(world)    # CEC 22 Oct: forest behind the Troupe coach, fire pit + log seats, band stage (static, MultiMesh)
 	if GHWorldDetail.enabled(): GHWorldDetail.attach(world)   # CEC 23 Oct: detail pass 1 (rooftops, pier, sheds/fences, Woods edge; MultiMesh)
+	if GHCarnivalPier.enabled(): GHCarnivalPier.attach(world)   # CEC 23 Oct: Act 3 Ferris wheel + carnival slots on the Middle pier (hidden until Act 3)
 	if GHAlleyMood.enabled(): GHAlleyMood.attach(world)   # CEC 22 Oct: Grey Harbour Alley + Woods mood (art only: pines, fog, glow, Times scraps)
 	if GHBillboardRadio.enabled(): GHBillboardRadio.attach(world)   # CEC 22 Oct: MEAT Clown billboard + Vane's Aetherphone (art only)
 	var buoy = main.get_meta("layout_buoy") if main.has_meta("layout_buoy") else null
