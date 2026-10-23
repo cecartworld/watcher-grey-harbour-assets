@@ -37,6 +37,7 @@ func _ready() -> void:
 	GHWorldV2.apply(main)                 # Bureau sand/shading, orange-red crabs, north peninsula + beam          # CEC v2 look + 1.905 m (pier NPC and Act 3 body: same node)
 	GHLayoutV3.apply(main)                # CEC 16 Oct layout: lighthouse west, 2.5 ft Bureau by the bench, 3 piers, buoy + Sirena, far whale
 	GHStorefronts.attach(main, player)     # storefront see-through near the Times / Arcade / Tavern doors (fc6a02f)
+	GHCrosshatch.apply(main)              # CEC 22 Oct crosshatched-ink texture layer (overlay only; GH_CROSSHATCH=0 off)
 
 ## Pin the camera at pos looking at look_at_pt (world coords of the demo).
 func set_camera(pos: Vector3, look_at_pt: Vector3, fov := 55.0) -> void:
