@@ -31,7 +31,16 @@ const EMBER := Color("#d8742c")
 ## until that moment the magic happens." A dense pine + undergrowth screen across the beach between the camp (x > 43)
 ## and Vane's red stilt shack (x ~15). It runs from the dry sand (z SCREEN_Z.x) up to the cliff foot, leaving the wet
 ## shoreline strip below SCREEN_Z.x open as the walkable beach route, and the cliff-path foot (SCREEN_KEEP) clear.
-## Visual only - NO colliders, so it can never trap the player.
+## CEC 23 Oct ("I like that idea"): the screen is now SOLID (one StaticBody of merged box strips over the band, leaving
+## the cliff-path foot, the telephone booth pocket and a lane in from Vane's side to the Bureau of Sand open), and the
+## shoreline route is a DOGLEG: two staggered scrub wings run seaward from the screen - wing A (shack side) from the
+## screen down to z WING_A.z, wing B (camp side) from the water's edge up to z WING_B.w - so the walk goes round A at
+## the tide line, north up a short corridor, then east through the gap past the booth. No straight sightline survives.
+const WING_A := Vector4(34.4, 36.4, 15.0, 25.8)     # x0, x1, z0, z1 (the beach boulder at x 38-40.5, z 17 narrows the corridor)
+const WING_B := Vector4(39.6, 41.6, 5.5, 20.6)
+const BUREAU_LANE := Vector4(35.0, 40.3, 29.6, 32.2) # walk-in lane to the Bureau of Sand from the shack side
+const COL_Y := Vector2(-2.5, 3.6)
+const FOLIAGE_COL_GROUP := "gh_foliage_col"   # solid-foliage blockers: dressing clearance checks treat them as planting, not props
 const SCREEN_X := Vector2(36.0, 41.6)
 const SCREEN_Z := Vector2(25.8, 44.5)
 const SCREEN_KEEP := [[Vector2(35.5, 46.5), 2.6]]   # foot of the cliff path ramp (x 34-38, z 44-48)
@@ -47,6 +56,8 @@ var stage_pos := Vector3.ZERO
 var seats: Array = []
 var light: OmniLight3D
 var colliders := 0
+var screen_col: StaticBody3D
+var screen_col_boxes := 0
 var _t := 0.0
 var _rng := RandomNumberGenerator.new()
 
@@ -154,6 +165,20 @@ func _screen() -> void:
 				elif clear_at(p, 0.35): screen_bushes.append([p, srng.randf_range(0.8, 1.15), srng.randf_range(0.9, 1.35)])
 			z += SCREEN_STEP
 		x += SCREEN_STEP * 1.1; row += 1
+	for wing in [WING_A, WING_B]:   # seaward scrub wings (wet sand allowed; skip solid props)
+		var wx: float = wing.x; var r2 := 0
+		while wx <= wing.y:
+			var wz: float = wing.z + (0.4 if r2 % 2 else 0.0)
+			while wz <= wing.w:
+				var g := _ground(wx + srng.randf_range(-0.2, 0.2), wz + srng.randf_range(-0.2, 0.2))
+				if g and String(g.collider.name) == "GH_COL_Land":
+					var p: Vector3 = g.position
+					if (r2 + int(wz * 1.25)) % 3 != 0:
+						screen_trees.append([p, srng.randf_range(1.4, 1.9)])
+					screen_bushes.append([p + Vector3(srng.randf_range(-0.3, 0.3), 0, srng.randf_range(-0.3, 0.3)), srng.randf_range(0.75, 1.0), srng.randf_range(0.9, 1.3)])
+				wz += SCREEN_STEP
+			wx += 0.9; r2 += 1
+	_screen_colliders()
 	var cone := CylinderMesh.new(); cone.top_radius = 0.0; cone.bottom_radius = 1.0; cone.height = 1.6; cone.radial_segments = 6; cone.rings = 1
 	var trunk := CylinderMesh.new(); trunk.top_radius = 0.07; trunk.bottom_radius = 0.13; trunk.height = 1.0; trunk.radial_segments = 5; trunk.rings = 1
 	var sph := SphereMesh.new(); sph.radius = 1.0; sph.height = 2.0; sph.radial_segments = 7; sph.rings = 3
@@ -172,6 +197,39 @@ func _screen() -> void:
 		var b: Array = screen_bushes[i]
 		under.multimesh.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(b[1], b[2], b[1] * 0.9)).rotated(Vector3.UP, i * 1.1), b[0] + Vector3(0, b[2] * 0.6, 0)))
 		under.multimesh.set_instance_color(i, UNDER[i % UNDER.size()])
+
+## solid screen: merged box strips per 0.8 m column over the band + both wings, one StaticBody (cheap on phones)
+func _cell_open(x: float, z: float) -> bool:
+	var q := Vector2(x, z)
+	if q.distance_to(SCREEN_KEEP[0][0]) < SCREEN_KEEP[0][1] + 0.5: return true          # cliff-path foot
+	if q.distance_to(Vector2(39.5, 25.5)) < 2.0 and z < 27.6: return true                # telephone booth pocket
+	if q.distance_to(Vector2(38.9, 30.8)) < 1.5: return true                             # Bureau of Sand
+	if x >= BUREAU_LANE.x and x < BUREAU_LANE.y and z >= BUREAU_LANE.z and z < BUREAU_LANE.w: return true
+	return false
+
+func _cell_solid(x: float, z: float) -> bool:
+	if x >= SCREEN_X.x and x < SCREEN_X.y + 0.01 and z >= SCREEN_Z.x and z < SCREEN_Z.y: return not _cell_open(x, z)
+	for wg in [WING_A, WING_B]:
+		if x >= wg.x and x < wg.y and z >= wg.z and z < wg.w: return true
+	return false
+
+func _screen_colliders() -> void:
+	screen_col = StaticBody3D.new(); screen_col.name = "ScreenCol"; screen_col.add_to_group(FOLIAGE_COL_GROUP)
+	add_child(screen_col); colliders += 1
+	const C := 0.4
+	var x := WING_A.x
+	while x < SCREEN_X.y:
+		var z := WING_B.z; var run0 := INF
+		while z <= SCREEN_Z.y + C:
+			var solid := z < SCREEN_Z.y and _cell_solid(x + C / 2.0, z + C / 2.0)
+			if solid and run0 == INF: run0 = z
+			elif not solid and run0 != INF:
+				var cs := CollisionShape3D.new(); var sh := BoxShape3D.new()
+				sh.size = Vector3(C, COL_Y.y - COL_Y.x, z - run0); cs.shape = sh
+				cs.position = Vector3(x + C / 2.0, (COL_Y.x + COL_Y.y) / 2.0, (run0 + z) / 2.0)
+				screen_col.add_child(cs); screen_col_boxes += 1; run0 = INF
+			z += C
+		x += C
 
 ## approximate foliage volumes of the screen (for sightline checks): is world point q inside any screen crown/bush?
 func screen_occludes(q: Vector3) -> bool:
