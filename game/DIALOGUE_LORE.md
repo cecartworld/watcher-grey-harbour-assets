@@ -831,7 +831,7 @@ woods: KEEPER.
 !J.woods_keeper = 1
 -> exit
 ```
-Watcher at the tree line (spirit sight): *"They're standing very straight. Like they're queueing."* · Revenant after the answer: *"It didn't speak. It remembered at me."*
+Watcher at the tree line (spirit sight): *"They stand so still... like people waiting to be called home."* · Revenant after the answer: *"It didn't speak. It remembered at me."*
 
 ### 1.36 Mrs. Crumb's store, the Sasquatch Surfers and Sir Reginald (P2.158–P2.162) [PROPOSAL v29b]
 *Mrs. Hepzibah Crumb: 1870s shopkeeper, Yorkshire-thrifty, counts everything twice. Surfers: four tall, mellow, anachronistic beach-folk (the year floats): Big Dune (leader), Kelpie (giggles), Old Mossback (sage), Tiny (huge).*
@@ -884,10 +884,230 @@ mossback: The woods taught us to leave before we're seen, little brother. The se
 !surfers_swimming = 1
 -> exit
 ```
-- Watcher, watching four huge shapes splash off into the black: *"...That's one way to end a conversation."*
+- Watcher, watching four huge shapes splash off into the black: *"...Gone into the black water. Some leave the way they came."*
 - Sir Reginald (walrus): *"Hrrumph."* (tired) · *"HRRUMPH."* (fed) · belch, flipper wave.
 - Walrus Society secretary, later: *"Sir Reginald! He's been ashore? And none of us saw? Miss Pemberton, the Polaroids!"*
 - Revenant to the Surfers: *"You can SEE me?"* · Mossback: *"Since you came over the hill, little brother. You hum."*
+
+### 1.37 Vane's radio (P2.163–P2.168) [CANON v30; PROPOSAL]
+*Vane: dreamy stargazer. Ffoulkes: Edwardian liner Marconi man, clipped. Ma Tregarthen: 1860s Cornish trawler skipper, salty-warm. Capt. Obadiah Fell: 1840s Nantucket whaler, scripture and dread. Helena Vesper: 1910s rig wireless operator, dry and overworked.*
+```
+:vane_radio
+vane: The Aetherphone. She talks to ships, and on clear nights the ships talk back.
+1 Play some music. -> radio_music
+2 Call a ship. -> radio_ships
+3 What's band B? -> radio_bandb
+4 Leave it. -> exit
+:radio_music
+vane: Pick a number. Any number this harbour's given you.
+-> vane_radio
+:radio_ships
+vane: Call-signs are on the harbour master's board. Tell me one.
+1 Gloriana. -> ship_gloriana
+2 Brave Agnes. -> ship_agnes
+3 Patience. -> ship_patience
+4 Never mind. -> vane_radio
+:ship_gloriana
+ffoulkes: Gloriana to shore. Do go on, shore.
+ffoulkes: A grey sloop crossed our bows at dusk. No lights. Painted name not its own, I'd wager. Most irregular.
+!J.ship_contact_1 = 1
+-> vane_radio
+:ship_agnes
+tregarthen: Agnes here, my lover. Nets full again, and not with fish. Bottles. Little green bottles, hundreds, all from north of that rig.
+tregarthen: Liquid Lief, it says. Liquid nothing, I say. Crab won't touch 'em.
+!J.ship_contact_2 = 1
+!J.lief_drift = 1
+-> vane_radio
+:ship_patience
+fell: Patience answering. The Lord made the deep, and something down there sings in it.
+fell: A woman, under your buoy. She is not singing. She counts. I heard her reach eight, and stop.
+!J.ship_contact_3 = 1
+-> vane_radio
+:radio_bandb
+vane: Nothing on B. Nothing anyone talks about.
+-> vane_radio
+:rig_line
+helena: Rig to Lab. It's raining frogs again. Twenty-three percent.
+lab: Noted. Phase 3 Lief batch to the Echoes, new moon, usual drop.
+helena: And Subject B?
+lab: Still counting. Tell the Director he's at eight.
+helena: Copy. And don't let the tourists drink the green.
+!rig_line_heard = 1
+!J.rig_line = 1
+-> exit
+:rig_morse
+helena: Who is this? This is a closed line.
+helena: ...Is this the Woods again? I told you. We don't have anything else for you.
+-> exit
+```
+- Music channels: **0888** *"From the Grand Saloon of the RMS Ophelia: Mr. Ingleby at the pianoforte!"* · **1840** ghost crew shanty, *"Haul away for Grey Harbour, where the dead men pay their fare"* · **1920** *"The Harbour Hot Five, live and loud, keep your feet moving!"* · **0023** theremin-like hymn, no announcer (Mister Bones's musical saw) · **0451** *"It's the MEAT Clown Radio Hour! Good food, good fun, good grief!"*
+- Silversliver nights: Vane: *"Leave it. It's company."*
+
+### 1.38 The Eighth Passengers and Absalom Wick (P2.169–P2.173) [PROPOSAL v31]
+*The Eighth Passengers. Dr. Ambrose Fennimore: pump organ + concertina, 1840s medicine-show barker, florid. Lottie "Larkspur" Fennimore: fiddle, chant-leader, quiet, sea-wise. Mister Bones: bones, washboard, musical saw, deadpan (a ghost). Hezekiah Drum: bass + frame drum, Methodist hymn-shouter. Little Wren: penny whistle, jaw harp, seashell horn, a child who speaks only in rhyme. Absalom Wick: 1840s coachman, gravel-voiced Yorkshire.*
+```
+:troupe_porch
+fennimore: Gather round, gather round! Admission free, applause compulsory!
+1 What are you playing? -> troupe_tune
+2 Why live in a coach? -> troupe_coach
+3 Who's in the boat? -> troupe_boat
+4 I'll listen a while. -> exit
+:troupe_tune
+larkspur: Something new. It came in on the tide this morning. Hum it with us: oh-ay, oh-ay, the grey comes in.
+drum: AND THE GREY GOES OUT! Amen!
+wren: Tap your toe and tap your heel, the sea will tell you what is real.
+!J.troupe_tune_n = 1
+-> troupe_porch
+:troupe_coach
+fennimore: Found her empty, sir! Four bedrooms, a parlour and a porch: a palace on wheels that has forgotten wheels.
+bones: Rent's cheap. Ghosts pay the rest.
+-> troupe_porch
+:troupe_boat
+bones: Mr. Wick. Drove this coach. Still won't come aboard it.
+-> troupe_porch
+:troupe_wait_sirena
+larkspur: There's a lady out there who knows this one. We'll wait.
+-> exit
+:troupe_duet
+larkspur: Hush. She's taking the high part.
+sirena: (from the sea) ...eight ships out, and seven home...
+drum: Glory! She sings flat on purpose, you know. To keep us honest.
+!sirena_duet_heard = 1
+-> exit
+:wick_hull
+wick: Mind your head. Mind my head too, it's all I've got left.
+wick: Eighteen forty-two. Last run of the Overland. Passengers wanted to see the sea. Storm came. Horses bolted.
+wick: Everyone says the sea. It weren't the sea. Them horses ran straight into the Woods and didn't stop.
+wick: Passengers stayed in the coach. I stayed in this boat. A driver don't sleep in his passengers' beds.
+!J.wick_tale = 1
+!has_coach_horn = 1
+-> exit
+:troupe_reveal
+fennimore: You've been hearing us the whole time, friend. Who did you think was playing?
+bones: Every step you took, we took the beat.
+wren: From the very first page to the very last light, we played you along by day and by night.
+!troupe_soundtrack_reveal = 1
+-> exit
+```
+```
+:fennimore_tonic
+fennimore: (at the organ, quietly) I sold a tonic once. Dr. Fennimore's Restorative. Sugar, river water and confidence.
+fennimore: I put out a free table. One spoon each, no charge. They queued round the square for the second spoon.
+fennimore: Now I see those PSY-CORP lads with their free Lief, and I know whose trick it is. Mine.
+!J.fennimore_tonic = 1
+-> exit
+:lottie_book
+lottie: Every chant in here, she sang to me first. I only write down the answers.
+lottie: She's counting to something. When she gets there, I'll tell you. Not before.
+!J.lottie_chantbook = 1
+-> exit
+:bones_ghost
+bones: Ah. You've got the grey eyes on. Yes. Eighth passenger. Never got off.
+bones: Storm took me, kept the seat warm. Best seat in the house.
+!bones_ghost_seen = 1
+!J.eighth_passenger = 1
+-> exit
+:hezekiah_beat
+hezekiah: The night the horses ran, I heard it from the trees. Two, three, nought, three.
+hezekiah: The trees beat it first. I only answered. And I've answered every night since. Amen!
+!J.hezekiah_beat = 1
+-> exit
+:wren_rhyme_1
+wren: Ragtime, ragtime, all gone wrong: nought for the road and eight for the song.
+!J.wren_rhyme_1 = 1
+-> exit
+:wren_rhyme_2
+wren: Jazz on the wire, played back slow: four for the horses that wouldn't go, two for the feet in the sand below.
+!J.wren_rhyme_2 = 1
+-> exit
+:radio_0842
+passenger_a: (faint, cheerful) Are we nearly there? I do so want to see the sea.
+passenger_b: Driver says another mile. He's said that since Tuesday.
+!radio_0842 = 1
+!J.passengers_channel = 1
+-> exit
+```
+- Summoned by the horn: Hezekiah blows Wick's post horn, then thumps the bass drum: *"All aboard that's coming aboard!"*
+
+- Revenant on the porch: *"They're playing my walking music."* · Watcher: *"Walking music... I suppose every ghost keeps a tune."*
+
+### 1.39 Marginalia, Folding The Fog, sailor talk and Mr. Corbie (P2.180–P2.183) [CEC spec v32; PROPOSAL]
+**Marginalia placement (30 notes, 9 groups; quotes are CEC's own spec lines):**
+| Group (notes) | Where | Clue? |
+|---|---|---|
+| Salvoltar (1, 10, 16, 24) | Arcade almanacs on the Library's "prophecy" shelf; 24 in the Watcher's book | *"You will find what you seek. It will not want to be found."* (flavour) |
+| MEAT Clown / Tavern promos (2, 9, 13, 18, 25, 27) | cookbooks, the Tavern menu book | the MEAT-like PIE (???) promo (canon card) |
+| PSY-CORP (3, 11, 17, 23) | science shelf; 23 tiny (loupe) | door-codes note → Sea Lab door (CS.20 tie) |
+| Library / bureaucracy (4, 12, 19, 26) | returns ledger, overdue books | *"checked out before it was printed"* → P2.111 |
+| Local ads (5, 15, 29) | newspaper bound volumes | surf-lessons ad (Bureau-Crabs) |
+| Cult / telephone booth (7, 14, 21, 28) | phone directory, Echo pamphlets | breathing booth → P2.101 |
+| Beach oddities (6, 20) | natural-history shelf | frozen-man note (Stories Bite Back egg) |
+| Finkman products (8, 22) | almanac adverts | Laughter in a Bottle stamp |
+| Final intrusion (30) | appears in every book after 29 read | Act 3 hook |
+**The Watcher's own margins (paraphrase of the book's beats, never quoted):** beside the long unlucky days: *"Luck is a tide. I've seen it come in for stranger men."* · beside the great fish: *"Some things are only caught by being held."* · beside the sharks: *"The money is where the fish was lashed."* (clue) · beside the walk home: *"Count the lamps on the Alley; the last isn't ours."* (clue)
+
+**Folding The Fog poems (CEC's own; placed as eggs / clue verses, text unchanged):**
+1. *The moon curves differently tonight...*: Lottie's chant book, the page Sirena answered (P2.176).
+2. *The wooden heart washed ashore again...*: tideline wash-up egg (archive The Wooden Heart).
+3. *The aurora wrote: check the water...*: minstrels' ballad on a Mid-Day Aurora day (P2.120 flavour).
+4. *Selkie sells pearls at market...*: chalked under the Curio City Curio Shop's pearl tray (egg only).
+5. *The gulls spelled STAY in the sky...*: sky billboard + Times filler H44.
+6. *This compass tastes lies...*: journal line on the first lie-compass use (`I.watcher_compass`).
+7. *A brass robot stepped from a whale...*: Eighth Passengers' porch verse (archive Made Of Brass).
+8. *The lighthouse writes yesterday...*: Hawthorne's lamp-room wall, pencilled (P2.136 room).
+9. *The telephone booth sank into the sand...*: Vane's radio static on fog nights, read by Helena by mistake (P2.166 flavour).
+10. *Crabs spelled WAIT in the sand...*: Bureau of Sand: crabs spell WAIT when the player Anchors there 10 s (gag).
+```
+:gorm_knots
+gorm: Bowline. King of knots. Working end, standing part, and the bight between 'em.
+gorm: Rabbit comes up the hole, round the tree, back down the hole. Belay that face, it's only rope.
+1 Show me again. -> gorm_knots
+2 I've got it. -> exit
+:corbie_window
+corbie: Evenin', sir in the glass. Mind the step, you never do.
+corbie: Tavern says the trees counted to eight last night. Tavern says a lot. I just sweep.
+!met_corbie = 1
+-> exit
+```
+- Sailor flavour lines (add to existing barks, no canon lines changed): Rummage: *"Avast heaving! You'll have her a-cockbill and me in the bilge."* · Pier 2 pirate: *"Ready about! Mind the boom, ye lubber."* · Gorm: *"She's not adrift. She's waiting. Like me."* · fisherman: *"Bar's shoaled again. Ships'll touch bottom off the harbour mouth."*
+
+**Watcher voice check (spec VI: slow, weathered, melancholic, warm but distant; never theatrical/commercial/aggressive). Notes only, nothing rewritten:**
+- Fits: *"Nothing on this pier is free."* · *"Heavy as a sermon. Who drowns a typewriter?"* · *"An old man. A boat. No fish."*
+- **Softened v32b (CEC approved):** five quippy Watcher lines (v28b humanfish, v28c spirit sight, v29 tree line, v29c Surfers swim, v31 porch) rewritten to the slow, melancholic voice; meaning and clues kept.
+- Canon *"grumbling The fish took longer than the book did."*: the stage direction "grumbling" leans away from "never aggressive"; flag only.
+
+### 1.40 Jenny Wren and the star-man (P2.184–P2.188) [PROPOSAL v32b]
+```
+:wren_rig
+wren: Jenny Wren, over again, calling the star-man up in his den.
+wren: He tells me the stars and I tell him the sea; he doesn't know her and she isn't me.
+!J.wren_starman = 1
+-> exit
+:vane_small_voice
+vane: There's a small voice on six-oh-six. Only speaks in rhyme. I tell her the stars.
+vane: One doesn't ask the stars their names; one gives them.
+!J.vane_small_voice = 1
+-> exit
+:vane_ask_whistle
+vane: Small voice, would you... whistle for me? Just once?
+wren: One for the star-man, short and sweet: a penny tune with a skipping beat.
+!wren_vane_linked = 1
+1 Tell them. -> wren_vane_tell
+2 Keep it. -> wren_vane_keep
+:wren_vane_tell
+vane: The little one from the coach? All this time? Well. I'll bring the good telescope.
+!wren_vane_met = 1
+-> exit
+:wren_vane_keep
+vane: Goodnight, whoever you are. You're the best of my friends.
+wren: Goodnight, star-man, high in the blue: the best of my friends is whoever is you.
+!wren_vane_secret_kept = 1
+-> exit
+:wren_forecast
+wren: The silver ones hum in the dunes tonight; tomorrow they'll come with the fog and the light.
+!J.silversliver_forecast = 1
+-> exit
+```
 
 ### 1.27 Tourists (baseline regulars + waves 1–5) [PROPOSAL v26c]
 *Baseline tourists (every 3rd Day from Act 1) keep the canon barks in §2 (Jelly Joy, Pier 3); the lines below arrive with each wave.*
@@ -952,6 +1172,13 @@ Each `T_DAY_n`, 1–2 NPCs (bench, Tavern, Pier 3, Market) read the Times; Eye o
 | H37 | **Grey Harbour Woods "Perfectly Safe," Says Man Last Seen Entering Them** | `woods_listened` | foreshadow | Act 3 hook |
 | H38 | **Walrus Revived on Beach by "Very Tall Bathers"; Society Furious to Miss It** | `walrus_fed` | reactive | Walrus Society (wave 4) earlier |
 | H39 | **Bigfoot Seen Surfing? Times Says No, Readers Say "Gnarly"** | `met_surfers` | filler | — |
+| H40 | **Stargazer's Wireless Picks Up "Five Kinds of Music, Two Kinds of Ghost"** | `radio_music_n` ≥ 4 | reactive | — |
+| H41 | **Trawler Nets "Hundreds" of Empty Tonic Bottles; PSY-CORP: "Recycling"** | `J.lief_drift` | foreshadow | Liquid Lief thread |
+| H42 | **The Eighth Passengers Claim "We Wrote the Whole Town's Music"; Town Hums Along** | `troupe_soundtrack_reveal` | reactive | Passengers play the Tavern once |
+| H43 | **Overland Express Still "Running Late," Says Railway, "Any Decade Now"** | `J.coach_story` | filler | — |
+| H44 | **Gulls Spell "STAY" Over Harbour; Mayor Takes Credit** | `W_` random sky day | filler | Folding The Fog 5 |
+| H45 | **Library Books Found "Annotated by Unknown Party"; Librarian Denies Using Black** | `J.marginalia_n` ≥ 10 | foreshadow | P2.181 note 30 |
+| H46 | **Stargazer Descends Lookout at Dawn "to Meet a Friend"; Friend Is Four Feet Tall** | `wren_vane_met` | reactive | Lookout telescope free at dawn |
 | Tip | **Reader Reports Sea Serpent Near Pier 5** (any player tip, printed verbatim with one typo) | `tip_n_posted` | player | +2 tourists next wave |
 
 ---

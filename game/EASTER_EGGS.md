@@ -218,6 +218,56 @@ Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript befor
 | Store sign: *"No Ghosts Served (Unless Paying)"* | Revenant rule | FL | Sign |
 | After the Surfers swim off: four giant footprints run into the surf, and one set of wet prints comes back out of the Woods at dawn | Surfers' Woods origin (v29c) | PZ: Woods | Decal |
 
+## Vane's radio & the billboard (v30)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Radio maker's plate: *"Marconi-Vane Aetherphone Mk. III, Patent Pending (Forever)"* | v30 | FL | Plate decal |
+| A *Splashman 500* (Market's RADIOS & MORE stall) gutted for valves on Vane's bench | Ep157 / Market stall egg | FL | Prop |
+| Harbour master's board lists a ship *COO-EE-OH*, crossed out, *"lost?"* | Rummage's ship | PZ: Rummage | Chalkboard |
+| MEAT Clown billboard layers: an older poster under it shows a smiling *"Squid-Like Ocean Loaf"* | MEAT Clown (CITIZENS) | FL | Billboard layer |
+| Billboard small print: *"MEAT Clown Radio Hour: 0451"* | P2.168 | PZ: radio | Billboard |
+| Someone has chalked *"8"* on the clown's eye | Oliver/No. 8 | PZ: Oliver | Decal |
+| Rig-line call-sign *"SEA-B"* | Tank Room B | PZ: Sea Lab | VO |
+
+## The Eighth Passengers (v31)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Coach door: *"Grey Harbour & Inland Overland Express: No. 8"* | 1842 coach; No. 8 thread | PZ: Oliver | Door decal |
+| Passenger list: one name rubbed out, the ink is Rowena's blue-black | Library ink (P2.47) | PZ: Oliver | Prop |
+| Passengers poster on the porch: *"The Eighth Passengers, Now Playing: Everything"* | v31 | FL | Poster |
+| Sheet music on the pump organ titled *"Theme (Grey Harbour)"* in the game's title font | Soundtrack reveal | FL | Prop |
+| A horseshoe nailed above the hull hatch, upside down (*"luck's run out of it"*) | Wick | FL | Prop |
+| A rubber chicken among Mister Bones's instruments | Vaudeville | FL | Prop |
+| An empty *"Dr. Fennimore's Restorative Tonic"* bottle under the organ bench | P2.175 | PZ: Liquid Lief | Prop |
+| Bones casts no shadow on the porch (only noticeable at noon) | P2.177 | PZ: eighth passenger | Shader |
+| Hezekiah's frame drum has *2303* painted inside the rim | P2.178 | PZ: Echo line | Decal |
+| Wren's seashell horn is the same shell type as the tideline shells (Earhart egg in archive placement) | P2.174 | FL | Prop |
+
+## Spec eggs: archive index, corvids, knots (v32)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| A barnacle-crusted monk statue at a pier piling | In My Toe / Barnacle Monk (On Pier) | FL | Prop |
+| *Tiny Letters*: envelope the size of a stamp in the Library returns slot | On Pier index | FL | Prop |
+| *Glass Leviathan* glimpsed in the lighthouse great glass, once | In Sea index | FL | Far view |
+| *Zebraheaded Sea Creature* figurine in the Curio City back room | In Sea index | FL | Prop |
+| *Sky Umbrellas* sky billboard on rainy Days | In Sky index | FL | Sky |
+| *Roots In Its Crown*: the beach booth's dead tree sprouts a leaf after P2.102 | Booth index | PZ: P2.102 | Decal swap |
+| *Ghost Choir* hum under the pier at night (Library loop ambient) | Under Pier index | FL | SFX |
+| *Strange Cargo*: crabs carrying soggy books (already Library loop) | Under Pier index | PZ: P2.80 | — |
+| *The Rookery Savings & Trust* sign, a crow on the R | Corvid naming | FL | Sign |
+| *Jackdaw & Daughters, Apothecary*: bottles of "Fog Drops" | Corvid naming | FL | Sign |
+| Mrs. Crumb's *Magpie Book* ledger | Corvid naming, P2.158 | FL | Prop |
+| A bowline tied on the lighthouse bitts after P2.182 stays tied | Ashley-style knot | PZ: P2.182 | Prop |
+| Marginalia note 30 written in ink that is still wet | Spec IV.9 | PZ: Act 3 | Decal |
+
+## Jenny Wren's rig (v32b)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Wren's hamper lid: a chalk star chart in a child's hand, the stars Vane named | P2.184 | PZ: Vane | Prop |
+| Vane's almanac margin: *"Small voice says fog Thursday. She is never wrong."* | P2.188 | PZ: Silversliver | Prop |
+| A wren nests in the umbrella-rib aerial | Bird naming (v32) | FL | Prop |
+| Vane's star named for her: *"Parva Vox"* on his chart | P2.187a | FL | Chart |
+
 ## Lighthouse great glass & far views (v26b)
 | Egg | Source | Tag | Reuse |
 |---|---|---|---|
