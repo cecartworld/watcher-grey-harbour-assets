@@ -4,16 +4,17 @@ extends Node3D
 ##  * MEAT Clown Products billboard at the west edge of town (weathered 1840-1920 bill; small print "0451" =
 ##    the MEAT Clown Radio Hour; an "8" chalked on the clown's eye). Face is gh_no_hatch so it stays readable.
 ##  * Vane's "Marconi-Vane Aetherphone, Mk. III" shortwave set: brass cabinet, valves, 4-digit frequency drum,
-##    A/B band lever, aerial, brass maker's plate (readable parts gh_no_hatch). Watcher's prop_dressing
-##    typewriter is not on main yet, so it stands on a crate by the red stilt shack (GH_COL_CoalShed) front,
-##    outside the yard/ladder clearance. Move RADIO_POS next to the typewriter once that lands.
+##    A/B band lever, aerial, brass maker's plate (readable parts gh_no_hatch). It rests on Watcher's
+##    prop_dressing "radio_crate" (0.6 m, at (17.4, 36.0) by the red stilt shack, typewriter/oil lamp at x18.9),
+##    so it carries no crate of its own; turned to face the town with the dial angled toward the typewriter side.
 ## Interaction / channels belong to Inspira (P2.163-168); nothing here is clickable. Off: GH_BILLBOARD_RADIO=0.
 const DIR := "res://game/look/props/"
 const BILLBOARD_POS := Vector3(-50.0, 0.0, 31.0)   # west of the bait sheds / quay net racks, off the Quay Street path
 const BILLBOARD_YAW := deg_to_rad(18.0)            # turned a little toward the town / harbour view
 const BOARD := Vector2(6.0, 3.0)
-const RADIO_POS := Vector3(14.0, 0.0, 36.2)        # by the stilt shack front (shack x15-18, z37-40); yard clear >= 4.2 m
-const RADIO_YAW := deg_to_rad(-8.0)
+const RADIO_POS := Vector3(17.4, 0.0, 36.0)        # on Watcher's radio_crate (GHPropDressing PROPS.radio_crate)
+const RADIO_YAW := deg_to_rad(-30.0)              # front toward town (-z), angled toward the typewriter/lamp (+x)
+const CRATE_H := 0.6                              # radio_crate target height in GHPropDressing
 const BRASS := Color("#8a7048")
 const WOOD := Color("#4a3a2c")
 var billboard: Node3D
@@ -135,12 +136,10 @@ func _billboard(w: Node3D) -> void:
 func _radio(w: Node3D) -> void:
 	var first := murk_mats.size()
 	radio = Node3D.new(); radio.name = "Aetherphone"; add_child(radio)
-	radio.position = RADIO_POS + Vector3(0, _ground(w, RADIO_POS), 0); radio.rotation.y = RADIO_YAW + PI
-	var wood := _mat(Color(1, 1, 1), 0.0, 1.0, "wood_weathered.png")
+	radio.position = RADIO_POS + Vector3(0, _ground(w, RADIO_POS) + CRATE_H, 0); radio.rotation.y = RADIO_YAW + PI
 	var brass := _mat(BRASS, 0.75, 0.45)
 	var dark := _mat(WOOD, 0.0, 0.8)
-	_box(radio, "Crate", Vector3(0.9, 0.75, 0.6), Vector3(0, 0.375, 0), wood)
-	var top := 0.75
+	var top := 0.0   # sits on Watcher's crate (no crate of its own)
 	_box(radio, "Cabinet", Vector3(0.62, 0.42, 0.34), Vector3(0, top + 0.21, 0), dark)
 	_box(radio, "BrassPanel", Vector3(0.58, 0.36, 0.02), Vector3(0, top + 0.21, 0.175), brass)
 	# readable parts (front is +z, the whole set is turned to face the town)
