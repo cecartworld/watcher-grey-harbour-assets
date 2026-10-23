@@ -218,6 +218,31 @@ Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript befor
 | Store sign: *"No Ghosts Served (Unless Paying)"* | Revenant rule | FL | Sign |
 | After the Surfers swim off: four giant footprints run into the surf, and one set of wet prints comes back out of the Woods at dawn | Surfers' Woods origin (v29c) | PZ: Woods | Decal |
 
+## Vane's radio & the billboard (v30)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Radio maker's plate: *"Marconi-Vane Aetherphone Mk. III, Patent Pending (Forever)"* | v30 | FL | Plate decal |
+| A *Splashman 500* (Market's RADIOS & MORE stall) gutted for valves on Vane's bench | Ep157 / Market stall egg | FL | Prop |
+| Harbour master's board lists a ship *COO-EE-OH*, crossed out, *"lost?"* | Rummage's ship | PZ: Rummage | Chalkboard |
+| MEAT Clown billboard layers: an older poster under it shows a smiling *"Squid-Like Ocean Loaf"* | MEAT Clown (CITIZENS) | FL | Billboard layer |
+| Billboard small print: *"MEAT Clown Radio Hour: 0451"* | P2.168 | PZ: radio | Billboard |
+| Someone has chalked *"8"* on the clown's eye | Oliver/No. 8 | PZ: Oliver | Decal |
+| Rig-line call-sign *"SEA-B"* | Tank Room B | PZ: Sea Lab | VO |
+
+## The Eighth Passengers (v31)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Coach door: *"Grey Harbour & Inland Overland Express: No. 8"* | 1842 coach; No. 8 thread | PZ: Oliver | Door decal |
+| Passenger list: one name rubbed out, the ink is Rowena's blue-black | Library ink (P2.47) | PZ: Oliver | Prop |
+| Passengers poster on the porch: *"The Eighth Passengers, Now Playing: Everything"* | v31 | FL | Poster |
+| Sheet music on the pump organ titled *"Theme (Grey Harbour)"* in the game's title font | Soundtrack reveal | FL | Prop |
+| A horseshoe nailed above the hull hatch, upside down (*"luck's run out of it"*) | Wick | FL | Prop |
+| A rubber chicken among Mister Bones's instruments | Vaudeville | FL | Prop |
+| An empty *"Dr. Fennimore's Restorative Tonic"* bottle under the organ bench | P2.175 | PZ: Liquid Lief | Prop |
+| Bones casts no shadow on the porch (only noticeable at noon) | P2.177 | PZ: eighth passenger | Shader |
+| Hezekiah's frame drum has *2303* painted inside the rim | P2.178 | PZ: Echo line | Decal |
+| Wren's seashell horn is the same shell type as the tideline shells (Earhart egg in archive placement) | P2.174 | FL | Prop |
+
 ## Lighthouse great glass & far views (v26b)
 | Egg | Source | Tag | Reuse |
 |---|---|---|---|

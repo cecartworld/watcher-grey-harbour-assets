@@ -173,6 +173,9 @@ Resolved: the booth is on Pier 1 and the Library under Pier 3. **v7 [CANON]:** t
 | R2.12 | **Torch-lit cave hallway** | Hallway lit by burning torches; blankets, food bowls, a scrap of white lace; deeper chamber (Selkie, later) | Selkie (after the reveal) |
 | R2.14 | **Grey Harbour Alley ("The Alley")** [CANON v29; layout PROPOSAL] | Narrow path behind the town buildings: building backs, bins, the Tavern kitchen back door (R2.06k) and Curio City's back room door on one side; tall trees of the **Grey Harbour Woods** up to the cliff wall on the other. Fog pools here first. Not the built Stair Alley (zone 12), which it meets at the cliff end | walkers (story barks, DIALOGUE_LORE §1.35); the Woods (never entered in Act 2) |
 | R2.14s | **Bait & Tackle General Store** (an Alley shack) [CEC v29b; PROPOSAL] | Buy / trade / sell counter: fishing poles, line, hooks, bait tins, dock clothing (oilskins, sou'westers, boots), an ice chest of **frozen MEAT Clown MEAT Nuggets**, lamp oil, rope, chalk, twine, a tin opener | Proprietor **Mrs. Hepzibah Crumb** |
+| R2.15 | **The Stagecoach** (far west end of the beach) [CEC v31; PROPOSAL] | A huge old **Overland Express** coach sunk axle-deep in the dunes: a porch built onto the side, steps, a lantern; inside a corridor and **four bedrooms** (bunks, trunks, instruments), a parlour with a pump organ | The Eighth Passengers |
+| R2.15p | **Coach pier** [CEC v31] | A short plank pier off the dunes beside the coach; a small boat, the *Tuppenny Tern*, tied at the end | — |
+| R2.15h | **The Tern's hull** (visitable later) [CEC v31] | Down a hatch: a snug cabin in the hull, harness brass, coach lamps, a driver's whip on a hook | Absalom Wick |
 | R2.06k | **Tavern kitchen** [v28b, P2.141] | Cookie's grill; MEAT Clown crates; back door to the Old Quay | Bartholomew "Cookie" Grout |
 | R2.03c | **Curio City back room** [v28b, P2.142] | Private stock: Atlantean combs, PSY-CORP specimen tags in a case | Curio City proprietor |
 | R2.13c | **Pier 2 fish cellar** [v28b, P2.143] | Empty PSY-CORP holding tanks; *Specimens: Return to Sea Lab* crate | — |
@@ -556,6 +559,30 @@ flowchart TD
   P2160 --> P2161 --> P2162["P2.162 Surfers owe you"]
   P2161 -. "whistle" .-> TW4
   P2159 -. "wanderer near" .-> P2162a(["P2.162a Surfers swim off"])
+  P2103 --> P2163["P2.163 Vane's radio"] --> P2164["P2.164 Music channels"]
+  P2163 --> P2165["P2.165 Ships at sea"]
+  P2101 --> P2166["P2.166 SEAlab rig line (2303, band B)"]
+  P2113 --> P2166
+  P2163 --> P2166
+  P2166 -. "new moon drop" .-> P2157
+  P2163 --> P2167["P2.167 Silversliver channel"]
+  P2127 --> P2168["P2.168 MEAT Clown billboard"] --> P2164
+  P2169["P2.169 Passengers in the stagecoach"] --> P2170["P2.170 Coach backstory"] --> P2172["P2.172 Absalom Wick in the hull"]
+  P241 --> P2171["P2.171 Sirena sings along"]
+  P2169 --> P2171
+  P2171 -. "verse" .-> P2120
+  P2165 --> P2173(["P2.173 Soundtrack reveal"])
+  P2164 --> P2173
+  P2171 --> P2173
+  P2169 --> P2174["P2.174 Instruments"]
+  P2166 --> P2175["P2.175 Fennimore's tonic"]
+  P2165 --> P2175
+  P2171 --> P2176["P2.176 Lottie's chant book"]
+  P2148 --> P2177["P2.177 Bones, the eighth passenger"]
+  P2170 --> P2177
+  P2156 --> P2178["P2.178 Hezekiah's beat"]
+  P2172 --> P2178
+  P2164 --> P2179["P2.179 Wren's rhymes → 0842"]
 
   subgraph TPP["Professor Pages"]
     P264["P2.64 The Professor's questionnaire"]
@@ -763,6 +790,12 @@ Optional for the Act 2 canoe (not a key thread), but it sets up the Selkie revea
 | P2.109 | R2.10a shack | **[PROPOSAL v26; CHOSEN purpose]** **The forged transfer letter:** Vane types a PSY-CORP inter-office order on the typing-pool paper, copying the style of Pages' memo (`J.pages_memo`/`I.pages_memo`, P2.66) and citing **specimen No. 8** from Oliver's token (`I.oliver_token`): *"Specimen No. 8 to be presented to the Bureau of Sand for weighing and inspection. By order."* Give him **either** source and he fills the rest from guesswork (least resistance: token **or** memo; both = a cleaner forgery, flavour only). Signed with the Bureau's own rubber stamp? No: Vane signs "by order of the Third House" (an astrologer's joke the Lab never reads) | `typewriter_at_shack` + (`I.oliver_token` **or** `J.pages_memo`) | `I.forged_transfer`, `forged_letter_typed`, `J.forged_transfer` | H1 *"Vane can type in anyone's voice."* H2 *"Show him Oliver's token, or the memo."* | Vane: *"There. Saturn signs for nobody, so I signed for him."* |
 | P2.110 | R2.10a → Part two | **[PROPOSAL v26]** Posting it: the Watcher drops it in the Bureau's outgoing basket (R1.04, Bureau-Crab stamps without reading: *"Stamped. Not read. Never read."*) → in Part two the Sea Lab expects a Bureau inspector and **opens Tank Room B's door** for the Watcher; the token then IDs Oliver (P2.106A). Doesn't resolve the rescue | `I.forged_transfer` + Bureau basket | `forged_letter_posted` → `sea_lab_expects_inspector` (Part two), `J.letter_posted` | H1 *"Letters go out through the Bureau."* | Bureau-Crab: *"Outgoing. Stamped. Not read."* |
 
+**Journal (v31b additions):** `J.band_instruments`, `J.fennimore_tonic`, `J.lottie_chantbook`, `J.eighth_passenger`, `J.hezekiah_beat`, `J.wren_rhyme_1..2`, `J.passengers_channel`.
+
+**Journal (v31 additions):** `J.troupe_tune_n`, `J.coach_story`, `J.sirena_verse`, `J.wick_tale`.
+
+**Journal (v30 additions):** `J.radio_log`, `J.ship_contact_1..3`, `J.lief_drift`, `J.rig_line`, `J.silversliver_air`, `J.billboard`.
+
 **Journal (v29b additions):** `J.surfers`, `J.sir_reginald`.
 
 **Journal (v29 additions):** `J.woods_story_1..4`, `J.woods_figures`, `J.woods_keeper`.
@@ -842,6 +875,26 @@ Optional for the Act 2 canoe (not a key thread), but it sets up the Selkie revea
 | P2.161 | R1.01 beach (morning, tideline) | **[CEC idea v29b; PROPOSAL]** **The exhausted walrus:** after a `W_WALRUS_DIVE` (canon, the tall rock by the Sea Lab), one walrus, **Sir Reginald**, washes up too tired to swim back. He blocks the beach path to the Lighthouse Beach strip (an alt path is kept, so no soft-lock). Feed him the cooked nuggets: he perks up, belches, and humps back to sea; leaves a **brass whistle** caught on a tusk (a lost Walrus Society whistle, wave 4) | `W_WALRUS_DIVE` ≥ 1 + `I.cooked_nuggets` | `walrus_fed`, `I.walrus_whistle`; headline H38; the Walrus Society (wave 4) arrives sooner (+counts toward `W_TOURIST_WAVE_4`) | H1 *"A very tired walrus. What do walruses eat at night?"* | Sir Reginald: *"Hrrumph."* |
 | P2.162 | R1.01 beach (night) | **[CEC idea v29b; PROPOSAL]** **Share the rest:** give the leftover nuggets to the Surfers. Flag `surfers_owe`: later they **help once** per need: (a) lift the Watcher out of a tough spot (a fallen ladder, the cave at high tide, the Woods' edge at dusk if he lingers, P2.156), or (b) run an errand (fetch a big item the Revenant can't carry; take a message to Pier 2). Always an extra way out, never required | `walrus_fed` + `I.cooked_nuggets` (leftover) | `surfers_owe` (one rescue + one errand per night) | H1 *"Share with the tall folk. They remember."* | Surfer: *"Gnarly nuggets. We owe you, little dead dude. Holler."* |
 | P2.162a | R1.01 beach (night) | **[CEC v29c; behaviour]** **The Surfers' swim exit:** the Surfers come from the Woods (CEC: keep the origin hint). When another night wanderer (Echoes, the Silversliver watchers, the lamplighter, a Bureau-Crab patrol) comes within a few metres of the fire, the Surfers **suddenly sprint into the dark water and swim off**; the fire is left burning (pans stay; the lent pan is never lost). They return the next `T_NIGHT_n`. Help (`surfers_owe`) is **once per night**: a rescue or an errand, then `surfers_helped_tonight` until dawn | `met_surfers` + wanderer near | `surfers_swimming` (until next night), `surfers_helped_tonight` (resets at `T_DAY_n`) | H1 *"The tall folk don't like company. Come back alone tomorrow."* | Big Dune: *"Swim time! Swim time!"* |
+
+| P2.163 | R2.10a Vane's shack | **[CANON v30 (CEC via Arthur); PROPOSAL]** **Vane's radio:** a brass-and-valve steampunk shortwave/HAM/CB set (*"The Marconi-Vane Aetherphone, Mk. III"*) beside the typewriter. A big dial, a frequency drum (4 brass digits) and a band switch. **Channel 1 (always):** music: a gramophone waltz station. Vane lets the player play once `met_vane_lookout`. Dial = Hand on the knob (the Revenant can turn it, no carry); the Watcher can too. Each channel found logs to `J.radio_log` | `met_vane_lookout` | `radio_on`, `J.radio_log` | H1 *"Vane's set hums like a beehive with opinions."* | Vane: *"Mind the valves. Mind the dial. Mind the ships; they mind you."* |
+| P2.164 | radio, music band | **[PROPOSAL v30]** **Music channels** (each a new tune, a free find; codes printed on stray things): **0888** ragtime piano from an ocean liner (No. 8 thread: Oliver's token count; code on token No. 8's rim); **1840** sea shanties sung by a ghost crew (the Tavern painting frame plate, P2.150); **1920** a hot-jazz dance band (Arcade ticket stub, deliberate anachronism); **0023** an eerie theremin-like hymn (it's Mister Bones's musical saw, P2.174) (Specimen 23, P2.50; eerie, no clue). Cosmetic + journal; finding all four = H40 | code found + `radio_on` | `radio_music_n`; headline H40 at 4 | H1 *"Numbers turn up everywhere in this harbour. Try them on the dial."* | — |
+| P2.165 | radio, ships band | **[PROPOSAL v30]** **Ships at sea** (Vane talks; the player picks topics). Three contacts, each a clue: (1) **SS *Gloriana***, liner wireless operator *Mr. Ffoulkes* (Edwardian, clipped): sighted *"a grey sloop with no lights flying a ship's name not its own"*: Rummage's GREY MERCY (formerly COO-EE-OH) hint, no change; (2) **trawler *Brave Agnes***, skipper *Ma Tregarthen* (Cornish, 1860s): her nets came up with **empty Liquid Lief bottles, hundreds, all north of the rig**: `J.lief_drift`; (3) **whaler *Patience***, *Captain Obadiah Fell* (Nantucket, 1840s, Bible-quoting): has heard *"a woman singing under the buoy, counting"*: Sirena / Tobias chain 3 tie. Ship call-codes come from the harbour master's chalkboard on Pier 1 (ships at anchor list) | `radio_on` + board read | `J.ship_contact_1..3`, `J.lief_drift` | H1 *"Ships have call-signs. The harbour master writes them down."* | Ffoulkes: *"Gloriana to shore. Do go on, shore."* |
+| P2.166 | radio, hidden band | **[PROPOSAL v30]** **The PSY-CORP SEAlab rig line:** frequency **2303** (the Echoes' 2-3-0-3, P2.101/P2.113) on the band switch set to **B** (Tank Room B). A private line between the rig and the Sea Lab: night operator **Helena Vesper** (rig wireless, dry, overworked; she's heard things *"from beneath the seabed"*). Overheard (listen only; Mouth won't carry over wire): *"Phase 3 Lief batch to the Echoes, new moon, usual drop"* (ties P2.157 *K.*), *"Subject B still counting. Tell the Director he's at 8."* (Oliver thread, no resolution), *"Don't let the tourists drink the green."* Optional reply: the Revenant can **tap Morse** on the key (Hand, no carry): Helena answers *"Who is this? ...Is this the Woods again?"* (Woods tie, ambiguous) | `robe_number_known` (P2.101) or Letter B (P2.113) + `radio_on` | `rig_line_heard`, `J.rig_line`; headline H41 | H1 *"Two-three-oh-three. Not just a phone number."* H2 *"Switch the band to B."* | Helena: *"Rig to Lab. It's raining frogs again. Twenty-three percent."* |
+| P2.167 | radio, foggy nights | **[PROPOSAL v30]** **The Silversliver channel:** on `W_SILVERSLIVER` nights the dial drifts by itself to a band with no number: soft chiming in a 2-3-0-3 rhythm. Stays a mystery (no dialogue; journal only *"They're on the air."*). Optional: the Watcher with spirit sight (P2.148) sees the dial needle held by a cold hand | `W_SILVERSLIVER` + `radio_on` | `J.silversliver_air` | H1 *"On fog nights the radio tunes itself."* | Vane: *"Leave it. It's company."* |
+| P2.168 | R2.14 edge of town / Alley end | **[CANON prop v30 (Arthur); egg + clue PROPOSAL]** **The MEAT Clown Products billboard:** a weathered hoarding at the edge of town where the Alley meets the road, peeling poster layers: *"MEAT Clown MEAT Products: Taste the Harbour!"*. With the loupe (`F_LOUPE`), the small print gives **"Listen to MEAT Clown Radio Hour: 0451"**: a fifth music channel (a cheery jingle; under it, a slowed second voice says *"don't eat the nuggets"*; ambiguous, the MEAT Clown Convention P2.30 untouched) | `F_LOUPE` | `radio_music_5`, `J.billboard` | H1 *"Billboards have small print. Bring a glass."* | — |
+
+| P2.169 | R2.15 the Stagecoach | **[CEC idea v31; PROPOSAL]** **The Passengers at home:** the vaudeville band **The Eighth Passengers** (1840s look) lives in the stagecoach. Every visit (each `T_DAY_n`) they're working on a **new tune**: tribal-ish drum, simple folk melody, chanted refrains (§1.38). Anchor on the porch to listen: logs `J.troupe_tune_n`. Each tune hums a hint for the next `W_` event (lighter twin of the minstrels' ballads, P2.120, unchanged) | beach reached | `met_troupe`, `J.troupe_tune_n` | H1 *"Music from the dunes. Somebody's rehearsing in a coach."* | Fennimore: *"Gather round, gather round! Admission free, applause compulsory!"* |
+| P2.170 | R2.15 | **[CEC idea v31; PROPOSAL]** **The coach's backstory:** the porch plaque and Wick's tale (P2.172): the *Grey Harbour & Inland Overland Express* made its last run in **1842** in a storm, carrying a party of passengers who *"wanted to see the sea"*; the horses bolted onto the sand and the coach never moved again. The passengers stayed; nobody's sure when they stopped being passengers. The Passengers found it empty and moved in. A bedroom trunk holds the **1842 passenger list** (8 names, one rubbed out; No. 8 egg, no resolution) | `met_troupe` + Hand on the trunk | `I.passenger_list`, `J.coach_story` | H1 *"The coach has been parked a long time. Ask who drove it."* | — |
+| P2.171 | R2.15 / R2.11 buoy | **[CEC idea v31; PROPOSAL; respects P2.41]** **Sirena sings along:** only after the Sirena reveal (`J.not_sirena`, P2.41; the same gate as `W_TOURIST_WAVE_5`), on some nights the Passengers play the chant facing the sea and **Sirena's voice answers** from the buoy. While she sings the Passengers's chant has an extra verse: a clue line (the next ballad's place, ties P2.120 minstrels and the Patience radio contact, P2.165). Before P2.41 the Passengers only says *"There's a lady out there who knows this one. We'll wait."* | `J.not_sirena` + `T_NIGHT_n` | `sirena_duet_heard`, `J.sirena_verse` | H1 *"The band waits for a voice from the sea."* | Larkspur: *"Hush. She's taking the high part."* |
+| P2.172 | R2.15p → R2.15h | **[CEC idea v31; PROPOSAL]** **The man in the hull:** **Absalom Wick**, the Overland's driver, lives below in the *Tuppenny Tern* (*"A driver don't sleep in his passengers' beds"*). Visitable later: the hatch is latched until `met_troupe` + the passenger list; the Revenant **knocks the hatch pin** (Hand) or the Watcher knocks. He tells the 1842 run, and that the horses ran **into the Woods**, not the sea (Woods tie, ambiguous). Gives `I.coach_horn` (a brass post horn; blowing it on the pier calls the Passengers out to play anytime, a least-resistance repeat for P2.169) | `I.passenger_list` | `met_wick`, `I.coach_horn`, `J.wick_tale` | H1 *"Someone lives in the little boat. Knock first."* | Wick: *"Mind your head. Mind my head too, it's all I've got left."* |
+| P2.173 | R2.15 (late Act 2) | **[CEC idea v31; PROPOSAL; meta]** **The soundtrack reveal:** after all three ship contacts or 5 radio channels (P2.164–165) and `sirena_duet_heard`, the Passengers play the **game's title theme** on the porch. Fennimore winks: *"You've been hearing us the whole time, friend. Who did you think was playing?"* The pause menu's music credit changes to *"Music: The Eighth Passengers"*; radio channel 1840's shanty is revealed as their old recording, and 0023's eerie hymn is Mister Bones on the musical saw (no change to P2.164; flavour) | (`J.ship_contact_1..3` or `radio_music_n` ≥ 5) + `sirena_duet_heard` | `troupe_soundtrack_reveal`; headline H42 | H1 *"Haven't you heard this tune before?"* | Mister Bones: *"Every step you took, we took the beat."* |
+
+| P2.174 | R2.15 (porch / parlour) | **[CEC v31b; PROPOSAL]** **The Eighth Passengers' instruments** (each a hook): **Dr. Ambrose Fennimore**: pump organ in the parlour (the *"Theme (Grey Harbour)"* sheet) + concertina on the porch, barker verses; **Lottie "Larkspur" Fennimore**: fiddle, leads the chants, the Sirena duet (P2.171); **Mister Bones**: bones, washboard, **musical saw** (he is the player on the eerie **0023** radio channel; the code still comes from Specimen 23, P2.164); **Hezekiah Drum**: bass drum + frame drum, his pulse is the **2-3-0-3** rhythm; blows Wick's post horn (`I.coach_horn`) when the band is summoned; **Little Wren**: penny whistle, jaw harp, seashell horn; whistles the radio's ragtime/jazz tunes back **wrong**, as rhyming clues | `met_troupe` | `J.band_instruments` | H1 *"Everyone in the coach plays something. One of them plays a saw."* | Bones: *"The saw sings. I just hold it."* |
+| P2.175 | R2.15 parlour | **[CEC v31b; PROPOSAL]** **Fennimore's shame:** after `J.lief_drift` (P2.165) or `J.rig_line` (P2.166), Fennimore at the organ confesses he once sold *"Dr. Fennimore's Restorative Tonic"* from a medicine wagon and invented **the free-table trick**: a free tasting table that makes a crowd queue for more; PSY-CORP's Liquid Lief giveaways use it now. Lie compass (`I.watcher_compass`) stays still: true | `met_troupe` + (`J.lief_drift` or `J.rig_line`) | `J.fennimore_tonic` | H1 *"The barker knows a free sample when he sees one."* | Fennimore: *"Give 'em one for free and they'll pay for the rest of their lives. I said that. God forgive me, I said that."* |
+| P2.176 | R2.15 porch (night) | **[CEC v31b; PROPOSAL]** **Lottie's chant book:** after `sirena_duet_heard`, Lottie shows that she writes each chant from Sirena's replies. She alone knows **what Sirena counts to**, and won't say (answer reserved; no reveal). The book is readable (close-up) but the last page is folded shut | `sirena_duet_heard` | `J.lottie_chantbook` | H1 *"Lottie writes down what the sea sings back."* | Lottie: *"She's counting to something. When she gets there, I'll tell you. Not before."* |
+| P2.177 | R2.15 coach / passenger list | **[CEC v31b; PROPOSAL]** **The eighth passenger:** with spirit sight (`F_SPIRIT_SIGHT`, P2.148) at the coach, Mister Bones shows as a **ghost**: he is the rubbed-out eighth name on the 1842 passenger list (`I.passenger_list`), dead since the storm. He shrugs and keeps playing. Gentle reveal; the band know and don't mind | `F_SPIRIT_SIGHT` + `I.passenger_list` | `bones_ghost_seen`, `J.eighth_passenger` | H1 *"Count the band. Count the names. One's rubbed out."* | Bones: *"Eighth passenger. Never got off. Best seat in the house."* |
+| P2.178 | R2.15 porch (dusk) | **[CEC v31b; PROPOSAL]** **Hezekiah's beat:** after `woods_listened` (P2.156) or `J.wick_tale` (P2.172), Hezekiah says he learned the 2-3-0-3 pulse **from the Woods** the night the horses ran in (1842): it came out of the trees and he's kept time to it since. Ties the Echoes' 2-3-0-3, the Silversliver chime (P2.167), the Woods; nature left open | `met_troupe` + (`woods_listened` or `J.wick_tale`) | `J.hezekiah_beat` | H1 *"Ask the drummer where he got his beat."* | Hezekiah: *"Two, three, nought, three. The trees beat it first. I only answered. Amen."* |
+| P2.179 | R2.15 → R2.10a radio | **[CEC v31b; PROPOSAL]** **Wren's wrong tunes:** play 0888 or 1920 on Vane's radio (P2.164), then visit the coach: Wren whistles it back wrong with a rhyme. Collect 2 rhymes (`J.wren_rhyme_1..2`); together they decode to **0842** (the Overland's last year, 1842, with the 1 *"left on the road"*): a hidden channel on Vane's radio: a faint coach-horn call and **the 1842 passengers chatting**, cheerful, as if still on the road (lore: their names, the storm, *"we wanted to see the sea"*) | `radio_music_n` (0888 or 1920) + `met_troupe` | `J.wren_rhyme_1..2`, `radio_0842`, `J.passengers_channel` | H1 *"Wren gets the tune wrong on purpose."* | Wren: *"Nought for the road and eight for the seat, four for the horses, two for their feet."* |
 
 **Curio City Curio Shop [CEC rename v28b]:** the Market's curio booth (built *"SELKIE & SIRENA CURIOS"*) is renamed **Curio City Curio Shop** (name only; stock, place and seller unchanged).
 
@@ -1032,6 +1085,23 @@ P2.160 | I.frozen_nuggets + I.frying_pan + met_surfers | I.cooked_nuggets
 P2.161 | W_WALRUS_DIVE >= 1 + I.cooked_nuggets     | walrus_fed, I.walrus_whistle
 P2.162 | walrus_fed + I.cooked_nuggets (leftover)  | surfers_owe (once per night)
 P2.162a | met_surfers + night wanderer near        | surfers_swimming, surfers_helped_tonight
+P2.163 | met_vane_lookout                         | radio_on, J.radio_log
+P2.164 | code found + radio_on (0888/1840/1920/0023) | radio_music_1..4
+P2.165 | radio_on + harbour master's board read    | J.ship_contact_1..3, J.lief_drift
+P2.166 | (robe_number_known or P2.113) + band B + radio_on | rig_line_heard, J.rig_line
+P2.167 | W_SILVERSLIVER + radio_on                | J.silversliver_air
+P2.168 | F_LOUPE at the billboard                 | radio_music_5 (0451), J.billboard
+P2.169 | beach reached (R2.15)                    | met_troupe, J.troupe_tune_n
+P2.170 | met_troupe + trunk                       | I.passenger_list, J.coach_story
+P2.171 | J.not_sirena + T_NIGHT_n                 | sirena_duet_heard, J.sirena_verse
+P2.172 | I.passenger_list (hatch pin knocked)     | met_wick, I.coach_horn, J.wick_tale
+P2.173 | (ship contacts 1-3 or radio_music_n>=5) + sirena_duet_heard | troupe_soundtrack_reveal
+P2.174 | met_troupe                               | J.band_instruments
+P2.175 | met_troupe + (J.lief_drift or J.rig_line) | J.fennimore_tonic
+P2.176 | sirena_duet_heard                        | J.lottie_chantbook
+P2.177 | F_SPIRIT_SIGHT + I.passenger_list        | bones_ghost_seen, J.eighth_passenger
+P2.178 | met_troupe + (woods_listened or J.wick_tale) | J.hezekiah_beat
+P2.179 | radio_music_n (0888/1920) + met_troupe   | J.wren_rhyme_1..2, radio_0842, J.passengers_channel
 ```
 
 **Pier Echo fragments (P2.78) [PROPOSAL]:**
@@ -1188,6 +1258,9 @@ Every game can be skipped ("Let the machine play" = minimum tickets). Nothing re
 | I.frying_pan | The Surfers' frying pan (lent) | R1.01 night (P2.159) | P2.160 | Returned |
 | I.cooked_nuggets | Pan-fried MEAT Nuggets, box of 12 | P2.160 | P2.161, P2.162 | Used |
 | I.walrus_whistle | Brass Walrus Society whistle, off Sir Reginald's tusk | P2.161 | Wave 4 / calls the Surfers (opt.) | Kept |
+| I.radio_codes | Scribbled frequency list (journal page, auto) | P2.164–168 | radio | Kept |
+| I.passenger_list | 1842 Overland Express passenger list (8 names, one rubbed out) | R2.15 trunk (P2.170) | P2.172 | Kept |
+| I.coach_horn | Brass post horn (calls the Passengers out) | Wick (P2.172) | P2.169 repeat | Kept |
 | I.oliver_token | Oliver's brass-tagged borrower's token, No. 8 (Rowena's thank-you, option A chosen) | R1.03 (P2.105/P2.106) | Part two: Sea Lab Tank Room B lab ID check | No |
 | I.almanack | *The Wanderers' Almanack for Harbour Folk* (Library copy, due 1891) | Vane's shack (P2.104) | P2.105 | Returned |
 | I.liquid_lief | Liquid Lief sample jar [CANON product] | Pages' table (P2.77); cache (P2.79) | Optional restorative (one NPC calm, once); Mouth = drink (`lief_drunk`), else `lief_kept` | Yes (drink consumes it) |
@@ -1357,7 +1430,7 @@ For future characters and dialogue chains. **Used** = assigned in this doc; CEC 
 - ✓ Magdalene Corvus — occultist studying geometry of coastal mists.
 - ✓ Clementine Pike — wharf laborer with prophetic intuitions.
 - Grizelda Krogh — boiler-room operator of Grey Harbour's steam pipes.
-- Helena Vesper — late-night radio operator intercepting signals from beneath the seabed.
+- ✓ Helena Vesper — late-night radio operator intercepting signals from beneath the seabed.
 - Prudence Clack — census taker counting residents with no shadows.
 - Sylphide Morvath — alchemist's apprentice, amber and deep-sea brine.
 - Lavinia Shiver — recluse who won't open shutters after dusk.

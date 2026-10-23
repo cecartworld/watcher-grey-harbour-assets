@@ -889,6 +889,148 @@ mossback: The woods taught us to leave before we're seen, little brother. The se
 - Walrus Society secretary, later: *"Sir Reginald! He's been ashore? And none of us saw? Miss Pemberton, the Polaroids!"*
 - Revenant to the Surfers: *"You can SEE me?"* · Mossback: *"Since you came over the hill, little brother. You hum."*
 
+### 1.37 Vane's radio (P2.163–P2.168) [CANON v30; PROPOSAL]
+*Vane: dreamy stargazer. Ffoulkes: Edwardian liner Marconi man, clipped. Ma Tregarthen: 1860s Cornish trawler skipper, salty-warm. Capt. Obadiah Fell: 1840s Nantucket whaler, scripture and dread. Helena Vesper: 1910s rig wireless operator, dry and overworked.*
+```
+:vane_radio
+vane: The Aetherphone. She talks to ships, and on clear nights the ships talk back.
+1 Play some music. -> radio_music
+2 Call a ship. -> radio_ships
+3 What's band B? -> radio_bandb
+4 Leave it. -> exit
+:radio_music
+vane: Pick a number. Any number this harbour's given you.
+-> vane_radio
+:radio_ships
+vane: Call-signs are on the harbour master's board. Tell me one.
+1 Gloriana. -> ship_gloriana
+2 Brave Agnes. -> ship_agnes
+3 Patience. -> ship_patience
+4 Never mind. -> vane_radio
+:ship_gloriana
+ffoulkes: Gloriana to shore. Do go on, shore.
+ffoulkes: A grey sloop crossed our bows at dusk. No lights. Painted name not its own, I'd wager. Most irregular.
+!J.ship_contact_1 = 1
+-> vane_radio
+:ship_agnes
+tregarthen: Agnes here, my lover. Nets full again, and not with fish. Bottles. Little green bottles, hundreds, all from north of that rig.
+tregarthen: Liquid Lief, it says. Liquid nothing, I say. Crab won't touch 'em.
+!J.ship_contact_2 = 1
+!J.lief_drift = 1
+-> vane_radio
+:ship_patience
+fell: Patience answering. The Lord made the deep, and something down there sings in it.
+fell: A woman, under your buoy. She is not singing. She counts. I heard her reach eight, and stop.
+!J.ship_contact_3 = 1
+-> vane_radio
+:radio_bandb
+vane: Nothing on B. Nothing anyone talks about.
+-> vane_radio
+:rig_line
+helena: Rig to Lab. It's raining frogs again. Twenty-three percent.
+lab: Noted. Phase 3 Lief batch to the Echoes, new moon, usual drop.
+helena: And Subject B?
+lab: Still counting. Tell the Director he's at eight.
+helena: Copy. And don't let the tourists drink the green.
+!rig_line_heard = 1
+!J.rig_line = 1
+-> exit
+:rig_morse
+helena: Who is this? This is a closed line.
+helena: ...Is this the Woods again? I told you. We don't have anything else for you.
+-> exit
+```
+- Music channels: **0888** *"From the Grand Saloon of the RMS Ophelia: Mr. Ingleby at the pianoforte!"* · **1840** ghost crew shanty, *"Haul away for Grey Harbour, where the dead men pay their fare"* · **1920** *"The Harbour Hot Five, live and loud, keep your feet moving!"* · **0023** theremin-like hymn, no announcer (Mister Bones's musical saw) · **0451** *"It's the MEAT Clown Radio Hour! Good food, good fun, good grief!"*
+- Silversliver nights: Vane: *"Leave it. It's company."*
+
+### 1.38 The Eighth Passengers and Absalom Wick (P2.169–P2.173) [PROPOSAL v31]
+*The Eighth Passengers. Dr. Ambrose Fennimore: pump organ + concertina, 1840s medicine-show barker, florid. Lottie "Larkspur" Fennimore: fiddle, chant-leader, quiet, sea-wise. Mister Bones: bones, washboard, musical saw, deadpan (a ghost). Hezekiah Drum: bass + frame drum, Methodist hymn-shouter. Little Wren: penny whistle, jaw harp, seashell horn, a child who speaks only in rhyme. Absalom Wick: 1840s coachman, gravel-voiced Yorkshire.*
+```
+:troupe_porch
+fennimore: Gather round, gather round! Admission free, applause compulsory!
+1 What are you playing? -> troupe_tune
+2 Why live in a coach? -> troupe_coach
+3 Who's in the boat? -> troupe_boat
+4 I'll listen a while. -> exit
+:troupe_tune
+larkspur: Something new. It came in on the tide this morning. Hum it with us: oh-ay, oh-ay, the grey comes in.
+drum: AND THE GREY GOES OUT! Amen!
+wren: Tap your toe and tap your heel, the sea will tell you what is real.
+!J.troupe_tune_n = 1
+-> troupe_porch
+:troupe_coach
+fennimore: Found her empty, sir! Four bedrooms, a parlour and a porch: a palace on wheels that has forgotten wheels.
+bones: Rent's cheap. Ghosts pay the rest.
+-> troupe_porch
+:troupe_boat
+bones: Mr. Wick. Drove this coach. Still won't come aboard it.
+-> troupe_porch
+:troupe_wait_sirena
+larkspur: There's a lady out there who knows this one. We'll wait.
+-> exit
+:troupe_duet
+larkspur: Hush. She's taking the high part.
+sirena: (from the sea) ...eight ships out, and seven home...
+drum: Glory! She sings flat on purpose, you know. To keep us honest.
+!sirena_duet_heard = 1
+-> exit
+:wick_hull
+wick: Mind your head. Mind my head too, it's all I've got left.
+wick: Eighteen forty-two. Last run of the Overland. Passengers wanted to see the sea. Storm came. Horses bolted.
+wick: Everyone says the sea. It weren't the sea. Them horses ran straight into the Woods and didn't stop.
+wick: Passengers stayed in the coach. I stayed in this boat. A driver don't sleep in his passengers' beds.
+!J.wick_tale = 1
+!has_coach_horn = 1
+-> exit
+:troupe_reveal
+fennimore: You've been hearing us the whole time, friend. Who did you think was playing?
+bones: Every step you took, we took the beat.
+wren: From the very first page to the very last light, we played you along by day and by night.
+!troupe_soundtrack_reveal = 1
+-> exit
+```
+```
+:fennimore_tonic
+fennimore: (at the organ, quietly) I sold a tonic once. Dr. Fennimore's Restorative. Sugar, river water and confidence.
+fennimore: I put out a free table. One spoon each, no charge. They queued round the square for the second spoon.
+fennimore: Now I see those PSY-CORP lads with their free Lief, and I know whose trick it is. Mine.
+!J.fennimore_tonic = 1
+-> exit
+:lottie_book
+lottie: Every chant in here, she sang to me first. I only write down the answers.
+lottie: She's counting to something. When she gets there, I'll tell you. Not before.
+!J.lottie_chantbook = 1
+-> exit
+:bones_ghost
+bones: Ah. You've got the grey eyes on. Yes. Eighth passenger. Never got off.
+bones: Storm took me, kept the seat warm. Best seat in the house.
+!bones_ghost_seen = 1
+!J.eighth_passenger = 1
+-> exit
+:hezekiah_beat
+hezekiah: The night the horses ran, I heard it from the trees. Two, three, nought, three.
+hezekiah: The trees beat it first. I only answered. And I've answered every night since. Amen!
+!J.hezekiah_beat = 1
+-> exit
+:wren_rhyme_1
+wren: Ragtime, ragtime, all gone wrong: nought for the road and eight for the song.
+!J.wren_rhyme_1 = 1
+-> exit
+:wren_rhyme_2
+wren: Jazz on the wire, played back slow: four for the horses that wouldn't go, two for the feet in the sand below.
+!J.wren_rhyme_2 = 1
+-> exit
+:radio_0842
+passenger_a: (faint, cheerful) Are we nearly there? I do so want to see the sea.
+passenger_b: Driver says another mile. He's said that since Tuesday.
+!radio_0842 = 1
+!J.passengers_channel = 1
+-> exit
+```
+- Summoned by the horn: Hezekiah blows Wick's post horn, then thumps the bass drum: *"All aboard that's coming aboard!"*
+
+- Revenant on the porch: *"They're playing my walking music."* · Watcher: *"You have walking music?"*
+
 ### 1.27 Tourists (baseline regulars + waves 1–5) [PROPOSAL v26c]
 *Baseline tourists (every 3rd Day from Act 1) keep the canon barks in §2 (Jelly Joy, Pier 3); the lines below arrive with each wave.*
 - Parasol lady (wave 1): *"Is the ghost included in the tour price?"* / *"I was told the sea here was quaint. It's rather busy."*
@@ -952,6 +1094,10 @@ Each `T_DAY_n`, 1–2 NPCs (bench, Tavern, Pier 3, Market) read the Times; Eye o
 | H37 | **Grey Harbour Woods "Perfectly Safe," Says Man Last Seen Entering Them** | `woods_listened` | foreshadow | Act 3 hook |
 | H38 | **Walrus Revived on Beach by "Very Tall Bathers"; Society Furious to Miss It** | `walrus_fed` | reactive | Walrus Society (wave 4) earlier |
 | H39 | **Bigfoot Seen Surfing? Times Says No, Readers Say "Gnarly"** | `met_surfers` | filler | — |
+| H40 | **Stargazer's Wireless Picks Up "Five Kinds of Music, Two Kinds of Ghost"** | `radio_music_n` ≥ 4 | reactive | — |
+| H41 | **Trawler Nets "Hundreds" of Empty Tonic Bottles; PSY-CORP: "Recycling"** | `J.lief_drift` | foreshadow | Liquid Lief thread |
+| H42 | **The Eighth Passengers Claim "We Wrote the Whole Town's Music"; Town Hums Along** | `troupe_soundtrack_reveal` | reactive | Passengers play the Tavern once |
+| H43 | **Overland Express Still "Running Late," Says Railway, "Any Decade Now"** | `J.coach_story` | filler | — |
 | Tip | **Reader Reports Sea Serpent Near Pier 5** (any player tip, printed verbatim with one typo) | `tip_n_posted` | player | +2 tourists next wave |
 
 ---
