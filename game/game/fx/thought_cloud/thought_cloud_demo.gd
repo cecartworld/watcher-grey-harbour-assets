@@ -1,5 +1,5 @@
 extends Node3D
-## Demo: placeholder head (sphere on a capsule) wearing a GHThoughtCloud.
+## Demo: dark-suited placeholder body (black blazer + trousers) with a GHThoughtCloud for a head.
 ## Keys: 1 walk, 2 point, 3 boat, C clear, E halftone-eye push-in (Esc/Enter/click skips).
 
 var cloud: GHThoughtCloud
@@ -17,9 +17,18 @@ func _ready() -> void:
 	env.environment = e; add_child(env)
 	var sun := DirectionalLight3D.new(); sun.rotation_degrees = Vector3(-50, 30, 0); sun.light_energy = 0.7; add_child(sun)
 	var ink := StandardMaterial3D.new(); ink.albedo_color = Color(0.05, 0.05, 0.06); ink.roughness = 0.9
-	var body := MeshInstance3D.new(); body.name = "PlaceholderBody"
-	var cap := CapsuleMesh.new(); cap.radius = 0.28; cap.height = 1.6; body.mesh = cap
-	body.position = Vector3(0, 0.8, 0); body.material_override = ink; add_child(body)
+	var blazer := StandardMaterial3D.new(); blazer.albedo_color = Color(0.03, 0.03, 0.035); blazer.roughness = 0.8
+	var shirt := StandardMaterial3D.new(); shirt.albedo_color = Color(0.78, 0.76, 0.72)
+	var body := Node3D.new(); body.name = "PlaceholderBody"; add_child(body)
+	var parts := [  # [mesh, pos, mat]
+		[_cap(0.30, 0.85), Vector3(0, 1.18, 0), blazer],  # blazer torso
+		[_cap(0.11, 0.85), Vector3(-0.13, 0.42, 0), ink], [_cap(0.11, 0.85), Vector3(0.13, 0.42, 0), ink],  # trousers
+		[_cap(0.08, 0.70), Vector3(-0.38, 1.15, 0), blazer], [_cap(0.08, 0.70), Vector3(0.38, 1.15, 0), blazer],  # sleeves
+	]
+	for p in parts:
+		var mi := MeshInstance3D.new(); mi.mesh = p[0]; mi.position = p[1]; mi.material_override = p[2]; body.add_child(mi)
+	var v := MeshInstance3D.new(); var pr := PrismMesh.new(); pr.size = Vector3(0.16, 0.26, 0.02); v.mesh = pr
+	v.rotation_degrees = Vector3(0, 0, 180); v.position = Vector3(0, 1.42, 0.29); v.material_override = shirt; body.add_child(v)  # shirt V
 	var head_bone := Node3D.new(); head_bone.name = "HeadBone"; head_bone.position = Vector3(0, 1.62, 0); add_child(head_bone)
 	var neck := MeshInstance3D.new(); var nm := SphereMesh.new(); nm.radius = 0.12; nm.height = 0.24; neck.mesh = nm
 	neck.material_override = ink; head_bone.add_child(neck)
@@ -38,3 +47,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 		KEY_3: cloud.show_thought(&"placeholder_boat")
 		KEY_C: cloud.clear()
 		KEY_E: eye.play(cam, cloud)
+
+func _cap(r: float, h: float) -> CapsuleMesh:
+	var c := CapsuleMesh.new(); c.radius = r; c.height = h; c.radial_segments = 16; c.rings = 4
+	return c

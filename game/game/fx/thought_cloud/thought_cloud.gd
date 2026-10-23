@@ -1,6 +1,8 @@
 class_name GHThoughtCloud
 extends Node3D
 ## Thought Cloud Man head EFFECT (Watcher). One low-poly sphere + thought_cloud.gdshader.
+## Look (CEC mix): opaque warm off-white comic cloud shell; its centre thins to grey-blue fog
+## while a thought forms (fog_mix leads projection) and settles back to solid white on clear.
 ## API: show_thought(flipbook_id) -> bool, clear(), is_showing(), current_id, frame.
 ## Lines boil on stepped time (boil_fps ~10); flipbook frames step at the book's fps (~8).
 ## Set manual_step = true and call advance(dt) yourself for deterministic tests/captures.
@@ -21,6 +23,9 @@ var current_id: StringName = &""
 var frame := 0
 var boil_step := 0
 var projection := 0.0
+var fog_mix := 0.0  ## 0 solid shell .. 1 centre fully fog; thickens ahead of projection, settles after
+@export var fog_in_time := 0.45
+@export var fog_out_time := 1.0
 var mesh_instance: MeshInstance3D
 var material: ShaderMaterial
 var _pending: StringName = &""
@@ -32,14 +37,33 @@ func _init() -> void:
 	name = "ThoughtCloud"
 	material = ShaderMaterial.new()
 	material.shader = preload("res://game/fx/thought_cloud/thought_cloud.gdshader")
-	var m := SphereMesh.new()
-	m.radius = 1.0; m.height = 2.0; m.radial_segments = 28; m.rings = 14  # ~780 tris, phone-light
+	var m := build_cloud_mesh()  # merged lumpy spheres, ~2.4k tris, phone-light
 	mesh_instance = MeshInstance3D.new()
 	mesh_instance.name = "CloudMesh"
 	mesh_instance.mesh = m
 	mesh_instance.material_override = material
 	mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mesh_instance)
+
+## Cumulus/cotton-candy head: a core plus a ring of overlapping lobes and a crown, merged into
+## one ArrayMesh (one draw call). Built in-engine (no third-party asset); see CREDITS.md.
+const LOBES := [
+	[Vector3(0, 0, 0), 0.78, 18, 9],
+	[Vector3(-0.62, -0.08, 0.05), 0.46, 12, 6], [Vector3(0.62, -0.06, 0.0), 0.48, 12, 6],
+	[Vector3(-0.40, 0.42, 0.08), 0.46, 12, 6], [Vector3(0.36, 0.46, 0.02), 0.50, 12, 6],
+	[Vector3(0.0, 0.62, -0.05), 0.44, 12, 6], [Vector3(-0.42, -0.42, 0.10), 0.38, 10, 5],
+	[Vector3(0.44, -0.40, 0.08), 0.38, 10, 5], [Vector3(0.0, -0.50, 0.12), 0.36, 10, 5],
+	[Vector3(-0.30, 0.05, -0.50), 0.44, 10, 5], [Vector3(0.32, 0.10, -0.48), 0.44, 10, 5],
+	[Vector3(-0.78, 0.30, -0.05), 0.30, 10, 5], [Vector3(0.80, 0.28, -0.04), 0.30, 10, 5],
+]
+static func build_cloud_mesh() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for l in LOBES:
+		var sm := SphereMesh.new(); sm.radius = l[1]; sm.height = l[1] * 2.0
+		sm.radial_segments = l[2]; sm.rings = l[3]
+		st.append_from(sm, 0, Transform3D(Basis(), l[0]))
+	return st.commit()
 
 func _ready() -> void:
 	mesh_instance.scale = Vector3.ONE * radius
@@ -64,7 +88,7 @@ func clear() -> void:
 
 ## Instantly drop the projection (e.g. on scene change).
 func clear_now() -> void:
-	_pending = &""; projection = 0.0; _finish_clear()
+	_pending = &""; projection = 0.0; fog_mix = 0.0; _finish_clear()
 
 func is_showing() -> bool:
 	return state == State.FORMING or state == State.SHOWING
@@ -84,6 +108,12 @@ func advance(dt: float) -> void:
 			_frame_t -= fstep
 			if _book.loop: frame = (frame + 1) % frame_count()
 			else: frame = mini(frame + 1, frame_count() - 1)
+	if state == State.FORMING or state == State.SHOWING:
+		fog_mix = minf(1.0, fog_mix + dt / fog_in_time)  # fog thickens ahead of the movie
+	elif state == State.DISSOLVING and _pending != &"":
+		pass  # switching thoughts: keep the fog open
+	else:
+		fog_mix = maxf(0.0, fog_mix - dt / fog_out_time)  # settle back to solid shell
 	match state:
 		State.FORMING:
 			projection = minf(1.0, projection + dt / fade_in_time)
@@ -112,3 +142,4 @@ func _push() -> void:
 	material.set_shader_parameter("boil_step", float(boil_step % 1000))
 	material.set_shader_parameter("frame", float(frame))
 	material.set_shader_parameter("projection", projection)
+	material.set_shader_parameter("fog_mix", fog_mix)
