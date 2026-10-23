@@ -17,7 +17,9 @@ Tags: **[CANON]** = CEC; **[PROPOSAL]** = mine. Ids (`R…`, `P…`, `W_…`, `F
 | A1c | P1.05 (tide table) | Bureau of Sand interior R1.04 | Beach (bottle P1.08) |
 | **A2.0 Into town** | P1.06 harbour pass, `T_DAY1_DUSK` | Old Quay/Plaza R2.04, Market along Pier 3 R2.03, Grey Harbour Arcade R2.05, Grey Harbour Tavern R2.06 | Pier 3 (scientist, Thread A), Bureau lunch table |
 | A2.1 The outer piers | First Act 2 Day (`W_CRATE`) | Pier 1 R2.01 (dial-out booth), Pier 2 R2.13, Pier 4 R2.13b | Beach (crate P2.16, Finkman, tourists) |
-| A2.2 The cliff | P2.34 (`I.lookout_key`) | Cliff stairs & Lookout R2.10 | Market (Brackett brothers), beach (telescope view) |
+| A2.2 The cliff | Plume's wrong number (`J.wrong_number_lookout`) + `I.lookout_key` (Alistair) [built] | Cliff stairs & Lookout R2.10 (coin telescope: first look per story view free, then 1 Groten; plate *Property of The Bureau of Sand*) | Market (Brackett brothers), beach (telescope view) |
+| A2.2b Pages' stand | `telescope_saw_pages_stand` (coin telescope view) [v25] | Liquid Lief stand appears on the Market deck (CS.19, P2.77) → jars, Echo fragments P2.78, 3rd reading sighting P2.88, then `hooded_echo_hideout_path` P2.79 | Market pier |
+| A2.2c Vane's shack | `met_vane_lookout` [v25] | Red stilt shack R2.10a at the stair foot by the thicket (P2.103–P2.105) | Pier Library (overdue almanack) |
 | A2.3 The cave | P2.37 (which bush?) | Foot of the rock wall R2.11, torch-lit cave R2.12 | Market (`W_ATLANTEANS`), Watcher |
 | A2.4 Night harbour | `T_NIGHT` after Thread C starts | Night variants: beach booth, Echoes' dig, buoy/Sirena lens view | Beach booth, Pier 1 |
 | A2.5 Frog rain | `W_FROG_RAIN` | Frog-rain variants of the exteriors (overlay) | Arcade, Tavern, Library, Bureau (P2.48–P2.50) |
@@ -125,7 +127,7 @@ Prerecorded scenes between characters that show a new discovery. **Every cutscen
 | CS.14 | P2.62 (Under the glass) | Muninn, Huginn, the Watcher, Rowena (waiting at the Library window) | Muninn flies out over the fog to the Sea Lab window (seen from outside only); a tentacle taps the glass; she returns wet with an ink-stained feather and a reply that says almost nothing | ~2 min |
 | CS.15 | P2.65 (Tavern ejection) | Professor Pages, Vespera, Harold, Hiram, Morwenna, regulars | His questions go too far; the regulars bristle; Vespera bundles him out; papers everywhere; he gathers them, counts, nods, leaves. Camera lingers on one sheet sliding into the spittoon | ~2 min |
 | CS.18 | `sighting_1_beach_bench` (= `first_watcher_reading_sighting`; the Watcher seen reading on the **beach bench**, moved from the Pier 3 bench v23) → `book_recognized` | Watcher, Revenant | Short close-up: the soggy cover of *The Old Man and the Sea* in the Watcher's hands (Ep37 reading prop); the Revenant recognises it; control returns in place; foreshadows the Library book loop (P2.80–P2.85) | ~20 s, skippable |
-| CS.19 | P2.77 (first visit to the Liquid Lief table; optional) | Professor Pages, Hooded Echo | Pages offers (never sells); the Echo's hood turns to the crate, never to Pages; returns control in place | ~30 s, skippable |
+| CS.19 | P2.77 (first in-person visit to the Liquid Lief table; optional; **locked until `telescope_saw_pages_stand`**, the coin-telescope view from the Lookout, v25) | Professor Pages, Hooded Echo | Pages offers (never sells); the Echo's hood turns to the crate, never to Pages; returns control in place | ~30 s, skippable |
 | CS.12 | Act 3 finale (any ending) | Ending cast + last lab bottle | The chosen ending, then *"They're moving me tonight."* and a light out at the Sea Lab | ~2 min |
 
 ## 5B. Dual-character play and the Watcher's tools (v3) [CANON idea; design PROPOSAL]

@@ -97,11 +97,11 @@ Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript befor
 ## Pier Library loop (P2.80–P2.85)
 | Egg | Source | Tag | Reuse |
 |---|---|---|---|
-| Library spine on the Sea-Life shelf, misfiled: *Propaganda*, E. L. Bernays, 1928, bookmark at the chapter on public opinion; Pages' memo footnote cites the same book | Bernays (public domain) | PZ: PSY-CORP method (P2.77) | Book prop |
+| Library spine on the Sea-Life shelf, misfiled: *On the Management of Public Feeling*, anon., 1889 (design nod to Bernays, *Propaganda*, 1928; in-world it predates him), bookmark at the chapter on public opinion; Pages' memo dog-ears the same page | Bernays (public domain) | PZ: PSY-CORP method (P2.77) | Book prop |
 | B1's soggy cover is the same copy left on the Pier 3 picnic table | Ep37 | PZ: CS.18 → P2.81 | Book prop |
 | Faded MISSING: OLIVER MANTLEBY pamphlet behind the returns slot, a tank-room letter "B" circled | P2.89; bottle notes | PZ: librarian_brother_thread | Paper prop |
 | A torn MISSING: JUNIPER poster pinned under the newer ones | P2.85 | PZ: Thread A | Poster decal |
-| Date-due slip in B3 reads *"Salvoltarr, Jul 30, 1922"* again | P1.05 card | FL | Card decal |
+| Date-due slip in B3 reads *"Salvoltarr, Jul 30, 1822"* again | P1.05 card | FL | Card decal |
 
 ## Grey Harbour Tavern (R2.06)
 | Egg | Source | Tag | Reuse |
@@ -138,10 +138,10 @@ Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript befor
 | Ankle-deep water on the floor; a hammock bed; papers pegged on lines to dry; a brass diving helmet with "R" scratched on it | PUZZLES v18 canon (Rummage's wet office/bedroom, diving attire) | FL (hint for P2.72: why he wants the mouth shut) | Reuse whale interior + water plane |
 | A peg-legged "lunar mariner" figurine | Bible §4 (peg-legged lunar mariner) | PZ: his stolen ship (P2.17) | Figurine |
 
-## Warehouse No. 3 roof (Vance)
+## Lookout coin telescope (Vane) [v25b: was Warehouse No. 3 roof]
 | Egg | Source | Tag | Reuse |
 |---|---|---|---|
-| Brass telescope with an engraved plate: *"For seeing what looks back"* | Ep434 (clouds keeping watch) | FL | Existing telescope close-up |
+| Coin telescope's second, older plate under the Bureau one: *"For seeing what looks back"* | Ep434 (clouds keeping watch) | FL | Existing telescope close-up |
 
 ## Cliff stairs & Lookout (R2.10)
 | Egg | Source | Tag | Reuse |
@@ -150,6 +150,13 @@ Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript befor
 | Clouds briefly spell **TURN AROUND** | Ep334 | FL | Sky sprite |
 | Vane's logbook entry: *"Dreamt of the ones beneath again. Cyan streets."* | Ep384 | PZ: J.vane_dream (P2.44) | Shed prop |
 | A gull ring on the flagpole stamped with coordinates (unreadable/smudged) | Ep386 | FL (don't solve) | Flagpole (built) |
+
+## Vane's red stilt shack (R2.10a, v25)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Almanack engraving: a drowned city under Saturn, captioned *"the ones beneath"* | Ep384 (Vane's dreams) | PZ: Atlantis/Selkie seed (P2.104) | Book page card |
+| Almanack page of clouds keeping watch, Vane's pencil: *"Same as me."* | Ep434 | FL | Book page card |
+| Sky chart: constellation pencilled *The Bride Who Swam* | Ep295 "Runaway Bride" | PZ: Selkie (P2.40) | Fold-out card |
 
 ## Selkie's room & the Echo hideout (R2.12a–b, v24)
 | Egg | Source | Tag | Reuse |

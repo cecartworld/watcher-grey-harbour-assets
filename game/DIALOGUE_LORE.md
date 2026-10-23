@@ -62,11 +62,11 @@ Lines are **original writing** that nods to the series; short quoted phrases are
 
 ### 1.3 Librarian Rowena (Pier Library)
 **Opener:** *"Shh. Everything here is catalogued in silence."* (quote-title {Ep357})
-- **"Overdue cards."** (P1.05) → Salvoltar's century-late card
+- **"Overdue cards."** (P1.05) → Salvoltar's seventy-years-late card
 - **"Harbour Memoirs B-2."** (1x) → *"Memoirs of people who never left. It's a short shelf. Damp."* {Bible Ep40}
 - **"A wet copy of *Folding The Fog*."** (1x) → *"Returned by crabs. In their claws. Again."* {Ep40, Ep132; FTF}
 - **"This ink."** [needs ≥3 J.octo_note] → P2.47 reveal (Rowena Mantleby, Oliver)
-- **"Frog rain records."** [W_FROG_RAIN] → *"1903. 1919. Both the week PSY-CORP 'expanded'."* (P2.49)
+- **"Frog rain records."** [W_FROG_RAIN] → *"1871. 1887. Both the week PSY-CORP 'expanded'."* (P2.49)
 - **"Bye."** → *"Return what you borrow. Even the silence."*
 
 ### 1.4 The Marvelous Finkman (roaming)
@@ -274,49 +274,36 @@ watcher: I know where the money washes up.
 -> exit
 ```
 
-### 1.21 Vance (stranger) and Ezra Quill (chandler) [PROPOSAL; P2.90–P2.93]
-*Vance: terse, knowing, never surprised. Ezra: genial haggler, salty trade talk.*
+### 1.21 Vane at the Lookout coin telescope [PROPOSAL; P2.90–P2.94; revised v25b]
+*Vane Brackett: terse, knowing, never surprised. He **cannot see** the Revenant, but **hears** it when it's close. (Ezra Quill's warehouse-stairs lines are retired; Ezra stays a Market-side chandler, robe lines §1.23.)*
 ```
-:ezra_stairs
-ezra: A voice with no hat. Well, I've had worse customers. Warehouse stairs? Rotten as a purser's conscience. Bring me a tin of nails and a coil of good line; tell me where there's timber and my boy will haul it. Standing by teatime.
-1 Where do I find planks? -> ezra_planks
-2 Can't the crew do it? -> ezra_crew
-3 Good day. -> exit
-:ezra_planks
-ezra: Crate boards wash up handsome. Knock 'em loose and say where; the lad's got the back for it.
--> ezra_stairs
-:ezra_crew
-ezra: Them? They'll lift a hammer the day the Bureau lifts a stamp.
--> ezra_stairs
-```
-```
-:vance_open
-vance: You found the stairs. Took you long enough.
-revenant: You were watching me.
-vance: Watching the harbour. You're in it.
+:vane_open
+vane: Footsteps with no feet. You'd be the one that watched me back.
 revenant: You can see me?
-vance: I see where people stand. Same thing.
+vane: No. I hear you breathing like a draught under a door. That'll do.
 :main
-1 Who are you? -> vance_who [showonce]
-4 May I look? -> vance_scope [vance_dialogue_chain == 1]
-2 What are you looking at? -> vance_look
+1 Who are you? -> vane_who [showonce]
+2 What are you looking at? -> vane_look
+4 May I look? -> vane_scope [vane_dialogue_chain == 1]
 3 I'll go. -> exit
-:vance_who
-vance: Vance. Just passing. For a while now.
+:vane_who
+vane: Vane. I keep the Lookout. The Lookout keeps me.
 -> main
-:vance_look
-vance: The same things you do. I just look longer.
-!vance_dialogue_chain = 1
+:vane_look
+vane: The same things you do. I just look longer.
+!vane_dialogue_chain = 1
+!met_vane_lookout = 1
 -> main
-:vance_scope
-vance: Go on. It stays with me.
-vance: The ship, closer. The lamp. The rig on the water.
-vance: Now look down. Left of the bushes.
+:vane_scope
+vane: Go on. The Bureau's eye, the Bureau's Groten. First look's on the house.
+vane: The ship, closer. The lamp. The rig on the water.
+vane: Now look down. Left of the bushes.
 !telescope_saw_selkie_cave = 1
 revenant: There's a path. And a door in the rock.
-vance: There always was. Someone keeps it swept.
+vane: There always was. Someone keeps it swept.
 -> main
 ```
+Hearing bark (Revenant within a few steps, any time): *"…There's that draught again. Mind the rail, whatever you are."*
 
 ### 1.22 Selkie in her room (P2.97–P2.98) [PROPOSAL]
 *Selkie: soft, old-fashioned, a little wry; Atlantean courtesy.*
@@ -362,6 +349,57 @@ gorm: [robe_worn == 1] Sit elsewhere, brother. The last of you that drank here a
 -> exit
 ```
 Watcher (to the Revenant, robe on): *"Warm. Itches like guilt."*
+
+### 1.24 Vane in his stilt shack (P2.103–P2.105) [PROPOSAL; v25b: visits as the Watcher]
+*Shack visits come after `vane_shack` and are played as **the Watcher**, who talks with Vane for new information. Vane at home: slow, ceremonious, an old almanac-maker's cadence; he speaks to the planets as acquaintances. Rowena: genteel. Bureau-Crab: clipped.*
+```
+:vane_shack
+vane: Wipe your boots, Watcher. Saturn's in the doorway tonight, and he takes offence at sand.
+:main
+1 The planets? -> vane_planets [showonce]
+2 What's that book? -> vane_book
+5 The hooded ones. -> vane_echoes [showonce]
+3 I'll trade you for it. -> vane_trade [has_almanack == 0]
+4 Good night. -> exit
+:vane_planets
+vane: Seven wanderers, and each keeps a house. Mars quarrels, Venus mends, Jupiter promises and forgets.
+vane: Saturn is the old one. He slows the clocks of the drowned. The ancients knew it; the Bureau has no form for it.
+-> main
+:vane_echoes
+vane: Under Saturn, everything old puts on a hood. They were lamp-men once, the Echoes. Kept the harbour's night lights before the Bureau took the oil.
+vane: The robes came after: wool from a dead order's chest, warm as charity. Warm enough to sell.
+vane: And sold they are. PSY-CORP pays in Groten and in quiet. They bury on Thursday, raise on Sunday, and keep their spares where the second echo answers.
+vane: When Mercury is crooked they telephone. Two, three, nought, three. Saturn's own number. I'd not dial it twice.
+!vane_echo_lore = 1
+-> main
+:vane_book
+vane: The Wanderers' Almanack. Borrowed in the spring of ninety-one, the year before the great wind. I meant to finish it.
+vane: I am still meaning to.
+-> main
+:vane_trade
+vane: Bring me a light I cannot read, or a clock that stopped for a reason. I collect both.
+1 The lighthouse blinks forty-three. -> vane_deal [has_lamp_number == 1]
+2 Her clock stopped at twenty-three. -> vane_deal [selkie_room_seen == 1]
+3 A jar of Liquid Lief? -> vane_deal [has_liquid_lief == 1]
+4 Not yet. -> main
+:vane_deal
+vane: Fair. The stars approve, or at least they do not object. Take it back to her. Tell her I'm sorry, in the plural.
+!has_almanack = 1
+-> main
+```
+```
+:rowena_almanack
+rowena: Oh. Oh, my. The Wanderers' Almanack. Due the third of March, eighteen ninety-one. Four years, and a hurricane in between. I'd started to take it personally.
+rowena: My brother read me the Saturn chapter when we were small. He said the drowned keep better time than we do.
+rowena: Take this, dear. It was Oliver's borrower's token. It only reminds me.
+!almanack_stamp_library = 1
+!has_oliver_token = 1
+-> exit
+:bureau_almanack
+bureau_crab: Late. Since eighteen ninety-one. Cap applies. Five. Processing, two. Stamped. Closed.
+!almanack_returned = 1
+-> exit
+```
 
 ### 1.12 Hiram Skiff & Morwenna Tide (canoe fishermen)
 - **"Row us?"** → P2.09
