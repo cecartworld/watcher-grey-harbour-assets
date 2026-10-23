@@ -14,6 +14,11 @@ uniform vec3 ink : source_color = vec3(0.20, 0.18, 0.17);   // warm grey-brown p
 uniform float ground_mult = 0.55;               // up-facing ground (sand, cobbles) stays light
 uniform float fade_near = 35.0;
 uniform float fade_far = 95.0;
+// CEC 22 Oct 9 PM: readable signs baked into the town's single vertex-colour mesh (no own material to skip)
+// stay ink-free inside these world-space boxes (set by crosshatch.gd CLEAR_BOXES).
+uniform int clear_count = 0;
+uniform vec3 clear_min[8];
+uniform vec3 clear_max[8];
 varying vec3 wpos;
 varying vec3 wnrm;
 void vertex() { wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz); }
@@ -30,5 +35,9 @@ void fragment() {
 	float dist = length(wpos - CAMERA_POSITION_WORLD);
 	a = clamp(a, 0.0, 1.0) * strength * mix(1.0, ground_mult, smoothstep(0.75, 0.95, n.y)) * (1.0 - smoothstep(fade_near, fade_far, dist));
 	a = clamp(a, 0.0, 0.7);
+	for (int i = 0; i < 8; i++) {
+		if (i >= clear_count) break;
+		if (all(greaterThanEqual(wpos, clear_min[i])) && all(lessThanEqual(wpos, clear_max[i]))) a = 0.0;
+	}
 	ALBEDO = ink; ALPHA = a;   // blend_mix: blend_mul blacks out vertex-colour meshes under gl_compatibility
 }

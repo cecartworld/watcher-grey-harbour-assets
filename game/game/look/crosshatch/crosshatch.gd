@@ -14,11 +14,28 @@ const SAND_STRENGTH := 0.35     # light-tan beach sand: softer hatch so it stays
 const HATCH_SHADERS := ["town_period.gdshader", "kenney_muted.gdshader", "peninsula.gdshader"]
 const SKIP_NAMES := ["Bureau", "Crab", "Watcher", "Player", "Lief", "Lamp", "Beam", "Water", "Sea", "Ocean", "Sky", "Glow", "Window", "Shell"]
 
+## CEC 22 Oct 9 PM: "always cleanly read the signs and things that need to be read". Every readable thing stays
+## ink-free, day and night: Label3D / Sprite3D are never touched (overlay cleared if set); a mesh is skipped when it
+## is in group NO_HATCH_GROUP, its path / mesh / material names hit READABLE_NAMES, or it is a small card that
+## carries a Label3D / Sprite3D (child or sibling: the board a sign's text sits on).
+const NO_HATCH_GROUP := "gh_no_hatch"
+const READABLE_NAMES := ["Sign", "Label", "Card", "Flyer", "Poster", "Notice", "Book", "Cover", "Paper", "News",
+	"Times_Boards", "Arcade_Boards", "Masthead", "Headline", "Missing", "Stamp", "Lunch", "Menu", "Plaque", "Plate",
+	"Banner", "Placard", "Pamphlet", "Text", "Stencil", "Letter", "Ledger", "Chart", "Map", "Page", "Wanted"]
+## Signs painted into town.glb's one GH_Set_VertexColour mesh (TownDressing_*): found by their gold letter vertex
+## colours, box = letters + a margin for the board. [min, max] world space, metres.
+const CLEAR_BOXES := [
+	[Vector3(10.6, 3.15, 25.75), Vector3(15.5, 3.98, 26.42)],     # GREY HARBOUR TIMES (quay, TownDressing_0_-2)
+	[Vector3(-28.7, 4.2, 25.25), Vector3(-24.2, 5.03, 25.92)],    # quay shop sign (TownDressing_-2_-2)
+	[Vector3(-43.5, 4.62, 3.45), Vector3(-40.6, 5.42, 4.28)]]     # west shop sign (TownDressing_-2_-1)
+const CARD_MAX := 3.0           # metres: a mesh this small next to a Label3D is that label's card
+static var readable_exclusion := true   # previews only: false = the c3761d8 behaviour for before/after shots
+
 static func enabled() -> bool:
 	return OS.get_environment("GH_CROSSHATCH") != "0"
 
 static func apply(main: Node3D) -> Dictionary:
-	var out := {"layered": 0, "sand": 0, "skipped": 0}
+	var out := {"layered": 0, "sand": 0, "skipped": 0, "readable": 0}
 	if not enabled() or main.has_meta("crosshatch"): return out
 	var mat := _mat(1.0); var sand := _mat(SAND_STRENGTH)
 	var mats := [mat, sand]
@@ -26,8 +43,11 @@ static func apply(main: Node3D) -> Dictionary:
 		var m := mi as MeshInstance3D
 		var kind := _kind(m, main)
 		if kind == 0: out.skipped += 1; continue
+		if readable_exclusion and _readable(m, main): out.readable += 1; continue
 		m.material_overlay = sand if kind == 2 else mat
 		out["sand" if kind == 2 else "layered"] += 1
+	for t in main.find_children("*", "GeometryInstance3D", true, false):
+		if (t is Label3D or t is Sprite3D) and (t as GeometryInstance3D).material_overlay in mats: t.material_overlay = null
 	main.set_meta("crosshatch", mats)
 	_follow(main, mats)
 	return out
@@ -43,6 +63,10 @@ static func _mat(mult: float) -> ShaderMaterial:
 	var sm := ShaderMaterial.new(); sm.shader = SHADER; sm.resource_name = "GH_Crosshatch"
 	sm.set_shader_parameter("hatch_tex", TEX)
 	sm.set_meta("mult", mult)
+	if readable_exclusion:
+		sm.set_shader_parameter("clear_count", CLEAR_BOXES.size())
+		sm.set_shader_parameter("clear_min", PackedVector3Array(CLEAR_BOXES.map(func(b): return b[0])))
+		sm.set_shader_parameter("clear_max", PackedVector3Array(CLEAR_BOXES.map(func(b): return b[1])))
 	return sm
 
 ## 0 skip, 1 hatch, 2 sand (soft)
@@ -70,6 +94,26 @@ static func _kind(m: MeshInstance3D, main: Node3D) -> int:
 			any = true
 	if not any: return 0
 	return 2 if path.containsn("sand") or path.containsn("beach") else 1
+
+static func _readable(m: MeshInstance3D, main: Node3D) -> bool:
+	if m.is_in_group(NO_HATCH_GROUP): return true
+	var names := String(m.mesh.resource_name) + "/"
+	for i in m.mesh.get_surface_count():
+		var mt := m.get_active_material(i)
+		if mt: names += mt.resource_name + "/"
+		if mt is BaseMaterial3D and (mt as BaseMaterial3D).albedo_texture: names += (mt as BaseMaterial3D).albedo_texture.resource_path.get_file() + "/"
+	var n: Node = m
+	while n and n != main:
+		if n.is_in_group(NO_HATCH_GROUP): return true
+		names += String(n.name) + "/"; n = n.get_parent()
+	for k in READABLE_NAMES:
+		if names.containsn(k): return true
+	if m.get_aabb().size.length() * m.global_transform.basis.get_scale().length() / 1.732 > CARD_MAX: return false
+	for c in m.get_children(): if c is Label3D or c is Sprite3D: return true
+	var p := m.get_parent()
+	if p and p != main:
+		for c in p.get_children(): if c is Label3D or c is Sprite3D: return true
+	return false
 
 static func _follow(main: Node3D, mats: Array) -> void:
 	var sun: DirectionalLight3D = null
