@@ -119,6 +119,7 @@ static func attach(world: Node3D) -> Array:
 	GHCliffFoliage.attach(world)  # CEC 22 Oct: phone-light bushes along the whole cliff wall foot (MultiMesh); last, so it sees every hotspot
 	GHThicketIvy.attach(world)    # CEC 22 Oct: dense wood behind the stilt house + ivy up the cliff face (MultiMesh)
 	if GHAlleyMood.enabled(): GHAlleyMood.attach(world)   # CEC 22 Oct: Grey Harbour Alley + Woods mood (art only: pines, fog, glow, Times scraps)
+	if GHBillboardRadio.enabled(): GHBillboardRadio.attach(world)   # CEC 22 Oct: MEAT Clown billboard + Vane's Aetherphone (art only)
 	var buoy = main.get_meta("layout_buoy") if main.has_meta("layout_buoy") else null
 	if buoy and buoy.get("sirena"):
 		made.append(sirena_hook(world, buoy))
