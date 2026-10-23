@@ -595,6 +595,23 @@ flowchart TD
   P2185 --> P2186
   P2186 -- "tell" --> P2187a["P2.187a They meet at the Lookout"]
   P2186 -- "keep secret" --> P2187b["P2.187b Anonymous friends"]
+  P2189["P2.189 Lynn's moon story"] --> P2190["P2.190 Castaway's fire 2-7-2-8"]
+  P2199["P2.199 Little Rook's bell"] -. "alt digits" .-> P2191
+  P2190 --> P2191["P2.191 Moon line, Pier 1 booth (3 free calls)"]
+  P2194["P2.194 Coffee wakes the sleeper"] --> P2191
+  P2191 --> P2192["P2.192 Operator = Pirate on the Moon (Pier 1)"]
+  P2192 --> P2205["P2.205 Mend the beach wire (Act 3)"]
+  P213["P2.13 wire found cut"] --> P2205
+  P2205 --> P2206["P2.206 Moon rings TELLEFONE (free calls)"]
+  P2193 --> P2207{"P2.207 Valiant & the silver ones (2 of 3)"}
+  P2206 --> P2207
+  P2188["P2.188 Silversliver forecast"] --> P2207
+  P2193["P2.193 Valiant buys shells"] --> G((Groten))
+  P2196["P2.196 Market selling"] --> G
+  P2197["P2.197 Seeds -> crows"] --> G
+  G -. "1 Groten/call after 3" .-> P2191
+  P2198["P2.198 Ingrid's frights"] --> P2200["P2.200 Flowers (Act 3)"]
+  P2195["P2.195 Ravenhill in the tide"]
   P2186 --> P2188["P2.188 Silversliver forecast"] -.-> P2167
 
   subgraph TPP["Professor Pages"]
@@ -805,6 +822,8 @@ Optional for the Act 2 canoe (not a key thread), but it sets up the Selkie revea
 
 **Wren & Vane endings (v32b, CEC):** P2.187a and P2.187b are equally valid; neither is canonical. The Act 3 recap reflects the player's choice.
 
+**Journal (v33 additions):** `J.ingrid_flowers`, `J.moon_digits`, `J.moon_pirate`, `J.moon_rumour`, `J.moon_view`, `J.nimbus_ledger`, `J.nimbus_vision_1..3`, `J.nimbus_wants`, `J.ravenhill_clipping`, `J.silversliver_forecast`, `J.valiant_silver`, `J.valiant_silver_1`, `J.watcher_book`.
+
 **Journal (v32b additions):** `J.wren_starman`, `J.vane_small_voice`, `J.silversliver_forecast`.
 
 **Journal (v32 additions):** `J.watcher_margins_n`, `J.marginalia_1..30`, `J.corbie_rumour_n`.
@@ -928,6 +947,118 @@ Optional for the Act 2 canoe (not a key thread), but it sets up the Selkie revea
 | P2.187a | R2.10 Lookout (dawn) | **[CEC idea v32b; PROPOSAL; payoff A]** **They meet:** Wren climbs the cliff stairs with Hezekiah; Vane comes down from the Lookout with his telescope. He shows her *"her"* star (the one he named for the small voice); she plays it a tune. After: the Lookout telescope is free at dawn (no coin) | `wren_vane_linked` + choice (a) | `wren_vane_met`; headline H46 | — | Wren: *"Star-man, star-man, down from your tower, you're smaller than stars but you're taller than flowers."* |
 | P2.187b | radio 0606 | **[CEC idea v32b; PROPOSAL; payoff B]** **Kept anonymous by choice:** neither is told; the player leaves a pressed flower on Vane's radio and a star-chart corner in Wren's hamper (no names). They keep talking each night; the closing exchange becomes *"Goodnight, whoever you are. You're the best of my friends."* Both payoffs give the same traded clue (P2.188) | `wren_vane_linked` + choice (b) | `wren_vane_secret_kept` | — | Vane: *"Some friends you keep by not asking."* |
 | P2.188 | radio 0606 | **[CEC idea v32b; PROPOSAL]** **The traded clue:** Wren tells the star-man which nights *"the silver ones come"* (she hears them hum in the dunes first); Vane writes it in his almanac margin: a **forecast** for the next `W_SILVERSLIVER` night (journal), so the Silversliver channel (P2.167) and close views can be planned instead of waited for | `wren_vane_linked` | `J.silversliver_forecast` | H1 *"The small voice hears the silver ones first."* | — |
+
+| P2.189 | R2.06 Tavern | **[CEC idea v33; PROPOSAL]** **Lynn's story: "the man who rings from up there."** Lynn tells the Watcher a fisherman swore the Pier 1 booth rang at midnight and *"a pirate asked him what day it was, and could he send rum."* She noticed the fisherman dialled no number: the booth rang **him**. | `met_lynn` (talk once) | `J.moon_rumour` | H1 *"Lynn hears everything. Buy something and listen."* | Lynn: *"Uff da, Mister Watcher, the moon has a telephone and I do not!"* |
+| P2.190 | R1.02 Pier 3 / binoculars | **[CEC idea v33; PROPOSAL]** **The castaway's fire:** at full moon, the Watcher looks through `I.binoculars` at the Moon: a wreck in a crater, a campfire, and a tiny booth. The fire is fanned in groups (like the lamp, P2.10): **2·7·2·8** each night. Journal writes the digits. | `J.moon_rumour` + `T_NIGHT` (full-moon night, every 3rd night; Anchor skips to it) | `J.moon_digits` | H1 *"Someone up there is counting with a fire."* | Watcher: *"A fire... on the Moon. Somebody keeps it lit. I know that kind of waiting."* |
+| P2.191 | R2.01 Pier 1 booth | **[CEC idea v33; PROPOSAL]** **The Moon line:** the booth's exchange card lists **CRATER** under "Far Exchanges (by arrangement)". Ask the operator for *"Crater, two-seven-two-eight"*. **First 3 calls free**; then 1 Groten a call (cost never rises; Groten always earnable, §C). A sleeping fisherman blocks the door on the first night until woken (P2.194). | `J.moon_digits` (exchange card is always readable) | `moon_line_open`, `moon_calls_n` | H1 *"Every number needs an exchange. Read the card in the booth."* | Operator voice: *"Crater exchange. Mind the static, it comes a long way."* |
+| P2.192 | R2.01 booth | **[CEC idea v33; PROPOSAL]** **Who is the operator?** On the 3rd call the voice slips (*"...arr, I mean, connecting you"*). Ask *"Who is this?"*: it's the Pirate on the Moon; he's been the operator, the hint voice, all along (he patched into the line from his crater booth). From now on each call he gives one hint for the furthest open thread, plus one bit of moon gossip. | `moon_calls_n >= 3` | `J.moon_pirate`, `moon_pirate_known` | — | Pirate: *"Ye caught me, matey. There's no operator. There's only me and a great deal of rock. Mend the beach line, and I'll ring ye proper."* |
+| P2.193 | R1.01 beach → Valiant | **[CEC idea v33; PROPOSAL]** **Valiant buys shells:** Valiant pays **1 Groten per `I.seashell`** (max 3 per Day; shells respawn on the tide line, 3/Day). He thinks he is learning the economy. **Early clue:** he only buys *silver-white* shells on the morning after a fog night, and holds each up to the sky first (journal: `J.valiant_silver_1`). | `met_valiant` | `I.groten` (+1 each) | H1 *"The man in red seems to think shells are money."* | Valiant: *"A spiral one. Excellent. Your treasury is most generous with its beaches."* |
+| P2.194 | R2.01 Pier 1 bench | **[CEC idea v33; PROPOSAL]** **The Coffee-Headed Man wakes sleepers:** a fisherman asleep against the booth door won't budge (Mouth only makes him snore in rhyme). Nudge the Coffee-Headed Man (on the pier with the Rookbys mornings, the Plaza otherwise): he pours a cup from his head and wakes him. Same mechanic wakes any sleeper in town (Tobias napping, a dozing Bureau-Crab, Lynn on her break) for one extra line each. | `T_NIGHT` + booth blocked; Coffee-Headed Man present (any morning) | `fisherman_awake`, `F_COFFEE` (repeatable wake) | H1 *"Somebody in town carries his own coffee."* | Coffee-Headed Man: *"Drink up. It's always fresh. I don't know how either."* |
+| P2.195 | R1.01 surf | **[CEC idea v33; PROPOSAL]** **Ravenhill in the tide:** Barnaby Ravenhill stands waist-deep reading the Times; his sister Prudence begs him out *"before the tide comes up"*. He won't move until he's finished, and the tide floats his pages away. Solution (either): bring **today's Times** from the hawker and lay it on dry sand (he wades out to read it), **or** Revenant gust turns his page to the last one (*"Finished."*). The tide never drowns him: if ignored, it reaches his chest and he wades out at noon, grumbling (no fail state). | `W_PAPER_n` + Ravenhill present (tourist Days) | `ravenhill_saved`, `J.ravenhill_clipping` | H1 *"He'll go wherever the newspaper goes."* | Prudence: *"Barnaby! The tide! Barnaby, the obituaries can wait, you'll be in them!"* |
+| P2.196 | R2.03 Market | **[CEC idea v33; PROPOSAL]** **Selling found things:** Market merchants buy or barter found items: seashells (Curio City, 1 for 2 shells), sea glass, bottle stoppers, frog-rain frogs (returned to the pond, the witch pays a Groten). Lynn's ledger tip: who pays best which Day. | Market open | `I.groten` | H1 *"Mrs. Crumb buys rope; Curio City buys shells; the witch buys frogs."* | Curio seller: *"Two spirals for a Groten. I'm practically a charity."* |
+| P2.197 | R2.04 Plaza / R2.06 | **[CEC idea v33; PROPOSAL]** **Seeds for tokens; crows for Groten:** Cookie trades a sack of **birdseed** (`I.birdseed`, 3 feeds) for 4 `I.gha_token` (he plays Salvoltar after his shift). Feed the crows by the Plaza fountain on **3 different Days**; Old Hoodie's flock then leaves **1 Groten a Day** on the Watcher's bench (plus odd trinkets). The Market raven Ebenezer, fed once, brings dropped items back that the player lost (spare-item safety). | `I.gha_token` x4 (or 1 Groten at the coin machine) | `crows_taught`, daily `I.groten`, `F_EBENEZER` | H1 *"Feed the crows and they'll remember you. Crows always pay their debts."* | Cookie: *"Seed for tokens. Salvoltar says my fortune's coming. He's said it nine nights running."* |
+| P2.198 | R2.04 Plaza | **[CEC idea v33; PROPOSAL]** **Ingrid's frights:** Ingrid has 3 frights (the cold draught = the Revenant; frog rain; the Coffee-Headed Man). For each, the Watcher (not the Revenant) tells her plainly what it was. Each named fright = one flower bed planted (Plaza, Pier 1, booth). Revenant Mouth before the first talk scares her off for the Day (she returns next Day, no lock). | `met_ingrid` | `ingrid_calm_n` (0–3), `J.ingrid_flowers` | H1 *"She's not afraid of ghosts. She's afraid of not knowing."* | Ingrid: *"Ach. So it was only a ghost. Eins, zwei, drei. Good. A ghost I can plant around."* |
+| P2.199 | R2.13 Pier 2 end (high tide) | **[CEC idea v33; PROPOSAL]** **Little Rook fetches his owners:** after the pirate-ship wreck (H47), the town fears the creature. The Rookbys want to go home but won't swim. At high tide, walk them to the end of Pier 2 (both must be there; Coffee-Headed Man wakes the Major if he's napping): Little Rook surges up, scoops one in each tentacle, and swims off happily. Before he goes he drops what he took from the wrecked ship: the pirate's **brass ship's bell**, engraved *"CRATER 2728"* (an **alternative** to P2.190 for the Moon digits). | `W_TENTACLE` seen + `met_rookbys` + high tide | `rook_home`, `I.pirate_bell`, `J.moon_digits` (if not yet) | H1 *"The beast isn't hunting. It's looking for someone."* | Mrs. Rookby: *"He only wants his mother. Don't we all, Alaric."* |
+| P2.200 | town (late Act 3) | **[CEC idea v33; PROPOSAL; Act 3 open]** **Ingrid plants the town:** once `ingrid_calm_n = 3` and Act 3 has begun, Ingrid plants marigolds and forget-me-nots wherever the Revenant has walked (Revenant path history). Purely visual, works with every ending; on the last Day she leaves a pot by the Pier 1 booth *"for the man on the telephone"*. | `ingrid_calm_n = 3` + `ACT_3` | `town_flowers`; headline H50 | — | Ingrid: *"Where the cold walked, now something grows. So."* |
+| P2.205 | R1.01 beach booth → dead tree roots | **[CEC canon v33c; PROPOSAL]** **Mend the beach line (late game):** the Echoes left the cut ends in their dig (P2.12). Rummage's metal detector (P2.27, Watcher) finds the buried seaward end under the dead tree; Mrs. Crumb sells a coil of **copper telegraph wire** and twine (1 Groten each, P2.158); the Watcher twists and binds the ends (a plain splice, one action, no minigame). The TELLEFONE light comes on. If the player has no detector, the Echoes' dig trench still shows the end at low tide. | `P2.13` done + `moon_pirate_known` + `ACT_3` + `I.copper_wire` | `beach_line_live` | H1 *"The beach wire was cut, not stolen. Cut wire can be mended."* | Watcher: *"Two ends of the same line... waiting a long while, down in the dark, to touch again."* |
+| P2.206 | R1.01 beach booth (night) | **[CEC canon v33c; PROPOSAL]** **The Moon rings TELLEFONE:** the first night after the splice, the beach booth rings by itself at midnight. The Pirate on the Moon, clear for once: calls on the beach line are **free for good** (he pays "the moon rate"), and he tells the Watcher what he sees from up there on Silversliver nights (feeds P2.207). Through the binoculars, his tiny booth's light blinks in answer. Headline H53. | `beach_line_live` + `T_NIGHT` | `moon_line_beach` (free calls), `J.moon_view` | — | Pirate: *"There ye are, matey, loud as a bosun! Now, about them silver ones..."* |
+| P2.207 | R1.01 beach (Silversliver night) | **[CEC canon v33c; PROPOSAL; Act 3 open]** **Valiant and the silver ones:** with 2 of 3 clues (`J.valiant_silver_1` from P2.193, `J.moon_view` from P2.206, `J.silversliver_forecast` from Wren & Vane, P2.188), the journal links them: *"He came the dawn after a silver night. He waits for the next one."* On the forecast night, the Watcher finds Valiant on the sand facing the fog as the Silversliver passes over; he glows, salutes it, and it dips once. He admits only: *"They know I am here. That is enough, for now."* Why he came stays open. | 2 of {`J.valiant_silver_1`, `J.moon_view`, `J.silversliver_forecast`} + `W_SILVERSLIVER` | `valiant_silver_known`, `J.valiant_silver` | H1 *"Ask Wren and Vane when the silver ones come. Then watch the man in red."* | Valiant: *"You saw it dip. Good. Then I am not the only one who waits."* |
+| P2.201 | R1.02 Pier 3 bench | **[CEC idea v33b; PROPOSAL]** **"What's the bright idea?"** Watch Tobias and the stranger (cutscene beat); the Watcher can then ask him what he wants. | `met_tobias` + Day | `met_nimbus`, `J.nimbus_wants` | H1 *"He's collecting something. Ask him what."* | Nimbus: *"I AM. I AM. I AM."* |
+| P2.202 | wherever he walks (piers, Plaza) | **[CEC idea v33b; PROPOSAL]** **Give him a fact:** pick a journal entry from the Watcher's journal (dialogue choice). A right-type fact plays a picture in his cloud; a wrong one just makes the cloud rain a little (*"Rumour. Declined."*), no penalty, try again. | `met_nimbus` + any one fact from the 3 lists | `nimbus_fact_n` (+1, max 3) | H1 *"He only wants what you saw yourself."* | Nimbus: *"Item. A fact. Received with thanks."* |
+| P2.203 | same | **[CEC idea v33b; PROPOSAL]** **What the cloud shows:** each accepted fact replays it with **one detail the player missed**: (1) a face: a second figure kneeling on a block in the background (foreshadow the Echoes' ring, P2.13); (2) a number: the cloud counts it out, then keeps going one digit (a free Moon-line call voucher, `moon_calls_n` −1); (3) a name: a procession carrying someone on a litter toward the lighthouse (Act 3 foreshadow, open). | `nimbus_fact_n` increments | `J.nimbus_vision_1..3` | — | Watcher: *"He gives it back to you... and there is always... one thing more in it than you remember."* |
+| P2.204 | same | **[CEC idea v33b; PROPOSAL; Act 3 open]** **The eye:** after 3 facts, the cloud fills with the halftone eye, which looks at the Watcher. Nimbus bows, says *"Ledger closed,"* and walks off the end of Pier 3 into the fog (seen again only on fog nights). Headline H52. | `nimbus_fact_n = 3` | `nimbus_eye_seen`, `J.nimbus_ledger` | — | Watcher: *"It looked at me... the way the fog looks at the harbour. As though it remembered me... from somewhere beneath."* |
+| P2.208 | R1.03 Pier Library | **[CEC idea v33d; PROPOSAL]** **Tobias returns it, the Watcher takes it:** after the bench beat, Tobias drops the book in the returns slot; Rowena stamps it and lends it straight to the Watcher (seen through the returns slot or by the Revenant). Ties CS.18 to a source. | `met_nimbus` (P2.201) or `book_recognized` (CS.18), either order | `watcher_book_borrowed`, `watcher_tally_n` starts | H1 *"Ask Rowena who has the soggy book now."* | Rowena: *"Due in a fortnight. He'll keep it a year. He always does."* |
+| P2.209 | R1.03 overdue board | **[CEC idea v33d; PROPOSAL; running gag]** **The tally:** each Day the chalk tally under *"W. (Pier 3)"* goes up by 1 Groten; Bureau-Crabs leave a fresh overdue slip on his bench (P2.87 flavour). Looking at the board gives a new Rowena line at 5, 10, 25, 50 and 100. | `watcher_book_borrowed` | `watcher_tally_n` (+1/Day, display only) | — | Rowena (at 25): *"Twenty-five Groten. I could buy a new copy. I won't."* |
+| P2.210 | R1.02 / R1.01 bench | **[CEC idea v33d; PROPOSAL; optional]** **Ask him about it:** at any tally, the Watcher explains (once per milestone). | `watcher_tally_n >= 5` | `J.watcher_book` | — | Watcher: *"I keep meaning to bring it back... and then the tide comes in, and the old man is still out there, with his fish... and I can't leave him alone."* |
+| P2.211 | R1.03 | **[CEC idea v33d; PROPOSAL; optional payoff]** **Paying it (or not):** the player may pay off the tally with Groten crows bring (P2.197) or let it grow. Paid: Rowena stamps the slip *"FORGIVEN"* and lends it to him again the same day (it never leaves him). Unpaid: nothing happens; the tally keeps growing, purely for laughs. Headline H55 either way at 100. | `watcher_tally_n >= 5` + optional `I.groten` | `watcher_tally_forgiven` (optional) | — | Rowena: *"Paid. Stamped. Borrowed again. That's the whole of the law, dear."* |
+
+**v33 (Inspira; CEC approved 2026-10-23) notes:**
+**Canon reconciliations (no edits, only notes):**
+- **[CEC canon v33c]** The purple Jelly Joy gumball machine **is** the bubblegum jar on Brandy's bar (P2.152): a purple-capped glass jar of wrapped Jelly Joys, 1 Groten a twist, the endless `I.jelly_joy` source.
+- The Tavern chef = **Cookie Grout** (canon). His Salvoltar habit is new flavour, consistent with Salvoltar's canon price (2 Groten / 8 `I.gha_token`, P2.07).
+- **[CEC canon v33c]** Early Moon calls go through the working **Pier 1 dial-out booth (R2.01)**. The late-game moment is the **reconnected beach booth (R1.01, TELLEFONE)**: the wire the Echoes found cut (P2.12–P2.13) is spliced in P2.205, and the Pirate rings it himself (P2.206). The Moon number never collides with 2-3-0-3 or the lamp number.
+- **[CEC canon v33c]** Valiant's arrival is tied to **Silversliver nights** (`W_SILVERSLIVER`); clues are planted early, the connection is learned late (P2.207). Why he came stays Act 3 open.
+- **[CEC approved v33c]** New names (Terrific Lynn's nickname history, Major Alaric & Mrs. Hester Rookby, Little Rook, Barnaby & Prudence Ravenhill, Old Hoodie, Ebenezer) and the Moon number **2-7-2-8 / CRATER** are approved.
+- The Pirate on the Moon is new to the docs (refs: tripo-refs/pirate-on-the-moon 05–08). His moon booth has no ref yet; drafted to match the R1.01 booth (TELLEFONE sign).
+
+**Soft-lock check:** the Moon line is optional hints only; the beach splice has two ways to find the wire end and needs only 1 Groten; P2.207 needs any 2 of 3 clues. Its digits have two sources (P2.190, P2.199). Groten have 4 renewable sources (Valiant 3/Day, Market, crows 1/Day, plus canon P2.06 Victrola tip), so the 1-Groten calls are never out of reach. Ravenhill can't drown. Ingrid returns daily. No timers fail.
+
+**Soft-lock check:** each list has 2–3 qualifying facts from separate threads; wrong answers cost nothing; he's optional.
+
+**The gag:** the Watcher never quite returns it. A **tally** grows on Rowena's overdue board, 1 Groten a Day. **Not a fail state:** the player's late chain (P2.82, cap 5 Groten) is untouched; the Watcher's tally is his own, **chalked but never collected** (Rowena: *"Capped at five. I keep counting for the pleasure of it."*). Any payoff is optional.
+
+**v33 characters:**
+#### Terrific Lynn (Tavern, R2.06) [CEC canon 2026-10-23]
+- Norwegian, about 35; serves tables and washes up at the Grey Harbour Tavern beside Vespera and Brandy.
+- Blonde bob, freckles, cream blouse with lace collar, dark skirt, apron with an embroidered pocket (a red-and-blue rosemaling flower; she keeps a twist of Jelly Joys in it).
+- Since she started on the Jelly Joys from the purple gumball machine she is sunny, quick and loud, and nobody remembers why she was ever called "Terrible Lynn" first (egg).
+- Voice: bright, run-on, Norwegian turns of phrase ("Uff da!", "Ja, ja", "you know, the one with the face like a wet Sunday"), always "Mister Watcher".
+- **Hint source:** she repeats stories overheard from customers. Each Day she has one "story" keyed to the player's furthest open thread (least-resistance hint, never the answer, always where to look).
+- Hook: her happiness is the softest Jelly Joy tell in town (her Jelly Joys come from the purple-capped jar on Brandy's bar, P2.152). No puzzle takes it from her.
+- Puzzle hooks: P2.189 (first Moon clue), P2.196 (Groten ledger tips), Day stories table (§1.41).
+
+#### Valiant (wanders; first seen R1.01 beach at dawn) [CEC canon 2026-10-23]
+- An extraterrestrial who simply turns up one morning; nobody, including Valiant, will say why.
+- Light-blue, faintly glowing skin with starry sparkles (01_faces_starry_skin.jpg), long silver-white hair, pale blue eyes; red military tunic with gold embroidery, epaulettes and belt, red trousers, gold boots.
+- Voice: formal parade-ground English learned from the wrong book ("I salute your harbour. Kindly direct me to its commander."), no contractions, takes every idiom literally.
+- Believes seashells are the local coin and Groten are "decorative". He will **buy shells for Groten** (P2.193), which is how he learns; the town finds this hilarious.
+- **Silversliver tie [CEC canon v33c]:** he was first seen the dawn after a `W_SILVERSLIVER` night, and on every Silversliver night he glows brighter and stands on the beach facing the fog. Early clues (P2.193 lines, eggs, H48 date) are planted; the player connects them in P2.207. Why he came, and whether he stays, are Act 3 open.
+- Puzzle hooks: P2.193 (shell buyer), P2.199 (the moon line: he alone is not surprised to hear a voice from the Moon), P2.207 (Silversliver reveal).
+
+#### Ingrid (florist; arrives R2.04 Plaza, cart by the Arcade) [CEC canon 2026-10-23]
+- German, late 20s, newly arrived by ferry with a flower cart; braids pinned in a crown, apron, sleeves rolled (refs ingrid-florist/01–08, marigolds).
+- Startled by everything: frog rain, the Revenant's draught, a man with a coffee mug for a head. Drops her basket at least once a Day.
+- Voice: precise, a little stiff, German interjections ("Ach!", "Mein Gott", "So."), names every flower in Latin and German, counts to calm herself ("eins, zwei, drei").
+- Grows braver as the player helps her name what scared her; each named fright becomes a flower bed.
+- Near the end of Act 3 she plants marigolds and forget-me-nots around town where ghosts have walked (P2.200), which is the visible "healing" of the town whatever ending is chosen.
+- Puzzle hooks: P2.197–P2.198, P2.200.
+
+#### The Pirate on the Moon (moon crater; voice on the Moon line) [CEC canon 2026-10-23]
+- A castaway pirate whose galleon crashed into a moon crater; a tiny campfire and a little phone booth stand beside the wreck (Watcher's binoculars at full moon).
+- Long grey patched coat, teal bandana, gold hoop, tricorn when he remembers it.
+- Voice: old-sea Cornish rumble, rhymes "luv" and "matey", homesick, generous with hints, hungry for gossip ("Tell us the news, I've only got craters to talk to").
+- He is the **hint voice** of the phone line; the reveal (P2.192) is that the friendly operator-voice was him all along.
+- Never says how he got up there (Act 3 open; ties to Silversliver and Valiant only by rumour).
+
+#### New minor NPCs (corvid names) [CEC approved v33c]
+- **Major Alaric Rookby** (pith helmet, khaki, monocle) and **Mrs. Hester Rookby** (older, grey dress, umbrella): owners of the sea creature, seen with the Coffee-Headed Man (ref coffee-head-man/02, sea-creature-puppy/05).
+- **Little Rook**: their giant grey sea creature (round shark-toothed face, small dorsal horn, octopus tentacles); wrecked a pirate ship; a puppy at heart.
+- **Mr. Barnaby Ravenhill**: the newspaper-addicted man, waist-deep in the surf reading. **Miss Prudence Ravenhill**: his sister on the sand, begging.
+- **The Coffee-Headed Man**: no name given (he answers to "Mister" and pours); keep as described in the ref.
+- Town crows: a flock led by an old crow the children call **Old Hoodie** (a hooded crow, one white feather; roosts on Carrion Row) and a raven called **Ebenezer** (the Market raven).
+
+---
+
+**Mr. Nimbus (v33b/d):**
+#### Bio
+- A tall, rigid gentleman in black: suit, buttoned waistcoat, high white collar, bow tie, gloves, thin cane. Where his head should be, a white **thought cloud**.
+- He walks the piers asking for **information**: not gossip, *facts*. When given one, it forms inside his cloud like a picture-show thrown on fog (stick-figure scenes, then the great staring eye).
+- **The cloud [CEC v33d]:** thick and solid-white, like a schoolroom board you could chalk on; but when a picture forms it **breaks into dots**, stutters like a magic-lantern slide caught in the gate, and its edges smoke off into fog. Townsfolk describe it in their own terms: Lynn, *"like snow on a window, but it moves!"*; Cookie, *"like milk going off, in pictures"*; children, *"a slate that draws itself."*
+- He answers to nothing but **"I AM."** Townsfolk call him **Mr. Nimbus** **[CEC approved v33d]** (the children's name for him).
+- Voice: deep, echoing, formal, Victorian lecture-hall diction; speaks in definitions and ledgers ("Item. A fact. Received with thanks."). Says "I AM" three times when he has nothing to say.
+- He collects; he does not explain. What he is, and whose eye fills his cloud, stays a **mystery** (Act 3 open). **[CEC v33d]** The eye is **never** tied to PSY-CORP.
+- Archetype (corvid ref §II): a cousin of the *Night Workers & Window Watchers*, a collector of what is so; his visions use the *Eyes in Pairs* and *Gathering Shadow* symbols (the eye forms from two dots; the fog-edges move like a flock).
+
+#### Canon fit (additions only)
+- **The bench beat [CEC canon v33d]** (ref video) = **Old Tobias** on the Pier 3 bench reading the **Pier Library's** soggy copy of *The Old Man and the Sea* (EGGS R1.02, Ep37). Tobias asks "What's the bright idea?" and, being deaf (P2.153), never hears the answer. When he's done he returns it to Rowena, and the Watcher borrows it next (P2.208).
+- **The staring eye** is its own mystery: no logo, no company, no explanation.
+- He is **not a hint-giver** (Lynn and the Moon line already are). He is a **clue amplifier**: he turns a journal fact into a picture that shows one hidden detail.
+- Works with the Revenant's canon tools: he can't hear the Revenant's Mouth, but he **can see** what the Revenant has learned once the Watcher speaks it.
+
+#### What he is looking for
+Three "facts he lacks", one per thread, any order. He wants things **seen with your own eyes** (journal entries the Watcher witnessed), never rumours:
+1. **A face from the sea** (any one of `J.selkie_reply`, `J.moon_pirate`, `J.wren_starman`).
+2. **A number that means something** (`I.lamp_number` or `J.moon_digits`).
+3. **A true name** (`J.mantleby` / Oliver's name, or Gorm's ship "Coo-ee-oh", `J.cooeeoh`).
+
+**The Watcher's overdue book (v33d):**
+**Canon fit (additions only):** CS.18 / P2.86 (`first_watcher_reading_sighting` → `book_recognized`) already shows the Watcher on the beach bench with a soggy, library-stamped *The Old Man and the Sea*; P2.87–P2.88 already have a Bureau-Crab fine him. This adds **where that copy came from**: Tobias returned it, and the Watcher borrowed it next. His own battered copy (P2.180) stays at home; he borrows the Library's because his own *"has lost its last pages... I never learned how it ends."* The Library copy carries one of the 30 marginalia (P2.181, unknown hand): *"He keeps the line. He always keeps the line."*
+
+**The gag:** the Watcher never quite returns it. A **tally** grows on Rowena's overdue board, 1 Groten a Day. **Not a fail state:** the player's late chain (P2.82, cap 5 Groten) is untouched; the Watcher's tally is his own, **chalked but never collected** (Rowena: *"Capped at five. I keep counting for the pleasure of it."*). Any payoff is optional.
+
+**v33 open (Act 3):** Why Valiant came and what the Silversliver wants with him (only the link is known, P2.207); whether Lynn's joy is the candy; how the pirate reached the Moon. None are answered here.
+
+---
 
 **Curio City Curio Shop [CEC rename v28b]:** the Market's curio booth (built *"SELKIE & SIRENA CURIOS"*) is renamed **Curio City Curio Shop** (name only; stock, place and seller unchanged).
 
@@ -1145,6 +1276,29 @@ P2.186 | J.wren_starman + J.vane_small_voice + T_NIGHT_n (Revenant nudge) | wren
 P2.187a | wren_vane_linked + tell them             | wren_vane_met
 P2.187b | wren_vane_linked + keep secret           | wren_vane_secret_kept
 P2.188 | wren_vane_linked                         | J.silversliver_forecast
+P2.189 | met_lynn                                   | J.moon_rumour
+P2.190 | J.moon_rumour + full-moon T_NIGHT + I.binoculars | J.moon_digits
+P2.191 | J.moon_digits                              | moon_line_open, moon_calls_n
+P2.192 | moon_calls_n >= 3                          | J.moon_pirate, moon_pirate_known
+P2.193 | met_valiant + I.seashell                   | I.groten (max 3/Day), J.valiant_silver_1
+P2.194 | Coffee-Headed Man present                  | fisherman_awake, F_COFFEE
+P2.195 | W_PAPER_n + (I.times_today on sand or Revenant gust) | ravenhill_saved, J.ravenhill_clipping
+P2.196 | Market open + found items                  | I.groten
+P2.197 | I.gha_token x4 -> I.birdseed; 3 feeds on 3 Days | crows_taught, daily I.groten, F_EBENEZER
+P2.198 | met_ingrid (Watcher talks)                 | ingrid_calm_n, J.ingrid_flowers
+P2.199 | W_TENTACLE + met_rookbys + high tide       | rook_home, I.pirate_bell, J.moon_digits
+P2.200 | ingrid_calm_n = 3 + ACT_3                  | town_flowers
+P2.205 | P2.13 + moon_pirate_known + ACT_3 + I.copper_wire (+ detector or low-tide trench) | beach_line_live
+P2.206 | beach_line_live + T_NIGHT                  | moon_line_beach, J.moon_view
+P2.207 | 2 of {J.valiant_silver_1, J.moon_view, J.silversliver_forecast} + W_SILVERSLIVER | valiant_silver_known, J.valiant_silver
+P2.201 | met_tobias + Day                           | met_nimbus, J.nimbus_wants
+P2.202 | met_nimbus + 1 fact (face/number/name)     | nimbus_fact_n +1
+P2.203 | nimbus_fact_n increments                   | J.nimbus_vision_1..3 (vision 2: one free Moon call)
+P2.204 | nimbus_fact_n = 3                          | nimbus_eye_seen, J.nimbus_ledger
+P2.208 | met_nimbus or book_recognized              | watcher_book_borrowed, watcher_tally_n
+P2.209 | watcher_book_borrowed (+1 per Day)         | watcher_tally_n (display; never collected)
+P2.210 | watcher_tally_n >= 5                       | J.watcher_book
+P2.211 | watcher_tally_n >= 5 (+ optional I.groten) | watcher_tally_forgiven (optional)
 ```
 
 **Pier Echo fragments (P2.78) [PROPOSAL]:**
@@ -1306,6 +1460,15 @@ Every game can be skipped ("Let the machine play" = minimum tickets). Nothing re
 | I.coach_horn | Brass post horn (calls the Passengers out) | Wick (P2.172) | P2.169 repeat | Kept |
 | I.oldman_book | The Watcher's own battered *The Old Man and the Sea* (canon book; margins readable with `F_SPECS`) | carried | P2.180 | Kept |
 | I.rope | Coil of rope (Mrs. Crumb, 1 Groten) | R2.14s (P2.158) | P2.182 | Used |
+| I.seashell | Seashell | R1.01 tide line, 3/Day | P2.193, P2.196 | Yes |
+| I.birdseed | Sack of birdseed (3 feeds) | Cookie, 4 GHA tokens | P2.197 | Yes (re-buyable) |
+| I.times_today | Today's Grey Harbour Times | hawker, 1 Groten (or a reader's discard) | P2.195 | Yes |
+| I.copper_wire | Coil of copper telegraph wire | Mrs. Crumb, 1 Groten | P2.205 | Yes |
+| J.valiant_silver_1 / J.moon_view / J.valiant_silver | Valiant–Silversliver clues | P2.193 / P2.206 / P2.207 | P2.207 | No |
+| I.pirate_bell | Brass ship's bell, "CRATER 2728" | Little Rook (P2.199) | alt P2.191 | No |
+| J.moon_rumour / J.moon_digits / J.moon_pirate | Moon line clues | P2.189–192 | P2.191 | No |
+| J.ravenhill_clipping | Barnaby's clipping: a tide table misprint (flavour, + Tip box line) | P2.195 | Tips (P2.116) | No |
+| J.ingrid_flowers | Ingrid's flower list (Latin/German names) | P2.198 | P2.200 | No |
 | I.oliver_token | Oliver's brass-tagged borrower's token, No. 8 (Rowena's thank-you, option A chosen) | R1.03 (P2.105/P2.106) | Part two: Sea Lab Tank Room B lab ID check | No |
 | I.almanack | *The Wanderers' Almanack for Harbour Folk* (Library copy, due 1891) | Vane's shack (P2.104) | P2.105 | Returned |
 | I.liquid_lief | Liquid Lief sample jar [CANON product] | Pages' table (P2.77); cache (P2.79) | Optional restorative (one NPC calm, once); Mouth = drink (`lief_drunk`), else `lief_kept` | Yes (drink consumes it) |

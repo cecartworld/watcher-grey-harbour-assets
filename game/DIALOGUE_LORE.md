@@ -1109,6 +1109,149 @@ wren: The silver ones hum in the dunes tonight; tomorrow they'll come with the f
 -> exit
 ```
 
+### 1.41 Terrific Lynn [CEC approved v33]
+```
+:lynn_hello
+lynn: Uff da, Mister Watcher! Sit, sit. You look like a wet Sunday. Jelly Joy?
+1 What are folk saying tonight? -> lynn_story
+2 Why "Terrific"? -> lynn_name
+3 Nothing, thank you. -> exit
+:lynn_name
+lynn: They called me Terrible Lynn once. Dropped six plates a day. Then the purple machine came, ja, and now I drop only two. Terrific!
+-> lynn_hello
+:lynn_story
+lynn: A fisherman, the one with the face like a boiled ham, says the Pier 1 booth rang for him at midnight. A pirate! Asking what day it is, and could he send rum. Up there, he said. Up there!
+!J.moon_rumour = 1
+-> exit
+```
+**Lynn's Day stories (hint table, one per Day, furthest open thread):** Moon line → *"the booth rings from up there"* · Ravenhill → *"Miss Ravenhill cried in here; her brother reads in the sea"* · crows → *"Cookie feeds the crows his crusts, and they bring him buttons. Buttons! Imagine if it were money"* · Ingrid → *"the new flower girl jumped at the Victrola; she only wants somebody to explain"* · Little Rook → *"the Major says his beast is homesick, ja, homesick, after eating a whole ship"*.
+
+### 1.42 Valiant [CEC approved v33]
+```
+:valiant_hello
+valiant: I salute your harbour. Kindly direct me to its commander.
+1 There isn't one. -> valiant_none
+2 What brings you here? -> valiant_why
+3 Want to buy a shell? -> valiant_shell
+:valiant_none
+valiant: Then I shall wait for him. I am very good at waiting. I have waited across a great deal of dark.
+-> valiant_hello
+:valiant_why
+valiant: That is a sensible question. I will answer it when I know.
+-> exit
+:valiant_shell
+valiant: A spiral one. Excellent. Your treasury is most generous with its beaches. Take this decorative disc.
+!I.groten = +1
+-> exit
+:valiant_moon
+valiant: A voice from the Moon? Naturally. Where else would one telephone from?
+-> exit
+```
+
+### 1.43 Ingrid [CEC approved v33]
+```
+:ingrid_hello
+ingrid: Ach! You came from nowhere. Forgive me. Everything here comes from nowhere.
+1 What frightened you? -> ingrid_fright
+2 Those are lovely flowers. -> ingrid_flowers
+:ingrid_fright
+ingrid: A cold wind, inside, with the doors shut. And it whispered my name. Eins, zwei, drei.
+1 That was a ghost. A kind one. -> ingrid_named
+2 Probably the sea air. -> exit
+:ingrid_named
+ingrid: A ghost. So. If I know what it is, I can plant around it.
+!ingrid_calm_n = +1
+-> exit
+:ingrid_flowers
+ingrid: Tagetes. Studentenblumen, my grandmother said. They grow where nothing else will.
+-> ingrid_hello
+```
+
+### 1.44 The Moon line (booth) [CEC approved v33]
+```
+:moon_call
+op: Crater exchange. Mind the static, it comes a long way.
+1 Anything I should know? -> moon_hint
+2 Who is this, really? -> moon_reveal
+:moon_hint
+op: Furthest thing ye've not finished, matey, look where the gulls won't. ...I mean, connecting you.
+-> exit
+:moon_reveal
+pirate: Ye caught me. There's no operator. There's only me and a great deal of rock.
+pirate: Ship came down in a crater, she did. Built a booth from the stern rail. Tell us the news?
+!moon_pirate_known = 1
+-> exit
+```
+
+### 1.45 Ravenhill, the Rookbys, the Coffee-Headed Man [CEC approved v33]
+```
+:ravenhill_tide
+prudence: Barnaby! The tide! The obituaries can wait, you'll be in them!
+barnaby: One more column, Prudence. The shipping news is extraordinarily gripping today.
+-> exit
+:rookby_pier
+major: Splendid creature. Ate a whole brigantine, you know. Spat out the cannon, of course; he's not a savage.
+hester: He only wants his mother. Don't we all, Alaric.
+-> exit
+:coffee_wake
+coffee: Drink up. It's always fresh. I don't know how either.
+!F_COFFEE = 1
+-> exit
+```
+**Cookie (Salvoltar) bark:** *"Seed for tokens, tokens for Salvoltar. He says my fortune's coming. Nine nights running."*
+
+### 1.46 Mr. Nimbus [CEC approved v33]
+```
+:nimbus_bench
+tobias: Hey. What's the bright idea?
+nimbus: I AM. I AM. I AM.
+tobias: WHAT?
+-> exit
+:nimbus_ask
+nimbus: Wanted: one fact. Seen, not said. Bring it, and I shall show you what it is.
+1 Offer something from the journal. -> nimbus_give
+2 What are you? -> nimbus_what
+3 Good day. -> exit
+:nimbus_what
+nimbus: I AM. A collector, sir. Of what is so.
+1 What is in your cloud? -> nimbus_cloud
+2 Never mind. -> nimbus_ask
+:nimbus_cloud
+nimbus: A board, sir. White. Thick. Write upon it a fact, and it draws itself in dots. Mind the fog at the edges; it is only the rumours leaving.
+-> nimbus_ask
+:nimbus_give
+nimbus: Item. A fact. Received with thanks. Observe.
+!nimbus_fact_n = +1
+-> exit
+:nimbus_rumour
+nimbus: Rumour. Declined. The fog has enough of those.
+-> nimbus_ask
+:nimbus_close
+nimbus: Three facts. Ledger closed. Good evening.
+!nimbus_eye_seen = 1
+-> exit
+```
+
+### 1.47 Rowena and the Watcher's overdue book [CEC approved v33]
+```
+:rowena_tally
+rowena: The Watcher? Overdue again. One Groten a day, and I chalk every one.
+1 Will he ever bring it back? -> rowena_back
+2 Can I pay it for him? -> rowena_pay
+3 Never mind. -> exit
+:rowena_back
+rowena: He brings it back every spring. Then he borrows it again before the ink on the stamp is dry.
+-> rowena_tally
+:rowena_pay
+rowena: You may. He'll only borrow it again. That's the whole of the law, dear.
+!watcher_tally_forgiven = 1
+-> exit
+:watcher_book
+watcher: I keep meaning to bring it back... and then the tide comes in.
+watcher: The old man is still out there... with his fish. I can't leave him alone in the fog.
+-> exit
+```
+
 ### 1.27 Tourists (baseline regulars + waves 1–5) [PROPOSAL v26c]
 *Baseline tourists (every 3rd Day from Act 1) keep the canon barks in §2 (Jelly Joy, Pier 3); the lines below arrive with each wave.*
 - Parasol lady (wave 1): *"Is the ghost included in the tour price?"* / *"I was told the sea here was quaint. It's rather busy."*
@@ -1179,6 +1322,15 @@ Each `T_DAY_n`, 1–2 NPCs (bench, Tavern, Pier 3, Market) read the Times; Eye o
 | H44 | **Gulls Spell "STAY" Over Harbour; Mayor Takes Credit** | `W_` random sky day | filler | Folding The Fog 5 |
 | H45 | **Library Books Found "Annotated by Unknown Party"; Librarian Denies Using Black** | `J.marginalia_n` ≥ 10 | foreshadow | P2.181 note 30 |
 | H46 | **Stargazer Descends Lookout at Dawn "to Meet a Friend"; Friend Is Four Feet Tall** | `wren_vane_met` | reactive | Lookout telescope free at dawn |
+| H47 | **Sea Beast Sinks Pirate Brigantine off Pier 2; Crew Rowed Ashore "Unharmed but Insulted"** | `W_TENTACLE` (first) | reactive | Pier 2 crowds; Rookbys appear |
+| H48 | **Gentleman in Red Pays Gold for Seashells; Beach Economy Booms** (dateline: *"the morning after the fog"*, early clue) | `met_valiant` | reactive | +tourists collecting shells |
+| H49 | **Local Man Finishes Paper in Rising Tide; Sister "Not Speaking to Him"** | `ravenhill_saved` | reactive | Ravenhill reads ashore after |
+| H50 | **Marigolds Appear Overnight Across Town; Florist Credits "A Cold Draught"** | `town_flowers` | reactive (Act 3) | flower beds |
+| H51 | **Telephone Exchange Denies "Crater" Is a Real District** | `moon_pirate_known` | foreshadow | Act 3 seed |
+| H53 | **Dead Beach Telephone Rings at Midnight; Echoes Deny Everything** | `moon_line_beach` | reactive (Act 3) | Echoes avoid the beach booth |
+| H54 | **Gentleman in Red Seen Saluting the Fog; Silversliver "Dipped," Say Witnesses** | `valiant_silver_known` | reactive (Act 3 seed) | Silversliver nights draw a small crowd |
+| H55 | **Library Fine Reaches One Hundred Groten; Librarian "Delighted," Borrower "Still Reading"** | `watcher_tally_n >= 100` | filler (running gag) | Rowena's 100 line |
+| H52 | **Mr. Nimbus "Closes His Ledger" and Walks Into the Fog; Tobias Says He "Never Heard a Word"** | `nimbus_eye_seen` | reactive (Act 3 seed) | fog-night eye sighting |
 | Tip | **Reader Reports Sea Serpent Near Pier 5** (any player tip, printed verbatim with one typo) | `tip_n_posted` | player | +2 tourists next wave |
 
 ---
