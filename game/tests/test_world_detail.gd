@@ -65,6 +65,17 @@ func _run() -> void:
 		for i in m.multimesh.instance_count:
 			if m.multimesh.get_instance_transform(i).origin.x > GHWorldDetail.SCREEN_X + 1.0: east += 1
 	ok(east == 0, "no instances in camp/Vane forest screen (%d)" % east)
+	# pass 1b (CEC "some roofs look rough"): every rooftop piece seated on the VISUAL roof surface
+	var fit_bad := []
+	for f in d.roof_fit:
+		var gap: float = f.base_y - f.surface_y
+		var lim := Vector2(-0.45, -0.25) if f.piece == "chimney" else Vector2(-0.15, 0.06)
+		if gap < lim.x or gap > lim.y: fit_bad.append("%s %s gap %.2f" % [f.roof, f.piece, gap])
+	ok(d.roof_fit.size() >= 25 and fit_bad.is_empty(), "rooftop pieces sit on the real roof (%d fits) %s" % [d.roof_fit.size(), fit_bad])
+	ok(d.roof_fit.filter(func(f): return f.piece == "chimney").size() == kinds.get("chimney", 0), "every chimney roof-fitted")
+	ok(d.find_children("*", "StaticBody3D", true, false).is_empty(), "roof probe bodies freed after build")
+	var inked := d.find_children("*", "MultiMeshInstance3D", true, false).filter(func(m): return m.material_overlay != null).size()
+	ok(not w.main.has_meta("crosshatch") or inked == d.mm_count, "crosshatch ink on world detail (%d/%d)" % [inked, d.mm_count])
 	print("placed ", d.placed.size(), " skipped ", d.skipped.size(), " instances ", d.instances, " MM ", d.mm_count)
 	for s in d.skipped: print("  skip ", s)
 	print("RESULT %s (%d fails)" % ["PASS" if fails == 0 else "FAIL", fails])

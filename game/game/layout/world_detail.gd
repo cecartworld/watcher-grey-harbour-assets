@@ -99,7 +99,7 @@ static func _at(p: Vector3, yaw_deg := 0.0, tilt := Vector3.ZERO) -> Transform3D
 
 # ---------------------------------------------------------------- validation
 func floor_y(x: float, z: float) -> float:
-	var h := _sp().intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(x, 40, z), Vector3(x, -8, z)))
+	var h := _sp().intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(x, 40, z), Vector3(x, -8, z), 0xFFFFFFFF & ~PROBE_LAYER))
 	return h.position.y if h else NAN
 
 static func seg_dist(p: Vector2, a: Vector2, b: Vector2) -> float:
@@ -135,7 +135,7 @@ func ground_check(x: float, z: float, r: float, check_routes := true) -> String:
 	var y := floor_y(x, z)
 	if is_nan(y): return "no floor"
 	var sh := SphereShape3D.new(); sh.radius = r
-	var q := PhysicsShapeQueryParameters3D.new(); q.shape = sh; q.collide_with_areas = false
+	var q := PhysicsShapeQueryParameters3D.new(); q.shape = sh; q.collide_with_areas = false; q.collision_mask = 0xFFFFFFFF & ~PROBE_LAYER
 	q.transform = Transform3D(Basis(), Vector3(x, y + r + 0.12, z))
 	for c in _sp().intersect_shape(q, 8):
 		var n := String(c.collider.name) if c.collider else ""
@@ -173,10 +173,44 @@ func _build() -> void:
 		var mmi := MultiMeshInstance3D.new(); mmi.multimesh = mm; mmi.material_override = mat
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mmi.visibility_range_end = VIS_RANGE
+		# CEC likes the ink: GHCrosshatch only walks MeshInstance3D, so share its (world-space triplanar) overlay here
+		if world.main.has_meta("crosshatch"): mmi.material_overlay = world.main.get_meta("crosshatch")[0]
 		mmi.name = "WD_%d" % mm_count
 		add_child(mmi); mm_count += 1
 
 # ---- rooftops
+## CEC 23 Oct feedback ("some roofs look rough"): pass 1 sat pieces on the COLLIDER box top, but the visual roofs are
+## gabled / lower than the box, so chimneys floated or sank and gutters hung in mid-air. Pass 1b probes the VISUAL
+## roof: a temporary trimesh body (own layer, freed after build) of the town meshes over each building; every rooftop
+## piece is seated on the real roof surface (chimneys sunk into the slope, vanes/rooks on the ridge line, gutters
+## under the real eave). A spot with no roof under it is skipped, never floated.
+const PROBE_LAYER := 1 << 19
+var _probe_bodies: Array = []
+func _make_probe(ab: AABB) -> void:
+	_free_probe()
+	_probe_bodies.clear()
+	for mi in world.main.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		if m.mesh == null or is_ancestor_of(m) or String(m.name).begins_with("INT_") or String(m.name).begins_with("EVENT_"): continue
+		var a: AABB = m.global_transform * m.get_aabb()
+		if not a.intersects(ab.grow(0.6)) or a.size.length() > 60.0: continue
+		var faces := m.mesh.get_faces()
+		if faces.is_empty(): continue
+		var sh := ConcavePolygonShape3D.new(); sh.set_faces(faces); sh.backface_collision = true
+		var body := StaticBody3D.new(); body.collision_layer = PROBE_LAYER; body.collision_mask = 0
+		var cs := CollisionShape3D.new(); cs.shape = sh; body.add_child(cs)
+		add_child(body); body.global_transform = m.global_transform
+		_probe_bodies.append(body)
+func _free_probe() -> void:
+	for b in _probe_bodies:
+		remove_child(b); b.free()
+	_probe_bodies.clear()
+## y of the visual roof surface under (x, z) inside building box ab, NAN if none.
+func roof_y(x: float, z: float, ab: AABB) -> float:
+	var q := PhysicsRayQueryParameters3D.create(Vector3(x, ab.end.y + 4.0, z), Vector3(x, ab.position.y + 1.5, z), PROBE_LAYER)
+	var h := _sp().intersect_ray(q)
+	return h.position.y if h else NAN
+
 func _roof_box(nm: String) -> AABB:
 	var b := world.main.find_child(nm, true, false) as Node3D
 	if b == null: return AABB()
@@ -184,40 +218,68 @@ func _roof_box(nm: String) -> AABB:
 	var cw = world.main.get_node_or_null("CliffWindows")
 	return cw.visual_aabb(ab) if cw else ab
 
+var roof_fit: Array = []   # [{roof, piece, surface_y, base_y}] for test_world_detail
+var _eaves := {}
+
+func _ridge(ab: AABB, along_x: bool, t: float) -> Vector3:
+	## highest roof point across the short axis at fraction t along the long axis (NAN y if no roof)
+	var c := ab.get_center(); var half := (ab.size.x if along_x else ab.size.z) * 0.5
+	var short := ab.size.z if along_x else ab.size.x
+	var best := Vector3(NAN, NAN, NAN)
+	for k in 9:
+		var s := (k / 8.0 - 0.5) * short * 0.9
+		var x := c.x + (half * t if along_x else s); var z := c.z + (s if along_x else half * t)
+		var y := roof_y(x, z, ab)
+		if not is_nan(y) and (is_nan(best.y) or y > best.y + 0.01): best = Vector3(x, y, z)
+	return best
+
+func _fit(nm: String, piece: String, surf: float, base: float) -> void:
+	roof_fit.append({"roof": nm, "piece": piece, "surface_y": surf, "base_y": base})
+
 func _rooftops() -> void:
 	var boxes := {}
 	for nm in ROOFS:
 		var ab := _roof_box(nm)
 		if ab.size == Vector3.ZERO:
 			skipped.append({"kind": "roof", "pos": Vector3.ZERO, "why": "missing " + nm}); continue
+		_make_probe(ab)
 		boxes[nm] = ab
 		var o: Array = ROOFS[nm]
-		var top := ab.end.y
 		var along_x := ab.size.x >= ab.size.z
 		var cx := ab.get_center().x; var cz := ab.get_center().z
 		var half := (ab.size.x if along_x else ab.size.z) * 0.5
-		var ends := [0.72] if o[0] == 1 else ([0.72, -0.72] if o[0] == 2 else [])
+		var ends := [0.62] if o[0] == 1 else ([0.62, -0.62] if o[0] == 2 else [])
 		var first := true
 		for e in ends:
-			var off: float = half * e
-			var p := Vector3(cx + (off if along_x else 0.0), top - 0.9, cz + (0.0 if along_x else off))
-			var h := clampf(ab.size.y * 0.22, 0.9, 1.8)
-			_add(_box(Vector3(0.7, h + 0.9, 0.55)), BRICK, _at(p + Vector3(0, (h + 0.9) * 0.5, 0)))
-			_add(_box(Vector3(0.82, 0.12, 0.66)), STONE, _at(p + Vector3(0, h + 0.9, 0)))
-			var ptop := p + Vector3(0, h + 0.96, 0)
+			# chimney stack on the back slope, sunk 0.35 m into the roof so no gap shows on the downhill side
+			var r := _ridge(ab, along_x, e)
+			if is_nan(r.y):
+				skipped.append({"kind": "chimney", "pos": Vector3(cx, 0, cz), "why": "no roof surface " + nm}); continue
+			var back := Vector3(0, 0, 0.45) if along_x else Vector3(0.45, 0, 0)
+			var bp := r + back
+			var sy := roof_y(bp.x, bp.z, ab)
+			if is_nan(sy): bp = r; sy = r.y
+			var h := clampf(ab.size.y * 0.16, 0.8, 1.3)
+			var base := sy - 0.35
+			var top := r.y + h
+			_add(_box(Vector3(0.62, top - base, 0.5)), BRICK, _at(Vector3(bp.x, (top + base) * 0.5, bp.z)))
+			_add(_box(Vector3(0.72, 0.1, 0.6)), STONE, _at(Vector3(bp.x, top + 0.05, bp.z)))
+			var ptop := Vector3(bp.x, top + 0.1, bp.z)
 			for i in 2:
-				_add(_cyl(0.09, 0.12, 0.38), POT, _at(ptop + Vector3(-0.16 + 0.32 * i, 0.19, 0)))
+				_add(_cyl(0.08, 0.1, 0.3), POT, _at(ptop + Vector3(-0.14 + 0.28 * i, 0.15, 0)))
 			placed.append({"kind": "chimney", "area": "roof", "pos": ptop})
+			_fit(nm, "chimney", sy, base)
 			if o[2] and first:
-				_nest(ptop + Vector3(-0.16, 0.38, 0))
+				_nest(ptop + Vector3(-0.14, 0.3, 0))
 			if nm == EGG_ROOF and first:   # Roots In Its Crown
-				var s := ptop + Vector3(0.16, 0.38, 0)
+				var s := ptop + Vector3(0.14, 0.3, 0)
 				_add(_cyl(0.015, 0.03, 0.5, 5), BARK, _at(s + Vector3(0, 0.25, 0), 0, Vector3(0, 0, 8)))
 				_add(_blob(0.22, 0.36), MOSS_B, _at(s + Vector3(0.03, 0.55, 0)))
 				placed.append({"kind": "egg_roots_in_its_crown", "area": "roof", "pos": s})
 			first = false
-		if o[1]:   # weathervane at the ridge centre: rod, cross, rook-shaped arrow
-			var v := Vector3(cx, top, cz)
+		var ridge_c := _ridge(ab, along_x, 0.0)
+		if o[1] and not is_nan(ridge_c.y):   # weathervane on the real ridge: rod, cross, rook-shaped arrow
+			var v := ridge_c + Vector3(0, -0.1, 0)
 			_add(_cyl(0.025, 0.035, 1.3, 6), IRON, _at(v + Vector3(0, 0.65, 0)))
 			_add(_box(Vector3(0.6, 0.025, 0.025)), IRON, _at(v + Vector3(0, 1.05, 0)))
 			_add(_box(Vector3(0.025, 0.025, 0.6)), IRON, _at(v + Vector3(0, 1.05, 0)))
@@ -225,19 +287,48 @@ func _rooftops() -> void:
 			_add(_box(Vector3(0.75, 0.04, 0.03)), IRON, _at(v + Vector3(0, 1.32, 0), yaw))
 			_add(_box(Vector3(0.22, 0.16, 0.02)), ROOK, _at(v + Vector3(0, 1.4, 0), yaw))
 			placed.append({"kind": "weathervane", "area": "roof", "pos": v})
-		if o[3]:   # front (sea, -z) gutter at the eave + downpipes at both corners
-			var eave := ab.position.y + ab.size.y * 0.62
-			var gz := ab.position.z - 0.12
-			_add(_box(Vector3(ab.size.x + 0.1, 0.1, 0.14)), IRON, _at(Vector3(cx, eave, gz)))
-			for sx in [ab.position.x + 0.15, ab.end.x - 0.15]:
-				var fy := ab.position.y
-				_add(_cyl(0.045, 0.045, eave - fy, 6), IRON, _at(Vector3(sx, (eave + fy) * 0.5, gz)))
-			placed.append({"kind": "gutter", "area": "roof", "pos": Vector3(cx, eave, gz)})
-		for i in 2 if o[0] > 0 else 1:   # roosting rooks along the ridge
-			var t := _rng.randf_range(-0.5, 0.3) * half
-			_rook(Vector3(cx + (t if along_x else 0.0), top + 0.02, cz + (0.0 if along_x else t)))
+			_fit(nm, "weathervane", ridge_c.y, v.y)
+		# front (sea, -z) eave: first roof hit stepping in from the front face
+		var eave := NAN; var gz := ab.position.z
+		var min_eave := ab.position.y + ((ridge_c.y if not is_nan(ridge_c.y) else ab.end.y) - ab.position.y) * 0.55
+		for k in 16:   # skip awnings / signboards low on the front: the eave is the first hit high on the wall
+			var zz := ab.position.z - 0.4 + k * 0.15
+			var y := roof_y(cx, zz, ab)
+			if not is_nan(y) and y > min_eave: eave = y; gz = zz; break
+		if not is_nan(eave): _eaves[nm] = eave
+		if o[3] and not is_nan(eave) and eave > ab.position.y + 1.8:   # gutter tucked just under the real eave + downpipes
+			var gy := eave - 0.1
+			# only the LEVEL run of eave either side of centre (gable fronts have none -> no gutter, never floated)
+			var x0 := cx; var x1 := cx
+			while x0 - 0.25 > ab.position.x + 0.2:
+				var yy := roof_y(x0 - 0.25, gz + 0.05, ab)
+				if is_nan(yy) or absf(yy - eave) > 0.12: break
+				x0 -= 0.25
+			while x1 + 0.25 < ab.end.x - 0.2:
+				var yy := roof_y(x1 + 0.25, gz + 0.05, ab)
+				if is_nan(yy) or absf(yy - eave) > 0.12: break
+				x1 += 0.25
+			var lx := eave if x1 - x0 >= 2.5 else NAN; var rx := lx
+			cx = (x0 + x1) * 0.5
+			if not is_nan(lx) and not is_nan(rx) and absf(lx - eave) < 0.3 and absf(rx - eave) < 0.3:
+				_add(_box(Vector3(x1 - x0, 0.09, 0.12)), IRON, _at(Vector3(cx, gy, gz - 0.02)))
+				for sx in [x0, x1]:
+					var fy := floor_y(sx, gz - 0.1)
+					if is_nan(fy): fy = ab.position.y
+					_add(_cyl(0.04, 0.04, gy - fy, 6), IRON, _at(Vector3(sx, (gy + fy) * 0.5, gz - 0.06)))
+				placed.append({"kind": "gutter", "area": "roof", "pos": Vector3(cx, gy, gz)})
+				_fit(nm, "gutter", eave, gy + 0.045)
+			else:
+				skipped.append({"kind": "gutter", "pos": Vector3(cx, eave, gz), "why": "eave not level " + nm})
+		for i in 2 if o[0] > 0 else 1:   # roosting rooks along the real ridge
+			var t := _rng.randf_range(-0.5, 0.3)
+			var rp := _ridge(ab, along_x, t)
+			if not is_nan(rp.y):
+				_rook(rp + Vector3(0, -0.03, 0)); _fit(nm, "rook", rp.y, rp.y - 0.03)
+	_free_probe()
 	for b in BRIDGES:
-		if boxes.has(b[0]) and boxes.has(b[1]): _bridge(boxes[b[0]], boxes[b[1]])
+		if boxes.has(b[0]) and boxes.has(b[1]): _bridge(boxes[b[0]], boxes[b[1]], b)
+
 
 func _nest(p: Vector3) -> void:
 	_add(_torus(0.1, 0.26), TWIG, _at(p + Vector3(0, 0.05, 0)))
@@ -255,12 +346,14 @@ func _rook(p: Vector3) -> void:
 	placed.append({"kind": "rook", "area": "roof", "pos": p})
 
 ## plank rook-bridge between two neighbour roofs, at the lower eave, high above the street (no collider)
-func _bridge(a: AABB, b: AABB) -> void:
+func _bridge(a: AABB, b: AABB, names: Array = []) -> void:
 	var left := a if a.get_center().x < b.get_center().x else b
 	var right := b if left == a else a
 	var x0 := left.end.x - 0.4; var x1 := right.position.x + 0.4
 	if x1 - x0 < 0.8 or x1 - x0 > 7.0: return
 	var y := minf(left.position.y + left.size.y * 0.62, right.position.y + right.size.y * 0.62) + 0.1
+	if names.size() == 2 and _eaves.has(names[0]) and _eaves.has(names[1]):   # rest on the lower real eave
+		y = minf(_eaves[names[0]], _eaves[names[1]]) - 0.25
 	var z := maxf(left.get_center().z, right.get_center().z) + 0.6
 	var mid := Vector3((x0 + x1) * 0.5, y, z)
 	_add(_box(Vector3(x1 - x0, 0.06, 0.55)), WOOD_DARK, _at(mid))
