@@ -119,6 +119,7 @@ static func attach(world: Node3D) -> Array:
 	GHCliffFoliage.attach(world)  # CEC 22 Oct: phone-light bushes along the whole cliff wall foot (MultiMesh); last, so it sees every hotspot
 	GHThicketIvy.attach(world)    # CEC 22 Oct: dense wood behind the stilt house + ivy up the cliff face (MultiMesh)
 	GHCliffWindows.attach(world)  # CEC 22 Oct: windows on cliff-facing backs/sides, dim lamplight at night (MultiMesh decals)
+	GHPropDressing.attach(world)  # CEC 22 Oct: the 39 free shortlist props (MultiMesh, no shadows, keep-out zones; typewriters hidden)
 	var buoy = main.get_meta("layout_buoy") if main.has_meta("layout_buoy") else null
 	if buoy and buoy.get("sirena"):
 		made.append(sirena_hook(world, buoy))
