@@ -25,3 +25,6 @@ sandwich-board-sign-cb5e7c, signpost-0bf523, shell-scatter-6d36b7, blue-linckia-
 telegraph-pole-line-95e382), plus 5 added 22 Oct for the radio/stagecoach job: rooftop-antenna-mast-6e4944 (Vane's aerial),
 boardwalk-run-461f03, porch-awning-run-4c0d13, porch-rocking-chair-89b2d7, dock-platform-section-b36e7c (Troupe porch + pier). All verified "free": true / plan "free" on 22 Oct 2026. This repo is PRIVATE; never publish these raw GLBs.
 
+
+## Troupe camp (22 Oct)
+- troupe_camp (game/layout/troupe_camp.gd): forest behind the Tin-Pan Troupe coach, fire pit (stone ring, logs, embers, log seats) and band stage — all built in-house from Godot primitives (no external assets, no licence needed).
