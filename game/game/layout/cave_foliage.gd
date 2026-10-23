@@ -28,6 +28,19 @@ var hook: GHHotspot
 var lens_reveal := false
 var _shown := -1
 var _mats: Array = []
+## Band track 03 (Selkie cave): a reveal-gated music zone (pattern: GHPierLibrary's int_pier_library). Driven by
+## unlocked() + distance, not body_entered, and deliberately not an Area3D (the cave adds no colliders). Never
+## active before selkie_cave_path is set, not even during the telescope lens preview.
+const MUSIC_ZONE := "selkie_cave"
+const MUSIC_RADIUS := 7.0
+const MUSIC_PRIORITY := 3
+class CaveMusicZone extends Node:
+	var zone_name := "selkie_cave"
+	var music_priority := 3
+	var tracks: PackedStringArray = []
+var music_zone: CaveMusicZone
+var music_on := false
+var player: Node3D
 
 static func attach(w: Node3D) -> GHCaveFoliage:
 	var m: Node3D = w.main
@@ -149,6 +162,9 @@ func _build() -> void:
 	add_child(hook); hook.global_position = CAVE_POS + Vector3(0, 0.65, -0.8)
 	hook.walk_to = CAVE_POS + Vector3(0, 0, -2.6)
 	hook.set_meta("npc_id", "selkie_cave"); hook.set_meta("npc_kind", "selkie_cave"); hook.set_meta("talkable", false)
+	music_zone = CaveMusicZone.new(); music_zone.name = "MusicZone_selkie_cave"
+	music_zone.zone_name = MUSIC_ZONE; music_zone.music_priority = MUSIC_PRIORITY
+	add_child(music_zone)
 	refresh()
 
 func clickable() -> bool: return hook.visible and hook.collision_layer != 0 and hook.monitorable
@@ -168,3 +184,23 @@ func set_lens_reveal(on: bool) -> void:
 func _process(_dt: float) -> void:
 	var want := 1 if (unlocked() or lens_reveal) else 0
 	if want != _shown or hook.visible != unlocked(): refresh()
+	sync_music()
+
+func _player() -> Node3D:
+	if player != null and is_instance_valid(player): return player
+	var t := get_tree() if is_inside_tree() else null
+	return t.get_first_node_in_group("player") as Node3D if t else null
+
+## Pure gate: the Selkie cave band track may play only once the path is unlocked and the player is near the mouth.
+static func music_wanted(is_unlocked: bool, pos: Vector3) -> bool:
+	return is_unlocked and Vector2(pos.x - CAVE_POS.x, pos.z - CAVE_POS.z).length() <= MUSIC_RADIUS
+
+func sync_music() -> void:
+	var p := _player()
+	var want := p != null and music_wanted(unlocked(), p.global_position)
+	if want == music_on: return
+	music_on = want
+	var ha := get_tree().root.get_node_or_null("HarbourAudio") if is_inside_tree() else null
+	if ha == null: return
+	if want: ha.zone_entered(music_zone)
+	else: ha.zone_exited(music_zone)
