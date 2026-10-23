@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://assets/harbour/harbour-set-v6.glb" id="2_harbour"]
-[ext_resource type="PackedScene" path="res://assets/watcher/watcher-game.glb" id="3_watcher"]
+[ext_resource type="PackedScene" path="res://assets/watcher/watcher-tripo.glb" id="3_watcher"]
 [ext_resource type="Script" path="res://scripts/watcher_npc.gd" id="4_npc"]
 [ext_resource type="Script" path="res://scripts/player.gd" id="5_player"]
 [ext_resource type="Script" path="res://scripts/view.gd" id="6_view"]

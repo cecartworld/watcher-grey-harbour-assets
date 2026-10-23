@@ -16,6 +16,7 @@ const LOOK := {
 	"male_casualsuit01": [Color(0.30, 0.30, 0.32), 1.0, 1.1, 0.0, false, true],
 	"shoes03": [Color(0.20, 0.20, 0.20), 1.0, 1.0, 0.0, false, true],
 	"short02": [Color(0.92, 0.92, 0.92), 1.0, 0.8, 0.0, false, true],
+	"WatcherTripoMat": [Color(0.74, 0.74, 0.76), 0.6, 1.0, 0.0, false, true],   # Tripo v3 single-atlas body (harbour-finish-watcher-tripo)
 	"Human.body": [Color(0.95, 0.95, 0.95), 1.0, 0.5, 0.0, false, true]   # CEC 16 Oct: paler grey skin, no stubble (blurred mip + lifted darks), creases kept
 }
 
@@ -50,6 +51,9 @@ static func _restyle(n: Node) -> void:
 				sm.set_shader_parameter("contrast", d[2])
 				sm.set_shader_parameter("rib", d[3])
 				sm.set_shader_parameter("rib_vertical", d[4])
+				if k == "WatcherTripoMat":   # Tripo atlas has baked dark creases: lift + soften so ink_v6 dark-hatching doesn't speckle the coat
+					sm.set_shader_parameter("floor_l", 0.42)
+					sm.set_shader_parameter("skin_lod", 1.5)
 				if k == "Human.body":
 					sm.set_shader_parameter("floor_l", 0.72)
 					sm.set_shader_parameter("skin_lod", 3.0)
