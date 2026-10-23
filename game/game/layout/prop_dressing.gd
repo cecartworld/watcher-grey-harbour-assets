@@ -81,6 +81,11 @@ const PROPS := {
 	"telegraph_pole": ["polyfork/telegraph-pole-line-95e382.glb", [[-66.0, 22.0, 0.0], [-71.0, 27.0, 20.0]], 6.0, "lighthouse", {}],
 	"anchor_lh": ["q_anchor.glb", [[-146.0, -166.0, 0.0]], 1.2, "lighthouse", {"tilt": Vector3(0, 0, 70), "y": 6.75}],
 }
+## props that carry text (sign lettering, clock numerals, typewriter plates/keys): kept ink-free by GHCrosshatch
+## (group on the holder and every MultiMeshInstance3D; crosshatch only layers MeshInstance3D today, so this is belt + braces)
+const NO_HATCH_GROUP := "gh_no_hatch"
+const READABLE_PROPS := ["projecting_sign", "sandwich_board", "signpost", "wall_clock",
+	"typewriter_alt_naam", "typewriter_alt_siefring", "typewriter_washed", "typewriter_clean"]
 ## keep-out zones: [centre (x, z), radius]
 const KEEP_OUT := [
 	[Vector2(-11.0, 47.25), 7.5],    # Selkie cave mouth + gating bush row
@@ -191,6 +196,8 @@ func _build() -> void:
 		var holder := Node3D.new(); holder.name = "Prop_" + nm
 		holder.visible = not opts.get("hidden", false)
 		add_child(holder)
+		var readable: bool = nm in READABLE_PROPS
+		if readable: holder.add_to_group(NO_HATCH_GROUP)
 		for p in parts: _vc_albedo(p[0])
 		for p in parts:
 			var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = p[0]
@@ -199,6 +206,7 @@ func _build() -> void:
 			var mmi := MultiMeshInstance3D.new(); mmi.multimesh = mm
 			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			mmi.visibility_range_end = 70.0 if e[3] != "lighthouse" else 0.0
+			if readable: mmi.add_to_group(NO_HATCH_GROUP)
 			holder.add_child(mmi); mm_count += 1
 
 func _collider(nm: String, xf: Transform3D, ab: AABB) -> void:

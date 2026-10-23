@@ -35,6 +35,18 @@ func _run() -> void:
 	for t in ["typewriter_clean", "typewriter_washed", "typewriter_alt_naam", "typewriter_alt_siefring"]:
 		var h := p.get_node_or_null("Prop_" + t) as Node3D
 		ok(h != null and not h.visible, t + " present but hidden")
+	# readable props stay ink-free under Arthur's crosshatch (gh_no_hatch on holder + every MultiMeshInstance3D)
+	for t in ["projecting_sign", "sandwich_board", "signpost"]:
+		ok(t in GHPropDressing.READABLE_PROPS, t + " listed readable")
+	for t in GHPropDressing.READABLE_PROPS:
+		var h := p.get_node_or_null("Prop_" + t) as Node3D
+		var mmis := h.find_children("*", "MultiMeshInstance3D", true, false) if h else []
+		ok(h != null and h.is_in_group(GHCrosshatch.NO_HATCH_GROUP) and not mmis.is_empty() \
+			and mmis.all(func(m): return m.is_in_group(GHCrosshatch.NO_HATCH_GROUP) and m.material_overlay == null),
+			"%s in %s (%d MMIs, no overlay)" % [t, GHCrosshatch.NO_HATCH_GROUP, mmis.size()])
+	var stray := p.get_tree().get_nodes_in_group(GHCrosshatch.NO_HATCH_GROUP).filter(func(n): return p.is_ancestor_of(n) \
+		and not String(n.name if n.get_parent() == p else n.get_parent().name).trim_prefix("Prop_") in GHPropDressing.READABLE_PROPS)
+	ok(stray.is_empty(), "only readable props carry gh_no_hatch")
 	var tc: Vector3 = p.placed.filter(func(x): return x.name == "typewriter_clean")[0].pos
 	ok(tc.distance_to(Vector3(16.9, 0, 38.2)) < 4.0, "clean typewriter by Vane's stilt house")
 	var tw: Vector3 = p.placed.filter(func(x): return x.name == "typewriter_washed")[0].pos
