@@ -17,7 +17,7 @@ func _run() -> void:
 	var p := w.main.get_node_or_null("PropDressing") as GHPropDressing
 	ok(p != null, "PropDressing attached")
 	var shed := GHCliffWindows.body_aabb(w.find_children("GH_COL_CoalShed", "StaticBody3D", true, false)[0])
-	var new_props := ["radio_crate", "vane_radio", "vane_aerial", "troupe_stagecoach", "troupe_porch", "troupe_awning",
+	var new_props := ["radio_crate", "vane_aerial", "troupe_stagecoach", "troupe_porch", "troupe_awning",
 		"troupe_rocker", "troupe_lantern", "troupe_starfish", "troupe_pier", "troupe_boat"]
 	for n in new_props:
 		var h := p.get_node_or_null("Prop_" + n) as Node3D
@@ -34,9 +34,11 @@ func _run() -> void:
 				var mat := mesh.surface_get_material(s) as BaseMaterial3D
 				if mat and mat.albedo_texture: ok(mat.albedo_texture.get_width() <= 512, n + " texture <= 512 px")
 		ok(tris <= 1800, "%s phone-light (%d tris)" % [n, tris])
-	var radio = p.placed.filter(func(x): return x.name == "vane_radio")
-	ok(radio.size() == 1 and Vector2(radio[0].pos.x, radio[0].pos.z).distance_to(Vector2(shed.get_center().x, shed.get_center().z)) < 4.0, "radio sits at Vane's red stilt shack")
-	ok(radio.size() == 1 and not shed.has_point(radio[0].pos + Vector3(0, 0.2, 0)), "radio outside the shack (interior waits for an approved draft)")
+	ok(p.get_node_or_null("Prop_vane_radio") == null and p.placed.filter(func(x): return x.name == "vane_radio").is_empty(), "no duplicate vane_radio mesh (Arthur's Aetherphone is the one radio)")
+	var radio = p.placed.filter(func(x): return x.name == "radio_crate")
+	ok(radio.size() == 1 and Vector2(radio[0].pos.x, radio[0].pos.z).distance_to(Vector2(17.4, 36.0)) < 0.1, "radio crate kept at (17.4, 36.0) for the Aetherphone")
+	ok(radio.size() == 1 and Vector2(radio[0].pos.x, radio[0].pos.z).distance_to(Vector2(shed.get_center().x, shed.get_center().z)) < 4.0, "crate sits at Vane's red stilt shack")
+	ok(radio.size() == 1 and not shed.has_point(radio[0].pos + Vector3(0, 0.2, 0)), "crate outside the shack (interior waits for an approved draft)")
 	ok(w.main.get_node_or_null("CoalShed_Interior") == null, "no shack interior built")
 	var coach = p.placed.filter(func(x): return x.name == "troupe_stagecoach")
 	ok(coach.size() == 1 and coach[0].pos.x > 47.0, "stagecoach at the far end of the beach, past the Bureau")
@@ -48,7 +50,7 @@ func _run() -> void:
 		var h := p.get_node_or_null("Prop_" + n)
 		if h: ok(h.find_children("*", "Area3D", true, false).is_empty() and h.get_script() == null, n + " static: no hotspot/area/script")
 	var cr := FileAccess.get_file_as_string("res://assets/props/dressing/CREDITS.md")
-	ok(cr.contains("vane_radio") and cr.contains("troupe_stagecoach") and cr.contains("rooftop-antenna-mast"), "CREDITS lists radio, coach, Polyfork parts")
+	ok(not cr.contains("vane_radio.glb") and cr.contains("troupe_stagecoach") and cr.contains("rooftop-antenna-mast"), "CREDITS lists coach (no own radio), Polyfork parts")
 	# CEC 22 Oct follow-up: forest behind the coach, fire pit, band stage (GHTroupeCamp)
 	var c := w.main.get_node_or_null("TroupeCamp") as GHTroupeCamp
 	ok(c != null, "TroupeCamp attached")

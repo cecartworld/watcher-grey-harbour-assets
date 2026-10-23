@@ -84,7 +84,7 @@ const PROPS := {
 	# CEC 22 Oct (answer 1, build now): Vane's steampunk shortwave radio (built in Blender, tools/props/build_radio_stagecoach.py)
 	# on a crate outside the shack front + a Polyfork aerial mast on the roof. Static only: no interior, no use, no flags.
 	"radio_crate": ["ph_wooden_crate_02.glb", [[17.4, 36.0, 10.0]], 0.6, "shack", {}],
-	"vane_radio": ["vane_radio.glb", [[17.4, 36.0, 190.0]], 0.42, "shack", {"dy": 0.6}],
+	# 23 Oct: own vane_radio mesh dropped; Arthur's Aetherphone (billboard_radio.gd RADIO_POS) sits on this crate instead.
 	"vane_aerial": ["polyfork/rooftop-antenna-mast-6e4944.glb", [[17.9, 39.2, 30.0]], 2.6, "shack", {"y": 3.25, "free": true}],
 	"telescope_lookout": ["pp_telescope_carson.glb", [[7.0, 53.6, 160.0]], 1.4, "cliff", {}],
 	"signpost": ["polyfork/signpost-0bf523.glb", [[-3.9, 52.7, 200.0]], 2.0, "cliff", {}],

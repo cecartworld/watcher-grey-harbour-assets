@@ -27,7 +27,7 @@ func _run() -> void:
 	ok(c.colliders == 3, "3 camp colliders (fire ring, stage, screen body)")
 	var shed := GHCliffWindows.body_aabb(w.find_children("GH_COL_CoalShed", "StaticBody3D", true, false)[0])
 	var p := w.main.get_node("PropDressing") as GHPropDressing
-	var radio: Vector3 = p.placed.filter(func(x): return x.name == "vane_radio")[0].pos
+	var radio: Vector3 = p.placed.filter(func(x): return x.name == "radio_crate")[0].pos
 	var shack_pts := [radio + Vector3(0, 0.3, 0)]
 	for fx in [0.0, 0.5, 1.0]:
 		for fz in [0.0, 0.5, 1.0]:
