@@ -243,6 +243,31 @@ Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript befor
 | Hezekiah's frame drum has *2303* painted inside the rim | P2.178 | PZ: Echo line | Decal |
 | Wren's seashell horn is the same shell type as the tideline shells (Earhart egg in archive placement) | P2.174 | FL | Prop |
 
+## Spec eggs: archive index, corvids, knots (v32)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| A barnacle-crusted monk statue at a pier piling | In My Toe / Barnacle Monk (On Pier) | FL | Prop |
+| *Tiny Letters*: envelope the size of a stamp in the Library returns slot | On Pier index | FL | Prop |
+| *Glass Leviathan* glimpsed in the lighthouse great glass, once | In Sea index | FL | Far view |
+| *Zebraheaded Sea Creature* figurine in the Curio City back room | In Sea index | FL | Prop |
+| *Sky Umbrellas* sky billboard on rainy Days | In Sky index | FL | Sky |
+| *Roots In Its Crown*: the beach booth's dead tree sprouts a leaf after P2.102 | Booth index | PZ: P2.102 | Decal swap |
+| *Ghost Choir* hum under the pier at night (Library loop ambient) | Under Pier index | FL | SFX |
+| *Strange Cargo*: crabs carrying soggy books (already Library loop) | Under Pier index | PZ: P2.80 | — |
+| *The Rookery Savings & Trust* sign, a crow on the R | Corvid naming | FL | Sign |
+| *Jackdaw & Daughters, Apothecary*: bottles of "Fog Drops" | Corvid naming | FL | Sign |
+| Mrs. Crumb's *Magpie Book* ledger | Corvid naming, P2.158 | FL | Prop |
+| A bowline tied on the lighthouse bitts after P2.182 stays tied | Ashley-style knot | PZ: P2.182 | Prop |
+| Marginalia note 30 written in ink that is still wet | Spec IV.9 | PZ: Act 3 | Decal |
+
+## Jenny Wren's rig (v32b)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Wren's hamper lid: a chalk star chart in a child's hand, the stars Vane named | P2.184 | PZ: Vane | Prop |
+| Vane's almanac margin: *"Small voice says fog Thursday. She is never wrong."* | P2.188 | PZ: Silversliver | Prop |
+| A wren nests in the umbrella-rib aerial | Bird naming (v32) | FL | Prop |
+| Vane's star named for her: *"Parva Vox"* on his chart | P2.187a | FL | Chart |
+
 ## Lighthouse great glass & far views (v26b)
 | Egg | Source | Tag | Reuse |
 |---|---|---|---|

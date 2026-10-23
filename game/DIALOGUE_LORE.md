@@ -831,7 +831,7 @@ woods: KEEPER.
 !J.woods_keeper = 1
 -> exit
 ```
-Watcher at the tree line (spirit sight): *"They're standing very straight. Like they're queueing."* · Revenant after the answer: *"It didn't speak. It remembered at me."*
+Watcher at the tree line (spirit sight): *"They stand so still... like people waiting to be called home."* · Revenant after the answer: *"It didn't speak. It remembered at me."*
 
 ### 1.36 Mrs. Crumb's store, the Sasquatch Surfers and Sir Reginald (P2.158–P2.162) [PROPOSAL v29b]
 *Mrs. Hepzibah Crumb: 1870s shopkeeper, Yorkshire-thrifty, counts everything twice. Surfers: four tall, mellow, anachronistic beach-folk (the year floats): Big Dune (leader), Kelpie (giggles), Old Mossback (sage), Tiny (huge).*
@@ -884,7 +884,7 @@ mossback: The woods taught us to leave before we're seen, little brother. The se
 !surfers_swimming = 1
 -> exit
 ```
-- Watcher, watching four huge shapes splash off into the black: *"...That's one way to end a conversation."*
+- Watcher, watching four huge shapes splash off into the black: *"...Gone into the black water. Some leave the way they came."*
 - Sir Reginald (walrus): *"Hrrumph."* (tired) · *"HRRUMPH."* (fed) · belch, flipper wave.
 - Walrus Society secretary, later: *"Sir Reginald! He's been ashore? And none of us saw? Miss Pemberton, the Polaroids!"*
 - Revenant to the Surfers: *"You can SEE me?"* · Mossback: *"Since you came over the hill, little brother. You hum."*
@@ -1029,7 +1029,85 @@ passenger_b: Driver says another mile. He's said that since Tuesday.
 ```
 - Summoned by the horn: Hezekiah blows Wick's post horn, then thumps the bass drum: *"All aboard that's coming aboard!"*
 
-- Revenant on the porch: *"They're playing my walking music."* · Watcher: *"You have walking music?"*
+- Revenant on the porch: *"They're playing my walking music."* · Watcher: *"Walking music... I suppose every ghost keeps a tune."*
+
+### 1.39 Marginalia, Folding The Fog, sailor talk and Mr. Corbie (P2.180–P2.183) [CEC spec v32; PROPOSAL]
+**Marginalia placement (30 notes, 9 groups; quotes are CEC's own spec lines):**
+| Group (notes) | Where | Clue? |
+|---|---|---|
+| Salvoltar (1, 10, 16, 24) | Arcade almanacs on the Library's "prophecy" shelf; 24 in the Watcher's book | *"You will find what you seek. It will not want to be found."* (flavour) |
+| MEAT Clown / Tavern promos (2, 9, 13, 18, 25, 27) | cookbooks, the Tavern menu book | the MEAT-like PIE (???) promo (canon card) |
+| PSY-CORP (3, 11, 17, 23) | science shelf; 23 tiny (loupe) | door-codes note → Sea Lab door (CS.20 tie) |
+| Library / bureaucracy (4, 12, 19, 26) | returns ledger, overdue books | *"checked out before it was printed"* → P2.111 |
+| Local ads (5, 15, 29) | newspaper bound volumes | surf-lessons ad (Bureau-Crabs) |
+| Cult / telephone booth (7, 14, 21, 28) | phone directory, Echo pamphlets | breathing booth → P2.101 |
+| Beach oddities (6, 20) | natural-history shelf | frozen-man note (Stories Bite Back egg) |
+| Finkman products (8, 22) | almanac adverts | Laughter in a Bottle stamp |
+| Final intrusion (30) | appears in every book after 29 read | Act 3 hook |
+**The Watcher's own margins (paraphrase of the book's beats, never quoted):** beside the long unlucky days: *"Luck is a tide. I've seen it come in for stranger men."* · beside the great fish: *"Some things are only caught by being held."* · beside the sharks: *"The money is where the fish was lashed."* (clue) · beside the walk home: *"Count the lamps on the Alley; the last isn't ours."* (clue)
+
+**Folding The Fog poems (CEC's own; placed as eggs / clue verses, text unchanged):**
+1. *The moon curves differently tonight...*: Lottie's chant book, the page Sirena answered (P2.176).
+2. *The wooden heart washed ashore again...*: tideline wash-up egg (archive The Wooden Heart).
+3. *The aurora wrote: check the water...*: minstrels' ballad on a Mid-Day Aurora day (P2.120 flavour).
+4. *Selkie sells pearls at market...*: chalked under the Curio City Curio Shop's pearl tray (egg only).
+5. *The gulls spelled STAY in the sky...*: sky billboard + Times filler H44.
+6. *This compass tastes lies...*: journal line on the first lie-compass use (`I.watcher_compass`).
+7. *A brass robot stepped from a whale...*: Eighth Passengers' porch verse (archive Made Of Brass).
+8. *The lighthouse writes yesterday...*: Hawthorne's lamp-room wall, pencilled (P2.136 room).
+9. *The telephone booth sank into the sand...*: Vane's radio static on fog nights, read by Helena by mistake (P2.166 flavour).
+10. *Crabs spelled WAIT in the sand...*: Bureau of Sand: crabs spell WAIT when the player Anchors there 10 s (gag).
+```
+:gorm_knots
+gorm: Bowline. King of knots. Working end, standing part, and the bight between 'em.
+gorm: Rabbit comes up the hole, round the tree, back down the hole. Belay that face, it's only rope.
+1 Show me again. -> gorm_knots
+2 I've got it. -> exit
+:corbie_window
+corbie: Evenin', sir in the glass. Mind the step, you never do.
+corbie: Tavern says the trees counted to eight last night. Tavern says a lot. I just sweep.
+!met_corbie = 1
+-> exit
+```
+- Sailor flavour lines (add to existing barks, no canon lines changed): Rummage: *"Avast heaving! You'll have her a-cockbill and me in the bilge."* · Pier 2 pirate: *"Ready about! Mind the boom, ye lubber."* · Gorm: *"She's not adrift. She's waiting. Like me."* · fisherman: *"Bar's shoaled again. Ships'll touch bottom off the harbour mouth."*
+
+**Watcher voice check (spec VI: slow, weathered, melancholic, warm but distant; never theatrical/commercial/aggressive). Notes only, nothing rewritten:**
+- Fits: *"Nothing on this pier is free."* · *"Heavy as a sermon. Who drowns a typewriter?"* · *"An old man. A boat. No fish."*
+- **Softened v32b (CEC approved):** five quippy Watcher lines (v28b humanfish, v28c spirit sight, v29 tree line, v29c Surfers swim, v31 porch) rewritten to the slow, melancholic voice; meaning and clues kept.
+- Canon *"grumbling The fish took longer than the book did."*: the stage direction "grumbling" leans away from "never aggressive"; flag only.
+
+### 1.40 Jenny Wren and the star-man (P2.184–P2.188) [PROPOSAL v32b]
+```
+:wren_rig
+wren: Jenny Wren, over again, calling the star-man up in his den.
+wren: He tells me the stars and I tell him the sea; he doesn't know her and she isn't me.
+!J.wren_starman = 1
+-> exit
+:vane_small_voice
+vane: There's a small voice on six-oh-six. Only speaks in rhyme. I tell her the stars.
+vane: One doesn't ask the stars their names; one gives them.
+!J.vane_small_voice = 1
+-> exit
+:vane_ask_whistle
+vane: Small voice, would you... whistle for me? Just once?
+wren: One for the star-man, short and sweet: a penny tune with a skipping beat.
+!wren_vane_linked = 1
+1 Tell them. -> wren_vane_tell
+2 Keep it. -> wren_vane_keep
+:wren_vane_tell
+vane: The little one from the coach? All this time? Well. I'll bring the good telescope.
+!wren_vane_met = 1
+-> exit
+:wren_vane_keep
+vane: Goodnight, whoever you are. You're the best of my friends.
+wren: Goodnight, star-man, high in the blue: the best of my friends is whoever is you.
+!wren_vane_secret_kept = 1
+-> exit
+:wren_forecast
+wren: The silver ones hum in the dunes tonight; tomorrow they'll come with the fog and the light.
+!J.silversliver_forecast = 1
+-> exit
+```
 
 ### 1.27 Tourists (baseline regulars + waves 1–5) [PROPOSAL v26c]
 *Baseline tourists (every 3rd Day from Act 1) keep the canon barks in §2 (Jelly Joy, Pier 3); the lines below arrive with each wave.*
@@ -1098,6 +1176,9 @@ Each `T_DAY_n`, 1–2 NPCs (bench, Tavern, Pier 3, Market) read the Times; Eye o
 | H41 | **Trawler Nets "Hundreds" of Empty Tonic Bottles; PSY-CORP: "Recycling"** | `J.lief_drift` | foreshadow | Liquid Lief thread |
 | H42 | **The Eighth Passengers Claim "We Wrote the Whole Town's Music"; Town Hums Along** | `troupe_soundtrack_reveal` | reactive | Passengers play the Tavern once |
 | H43 | **Overland Express Still "Running Late," Says Railway, "Any Decade Now"** | `J.coach_story` | filler | — |
+| H44 | **Gulls Spell "STAY" Over Harbour; Mayor Takes Credit** | `W_` random sky day | filler | Folding The Fog 5 |
+| H45 | **Library Books Found "Annotated by Unknown Party"; Librarian Denies Using Black** | `J.marginalia_n` ≥ 10 | foreshadow | P2.181 note 30 |
+| H46 | **Stargazer Descends Lookout at Dawn "to Meet a Friend"; Friend Is Four Feet Tall** | `wren_vane_met` | reactive | Lookout telescope free at dawn |
 | Tip | **Reader Reports Sea Serpent Near Pier 5** (any player tip, printed verbatim with one typo) | `tip_n_posted` | player | +2 tourists next wave |
 
 ---
