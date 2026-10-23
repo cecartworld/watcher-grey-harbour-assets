@@ -197,6 +197,27 @@ Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript befor
 | The foghorn in the lighthouse cellar, stencilled *T.* | Tobias chain 2, Hawthorne | PZ: lighthouse | Prop |
 | Ear-trumpet on Curio City's shelf tagged *"Used. Hears well."* | P2.153 | FL | Prop |
 
+## The Alley & the Woods (v29)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| A Liquid Lief crate at the tree line, empty, stencilled *"K."* | P2.157, Echo ledger | PZ: Woods | Prop |
+| Folded laundry on a stump, perfectly square | Laundress story | FL | Prop |
+| A drumstick stuck in a trunk at head height | Bandsman story, H36 | FL | Prop |
+| Faded *"SEARCH PARTY: MEET AT TAVERN BACK DOOR 6 O'CLOCK"* bill on the Alley wall | H36 | FL | Poster decal |
+| The last Alley lamp, lit, with no wick in it | Lamplighter story, H35 | FL | Prop |
+| Cookie's back-door bin: a single MEAT Clown tin, punctured from the inside | MEAT Clown (CITIZENS) | FL | Prop |
+
+## The store, the Surfers & Sir Reginald (v29b)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Frozen nugget box: *"MEAT Clown MEAT Nuggets: Keep Frozen. Keep Calm. Keep Quiet."* | MEAT Clown (CITIZENS) | FL | Box decal |
+| Store ledger lists *"Pruett, A.: 1 stocking line, unpaid"* | Laundress story (v29) | PZ: Woods | Ledger prop |
+| Surfboards carved from wreck timber, one stencilled COO-EE-OH | Rummage's ship | PZ: Rummage | Prop |
+| Mossback's necklace: a Twisted Juniper twig | Vortexes (v28c) | PZ: vortex | Prop |
+| Sir Reginald's tusk tag: *"W.S. No. 8"* | Walrus Society, token No. 8 | FL | Decal |
+| Store sign: *"No Ghosts Served (Unless Paying)"* | Revenant rule | FL | Sign |
+| After the Surfers swim off: four giant footprints run into the surf, and one set of wet prints comes back out of the Woods at dawn | Surfers' Woods origin (v29c) | PZ: Woods | Decal |
+
 ## Lighthouse great glass & far views (v26b)
 | Egg | Source | Tag | Reuse |
 |---|---|---|---|

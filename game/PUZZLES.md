@@ -171,6 +171,8 @@ Resolved: the booth is on Pier 1 and the Library under Pier 3. **v7 [CANON]:** t
 | R2.12a | **Selkie's room** [v24] (inner chamber) | Driftwood settee and table, shell lamp, barnacled chart, tide clock (23), III by the door | Selkie (night, after P2.40) |
 | R2.12b | **Echo hideout** [v24] (dark side, past the second torch; Watcher only) | Robe pegs, Lief crates, damp ledger | — (Echoes away by day) |
 | R2.12 | **Torch-lit cave hallway** | Hallway lit by burning torches; blankets, food bowls, a scrap of white lace; deeper chamber (Selkie, later) | Selkie (after the reveal) |
+| R2.14 | **Grey Harbour Alley ("The Alley")** [CANON v29; layout PROPOSAL] | Narrow path behind the town buildings: building backs, bins, the Tavern kitchen back door (R2.06k) and Curio City's back room door on one side; tall trees of the **Grey Harbour Woods** up to the cliff wall on the other. Fog pools here first. Not the built Stair Alley (zone 12), which it meets at the cliff end | walkers (story barks, DIALOGUE_LORE §1.35); the Woods (never entered in Act 2) |
+| R2.14s | **Bait & Tackle General Store** (an Alley shack) [CEC v29b; PROPOSAL] | Buy / trade / sell counter: fishing poles, line, hooks, bait tins, dock clothing (oilskins, sou'westers, boots), an ice chest of **frozen MEAT Clown MEAT Nuggets**, lamp oil, rope, chalk, twine, a tin opener | Proprietor **Mrs. Hepzibah Crumb** |
 | R2.06k | **Tavern kitchen** [v28b, P2.141] | Cookie's grill; MEAT Clown crates; back door to the Old Quay | Bartholomew "Cookie" Grout |
 | R2.03c | **Curio City back room** [v28b, P2.142] | Private stock: Atlantean combs, PSY-CORP specimen tags in a case | Curio City proprietor |
 | R2.13c | **Pier 2 fish cellar** [v28b, P2.143] | Empty PSY-CORP holding tanks; *Specimens: Return to Sea Lab* crate | — |
@@ -545,6 +547,15 @@ flowchart TD
   P2152["P2.152 Jelly Joy jar"]
   CS22 --> P2153["P2.153 Herring-Aid Chowder (Tobias)"] --> P2154["P2.154 Specials board"]
   P2141 --> P2154
+  P2155["P2.155 Alley walkers"] --> P2156["P2.156 Listening Trees"] --> P2157["P2.157 Woods supply KEEPER"]
+  P2149 --> P2157
+  P2148 -. "figures" .-> P2156
+  P2155 --> P2158["P2.158 General store"] --> P2160["P2.160 Cook the nuggets"]
+  P2159["P2.159 Sasquatch Surfers (night fire)"] --> P2160
+  WWD{{"W_WALRUS_DIVE"}} --> P2161["P2.161 Exhausted walrus"]
+  P2160 --> P2161 --> P2162["P2.162 Surfers owe you"]
+  P2161 -. "whistle" .-> TW4
+  P2159 -. "wanderer near" .-> P2162a(["P2.162a Surfers swim off"])
 
   subgraph TPP["Professor Pages"]
     P264["P2.64 The Professor's questionnaire"]
@@ -752,6 +763,10 @@ Optional for the Act 2 canoe (not a key thread), but it sets up the Selkie revea
 | P2.109 | R2.10a shack | **[PROPOSAL v26; CHOSEN purpose]** **The forged transfer letter:** Vane types a PSY-CORP inter-office order on the typing-pool paper, copying the style of Pages' memo (`J.pages_memo`/`I.pages_memo`, P2.66) and citing **specimen No. 8** from Oliver's token (`I.oliver_token`): *"Specimen No. 8 to be presented to the Bureau of Sand for weighing and inspection. By order."* Give him **either** source and he fills the rest from guesswork (least resistance: token **or** memo; both = a cleaner forgery, flavour only). Signed with the Bureau's own rubber stamp? No: Vane signs "by order of the Third House" (an astrologer's joke the Lab never reads) | `typewriter_at_shack` + (`I.oliver_token` **or** `J.pages_memo`) | `I.forged_transfer`, `forged_letter_typed`, `J.forged_transfer` | H1 *"Vane can type in anyone's voice."* H2 *"Show him Oliver's token, or the memo."* | Vane: *"There. Saturn signs for nobody, so I signed for him."* |
 | P2.110 | R2.10a → Part two | **[PROPOSAL v26]** Posting it: the Watcher drops it in the Bureau's outgoing basket (R1.04, Bureau-Crab stamps without reading: *"Stamped. Not read. Never read."*) → in Part two the Sea Lab expects a Bureau inspector and **opens Tank Room B's door** for the Watcher; the token then IDs Oliver (P2.106A). Doesn't resolve the rescue | `I.forged_transfer` + Bureau basket | `forged_letter_posted` → `sea_lab_expects_inspector` (Part two), `J.letter_posted` | H1 *"Letters go out through the Bureau."* | Bureau-Crab: *"Outgoing. Stamped. Not read."* |
 
+**Journal (v29b additions):** `J.surfers`, `J.sir_reginald`.
+
+**Journal (v29 additions):** `J.woods_story_1..4`, `J.woods_figures`, `J.woods_keeper`.
+
 **Journal (v28d additions):** `J.tobias_story`.
 
 **Journal (v28c additions):** `J.vortex_lore`, `J.echo_novice`, `J.battle_lie`, `J.echo_ledger`, `J.painting_1..5`.
@@ -816,6 +831,17 @@ Optional for the Act 2 canoe (not a key thread), but it sets up the Selkie revea
 
 | P2.153 | R2.06 Tavern grill (any time after CS.22) | **[CEC idea v28d; PROPOSAL]** **Old Tobias's own supper: Herring-Aid Chowder** (a pun on hearing aid). Until he's fed it, Tobias's chain is limited: he shouts *"WHAT?"* and one line per feeding. Ingredients: **herring** (Pier 1 fishermen), **one ear-trumpet** (Curio City Curio Shop; Cookie uses it as a funnel, *"for the acoustics"*), **cream** (Tavern dairy crate, nudge Brandy). Once fed, he hears for the first time in years and opens a full chain; each of the three feedings (P2.141–143) then unlocks a new Tobias chain (`tobias_chain_1..3`). Never required: other eels still trade their secrets | `cs22_humanfish_seen` + 3 ingredients | `tobias_fed`, `tobias_chain_1..3`, `J.tobias_story`; Cookie adds the Specials board (P2.154) | H1 *"Tobias can't hear a thing. Maybe something in his supper."* | Tobias: *"WHAT? SUPPER? WHAT KIND?"* |
 | P2.154 | R2.06 Tavern | **[CEC idea v28d; PROPOSAL]** **Cookie's Specials board:** each dish discovered (Herring-Aid Chowder + the 3 feedings) adds menu specials (recipes, not eel meat). Buyable for Groten; eating one gives a short tip bark or nothing. Diners comment (DIALOGUE_LORE §1.34) | `tobias_fed` / `humanfish_fed_n` | `tavern_specials_n`; headline H34 | — | Cookie: *"New on the board. Don't ask where I got the idea. A bucket gave it me."* |
+
+| P2.155 | R2.14 The Alley | **[CANON v29; PROPOSAL]** **The Alley walkers:** as the player nears, 4 walkers (one at a time, by time of day) tell ghost stories about the Woods (§1.35). Each story drops a journal fragment: the missing walk in, and **the trees answer questions** if you stand at the tree line at dusk and say nothing | `T_DUSK` or any visit after P2.80 | `J.woods_story_1..4` | H1 *"Everyone on the Alley has a story about the trees."* | Walker: *"Don't stop by the trees, love. They like a listener."* |
+| P2.156 | R2.14 tree line | **[PROPOSAL v29]** **The Listening Trees:** at dusk the Revenant stands at the tree line and Anchors (says nothing). The Woods "listen back": the energy meter (v28c) **fills on its own**, a vortex-like pull with no visible vortex (the Woods are not one of the three; the surveyor's *"the third mapped me"* stays open). The Watcher can't hear it; with spirit sight (P2.148) he sees **figures standing between the trunks**, still, facing the town | `J.woods_story_n` ≥ 2 + `T_DUSK` | `woods_listened`, `J.woods_figures` | H1 *"Stand still by the trees. Say nothing."* | Watcher (spirit sight): *"There are people in there. They're not walking."* |
+| P2.157 | R2.14 tree line → R2.12 Echo hideout ledger | **[PROPOSAL v29]** **The Woods supply an answer:** the **Echo ledger** (P2.149) has one page locked with a word-cipher: *"Deliveries to the one who keeps them."* Ask the Woods (Revenant Mouths the journal question at the tree line): the answer comes back as a whisper of **names**, the missing, ending on one word: **"KEEPER."** It unlocks the page: the Echoes deliver Liquid Lief crates to the edge of the Woods, every new moon, signed only *"K."* Keeps open: who K is (a keeper, the Woods, PSY-CORP, the third vortex), and whether the missing walked in or were *kept*. Juniper and Oliver are **not** named among the whispered names (their threads stay untouched); one name matches a Times headline (H36) | `woods_listened` + `J.echo_ledger` | `echo_ledger_page_open`, `J.woods_keeper`; Act 3 hook | H1 *"The ledger wants a word. The trees know a lot of words."* H2 *"Ask the trees what the ledger asks."* | Woods (whisper): *"...Ada... Silas... the Pruett boys... the drummer... KEEPER."* |
+
+| P2.158 | R2.14s General Store | **[CEC idea v29b; PROPOSAL]** **Mrs. Crumb's store:** buy, trade or sell. Sells puzzle-useful stock (pole 2, line 1, hooks 1, bait 1, oilskins 3, rope 1, twine 1, lamp oil 1, chalk 1 Groten) and a box of **frozen MEAT Clown MEAT Nuggets** (2 Groten; distinct from the Arcade bait tin `I.meat_nuggets`, P2.08, which stays). Buys back any spare Bottle of Laughter, Jelly Joy or sea-glass for 1 Groten (a soft Groten tap so no soft-lock). Trades rope for a found item. The Revenant can't buy (she can't see him) but can carry a small item for her (energy) | Alley reached (R2.14) | `store_open`; `I.frozen_nuggets` | H1 *"The Alley shack sells everything a fisherman forgets."* | Mrs. Crumb: *"Cash, swap or a good story. Not all three, I'm not made of string."* |
+| P2.159 | R1.01 beach (night) | **[CEC idea v29b; PROPOSAL]** **The Sasquatch Surfers:** on `T_NIGHT_n` a beach fire with **four Sasquatch Surfers** toasting s'mores on driftwood sticks. They **can see the Revenant** (he's startled; they're delighted). Ask for a pan: they lend **frying pans** (a Watcher carry; or a Revenant carry with energy) to cook the frozen nuggets on their fire | `T_NIGHT_n` + beach | `met_surfers`, `I.frying_pan` (lent), `surfers_see_revenant` | H1 *"Somebody's having a fire on the beach. Somebody very tall."* | Surfer: *"Whoa. Little dead dude. Want a s'more?"* |
+| P2.160 | R1.01 beach | **[CEC idea v29b; PROPOSAL]** **Cooked nuggets:** frozen nuggets + frying pan + the Surfers' fire = `I.cooked_nuggets` (a box of 12; nothing else cooks them: Cookie won't, *"I don't heat MEAT Clown frozen, only MEAT Clown warm"*) | `I.frozen_nuggets` + `I.frying_pan` + `met_surfers` | `I.cooked_nuggets` | H1 *"Frozen nuggets need a fire and a pan."* | — |
+| P2.161 | R1.01 beach (morning, tideline) | **[CEC idea v29b; PROPOSAL]** **The exhausted walrus:** after a `W_WALRUS_DIVE` (canon, the tall rock by the Sea Lab), one walrus, **Sir Reginald**, washes up too tired to swim back. He blocks the beach path to the Lighthouse Beach strip (an alt path is kept, so no soft-lock). Feed him the cooked nuggets: he perks up, belches, and humps back to sea; leaves a **brass whistle** caught on a tusk (a lost Walrus Society whistle, wave 4) | `W_WALRUS_DIVE` ≥ 1 + `I.cooked_nuggets` | `walrus_fed`, `I.walrus_whistle`; headline H38; the Walrus Society (wave 4) arrives sooner (+counts toward `W_TOURIST_WAVE_4`) | H1 *"A very tired walrus. What do walruses eat at night?"* | Sir Reginald: *"Hrrumph."* |
+| P2.162 | R1.01 beach (night) | **[CEC idea v29b; PROPOSAL]** **Share the rest:** give the leftover nuggets to the Surfers. Flag `surfers_owe`: later they **help once** per need: (a) lift the Watcher out of a tough spot (a fallen ladder, the cave at high tide, the Woods' edge at dusk if he lingers, P2.156), or (b) run an errand (fetch a big item the Revenant can't carry; take a message to Pier 2). Always an extra way out, never required | `walrus_fed` + `I.cooked_nuggets` (leftover) | `surfers_owe` (one rescue + one errand per night) | H1 *"Share with the tall folk. They remember."* | Surfer: *"Gnarly nuggets. We owe you, little dead dude. Holler."* |
+| P2.162a | R1.01 beach (night) | **[CEC v29c; behaviour]** **The Surfers' swim exit:** the Surfers come from the Woods (CEC: keep the origin hint). When another night wanderer (Echoes, the Silversliver watchers, the lamplighter, a Bureau-Crab patrol) comes within a few metres of the fire, the Surfers **suddenly sprint into the dark water and swim off**; the fire is left burning (pans stay; the lent pan is never lost). They return the next `T_NIGHT_n`. Help (`surfers_owe`) is **once per night**: a rescue or an errand, then `surfers_helped_tonight` until dawn | `met_surfers` + wanderer near | `surfers_swimming` (until next night), `surfers_helped_tonight` (resets at `T_DAY_n`) | H1 *"The tall folk don't like company. Come back alone tomorrow."* | Big Dune: *"Swim time! Swim time!"* |
 
 **Curio City Curio Shop [CEC rename v28b]:** the Market's curio booth (built *"SELKIE & SIRENA CURIOS"*) is renamed **Curio City Curio Shop** (name only; stock, place and seller unchanged).
 
@@ -997,6 +1023,15 @@ P2.151 | F_SPIRIT_SIGHT or J.battle_lie + J.painting_n | tavern_safe_open, I.pir
 P2.152 | 1 Groten                                 | I.jelly_joy (renewable)
 P2.153 | cs22_humanfish_seen + herring + ear-trumpet + cream | tobias_fed, tobias_chain_1..3, J.tobias_story
 P2.154 | tobias_fed / humanfish_fed_n             | tavern_specials_n
+P2.155 | T_DUSK or visit after P2.80              | J.woods_story_1..4
+P2.156 | J.woods_story_n >= 2 + T_DUSK (Revenant Anchor) | woods_listened, J.woods_figures
+P2.157 | woods_listened + J.echo_ledger           | echo_ledger_page_open, J.woods_keeper
+P2.158 | R2.14 reached                            | store_open, I.frozen_nuggets (2 Groten)
+P2.159 | T_NIGHT_n + beach                        | met_surfers, I.frying_pan, surfers_see_revenant
+P2.160 | I.frozen_nuggets + I.frying_pan + met_surfers | I.cooked_nuggets
+P2.161 | W_WALRUS_DIVE >= 1 + I.cooked_nuggets     | walrus_fed, I.walrus_whistle
+P2.162 | walrus_fed + I.cooked_nuggets (leftover)  | surfers_owe (once per night)
+P2.162a | met_surfers + night wanderer near        | surfers_swimming, surfers_helped_tonight
 ```
 
 **Pier Echo fragments (P2.78) [PROPOSAL]:**
@@ -1149,6 +1184,10 @@ Every game can be skipped ("Let the machine play" = minimum tickets). Nothing re
 | I.kippers / I.kelp / I.lugworms / I.pearl_flake / I.pickled_cucumber / I.scurvy_orange / I.seaglass_salt / I.rum_tot | Feeding ingredients (Watcher carries; the Revenant knocks loose or nudges) | P2.141–143 | Cookie's grill | Re-gatherable |
 | I.eel_nell | Nell, the one eel who stays (in a jar; electric) | P2.144 | Ferris night motor; later dead machines | Kept |
 | I.pirate_log_page | Pirate captain's log page from the Tavern safe | R2.06 (P2.151) | Lore | Kept |
+| I.frozen_nuggets | Box of frozen MEAT Clown MEAT Nuggets (not the Arcade bait tin) | R2.14s (P2.158) | P2.160 | Used |
+| I.frying_pan | The Surfers' frying pan (lent) | R1.01 night (P2.159) | P2.160 | Returned |
+| I.cooked_nuggets | Pan-fried MEAT Nuggets, box of 12 | P2.160 | P2.161, P2.162 | Used |
+| I.walrus_whistle | Brass Walrus Society whistle, off Sir Reginald's tusk | P2.161 | Wave 4 / calls the Surfers (opt.) | Kept |
 | I.oliver_token | Oliver's brass-tagged borrower's token, No. 8 (Rowena's thank-you, option A chosen) | R1.03 (P2.105/P2.106) | Part two: Sea Lab Tank Room B lab ID check | No |
 | I.almanack | *The Wanderers' Almanack for Harbour Folk* (Library copy, due 1891) | Vane's shack (P2.104) | P2.105 | Returned |
 | I.liquid_lief | Liquid Lief sample jar [CANON product] | Pages' table (P2.77); cache (P2.79) | Optional restorative (one NPC calm, once); Mouth = drink (`lief_drunk`), else `lief_kept` | Yes (drink consumes it) |

@@ -799,6 +799,96 @@ tobias: After the Deep Supper I can hear Sirena properly. She's not singing. She
 | Feeding 3, Deep Supper | *The Deep-Sea Dagwood* | *Pearl Nuggets (mock)* | *Twenty Thousand Leeks Soup* | 5 / 3 / 4 |
 Diner barks: *"I can hear my soup! Is that normal?"* · *"The Kipper Clipper, and step lively, I've a ferry."* · *"Mutiny Bisque. I'll have the mutiny on the side."* · *"Twenty Thousand Leeks! I counted. Nineteen."* · *"These Orange Doubloons cured my cousin's scurvy. And his manners."* · *"Better than the MEAT-like pie. Anything is."*
 
+### 1.35 The Alley walkers and the Woods (P2.155–P2.157) [PROPOSAL v29]
+*Four walkers, ghost-story telling; each speaks once per visit as the player nears.*
+```
+:walker_lamplighter
+lamplighter: (1840s, slow, chapel-raised) I light the Alley lamps at five. I've never once lit the last one. Somebody in the trees always has it lit already.
+lamplighter: Silas the cooper went to fetch it down. That was eighteen-and-forty-six. Lamp's still lit.
+!J.woods_story_1 = 1
+-> exit
+:walker_laundress
+laundress: (1880s, quick, Irish) Don't hang washing on the Alley side, dearie. It comes back folded. Neat as a pin. Nobody in this town folds that neat.
+laundress: Ada Pruett took her basket in after a lost stocking. Basket came back. Folded.
+!J.woods_story_2 = 1
+-> exit
+:walker_schoolmaster
+schoolmaster: (1900s, precise, pince-nez) The Woods are perfectly ordinary trees, I tell my pupils. Then I tell them never to answer if the trees call them by name. Both lessons are on the syllabus.
+schoolmaster: The Pruett boys answered. Twins. Only one echo came back.
+!J.woods_story_3 = 1
+-> exit
+:walker_bandsman
+bandsman: (1910s, jaunty, ex-army) Our drummer marched in to fetch his stick. We heard him keep time for three days, getting quieter. On the fourth, the woods kept it for him.
+bandsman: Listen at dusk, you'll hear it. Left, right. Left, right. Like it's waiting for the band.
+!J.woods_story_4 = 1
+-> exit
+:woods_answer
+woods: ...Ada...
+woods: ...Silas...
+woods: ...the Pruett boys...
+woods: ...the drummer...
+woods: KEEPER.
+!J.woods_keeper = 1
+-> exit
+```
+Watcher at the tree line (spirit sight): *"They're standing very straight. Like they're queueing."* · Revenant after the answer: *"It didn't speak. It remembered at me."*
+
+### 1.36 Mrs. Crumb's store, the Sasquatch Surfers and Sir Reginald (P2.158–P2.162) [PROPOSAL v29b]
+*Mrs. Hepzibah Crumb: 1870s shopkeeper, Yorkshire-thrifty, counts everything twice. Surfers: four tall, mellow, anachronistic beach-folk (the year floats): Big Dune (leader), Kelpie (giggles), Old Mossback (sage), Tiny (huge).*
+```
+:crumb_store
+crumb: Cash, swap or a good story. Not all three, I'm not made of string.
+1 What have you got? -> crumb_stock
+2 I'd like to sell something. -> crumb_sell
+3 Good day. -> exit
+:crumb_stock
+crumb: Poles, line, hooks, bait. Oilskins for the damp. And MEAT Clown nuggets, frozen. Don't ask me how. The ice man doesn't ask either.
+!store_open = 1
+-> crumb_store
+:crumb_sell
+crumb: A Groten for anything that's not alive, haunted or MEAT. And I'll not haggle about haunted.
+-> crumb_store
+:surfers_fire
+big_dune: Whoa. Little dead dude. You're, like, see-through. Radical.
+kelpie: (giggling) He's doing the floaty thing again!
+mossback: The sea brings all sorts, little brother. Sit. Toast a cloud.
+tiny: S'more?
+!met_surfers = 1
+!surfers_see_revenant = 1
+1 Can you see me? -> surfers_see
+2 Could I borrow a pan? -> surfers_pan
+3 I'd better go. -> exit
+:surfers_see
+big_dune: Totally. You've got, like, a hat made of fog.
+mossback: We see what walks between. It's a woods thing.
+-> surfers_fire
+:surfers_pan
+tiny: Pans for everybody. Mind the handle, it's hot. It's always hot.
+!has_frying_pan = 1
+-> surfers_fire
+:surfers_share
+big_dune: Nuggets? For us? Gnarly. We owe you, little dead dude. Holler.
+kelpie: We're good at lifting! And fetching! And lifting!
+!surfers_owe = 1
+-> exit
+:surfers_rescue
+tiny: Up you get.
+big_dune: Debt's paid, dude. Till next time we eat.
+-> exit
+```
+```
+:surfers_swim
+big_dune: Company! Swim time! Swim time!
+kelpie: (giggling, already running) Last one in's a Bureau-Crab!
+mossback: The woods taught us to leave before we're seen, little brother. The sea taught us how.
+!surfers_swimming = 1
+-> exit
+```
+- Watcher, watching four huge shapes splash off into the black: *"...That's one way to end a conversation."*
+- Sir Reginald (walrus): *"Hrrumph."* (tired) · *"HRRUMPH."* (fed) · belch, flipper wave.
+- Walrus Society secretary, later: *"Sir Reginald! He's been ashore? And none of us saw? Miss Pemberton, the Polaroids!"*
+- Revenant to the Surfers: *"You can SEE me?"* · Mossback: *"Since you came over the hill, little brother. You hum."*
+
 ### 1.27 Tourists (baseline regulars + waves 1–5) [PROPOSAL v26c]
 *Baseline tourists (every 3rd Day from Act 1) keep the canon barks in §2 (Jelly Joy, Pier 3); the lines below arrive with each wave.*
 - Parasol lady (wave 1): *"Is the ghost included in the tour price?"* / *"I was told the sea here was quaint. It's rather busy."*
@@ -857,6 +947,11 @@ Each `T_DAY_n`, 1–2 NPCs (bench, Tavern, Pier 3, Market) read the Times; Eye o
 | H32 | **MEAT Clown Denies Pie Contains "Anyone in Particular"** | `humanfish_fed_2` | foreshadow | MEAT Clown thread (no confirmation) |
 | H33 | **Tavern Painting Found to Be "Wrong About Everything"** | `tavern_safe_open` | reactive | Brandy re-hangs it upside down |
 | H34 | **Tavern Specials Board "Unexpectedly Delicious"; Cookie Credits "A Bucket"** | `tavern_specials_n` | reactive | Tavern busier at lunch |
+| H35 | **Alley Lamp Found Lit Again; Council Denies Paying Anyone to Light It** | `J.woods_story_1` | foreshadow | Woods thread |
+| H36 | **Search for Bandsman Called Off; Drumming "Probably Woodpeckers"** | `J.woods_story_4` | foreshadow | P2.157 (a whispered name matches) |
+| H37 | **Grey Harbour Woods "Perfectly Safe," Says Man Last Seen Entering Them** | `woods_listened` | foreshadow | Act 3 hook |
+| H38 | **Walrus Revived on Beach by "Very Tall Bathers"; Society Furious to Miss It** | `walrus_fed` | reactive | Walrus Society (wave 4) earlier |
+| H39 | **Bigfoot Seen Surfing? Times Says No, Readers Say "Gnarly"** | `met_surfers` | filler | — |
 | Tip | **Reader Reports Sea Serpent Near Pier 5** (any player tip, printed verbatim with one typo) | `tip_n_posted` | player | +2 tourists next wave |
 
 ---
