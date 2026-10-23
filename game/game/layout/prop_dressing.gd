@@ -20,7 +20,7 @@ const PROPS := {
 	"coiled_rope": ["coiled_rope.glb", [[-1.05, -11.0, 0.0], [1.0, -33.0, 40.0]], 0.2, "pier", {}],
 	"lobster_pot": ["lobster_pot.glb", [[1.05, -15.0, 90.0], [1.0, -16.0, 80.0], [-1.0, -35.0, 95.0]], 0.42, "pier", {}],
 	"wooden_bucket": ["ph_wooden_bucket_01.glb", [[-1.1, 3.5, 0.0], [-8.6, 27.4, 0.0]], 0.38, "pier", {}],
-	"haul_rope": ["polyfork/haul-rope-span-6ad505.glb", [[-16.4, 18.4, 0.0]], 1.0, "pier", {"free": true}],
+	"haul_rope": ["polyfork/haul-rope-span-6ad505.glb", [[-16.4, 18.4, 0.0]], 0.12, "pier", {"free": true}],
 	"ladder": ["ph_wooden_ladder_02.glb", [[1.5, -28.0, 90.0]], 2.6, "pier", {"y": -2.2, "tilt": Vector3(-8, 0, 0)}],
 	"paddle": ["k_tool-paddle.glb", [[1.0, -19.5, 0.0]], 1.6, "pier", {"tilt": Vector3(0, 0, 70)}],
 	"barrel_pf": ["polyfork/wooden-barrel-ab50ca.glb", [[5.4, 19.0, 0.0], [-11.4, 24.9, 30.0]], 0.95, "pier", {}],
@@ -76,10 +76,10 @@ const PROPS := {
 	"flag": ["k_flag.glb", [[4.1, 52.2, 0.0]], 1.2, "cliff", {"y": 16.6, "free": true}],
 	"chest": ["k_chest.glb", [[-15.6, 39.3, 30.0]], 0.5, "cliff", {}],
 	# ---- lighthouse spit + road
-	"cannon": ["k_cannon.glb", [[-153.0, -163.0, 200.0]], 0.9, "lighthouse", {"col": true}],
-	"lifebuoy_lh": ["ph_lifebuoy.glb", [[-147.5, -162.0, 30.0]], 0.75, "lighthouse", {"tilt": Vector3(80, 0, 0)}],
+	"cannon": ["k_cannon.glb", [[-153.0, -166.5, 200.0]], 0.9, "lighthouse", {"col": true}],
+	"lifebuoy_lh": ["ph_lifebuoy.glb", [[-148.0, -165.0, 30.0]], 0.75, "lighthouse", {"tilt": Vector3(80, 0, 0)}],
 	"telegraph_pole": ["polyfork/telegraph-pole-line-95e382.glb", [[-66.0, 22.0, 0.0], [-71.0, 27.0, 20.0]], 6.0, "lighthouse", {}],
-	"anchor_lh": ["q_anchor.glb", [[-144.0, -163.0, 0.0]], 1.2, "lighthouse", {"tilt": Vector3(0, 0, 70)}],
+	"anchor_lh": ["q_anchor.glb", [[-146.0, -166.0, 0.0]], 1.2, "lighthouse", {"tilt": Vector3(0, 0, 70)}],
 }
 ## keep-out zones: [centre (x, z), radius]
 const KEEP_OUT := [
@@ -191,6 +191,7 @@ func _build() -> void:
 		var holder := Node3D.new(); holder.name = "Prop_" + nm
 		holder.visible = not opts.get("hidden", false)
 		add_child(holder)
+		for p in parts: _vc_albedo(p[0])
 		for p in parts:
 			var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = p[0]
 			mm.instance_count = xfs.size()
@@ -210,3 +211,13 @@ func _collider(nm: String, xf: Transform3D, ab: AABB) -> void:
 	_ex.append(body.get_rid())
 
 func hidden_names() -> Array: return placed.filter(func(p): return p.hidden).map(func(p): return p.name)
+
+## Polyfork / Quaternius colour lives in vertex colours (graded in Blender): let the material use them as albedo.
+static func _vc_albedo(m: Mesh) -> void:
+	for i in m.get_surface_count():
+		if not (m.surface_get_format(i) & Mesh.ARRAY_FORMAT_COLOR): continue
+		var mat := m.surface_get_material(i) as StandardMaterial3D
+		if mat == null: mat = StandardMaterial3D.new()
+		if mat.vertex_color_use_as_albedo: continue
+		mat = mat.duplicate(); mat.vertex_color_use_as_albedo = true; mat.vertex_color_is_srgb = true
+		m.surface_set_material(i, mat)
