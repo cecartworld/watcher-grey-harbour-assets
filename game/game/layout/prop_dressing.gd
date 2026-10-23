@@ -65,12 +65,27 @@ const PROPS := {
 	"anchor_q": ["q_anchor.glb", [[44.6, 22.0, 40.0]], 1.4, "beach", {"tilt": Vector3(0, 0, 60)}],
 	"dock_broken": ["q_dock_broken.glb", [[42.8, 18.6, 30.0]], 1.0, "beach", {"col": true}],
 	"ship_wreck": ["k_ship-wreck.glb", [[46.0, 13.0, 200.0]], 3.2, "beach", {"col": true, "dy": -0.6}],
+	# ---- Doctor Fennimore's Travelling Tin-Pan Troupe: stagecoach home at the beach's far end (CEC 22 Oct answer 1, build now;
+	# v31 story still draft -> placement only). Coach built in Blender; porch, awning, rocker, pier from Polyfork; rowboat Kenney.
+	"troupe_stagecoach": ["troupe_stagecoach.glb", [[51.0, 25.0, 0.0]], 3.0, "troupe", {"col": true}],
+	"troupe_porch": ["polyfork/boardwalk-run-461f03.glb", [[50.0, 22.6, 0.0], [52.0, 22.6, 0.0]], 0.3, "troupe", {"y": -1.45, "free": true}],
+	"troupe_awning": ["polyfork/porch-awning-run-4c0d13.glb", [[51.0, 22.4, 0.0]], 2.4, "troupe", {"y": -1.15, "free": true}],
+	"troupe_rocker": ["polyfork/porch-rocking-chair-89b2d7.glb", [[52.3, 22.7, 160.0]], 0.95, "troupe", {"y": -1.15, "free": true}],
+	"troupe_lantern": ["polyfork/hooded-lantern-b60021.glb", [[49.4, 22.4, 0.0]], 0.4, "troupe", {"y": -1.15, "free": true}],
+	"troupe_starfish": ["polyfork/blue-linckia-starfish-e07dd3.glb", [[50.6, 22.2, 30.0]], 0.05, "troupe", {"y": -1.1, "free": true}],
+	"troupe_pier": ["polyfork/dock-platform-section-b36e7c.glb", [[49.6, 21.0, 0.0], [49.6, 19.4, 0.0], [49.6, 17.8, 0.0], [49.6, 16.2, 0.0], [49.6, 14.6, 0.0]], 0.62, "troupe", {"y": -1.75, "free": true}],
+	"troupe_boat": ["k_boat-row-small.glb", [[51.2, 13.6, 80.0]], 0.8, "troupe", {"y": WATER - 0.15}],
 	# ---- cliff lookout, Vane's stilt house (exterior only, no interior)
 	"typewriter_clean": ["typewriter_clean.glb", [[18.9, 36.1, 180.0]], 0.22, "shack", {"hidden": true, "free": true, "dy": 0.6}],
 	"telescope_vane": ["pp_telescope_cc0.glb", [[15.0, 36.2, 200.0]], 1.3, "shack", {}],
 	"hooded_lantern": ["polyfork/hooded-lantern-b60021.glb", [[15.6, 36.55, 0.0]], 0.4, "shack", {"y": 2.3, "free": true}],
 	"oil_lamp": ["ph_vintage_oil_lamp.glb", [[18.9, 36.1, 0.0]], 0.35, "shack", {"dy": 0.6}],
 	"ships_bell": ["ships_bell.glb", [[14.2, 36.6, 180.0]], 0.45, "shack", {"y": 2.1, "free": true}],
+	# CEC 22 Oct (answer 1, build now): Vane's steampunk shortwave radio (built in Blender, tools/props/build_radio_stagecoach.py)
+	# on a crate outside the shack front + a Polyfork aerial mast on the roof. Static only: no interior, no use, no flags.
+	"radio_crate": ["ph_wooden_crate_02.glb", [[17.4, 36.0, 10.0]], 0.6, "shack", {}],
+	"vane_radio": ["vane_radio.glb", [[17.4, 36.0, 190.0]], 0.42, "shack", {"dy": 0.6}],
+	"vane_aerial": ["polyfork/rooftop-antenna-mast-6e4944.glb", [[17.9, 39.2, 30.0]], 2.6, "shack", {"y": 3.25, "free": true}],
 	"telescope_lookout": ["pp_telescope_carson.glb", [[7.0, 53.6, 160.0]], 1.4, "cliff", {}],
 	"signpost": ["polyfork/signpost-0bf523.glb", [[-3.9, 52.7, 200.0]], 2.0, "cliff", {}],
 	"flag": ["k_flag.glb", [[4.1, 52.2, 0.0]], 1.2, "cliff", {"y": 16.6, "free": true}],

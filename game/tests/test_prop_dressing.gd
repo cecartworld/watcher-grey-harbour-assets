@@ -20,7 +20,7 @@ func _run() -> void:
 	var names := {}
 	for x in p.placed: names[x.name] = true
 	ok(names.size() == GHPropDressing.PROPS.size(), "every prop entry placed (%d/%d) skipped=%s" % [names.size(), GHPropDressing.PROPS.size(), p.skipped])
-	for a in ["pier", "market", "tavern", "beach", "shack", "cliff", "lighthouse"]:
+	for a in ["pier", "market", "tavern", "beach", "shack", "cliff", "lighthouse", "troupe"]:
 		ok(p.placed.any(func(x): return x.area == a and not x.hidden), "visible props in " + a)
 	ok(w.find_children("GH_COL_*", "StaticBody3D", true, false).size() == before, "world colliders untouched")
 	var shadows := 0
@@ -28,7 +28,7 @@ func _run() -> void:
 		if m.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF: shadows += 1
 	ok(shadows == 0, "no prop casts shadows (%d MultiMeshes)" % p.mm_count)
 	ok(p.find_children("*", "MeshInstance3D", true, false).is_empty(), "props are MultiMesh only")
-	ok(p.colliders <= 6, "colliders only on walk-height props (%d)" % p.colliders)
+	ok(p.colliders <= 7, "colliders only on walk-height props (%d)" % p.colliders)
 	for x in p.placed:
 		if GHPropDressing.PROPS[x.name][4].get("free", false): continue
 		ok(GHPropDressing.in_keep_out(x.pos.x, x.pos.z) == "", "%s clear of stairs/cave/doors/stand/pier walk" % x.name)

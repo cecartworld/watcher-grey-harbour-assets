@@ -16,10 +16,12 @@ Changes: decimated to <=1.5k tris, textures 512 px, colours desaturated to the G
 - Kenney Pirate Kit / Fantasy Town Kit — https://kenney.nl (k_*)
 - Poly Haven — https://polyhaven.com (ph_*: lifebuoy, barrel_03, painted_wooden_bench, rusted_wheel_rim_01, vintage_suitcase, vintage_oil_lamp, wooden_lantern_01, ocean_buoy, wooden_bucket_01, wooden_crate_02, wooden_ladder_02)
 - lobster_pot, coiled_rope, ships_bell: made in-house (tools/props/gaps.py)
+- vane_radio.glb (Vane's steampunk shortwave radio, 600 tris) and troupe_stagecoach.glb (Tin-Pan Troupe coach home, 804 tris): made in-house in Blender (tools/props/build_radio_stagecoach.py), flat murky materials, no textures. No free Polyfork/CC0 stagecoach or brass radio was available without the BlendSwap cap.
 
 ## Polyfork free tier (commercial use, no attribution, NO redistribution of raw files)
 polyfork/*.glb — 15 assets from https://polyfork.dev/asset/<id> (street-oil-lamp-d246ea, haul-rope-span-6ad505, hooded-lantern-b60021,
 wooden-barrel-ab50ca, quench-barrel-0c78fd, nav-beacon-1211c9, hitching-rail-run-fc2f66, projecting-shop-sign-aa1867,
 sandwich-board-sign-cb5e7c, signpost-0bf523, shell-scatter-6d36b7, blue-linckia-starfish-e07dd3, hand-bell-cc0a37, wall-clock-0c555c,
-telegraph-pole-line-95e382). All verified "free": true / plan "free" on 22 Oct 2026. This repo is PRIVATE; never publish these raw GLBs.
+telegraph-pole-line-95e382), plus 5 added 22 Oct for the radio/stagecoach job: rooftop-antenna-mast-6e4944 (Vane's aerial),
+boardwalk-run-461f03, porch-awning-run-4c0d13, porch-rocking-chair-89b2d7, dock-platform-section-b36e7c (Troupe porch + pier). All verified "free": true / plan "free" on 22 Oct 2026. This repo is PRIVATE; never publish these raw GLBs.
 
