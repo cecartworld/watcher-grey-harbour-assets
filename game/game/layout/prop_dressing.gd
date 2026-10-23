@@ -13,7 +13,7 @@ extends Node3D
 const DIR := "res://assets/props/dressing/"
 const WATER := -1.8
 ## name: [file, [[x, z, rot_y_deg], ...], height_m, area, opts]
-## opts: y = fixed y (else floor ray), dy = lift above floor, col = walk collider, hidden, tilt = Vector3 deg
+## opts: y = fixed y (else floor ray; the lighthouse mound mesh sits ~2.5 m above its collider, so its props use y), dy = lift above floor, col = walk collider, hidden, tilt = Vector3 deg
 const PROPS := {
 	# ---- pier
 	"lifebuoy": ["ph_lifebuoy.glb", [[1.42, -6.0, 90.0]], 0.75, "pier", {"dy": 0.35, "tilt": Vector3(0, 0, 90)}],
@@ -76,10 +76,10 @@ const PROPS := {
 	"flag": ["k_flag.glb", [[4.1, 52.2, 0.0]], 1.2, "cliff", {"y": 16.6, "free": true}],
 	"chest": ["k_chest.glb", [[-15.6, 39.3, 30.0]], 0.5, "cliff", {}],
 	# ---- lighthouse spit + road
-	"cannon": ["k_cannon.glb", [[-153.0, -166.5, 200.0]], 0.9, "lighthouse", {"col": true}],
-	"lifebuoy_lh": ["ph_lifebuoy.glb", [[-148.0, -165.0, 30.0]], 0.75, "lighthouse", {"tilt": Vector3(80, 0, 0)}],
+	"cannon": ["k_cannon.glb", [[-153.0, -166.5, 200.0]], 0.9, "lighthouse", {"col": true, "y": 7.3}],
+	"lifebuoy_lh": ["ph_lifebuoy.glb", [[-148.0, -165.0, 30.0]], 0.75, "lighthouse", {"tilt": Vector3(80, 0, 0), "y": 7.0}],
 	"telegraph_pole": ["polyfork/telegraph-pole-line-95e382.glb", [[-66.0, 22.0, 0.0], [-71.0, 27.0, 20.0]], 6.0, "lighthouse", {}],
-	"anchor_lh": ["q_anchor.glb", [[-146.0, -166.0, 0.0]], 1.2, "lighthouse", {"tilt": Vector3(0, 0, 70)}],
+	"anchor_lh": ["q_anchor.glb", [[-146.0, -166.0, 0.0]], 1.2, "lighthouse", {"tilt": Vector3(0, 0, 70), "y": 6.75}],
 }
 ## keep-out zones: [centre (x, z), radius]
 const KEEP_OUT := [
