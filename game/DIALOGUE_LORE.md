@@ -623,6 +623,182 @@ purser: Return tickets, ladies; one-ways for the gentlemen who've seen the menu.
 Ferry tourists: *"Is that a lighthouse or a very tall man?"* · *"We saw a tentacle off the bow! Harold fainted."* · *"Where does one queue for the fortune machine?"* · *"I was promised a whale. I have paid for a whale."*
 Salvoltar's porter: *"Heavy as a bishop and twice as smug."* · Crate slot, before unveiling: *"Your future is... muffled."*
 
+### 1.31 Hawthorne's bottles, Selkie's archive, the fishermen, the second typewriter (P2.133–P2.136) [PROPOSAL v28]
+*Hawthorne (on paper and in person): cranky, warm, a keeper's log cadence, fond of weather. Selkie: formal, old-fashioned, the sea as kin. Fishermen: dour West Country worm-diggers.*
+Sample bottle pages (typed, worn E):
+- *"Light log, 14th. Wind SW, moderate. Fog by the second bell. Lamp trimmed. Nobody came. Nobody ever comes; that is the point of a lighthouse."* — H. M., Keeper
+- *"To whoever is keeping watch: if you are reading this, you are a beach. Hello, beach."*
+- *"Kippers, the keeper's way: one kipper, one pan, one hour of not being disturbed."*
+- *(handwritten, newest)* *"Locked out of my own light. Key gone. There's a note on the door, for all the good it does."*
+```
+:selkie_archive
+selkie: You have found my library. Every one of them came ashore by my door.
+watcher: All from the same man?
+selkie: The keeper. He writes to the sea. I am the sea's nearest reader.
+1 Did you ever write back? -> selkie_never [showonce]
+2 Read me an old one. -> selkie_old
+3 I'll leave them be. -> exit
+:selkie_never
+selkie: I never answered. One doesn't answer the tide.
+-> selkie_archive
+:selkie_old
+selkie: The night of the great wind. "Lamp out at the third bell. I did not put it out."
+selkie: He underlined "not" twice. The machine nearly went through the paper.
+!J.hurricane_log = 1
+!selkie_archive_seen = 1
+-> exit
+:fishermen_dory
+fisher_1: Tide waits for no worm, Jabez.
+fisher_2: Nor no keeper. Seen him on the shingle, talking to bottles.
+fisher_1: Best worms where the bushes meet the sand. Always was.
+fisher_2: And mind you don't tell the tourists.
+!fishermen_heading_out = 1
+-> exit
+:hawthorne_typewriter
+hawthorne: That's my Remington. Mind the E. It's been through a lot.
+watcher: It's your hand on the bottles.
+hawthorne: Bottles? Somebody's been reading those? Well. Stone me. I thought the sea was a closed book.
+1 May I use it? -> hawthorne_use
+2 Someone kept every one. -> hawthorne_kept [selkie_archive_seen == 1]
+3 Good night. -> exit
+:hawthorne_use
+hawthorne: Type away. Paper's in the drawer, oil's in the can, and the ghost of my grandfather is in the draught, I shouldn't wonder.
+!lighthouse_typewriter = 1
+-> exit
+:hawthorne_kept
+hawthorne: Every one? Then I'd best write something worth keeping. "To the sea's nearest reader." There.
+!J.hawthorne_reply = 1
+-> exit
+```
+
+### 1.32 Attractions and the Humanfish (P2.137–P2.144) [PROPOSAL v28b]
+*Wheelman: fairground patter. Captain Puffington: brass-lunged naval bluster. Pirate guide: showman-pirate, unreliable. Cookie Grout: weary ship's-cook gravel, proud of odd dishes. Eels: eight tiny voices (below).*
+**The eight Humanfish:** **Augustus** (pompous alderman), **Mabel** (parlour gossip), **Pip** and **Squeak** (twins, finish each other's sentences), **Old Tobias** (deaf, shouts), **Constance** (prim governess), **Brother Felix** (whispering monk), **Nell** (small, Cockney, practical).
+```
+:humanfish_first
+augustus: Supper? I say, supper, my good man.
+mabel: He's got a kind face. Well, a long face.
+pip: We don't eat raw—
+squeak: —fish. We have standards.
+tobias: AND WE HAVE HEADS!
+constance: Something prepared, if you please. On a plate. Hot.
+felix: Feed us, and we'll tell you what the sea tells us.
+nell: Three suppers, mister. Three secrets each. Fair's fair.
+!cs22_humanfish_seen = 1
+-> exit
+:humanfish_fed_1
+felix: Hear this. PSY-CORP experiments on the sea life.
+nell: Don't drink the Liquid Lief. It drinks you back.
+mabel: And the Bureau-Crabs can't count past eighty-three. That's why the party's always the eighty-third.
+!J.eel_secret_1 = 1
+-> exit
+:humanfish_fed_2
+augustus: Bad news, I fear. MEAT Clown MEAT Products are made with Landlubbers.
+constance: Allegedly. One mustn't slander a pie.
+tobias: SALVOLTAR WAS A MAN ONCE! OR A VERY CONFIDENT CLOCK!
+!J.eel_secret_2 = 1
+-> exit
+:humanfish_fed_3
+pip: We came from Tank Room B—
+squeak: —the shelf below the Octopus.
+felix: He wrote to his sister every night. We watched the ink go out with the tide.
+nell: And the frog rain was a spill. Twenty-three percent of one.
+!J.eel_secret_3 = 1
+-> exit
+:nell_stays
+nell: The others are going home. I'd like to see the fair, mister. Put me somewhere useful.
+nell: Hold tight. I'm about to have an idea.
+!has_eel_nell = 1
+-> exit
+:cookie_grill
+cookie: Bring it, I'll grill it. I've grilled worse for the Bureau.
+1 It's for some eels. -> cookie_eels
+2 What's on tonight? -> cookie_menu
+3 Never mind. -> exit
+:cookie_eels
+cookie: Eels with heads? Well, they'll be wanting a napkin, then.
+-> cookie_grill
+:cookie_menu
+cookie: MEAT-like pie. Still warm. Still watching. I don't make it, I only heat it.
+-> cookie_grill
+```
+- Wheelman (P2.137): *"Hold your hats, ladies. Hold your ladies, gents."* · *"Copper, sir. She's patinated, not poorly."*
+- Captain Puffington (P2.138): *"Full steam, and mind the mermaid!"* · *"Five stout fellows and a boiler. What could go wrong? Don't answer that."* · Tube rider (tourist): *"I can see my house! I don't live here!"*
+- Pirate guide (P2.139): *"Thrills! Chills! Very few kills!"* · *"On your left, a rock. On your right, a better rock."* · *"...and don't ask about the one we didn't steal."*
+- Ferry tourist at the wheel: *"From the top you can see the monks digging in a spiral. Is that a dance?"*
+
+### 1.33 Vortexes, spirit sight and the Tavern paintings (P2.145–P2.152) [PROPOSAL v28c]
+*Ghost surveyor: Victorian survey-office precision. Echo novice: hushed, earnest. Sailor ghost: 1840s fo'c'sle. Other Revenants: each a different lost voice.*
+```
+:vortex_surveyor
+surveyor: You've found my hollow. Mind the junipers; they twist toward grief.
+1 What is this place? -> surveyor_what
+2 Are there more? -> surveyor_more
+3 Goodbye. -> exit
+:surveyor_what
+surveyor: A well of the dead. Stand in it and you'll fill up, like a lamp.
+-> vortex_surveyor
+:surveyor_more
+surveyor: Three. The cave cleft, the keeper's ledge, and this. I mapped two. The third mapped me.
+!J.vortex_lore = 1
+-> vortex_surveyor
+:sailor_ghost
+sailor: Them paintings in the tavern? I was in three. Painter never was.
+sailor: The fourth one lies. Look at the flag. We never flew that colour.
+!J.battle_lie = 1
+-> exit
+:other_revenant
+revenant_b: You're new. Still warm round the edges.
+revenant_b: Don't stay at the vortex past dark. You start to like it.
+-> exit
+```
+**The five paintings (Tavern walls):**
+1. *The Battle of the Bell Rock*: two brigs in fog; magnifier: a tiny crab in a bonnet on the rocks (egg).
+2. *The Sack of the Customs House*: the quay ablaze; magnifier: Finkman's cart already there, decades early (egg).
+3. *The Taking of the COO-EE-OH*: a merchant ship boarded at dawn; magnifier: the ship's figurehead and flag pattern (clue for Rummage's thread, no change to it).
+4. *The Victory at Gull Point*: the painting that **lies**: the pirates fly a colour no pirate flew (P2.147); the safe is behind it.
+5. *The Last Fight of the Grey Lady*: a ship going down by a buoy that wasn't there yet; magnifier: PSY-CORP stencil painted over.
+
+**Jelly Joy jar wrappers (fortunes):** *"Calm is a habit."* · *"You will be pleased with your purchase."* · *"Smile. Someone is counting."* · *"Do not chew near the eels."*
+
+### 1.34 Old Tobias and Cookie's Specials (P2.153–P2.154) [PROPOSAL v28d]
+*Tobias: retired lighthouse foghorn-man, deafened by his own horn; shouts until fed, then a soft, wistful old salt.*
+```
+:tobias_limited
+tobias: WHAT?
+1 Are you hungry? -> tobias_what
+2 Never mind. -> exit
+:tobias_what
+tobias: WHAT? SPEAK UP, I'VE GOT NO EARS, ONLY A HEAD!
+-> exit
+:tobias_fed
+!tobias_fed = 1
+tobias: ...Oh. Oh my. Is that the sea? I'd forgotten it whispers.
+tobias: I worked the foghorn on the old light forty years. Blew my own ears out keeping ships off the rocks.
+-> exit
+:tobias_chain_1
+tobias: After the hash I remember the Sea Lab. They played us gramophones. Hymns, then numbers. Then just numbers.
+!tobias_chain_1 = 1
+-> exit
+:tobias_chain_2
+tobias: After the pie, this: the foghorn's still in the lighthouse cellar. Hawthorne kept it. Blow it once and every ghost in the harbour looks up.
+!tobias_chain_2 = 1
+-> exit
+:tobias_chain_3
+tobias: After the Deep Supper I can hear Sirena properly. She's not singing. She's counting the ships home.
+!tobias_chain_3 = 1
+!J.tobias_story = 1
+-> exit
+```
+**Cookie's Specials board (recipes, not eels):**
+| Unlocked by | Sandwich | Nuggets | Soup | Price (Groten) |
+|---|---|---|---|---|
+| Herring-Aid Chowder (Tobias) | *The Ear-Trumpet Club* | *Herring Aids* (6) | *Herring-Aid Chowder* | 3 / 2 / 4 |
+| Feeding 1, Kelp-and-Kipper Hash | *The Kipper Clipper* | *Kelp Nuggets Royale* | *Hash Brownian Motion Broth* | 3 / 2 / 3 |
+| Feeding 2, Scurvy-Orange Sea Pie | *The Scurvy Dog* | *Orange Doubloons* | *Mutiny Bisque* | 4 / 2 / 4 |
+| Feeding 3, Deep Supper | *The Deep-Sea Dagwood* | *Pearl Nuggets (mock)* | *Twenty Thousand Leeks Soup* | 5 / 3 / 4 |
+Diner barks: *"I can hear my soup! Is that normal?"* · *"The Kipper Clipper, and step lively, I've a ferry."* · *"Mutiny Bisque. I'll have the mutiny on the side."* · *"Twenty Thousand Leeks! I counted. Nineteen."* · *"These Orange Doubloons cured my cousin's scurvy. And his manners."* · *"Better than the MEAT-like pie. Anything is."*
+
 ### 1.27 Tourists (baseline regulars + waves 1–5) [PROPOSAL v26c]
 *Baseline tourists (every 3rd Day from Act 1) keep the canon barks in §2 (Jelly Joy, Pier 3); the lines below arrive with each wave.*
 - Parasol lady (wave 1): *"Is the ghost included in the tour price?"* / *"I was told the sea here was quaint. It's rather busy."*
@@ -673,6 +849,14 @@ Each `T_DAY_n`, 1–2 NPCs (bench, Tavern, Pier 3, Market) read the Times; Eye o
 | H24 | **Lobster Sighted on Unicycle Again; Fishmongers "Take It Personally"** | `lobster_seen` | reactive | Pier 4 fishermen mutter; tourists stay up late |
 | H25 | **Salvoltar Arrives by Ferry; Crowd Follows Crate Up the Quay** | `W_SALVOLTAR_ARRIVES` | reactive | Arcade queue; `W_TOURIST_WAVE_S` |
 | H26 | **Night Market Lamps Burn Till Dawn; Council Asks Who Pays for the Oil** | P2.130 | filler | Alistair grumbles |
+| H27 | **Steam Racer Laps Mermaid Buoy; Tube Rider Retrieves Bottle, Loses Hat** | `buoy_bottle_recovered` | reactive | Puffington's queue doubles |
+| H28 | **Ferris Wheel Turns by Night; Engineers Baffled, Eel Unavailable for Comment** | `ferris_night_view` | reactive | Tourists stay late (Lantern Market busier) |
+| H29 | **Copper Wheel Rises on Pier 4; Lobster "Unimpressed"** | `W_FERRIS` | reactive | — |
+| H30 | **Pirates Licensed as Tour Guides; Bureau Collects Fee, Pirates Collect Bureau** | `W_PIRATE_TOURS` | reactive | — |
+| H31 | **Tavern Cook Serves Supper to "Discerning Bucket"** | `humanfish_fed_1` | reactive | Cookie gets regulars asking for "the bucket special" |
+| H32 | **MEAT Clown Denies Pie Contains "Anyone in Particular"** | `humanfish_fed_2` | foreshadow | MEAT Clown thread (no confirmation) |
+| H33 | **Tavern Painting Found to Be "Wrong About Everything"** | `tavern_safe_open` | reactive | Brandy re-hangs it upside down |
+| H34 | **Tavern Specials Board "Unexpectedly Delicious"; Cookie Credits "A Bucket"** | `tavern_specials_n` | reactive | Tavern busier at lunch |
 | Tip | **Reader Reports Sea Serpent Near Pier 5** (any player tip, printed verbatim with one typo) | `tip_n_posted` | player | +2 tourists next wave |
 
 ---

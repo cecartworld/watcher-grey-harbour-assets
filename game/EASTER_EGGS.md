@@ -153,10 +153,49 @@ Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript befor
 |---|---|---|---|
 | Pinch is always eating a sandwich mid-rhyme | CITIZENS/LORE "lobster costume on a unicycle with a sandwich" | FL | NPC anim |
 | Pier 4 lamppost chalk: *"Popcorn Hour Thursdays: the lobsters know"* | LORE Popcorn Hour Thursdays | FL | Chalk decal |
-| Curio seller's tray: a lobster paying a crow two shells for a bottle (figurine) | LORE/CITIZENS lobster merchant | FL | Prop |
+| Curio City Curio Shop tray: a lobster paying a crow two shells for a bottle (figurine) | LORE/CITIZENS lobster merchant | FL | Prop |
 | Salvoltar's crate stencil: *"THIS SIDE UP. DO NOT CONSULT."* | Arcade | FL | Crate decal |
 | Ferry timetable footnote: *"No sailings in frog weather."* | Ep115 | FL | Paper prop |
 | Couple in dolphin and shark costumes slow-dancing at the Lantern Market | LORE costumes list | FL | Background NPCs |
+
+## Hawthorne's bottles & the lamp room (v28)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Every Hawthorne page has the same faint, worn **E** (matches the Remington and the PSY-CORP typing-pool joke, "expand") | P2.107, P2.136 | PZ: author ID | Paper decal |
+| A bottle page is a pencilled fathom line copied from *The Old Man and the Sea* | B1, Ep37 | FL | Paper prop |
+| Selkie's shelf: one bottle is a PSY-CORP lab bottle she "kept by mistake" (Oliver's) | W_BOTTLE_n | PZ: Oliver thread | Shelf prop |
+| Lamp-room calendar stopped at the hurricane month, '93 | Act 3 spine | PZ: J.hurricane_log | Wall prop |
+| Remington platen carries a scratched initial **"M."**: the first lamp-maker's? | Act 3 spine (Revenant = Hawthorne's great-grandfather) | PZ: Revenant past | Decal |
+
+## Attractions & the Humanfish (v28b)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Ferris gondola No. 8 is padlocked: *"Reserved, O. M."* | Oliver token No. 8 | PZ: Oliver thread | Gondola decal |
+| Wheel plate: *"Patented 1852, patinated since"* | v28b | FL | Plate decal |
+| Steam racer's tube is a stencilled PSY-CORP float ring, "Property of the Sea Lab" | P2.138 | FL | Prop |
+| Pirate tour flag: skull wearing a ticket-collector's cap | Pier 2 pirates | FL | Flag decal |
+| Cookie's grill menu chalkboard: *"MEAT-like PIE (???) 7 Groten, still warm. still watching."* | ART/FTF p8 (CITIZENS) | FL | Chalkboard |
+| Silver bucket stamped **TRB-8** | Tank Room B, token No. 8 | PZ: Sea Lab | Bucket decal |
+| Eels hum the buoy announcement jingle when the lid is shut | Buoy speaker §1.4 | FL | SFX |
+| Curio City back room: a sealskin-grey folded coat on a hook, *"Not for sale. Not ours."* | Selkie (built curio stock) | PZ: Selkie | Prop |
+
+## Vortexes, paintings & the candy jar (v28c)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| A lost MISSING: JUNIPER poster nailed to a Twisted Juniper in the hollow (students got confused) | P2.85 | PZ: Thread A | Poster decal |
+| Painting 1's crab in a bonnet | Juniper (Thread A) | FL | Painting detail |
+| Painting 2's early Finkman cart | Finkman (CITIZENS) | FL | Painting detail |
+| Painting 3: COO-EE-OH figurehead | Rummage's ship | PZ: Rummage | Painting detail |
+| Spirit sight shows token No. 8 glowing inside a wall | Oliver tokens | PZ: Oliver | Overlay |
+| Candy-jar wrappers: *"Smile. Someone is counting."* | PSY-CORP calm | FL | Wrapper decal |
+
+## Tobias & the Specials board (v28d)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Specials chalkboard footnote: *"No eels were served in the making of this menu."* | v28d | FL | Chalkboard |
+| *Twenty Thousand Leeks Soup* | Verne (1870) | FL | Menu |
+| The foghorn in the lighthouse cellar, stencilled *T.* | Tobias chain 2, Hawthorne | PZ: lighthouse | Prop |
+| Ear-trumpet on Curio City's shelf tagged *"Used. Hears well."* | P2.153 | FL | Prop |
 
 ## Lighthouse great glass & far views (v26b)
 | Egg | Source | Tag | Reuse |
