@@ -55,7 +55,7 @@ const PROPS := {
 	"cart_wheel": ["k_wheel.glb", [[-19.6, 36.4, 0.0]], 0.9, "tavern", {"tilt": Vector3(0, 0, 75)}],
 	"fence_broken": ["k_fence-broken.glb", [[-18.2, 35.6, 10.0]], 0.9, "tavern", {}],
 	# ---- beach / wash-up
-	"typewriter_washed": ["typewriter_washed.glb", [[26.4, 15.8, 25.0]], 0.24, "beach", {"hidden": true, "free": true}],
+	"typewriter_washed": ["bs_broken_typewriter.glb", [[26.4, 15.8, 25.0]], 0.24, "beach", {"hidden": true, "free": true}],
 	"suitcase": ["ph_vintage_suitcase.glb", [[26.0, 17.9, 60.0]], 0.42, "beach", {"tilt": Vector3(0, 0, 12)}],
 	"rusted_rim": ["ph_rusted_wheel_rim_01.glb", [[33.8, 17.6, 0.0]], 0.6, "beach", {"tilt": Vector3(80, 0, 0)}],
 	"shell_scatter": ["polyfork/shell-scatter-6d36b7.glb", [[24.0, 19.5, 0.0], [35.8, 20.2, 70.0], [42.4, 23.5, 140.0]], 0.12, "beach", {}],

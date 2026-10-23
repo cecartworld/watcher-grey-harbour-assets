@@ -8,7 +8,8 @@
 Changes: decimated to <=1.5k tris, textures 512 px, colours desaturated to the Grey Harbour palette.
 
 ## CC0 — no attribution needed (listed for provenance)
-- "Low Poly Typewriter" by Jerd, OpenGameArt — https://opengameart.org/content/low-poly-typewriter (typewriter_clean / typewriter_washed)
+- "Low Poly Typewriter" by Jerd, OpenGameArt — https://opengameart.org/content/low-poly-typewriter (typewriter_clean.glb; typewriter_washed.glb kept on disk, no longer placed)
+- "broken typewriter", BlendSwap #18978 — https://blendswap.com/blend/18978 — CC0 1.0, no attribution required (bs_broken_typewriter.glb; beach tide-line wash-up, hidden; decimated 64.8k -> 1,750 tris, 512 px base colour, rust/murk graded)
 - "Telescope", Poly Pizza — https://poly.pizza/m/RjyTCQvA8b (pp_telescope_cc0)
 - "Ship wheel", Pixor — https://pixor.art/library/pirate/ship-wheel/ (ship_wheel)
 - Quaternius Pirate Kit — https://quaternius.com/packs/piratekit.html (q_*)
@@ -22,6 +23,3 @@ wooden-barrel-ab50ca, quench-barrel-0c78fd, nav-beacon-1211c9, hitching-rail-run
 sandwich-board-sign-cb5e7c, signpost-0bf523, shell-scatter-6d36b7, blue-linckia-starfish-e07dd3, hand-bell-cc0a37, wall-clock-0c555c,
 telegraph-pole-line-95e382). All verified "free": true / plan "free" on 22 Oct 2026. This repo is PRIVATE; never publish these raw GLBs.
 
-## Not used
-- BlendSwap "broken typewriter" (https://blendswap.com/blend/18978, CC0): download sits behind a login/ad-block wall, no direct file;
-  the CC0 OpenGameArt typewriter was rust-weathered in Blender instead (typewriter_washed.glb).
