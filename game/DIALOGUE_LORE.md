@@ -75,6 +75,8 @@ Lines are **original writing** that nods to the series; short quoted phrases are
 - **"Where'd you come from?"** (1x) → *"A zeppelin, a cart, a misunderstanding with the Bureau. In that order."* {Bible Ep176}
 - **"Does it work?"** (P) → *"Every bottle is guaranteed to contain a bottle."*
 - **"The spectacles."** [W_FINKMAN on a pier] → P2.43
+- **"The tuning forks."** [cs21_forks_seen] → *"Tempus Reversus, sir! Two prongs, one note, and Old Father Time walks backwards into the sea!"* → P2.122
+- **"The laughter."** (P) → *"One cork, one cackle, guaranteed to echo thrice! No refunds if it escapes!"* {Handwritten Messages #8, #22} → P2.34, P2.125
 - **"Bye."** → *"Tell your friends! Tell your enemies! They're cheaper!"*
 
 ### 1.5 Vane Brackett (Lookout keeper)
@@ -529,6 +531,98 @@ hawthorne: Huh. It moves. Grandfather swore it never did.
 Hawthorne, woken by letter B's Echoes: *"Thirty monks digging my worms. At this hour."*
 Fisherman (P2.119): *"Ten in the net and not one fish."* · Second fisherman: *"Throw back the small ones, Silas."*
 
+### 1.29 Finkman's forks, laughter and the micro tier (P2.122–P2.128) [PROPOSAL v27]
+*Finkman: verbose barker, alliterative, never draws breath. Mrs Tolley: quavering at 90, bright and sharp at 23, the same question. Pages: clinical even as an infant. Dockworker: gruff Pier 2 cant.*
+```
+:finkman_forks
+finkman: Ladies, gentlemen and the recently deceased! Behold the Tuning Forks of Tempus Reversus, struck from a bell that rang the hour backwards!
+finkman: One clack, and the years fall off you like barnacles off a careened hull! Two clacks, and you'll want your mother!
+finkman: Step right up, step right in, step right out again, madam, OUT!
+tolley: What year is it, young man?
+finkman: For you, madam? Any year you like.
+!cs21_forks_seen = 1
+!F_FORKS = 1
+:main
+1 What do they do, really? -> finkman_really
+2 Could I borrow the beam? -> finkman_beam [F_DUAL == 1]
+3 Good day. -> exit
+:finkman_really
+finkman: Really? Really is a narrow street, sir, and I live on the boulevard. They make things younger. Occasionally too young. Mind the prams.
+-> main
+:finkman_beam
+finkman: For a customer of discernment, a free clack. Bring your antique, walk it in, and walk it out on the bright note, not the white one. White is the cradle, sir.
+-> main
+:tolley_young
+tolley: What year is it? Don't tell me. I remember now. I remember the night of the big wind.
+tolley: The lighthouse went dark before the wind came. Not after. Before. Somebody put it out.
+!J.dark_before_wind = 1
+-> exit
+:pages_baby
+pages: Fascinating. Continuing to observe. I feel shorter. Wah. Write that down. WAH.
+-> exit
+:dockworker_laugh
+dockworker: Ha! Ha-HA! Calm, they told me, calm as a millpond. Down the ladder, Pier 2, after dark! Ha!
+!J.lief_route = 1
+-> exit
+:echo_laugh
+echo: Hn. Hnnk. HA. ...Oh, blast. You've seen my face. You'll keep that under your hat, won't you? Under a hood, rather.
+!J.echo_face = 1
+-> exit
+:rowena_specs
+rowena: Lost property, dear. Someone always leaves a pair. Mind, they're for reading, not for gawping.
+!has_reading_glasses = 1
+-> exit
+:corvus_loupe
+corvus: My loupe. For ectoplasm, mostly. Bring it back. It's seen things.
+!has_magnifier = 1
+-> exit
+```
+Watcher, putting the glasses on: *"I'm not old. The print is young."* · Hawthorne, lending the lens chip: *"Lens from the old light. Makes ants look like admirals."*
+
+### 1.30 Night figures, the Lantern Market, the ferry (P2.129–P2.132) [PROPOSAL v27]
+*Pinch: sing-song music-hall patter, rhymes everything, mouth full of sandwich. Alistair: gloomy, few words. Purser and porter: brisk Cockney-ish dockside. Ferry tourists: excitable visitors.*
+```
+:pinch_round
+pinch: Claws to the left of you, lamps to the right! Cockles and candles for sale tonight!
+pinch: Knock thrice at the hatch where the showman sleeps, say "Barnacle Bill" and the bargain keeps!
+pinch: Thursday's shovels, Sunday's spade, and I'm a lobster, I'm not afraid!
+!J.lobster_rhyme = 1
+!night_password_n = 1
+:main
+1 Why the costume? -> pinch_why [showonce]
+2 Who buys at night? -> pinch_who
+3 Mind how you go. -> exit
+:pinch_why
+pinch: Gulls, sir. They'll have a sandwich off a bishop, but they won't go near a lobster.
+-> main
+:pinch_who
+pinch: Sailors, insomniacs, gentlemen in hoods buying candles by the gross. I don't ask. I pedal.
+-> main
+:pinch_dunk
+pinch: Blub! Hah! Draughty for October! Costume's a Finkman, you know. From the zeppelin days. Doesn't sink, worse luck.
+-> exit
+:finkman_hatch
+finkman: Who knocks at the Moonlight Remainders? Password!
+1 Barnacle Bill. -> finkman_hatch_open [night_password_n == 1]
+2 Never mind. -> exit
+:finkman_hatch_open
+finkman: Step in, friend of the crustacean! Laughter, seconds, slightly echoey, one token! Rope, old as sin, a farthing! Everything guaranteed until dawn!
+-> exit
+:alistair_night
+alistair: Lamps don't sleep, so neither do I.
+-> exit
+:echo_tallow
+echo: Candles for the hideout. Double for Sunday. Don't haggle, it's unholy.
+!J.echo_tallow = 1
+-> exit
+:ferry_arrival
+porter: Mind the gap, mind the gulls!
+purser: Return tickets, ladies; one-ways for the gentlemen who've seen the menu.
+-> exit
+```
+Ferry tourists: *"Is that a lighthouse or a very tall man?"* · *"We saw a tentacle off the bow! Harold fainted."* · *"Where does one queue for the fortune machine?"* · *"I was promised a whale. I have paid for a whale."*
+Salvoltar's porter: *"Heavy as a bishop and twice as smug."* · Crate slot, before unveiling: *"Your future is... muffled."*
+
 ### 1.27 Tourists (baseline regulars + waves 1–5) [PROPOSAL v26c]
 *Baseline tourists (every 3rd Day from Act 1) keep the canon barks in §2 (Jelly Joy, Pier 3); the lines below arrive with each wave.*
 - Parasol lady (wave 1): *"Is the ghost included in the tour price?"* / *"I was told the sea here was quaint. It's rather busy."*
@@ -572,6 +666,13 @@ Each `T_DAY_n`, 1–2 NPCs (bench, Tavern, Pier 3, Market) read the Times; Eye o
 | H17 | **Old Mariners Recall the Hurricane of '93: "The Lighthouse Went Dark Before the Wind Came"** | Act 3 start | foreshadow | Revenant / lamp-keeper spine (Act 3) |
 | H18 | **Clown Convention Postponed; Clowns Not Told** | `W_FLYER` | filler | MEAT thread |
 | H19 | **Harold Returns After 37 Years, Muddy** | filler (archive egg, Ep250) | filler | existing egg |
+| H20 | **Fountain of Youth on Pier! Ninety-Year-Old Lady Still Asks What Year It Is** | `cs21_forks_seen` | reactive | Tourists queue at Finkman's cart; +2 tourists next wave |
+| H21 | **Professor Found in Pram, Denies Everything** | `pages_babied` | reactive | Pages avoids the Watcher for a Day |
+| H22 | **Laughter Epidemic on Pier 2; Dockworkers "Never Been Calmer, Ha"** | `lief_broken_n` | reactive | Lief carriers wary; Echo bark *"Who's been uncorking?"* |
+| H23 | **PSY-CORP Inquires After Tuning Forks; Showman Says "Make an Offer, Make Two"** | `F_FORKS` + 2 Days | foreshadow | Part two: Harbour Calm Trial wants "reversible subjects" |
+| H24 | **Lobster Sighted on Unicycle Again; Fishmongers "Take It Personally"** | `lobster_seen` | reactive | Pier 4 fishermen mutter; tourists stay up late |
+| H25 | **Salvoltar Arrives by Ferry; Crowd Follows Crate Up the Quay** | `W_SALVOLTAR_ARRIVES` | reactive | Arcade queue; `W_TOURIST_WAVE_S` |
+| H26 | **Night Market Lamps Burn Till Dawn; Council Asks Who Pays for the Oil** | P2.130 | filler | Alistair grumbles |
 | Tip | **Reader Reports Sea Serpent Near Pier 5** (any player tip, printed verbatim with one typo) | `tip_n_posted` | player | +2 tourists next wave |
 
 ---

@@ -137,6 +137,27 @@ Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript befor
 | Back-page small ad: *"Lost: one frozen Atlantean. Reward."* | Ep253 | PZ: Selkie seed | Paper prop |
 | Weather box: *"Chance of frogs: 23%. Chance of apes: rising."* | Ep115 + CS.20 | FL | Paper prop |
 
+## Finkman's forks, laughter & the micro tier (v27)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Mrs Tolley's question *"What year is it?"* | CEC "What Year Is It?" pier episode | PZ: CS.21 | NPC bark |
+| Pier bench plaque by the beam: *"Sit at your own risk: persons have grown younger here until they were sand."* | Psy-Corp Analysis update ("growing younger each second until they vanish into sand") | FL | Decal |
+| Fork case lined with velvet stamped **WONDERBELL & CO.** | CITIZENS: Finkman's Wonderbell | FL | Prop |
+| A gull in the beam turns into a chick and back, ruffled | CS.21 | FL | VFX |
+| Bottle label small print (glasses): *"Side effects include echoing, duplication, memory bleed. No refunds if it escapes."* | Handwritten Messages #8, #22 | PZ: P2.125 | Label decal |
+| Under the loupe, a Bureau-Crab's tiny ledger fines a gull 1 Groten "for loitering in a thermal" | Bureau of Sand | FL | Window decal |
+| Past-lives mirror on Finkman's cart: glasses show the Revenant's reflection holding a lamp | CITIZENS (past-lives mirror) + Act 3 spine | PZ: Revenant past | Mirror prop |
+
+## Night figures, Lantern Market & ferry (v27)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Pinch is always eating a sandwich mid-rhyme | CITIZENS/LORE "lobster costume on a unicycle with a sandwich" | FL | NPC anim |
+| Pier 4 lamppost chalk: *"Popcorn Hour Thursdays: the lobsters know"* | LORE Popcorn Hour Thursdays | FL | Chalk decal |
+| Curio seller's tray: a lobster paying a crow two shells for a bottle (figurine) | LORE/CITIZENS lobster merchant | FL | Prop |
+| Salvoltar's crate stencil: *"THIS SIDE UP. DO NOT CONSULT."* | Arcade | FL | Crate decal |
+| Ferry timetable footnote: *"No sailings in frog weather."* | Ep115 | FL | Paper prop |
+| Couple in dolphin and shark costumes slow-dancing at the Lantern Market | LORE costumes list | FL | Background NPCs |
+
 ## Lighthouse great glass & far views (v26b)
 | Egg | Source | Tag | Reuse |
 |---|---|---|---|

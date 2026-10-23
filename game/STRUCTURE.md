@@ -157,6 +157,9 @@ Prerecorded scenes between characters that show a new discovery. **Every cutscen
 - **Typewriter:** lives at Vane's shack after P2.108; reused for letters A/B/C and tips.
 - **Ambient events:** `W_SILVERSLIVER` (foggy nights), `W_TENTACLE` (days after P2.47), `W_WALRUS_DIVE`, `W_GREY_SHARK_SEASON`. Sky/sea billboards only, no colliders.
 - **Lighthouse great glass:** third, strongest view tier (binoculars < Lookout coin telescope < lighthouse glass). CS.20 (Ape Escape, ~40 s, skippable) plays there.
+- **Micro tiers (v27):** reading glasses (`F_SPECS`) < magnifying glass (`F_LOUPE`), the Watcher's like the binoculars; close views reuse one zoomed decal per target. All micro clues are optional or alternates.
+- **Night & ferry (v27):** Lantern Market = 3 Market booths open every night (`T_NIGHT_n`); lobster unicyclist on Pier 4 (`W_LOBSTER`); ferry tender to Pier 1 on tourist and Market Days (`W_FERRY_n`); Salvoltar's ferry arrival fires `W_TOURIST_WAVE_S` (between waves 1 and 2, on top of the baseline).
+- **Finkman's beam (v27):** tuning-fork beam at his roaming pier spot (`F_FORKS`); 3-stage timing shimmer; overshoot reverts at the next Anchor. CS.21 (~35 s, skippable) stays a cutscene.
 
 ## 7. Thimbleweed Park patterns adopted
 Public sources only; patterns, not content.
