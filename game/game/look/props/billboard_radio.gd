@@ -64,13 +64,29 @@ func _fog_color() -> Color:
 	if env and env.fog_enabled: return env.fog_light_color
 	return Color(0.62, 0.63, 0.66)
 
-func set_murk(k: float) -> void:
-	murk_strength = k
-	for m in murk_mats: m.set_shader_parameter("strength", k)
+var haze_mats: Array[ShaderMaterial] = []
+var face_mats: Array[ShaderMaterial] = []
+var murk_v1 := false   # previews only: the 23 Oct v1 settings, for the v1-vs-v2 sheet
+const V1 := {"desat": 0.25, "density": 0.05, "near_clear": 4.0, "max_murk": 0.7, "rim": 0.22}
+func set_murk(k: float, v1 := false) -> void:
+	murk_strength = k; murk_v1 = v1
+	for m in murk_mats:
+		m.set_shader_parameter("strength", k)
+		for key in V1:
+			if key == "rim" and m in face_mats: continue
+			if v1: m.set_shader_parameter(key, V1[key])
+			elif m.has_meta("v2_" + key): m.set_shader_parameter(key, m.get_meta("v2_" + key))
+			else: m.set_shader_parameter(key, RenderingServer.shader_get_parameter_default(m.shader.get_rid(), key))
+	for m in haze_mats: m.set_shader_parameter("strength", 0.0 if v1 else k)
 
 func _process(_d: float) -> void:
 	var c := _fog_color()
-	for m in murk_mats: m.set_shader_parameter("murk_color", c)
+	var night := 1.0 - smoothstep(0.22, 0.45, c.get_luminance())
+	# night: murk toward a lifted fog tone (moonlit haze) so the pale bill tones down without darkening the frame
+	var mc := c if murk_v1 else c.lerp(Color(c.r * 2.4, c.g * 2.4, c.b * 2.4), night)
+	for m in murk_mats: m.set_shader_parameter("murk_color", mc)
+	for m in face_mats: m.set_shader_parameter("night_dim", 0.0 if murk_v1 else night)
+	for m in haze_mats: m.set_shader_parameter("murk_color", mc)
 
 func _box(par: Node3D, nm: String, size: Vector3, pos: Vector3, mat: Material) -> MeshInstance3D:
 	var mi := MeshInstance3D.new(); var bm := BoxMesh.new(); bm.size = size; mi.mesh = bm
@@ -86,6 +102,7 @@ func _face(par: Node3D, nm: String, tex: String, size: Vector2, pos: Vector3) ->
 	var mi := MeshInstance3D.new(); var qm := QuadMesh.new(); qm.size = size; mi.mesh = qm
 	var m := _mat(Color(1, 1, 1), 0.0, 1.0, tex)
 	m.set_shader_parameter("rim", 0.0)   # flat card: no fringe term, distance murk only
+	m.set_meta("v2_rim", 0.0)
 	mi.material_override = m; mi.position = pos; mi.name = nm
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; mi.add_to_group("gh_no_hatch")
 	par.add_child(mi); return mi
@@ -105,6 +122,15 @@ func _billboard(w: Node3D) -> void:
 	_box(billboard, "Cap", Vector3(BOARD.x + 0.6, 0.12, 0.35), Vector3(0, lift + BOARD.y + 0.2, -0.05), wood)
 	var f := _face(billboard, "BillboardFace", "billboard_meat_clown.png", BOARD, Vector3(0, lift + BOARD.y * 0.5, -0.06))
 	f.rotation.y = PI   # quad front faces +z; turn it to face the town (-z side of the board)
+	face_mats.append(f.material_override)
+	# v2: soft murk halo over the board silhouette (softens the ink_v6 outline against the sky)
+	var card := BOARD + Vector2(1.2, 1.0)
+	var hz := MeshInstance3D.new(); var hq := QuadMesh.new(); hq.size = card; hz.mesh = hq; hz.name = "EdgeHaze"
+	var hm := ShaderMaterial.new(); hm.shader = load(DIR + "edge_haze.gdshader")
+	hm.set_shader_parameter("inner", Vector2((BOARD.x + 0.6) / card.x, (BOARD.y + 0.45) / card.y))
+	hz.material_override = hm; haze_mats.append(hm); hz.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	hz.position = Vector3(0, lift + BOARD.y * 0.5 + 0.08, -0.3); hz.rotation.y = PI; hz.add_to_group("gh_no_hatch")
+	billboard.add_child(hz)
 
 func _radio(w: Node3D) -> void:
 	var first := murk_mats.size()
@@ -139,6 +165,7 @@ func _radio(w: Node3D) -> void:
 	_cyl(radio, "AerialCoil", 0.03, 0.08, Vector3(0.22, top + 0.48, -0.08), _mat(Color("#6e4a2c"), 0.6, 0.5))
 	for i in range(first, murk_mats.size()):   # alley set, seen close: same murk, a touch less desaturation
 		murk_mats[i].set_shader_parameter("desat", 0.12); murk_mats[i].set_shader_parameter("near_clear", 2.5)
+		murk_mats[i].set_meta("v2_desat", 0.12); murk_mats[i].set_meta("v2_near_clear", 2.5)
 
 func report() -> Dictionary:
 	return {"billboard": billboard.global_position if billboard else null, "radio": radio.global_position if radio else null,

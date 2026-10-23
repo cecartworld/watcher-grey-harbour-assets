@@ -47,5 +47,6 @@ func _run() -> void:
 		for k in angles: await _shot(world, "%s/%s_%s.png" % [o, k, period], angles[k])
 		for k in sky:
 			p.set_murk(0.0); await _shot(world, "%s/%s_%s_before.png" % [o, k, period], sky[k])
-			p.set_murk(1.0); await _shot(world, "%s/%s_%s_after.png" % [o, k, period], sky[k])
+			p.set_murk(1.0, true); await _shot(world, "%s/%s_%s_v1.png" % [o, k, period], sky[k])
+			p.set_murk(1.0); await _shot(world, "%s/%s_%s_v2.png" % [o, k, period], sky[k])
 	quit()
