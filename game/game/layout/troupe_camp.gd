@@ -27,6 +27,17 @@ const STONE := [Color("#4a4d50"), Color("#3f4347"), Color("#55575a")]
 const WOOD := Color("#4a3b2e")
 const WOOD_DARK := Color("#3a2f26")
 const EMBER := Color("#d8742c")
+## CEC 23 Oct: "put more forest between the stagecoach and Vane's shack. We don't want them realizing they're neighbours
+## until that moment the magic happens." A dense pine + undergrowth screen across the beach between the camp (x > 43)
+## and Vane's red stilt shack (x ~15). It runs from the dry sand (z SCREEN_Z.x) up to the cliff foot, leaving the wet
+## shoreline strip below SCREEN_Z.x open as the walkable beach route, and the cliff-path foot (SCREEN_KEEP) clear.
+## Visual only - NO colliders, so it can never trap the player.
+const SCREEN_X := Vector2(36.0, 41.6)
+const SCREEN_Z := Vector2(25.8, 44.5)
+const SCREEN_KEEP := [[Vector2(35.5, 46.5), 2.6]]   # foot of the cliff path ramp (x 34-38, z 44-48)
+const SCREEN_STEP := 0.8
+var screen_trees: Array = []    # [Vector3 base, scale]
+var screen_bushes: Array = []   # [Vector3 base, radius, height]
 
 var world: Node3D
 var trees: Array = []        # Vector3 bases
@@ -66,6 +77,7 @@ func clear_at(p: Vector3, r: float) -> bool:
 func _build() -> void:
 	_rng.seed = 5125
 	_forest()
+	_screen()
 	_fire()
 	_stage()
 	set_process(true)
@@ -121,6 +133,68 @@ func _forest() -> void:
 		var r := _rng.randf_range(0.5, 0.9); var h := _rng.randf_range(0.45, 0.8)
 		under.multimesh.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(r, h, r * 0.85)).rotated(Vector3.UP, i * 1.3), bushes[i] + Vector3(0, h * 0.7, 0)))
 		under.multimesh.set_instance_color(i, UNDER[i % UNDER.size()])
+
+func _screen() -> void:
+	var srng := RandomNumberGenerator.new(); srng.seed = 2310
+	var x := SCREEN_X.x
+	var row := 0
+	while x <= SCREEN_X.y:
+		var z := SCREEN_Z.x + (0.45 if row % 2 else 0.0)
+		while z <= SCREEN_Z.y:
+			var px := x + srng.randf_range(-0.3, 0.3); var pz := z + srng.randf_range(-0.25, 0.25)
+			var skip := false
+			for k in SCREEN_KEEP:
+				if Vector2(px, pz).distance_to(k[0]) < k[1]: skip = true
+			var g := _ground(px, pz)
+			if not skip and g and String(g.collider.name) == "GH_COL_Land" and g.position.y > -1.2 and g.position.y < 1.5:
+				var p: Vector3 = g.position
+				if (row + int(z * 2.0)) % 3 != 0 and clear_at(p, 0.45):
+					screen_trees.append([p, srng.randf_range(1.5, 2.1)])
+					screen_bushes.append([p + Vector3(srng.randf_range(-0.4, 0.4), 0, 0.4), srng.randf_range(0.7, 0.95), srng.randf_range(0.75, 1.05)])   # low skirt
+				elif clear_at(p, 0.35): screen_bushes.append([p, srng.randf_range(0.8, 1.15), srng.randf_range(0.9, 1.35)])
+			z += SCREEN_STEP
+		x += SCREEN_STEP * 1.1; row += 1
+	var cone := CylinderMesh.new(); cone.top_radius = 0.0; cone.bottom_radius = 1.0; cone.height = 1.6; cone.radial_segments = 6; cone.rings = 1
+	var trunk := CylinderMesh.new(); trunk.top_radius = 0.07; trunk.bottom_radius = 0.13; trunk.height = 1.0; trunk.radial_segments = 5; trunk.rings = 1
+	var sph := SphereMesh.new(); sph.radius = 1.0; sph.height = 2.0; sph.radial_segments = 7; sph.rings = 3
+	var crowns := _mm("ScreenPinesMM", cone, screen_trees.size() * 4)
+	var trunks := _mm("ScreenTrunksMM", trunk, screen_trees.size())
+	for i in screen_trees.size():
+		var p: Vector3 = screen_trees[i][0]; var s: float = screen_trees[i][1]
+		trunks.multimesh.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(s, s * 1.2, s)), p + Vector3(0, 0.6 * s, 0)))
+		trunks.multimesh.set_instance_color(i, BARK)
+		for k in 4:   # skirt starts low (~0.5 m) so the screen is solid at eye height
+			var ks := s * (0.95 - k * 0.2)
+			crowns.multimesh.set_instance_transform(i * 4 + k, Transform3D(Basis().scaled(Vector3(ks, ks, ks)).rotated(Vector3.UP, i * 0.7 + k), p + Vector3(0, (1.05 + k * 0.85) * s, 0)))
+			crowns.multimesh.set_instance_color(i * 4 + k, PINE[(i + k * 2) % PINE.size()])
+	var under := _mm("ScreenUndergrowthMM", sph, screen_bushes.size())
+	for i in screen_bushes.size():
+		var b: Array = screen_bushes[i]
+		under.multimesh.set_instance_transform(i, Transform3D(Basis().scaled(Vector3(b[1], b[2], b[1] * 0.9)).rotated(Vector3.UP, i * 1.1), b[0] + Vector3(0, b[2] * 0.6, 0)))
+		under.multimesh.set_instance_color(i, UNDER[i % UNDER.size()])
+
+## approximate foliage volumes of the screen (for sightline checks): is world point q inside any screen crown/bush?
+func screen_occludes(q: Vector3) -> bool:
+	for t in screen_trees:
+		var p: Vector3 = t[0]; var s: float = t[1]
+		var h := q.y - p.y
+		var bot := (1.05 - 0.8 * 0.95 * 0.5) * s
+		var top := (1.05 + 3 * 0.85 + 0.8 * 0.35) * s
+		if h < bot or h > top: continue
+		var rr := 0.95 * s * clampf(1.0 - (h - bot) / (top - bot), 0.15, 1.0) * 0.85
+		if Vector2(q.x - p.x, q.z - p.z).length() < rr: return true
+	for b in screen_bushes:
+		var c: Vector3 = b[0] + Vector3(0, b[2] * 0.6, 0)
+		var d := Vector3((q.x - c.x) / b[1], (q.y - c.y) / b[2], (q.z - c.z) / (b[1] * 0.9))
+		if d.length() < 0.9: return true
+	return false
+
+## metres of screen foliage a straight sightline from a to b passes through
+func screen_depth(a: Vector3, b: Vector3, step := 0.1) -> float:
+	var n := int(a.distance_to(b) / step); var d := 0.0
+	for i in n:
+		if screen_occludes(a.lerp(b, float(i) / n)): d += step
+	return d
 
 func _fire() -> void:
 	var g := _ground(FIRE.x, FIRE.y)
