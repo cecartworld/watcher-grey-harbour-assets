@@ -430,6 +430,152 @@ bureau_crab: Late. Since eighteen ninety-one. Cap applies. Five. Processing, two
 
 ---
 
+### 1.25 The typewriter (P2.107–P2.110) [PROPOSAL v26]
+*Played as the Watcher. Vane: almanac cadence, planets as acquaintances. Bureau-Crab: clipped.*
+```
+:typewriter_beach
+watcher: Heavy as a sermon. Who drowns a typewriter?
+watcher: "Property of PSY-CORP. Sea Lab Typing Pool." Then someone wanted it quiet.
+!typewriter_found = 1
+-> exit
+:vane_typewriter
+vane: Mercury's machine. He talks too fast and lies in neat rows.
+vane: Leave it on the hook, Watcher. My pulley's carried worse up this ladder. A piano, once. Briefly.
+!typewriter_at_shack = 1
+:main
+1 Can you write a letter with it? -> vane_letter [showonce]
+2 Whose was it? -> vane_tw_whose
+3 Good night. -> exit
+:vane_tw_whose
+vane: A clerk's, born under Virgo. The E is worn to a ghost. They wrote "expand" a great many times.
+-> main
+:vane_letter
+vane: A letter is a horoscope you post to someone else. What shall the Lab believe?
+1 Show him Oliver's token. -> vane_no8 [I.oliver_token]
+2 Show him the professor's memo. -> vane_memo [J.pages_memo]
+3 Not yet. -> main
+:vane_no8
+vane: Number eight. Saturn's octave. They'll have filed him under that, mark me.
+-> vane_types
+:vane_memo
+vane: "By order." They love that phrase the way Mars loves a fence. I'll borrow it.
+-> vane_types
+:vane_types
+vane: "To the Sea Lab, Tank Room B. Specimen No. 8 to be presented to the Bureau of Sand for weighing and inspection. By order of the Third House."
+watcher: The Third House?
+vane: Of letters and short journeys. No clerk alive reads that far.
+vane: There. Saturn signs for nobody, so I signed for him.
+!forged_letter_typed = 1
+!has_forged_transfer = 1
+-> exit
+:crab_basket
+bureau_crab: Outgoing. Stamped. Not read. Never read.
+!forged_letter_posted = 1
+-> exit
+```
+
+---
+
+### 1.26 Letters C and B, the tips box, the great glass (P2.111–P2.118) [PROPOSAL v26b]
+*Watcher plays. Rowena: genteel. Vane: almanac cadence. Hawthorne: cranky, warm. Editor: unseen behind the slot, ink-stained bark.*
+```
+:rowena_letter_c
+rowena: That astrologer has a machine, I hear. Could it write to the Lab? As the Library, dear. They cannot fine a library.
+1 What should it say? -> rowena_dictate
+2 Another day. -> exit
+:rowena_dictate
+rowena: "Overdue: one borrower, No. 8. The Library does not forget its borrowers, and it does not lose them. Kindly return."
+rowena: Overdue is not the same as lost. Write that.
+!letter_c_asked = 1
+-> exit
+:vane_letter_c
+vane: A library writing to a laboratory. Jupiter scolding Saturn. Lovely.
+vane: There. Venus would sign it, but she's indisposed. Mrs Mantleby's initials will do.
+!letter_c_typed = 1
+-> exit
+:rowena_reply
+rowena: "Still borrowed. Tank Room B. Glass door sticks at the shift bell. Tell R. I kept the card."
+rowena: He always did write back. Eventually.
+!oliver_reply_read = 1
+-> exit
+:vane_letter_b
+vane: Their figures, are they? Thursday buries, Sunday raises, two-three-nought-three.
+vane: "SUNDAY MOVED. DIG AT LIGHTHOUSE BEACH. BRING ALL ROBES. 2303." Mercury retrograde, by appointment.
+!letter_b_typed = 1
+-> exit
+:booth_letter_b
+watcher: Sunday moved. Dig at Lighthouse Beach. Bring all robes. Two, three, nought, three.
+echo: ...Understood, brother.
+!letter_b_sent = 1
+-> exit
+:times_slot
+editor: Tips through the slot, no names, no frogs. Spelling counts. Truth's extra.
+1 Post the tip. -> times_post [I.tip_n]
+2 Who reads these? -> times_who
+3 Good day. -> exit
+:times_who
+editor: Everybody, sir. Nobody admits it.
+-> times_slot
+:times_post
+editor: Received. If it's true, it's news. If it's not, it's Tuesday.
+!tip_n_posted = 1
+-> exit
+:hawthorne_glass
+hawthorne: That's the old keeper's long glass. Rusted to its pin since my grandfather's time.
+hawthorne: Huh. It moves. Grandfather swore it never did.
+!lighthouse_scope_free = 1
+-> exit
+```
+Hawthorne, woken by letter B's Echoes: *"Thirty monks digging my worms. At this hour."*
+Fisherman (P2.119): *"Ten in the net and not one fish."* · Second fisherman: *"Throw back the small ones, Silas."*
+
+### 1.27 Tourists (baseline regulars + waves 1–5) [PROPOSAL v26c]
+*Baseline tourists (every 3rd Day from Act 1) keep the canon barks in §2 (Jelly Joy, Pier 3); the lines below arrive with each wave.*
+- Parasol lady (wave 1): *"Is the ghost included in the tour price?"* / *"I was told the sea here was quaint. It's rather busy."*
+- Curate (wave 1): *"Frogs from heaven. Exodus, I'd say. Or the drains."*
+- Day-tripper (wave 1): *"Hold still, sir, you're in the light. Oh. There's someone behind you."* (P2.44)
+- Whaling-print collector (wave 2): *"Is it true a man lives in it? Rents, does he, or owns?"*
+- Steamer bandmaster (wave 3): *"Fifty-five feet of pearl and not a single plaque. I'll write to the council."*
+- Bird-watching society secretary (wave 4): *"Walruses, Miss Pemberton. Diving. In tweed weather."* · Miss Pemberton: *"I've used my last Polaroid on a gull."*
+- Dockworker to tourist: *"Mind the hook, guv. We work here."* · Sailor: *"Six weeks at sea and I come home to a brass band."*
+- Tourist question (P2.121): *"What was that light in the fog last night?"* → answer `J.silversliver` → Polaroid.
+
+### 1.28 Minstrels' sample ballad (wave 5, P2.120) [original]
+*Tune: a slow sea-shanty in 3/4. Each stanza names a coming event; this one foreshadows `W_TENTACLE` at the next dawn tide.*
+> When the grey gull sleeps on the Bureau's sand,
+> And the dawn tide turns at the old quay stand,
+> Look past the rig where the fog lies thin,
+> For an arm of the deep will wave you in.
+> Oh, roll, Grey Harbour, roll and sigh,
+> The sea's got secrets and a long green eye.
+
+## 1A. Grey Harbour Times headlines (newspaper system, W_PAPER_n) [PROPOSAL v26b]
+Each `T_DAY_n`, 1–2 NPCs (bench, Tavern, Pier 3, Market) read the Times; Eye over the shoulder to read it (`J.headline_n`). Priority: newest unlocked reactive headline first, else a foreshadow headline, else filler. Player tips (P2.115) take the next Day's slot.
+| # | Headline | Flag (REQ) | Type | NPC chatter / effect |
+|---|---|---|---|---|
+| H1 | **Mysterious Glowing Jars Found by Dockworkers** | `W_CRATE` + P2.16 | reactive | Dockworkers boast; scientists search harder (`W_SCI_n`) |
+| H2 | **PSY-CORP in Hot Water Over Great Ape Escape** | `cs20_ape_escape` | reactive | Giles nervous at lunch (P2.74 extra line); Pages: *"Apes? Our apes? We have apes?"* |
+| H3 | **Grey Harbour Greets New Friends** | `W_TOURIST_WAVE_1` | reactive (first growth over the baseline) | Finkman raises prices |
+| H4 | **Third Attack This Week, Since Grey Shark Mating Season Began** | `W_GREY_SHARK_SEASON` + 2 Days | reactive | "Attacks" are on bathing machines and a rowboat's oar; no one hurt. Bathers stay off the beach for a Day |
+| H5 | **Whale Sighted Off Grey Harbour: Larger Each Telling** | `W_WHALE_BREACH` (canon escalating series) | reactive | existing canon |
+| H6 | **Man Found Living Inside Whale; Neighbours "Not Surprised"** | `W_WHALE` + P2.21 | reactive | Rummage gets fan letters (new trade item later) |
+| H7 | **Pearl Seahorse Fifty-Five Feet Tall; Council to Form a Committee** | `W_SEAHORSE` | reactive | Wave 3 |
+| H8 | **Frogs Fall on Harbour; PSY-CORP Forecast "Twenty-Three Percent Correct"** | `W_FROG_RAIN` | reactive | Corvus arrives (`W_CORVUS`) |
+| H9 | **Lighthouse Lit Again; Keeper Found His Key in a Fish** | P2.26 | reactive (helping) | Hawthorne grumbles proudly |
+| H10 | **Library Book Returned After Four Years and One Hurricane** | `almanack_returned` | reactive (helping) | Rowena cuts it out for the corkboard |
+| H11 | **Monks Dig Up Lighthouse Beach at Midnight; Worms Indignant** | `echo_hideout_empty` (P2.114) | reactive | Echoes regroup; hooded bark *"Who moved Sunday?"* |
+| H12 | **Silversliver Seen Over the Fog Again; Bureau Denies the Sky** | 3rd `W_SILVERSLIVER` | foreshadow | Act 3 / part two seed |
+| H13 | **Walrus Society Founded on Pier 3** | `W_TOURIST_WAVE_4` | reactive | binoculars for hire |
+| H14 | **Buoy Song Draws Minstrels from Three Counties** | `W_TOURIST_WAVE_5` | reactive | P2.120 |
+| H15 | **Bride Missing Since Wedding; Groom's Family "Merely Damp"** | P2.39 | foreshadow | Selkie thread (P2.40) |
+| H16 | **Lab Inspector Expected at Sea Lab, Says Nobody** | `forged_letter_posted` | foreshadow | part two hook (P2.110) |
+| H17 | **Old Mariners Recall the Hurricane of '93: "The Lighthouse Went Dark Before the Wind Came"** | Act 3 start | foreshadow | Revenant / lamp-keeper spine (Act 3) |
+| H18 | **Clown Convention Postponed; Clowns Not Told** | `W_FLYER` | filler | MEAT thread |
+| H19 | **Harold Returns After 37 Years, Muddy** | filler (archive egg, Ep250) | filler | existing egg |
+| Tip | **Reader Reports Sea Serpent Near Pier 5** (any player tip, printed verbatim with one typo) | `tip_n_posted` | player | +2 tourists next wave |
+
+---
+
 ## 2. Overheard exchanges (NPC to NPC, 27)
 Format: location / trigger: lines {source} → hook.
 

@@ -129,6 +129,22 @@ Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript befor
 | Headline: *Reporters Ask About Frozen Atlantean* | Ep253 | PZ: Selkie/Atlantean seed | Paper prop |
 | Clipping: *Harold Returns After 37 Years, Muddy* | Ep250 | FL | Paper prop |
 
+## Grey Harbour Times tips box & papers (v26b)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Tips box plate: *"TIPS. NO NAMES. NO FROGS."* | Ep115 frog rain | FL | Plate decal |
+| A tip already stuck in the slot: *"The Watcher is the news. Signed, a friend."* | Ep135 "I AM THE NEWS" | FL | Paper prop |
+| Back-page small ad: *"Lost: one frozen Atlantean. Reward."* | Ep253 | PZ: Selkie seed | Paper prop |
+| Weather box: *"Chance of frogs: 23%. Chance of apes: rising."* | Ep115 + CS.20 | FL | Paper prop |
+
+## Lighthouse great glass & far views (v26b)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Brass collar on the long glass: *"For seeing what looks back. — the first keeper"* (pairs with the Lookout plate) | Act 3 spine | PZ: Revenant past | Decal |
+| One ape on the rig deck wears a Bureau-of-Sand visor | CS.20 | FL | Cutscene prop |
+| The tenth scientist's banana-shaped form is a Form 12 | retired P2.92 | FL | Cutscene prop |
+| A Silversliver blinks **2-3-0-3** before vanishing | P2.101 | PZ: Echo line | VFX timing |
+
 ## Whale belly (R2.08, Rummage)
 | Egg | Source | Tag | Reuse |
 |---|---|---|---|
@@ -157,6 +173,15 @@ Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript befor
 | Almanack engraving: a drowned city under Saturn, captioned *"the ones beneath"* | Ep384 (Vane's dreams) | PZ: Atlantis/Selkie seed (P2.104) | Book page card |
 | Almanack page of clouds keeping watch, Vane's pencil: *"Same as me."* | Ep434 | FL | Book page card |
 | Sky chart: constellation pencilled *The Bride Who Swam* | Ep295 "Runaway Bride" | PZ: Selkie (P2.40) | Fold-out card |
+
+## The typewriter (P2.107–P2.110, v26)
+| Egg | Source | Tag | Reuse |
+|---|---|---|---|
+| Paper still in the roller, salt-blurred: *"All work and no tide makes…"* (cut off) | archive typing-pool gag | FL | Decal |
+| The worn-out key is **E** ("expand"), matching the PSY-CORP frog-rain rumour (§1.8 "expanded") | DIALOGUE_LORE frog rain | FL | Prop |
+| Typing-pool plate serial **No. 2303**: the 2-3-0-3 line again | P2.101 | PZ: Echo line | Plate decal |
+| Vane's pulley hook still has a piano-key ivory snagged on it ("a piano, once. Briefly.") | §1.25 | FL | Prop |
+| Forged letter signed *"by order of the Third House"*: astrology's house of letters | Vane voice | FL | Journal |
 
 ## Selkie's room & the Echo hideout (R2.12a–b, v24)
 | Egg | Source | Tag | Reuse |

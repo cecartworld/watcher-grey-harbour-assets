@@ -151,6 +151,13 @@ Prerecorded scenes between characters that show a new discovery. **Every cutscen
 - **Minigames:** skee ball and bowling share one timing-bar script; the 2 pinball tables share physics; the 2 videogames are one-button. Total ≈ 4 small builds. All skippable.
 - **Act 3** uses night variants of Act 1–2 rooms plus the lighthouse interiors.
 
+## 6A. World systems (v26b) [PROPOSAL]
+- **Tourist waves:** canon baseline kept (a handful of regulars every 3rd Day from the start, `W_TOURISTS_n`); 5 stacking waves add crowds on top, keyed to outlandish events (oddities → whale → 55 ft seahorse → walrus cliff → Sirena's P2.41 buoy reveal). Tourists ask one question per wave, trade Polaroids, and wave 5 minstrels sing clue ballads. Cost: reuse 3 tourist meshes + palette swaps; barks from DIALOGUE_LORE §1.27. See PUZZLES P2.119–P2.121.
+- **Newspaper (Grey Harbour Times):** `W_PAPER_n` each Day; 1–2 NPCs read it, the player reads over the shoulder; headline table in DIALOGUE_LORE §1A keyed to flags (reactive, foreshadow, filler, player tips). Exterior **Anonymous Tips** box at R2.04 (interior stays look-only). One printed tip per Day, never lost.
+- **Typewriter:** lives at Vane's shack after P2.108; reused for letters A/B/C and tips.
+- **Ambient events:** `W_SILVERSLIVER` (foggy nights), `W_TENTACLE` (days after P2.47), `W_WALRUS_DIVE`, `W_GREY_SHARK_SEASON`. Sky/sea billboards only, no colliders.
+- **Lighthouse great glass:** third, strongest view tier (binoculars < Lookout coin telescope < lighthouse glass). CS.20 (Ape Escape, ~40 s, skippable) plays there.
+
 ## 7. Thimbleweed Park patterns adopted
 Public sources only; patterns, not content.
 
