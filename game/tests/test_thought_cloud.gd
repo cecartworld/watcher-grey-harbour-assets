@@ -21,7 +21,9 @@ func _run() -> void:
 	# cloud
 	var c := GHThoughtCloud.new(); c.manual_step = true
 	root.add_child(c); await process_frame
-	ok(c.mesh_instance.mesh is SphereMesh and (c.mesh_instance.mesh as SphereMesh).get_faces().size() / 3 < 2000, "one low-poly sphere volume")
+	ok(c.mesh_instance.mesh is ArrayMesh and c.mesh_instance.mesh.get_surface_count() == 1 and c.mesh_instance.mesh.get_faces().size() / 3 < 3000, "one merged lumpy cloud mesh < 3k tris, 1 draw")
+	var ab: AABB = c.mesh_instance.mesh.get_aabb()
+	ok(ab.size.x > ab.size.y * 1.1 and ab.size.x > 2.0, "cumulus silhouette wider than tall")
 	ok(c.material.shader.code.find("TIME") == -1, "shader has no TIME (boil is stepped by script)")
 	ok(not c.is_showing() and c.state == GHThoughtCloud.State.IDLE, "starts idle")
 	ok(not c.show_thought(&"nope"), "unknown id rejected")
@@ -32,13 +34,22 @@ func _run() -> void:
 	c.advance(0.05); ok(c.boil_step == b0, "no boil step before 1/10 s")
 	c.advance(0.06); ok(c.boil_step == b0 + 1, "boil steps at 10 fps")
 	ok(c.show_thought(&"placeholder_walk") and c.is_showing() and c.current_id == &"placeholder_walk", "show_thought starts forming")
-	ok(c.projection == 0.0, "forms from pure fog")
+	ok(c.projection == 0.0 and c.fog_mix == 0.0, "starts as solid shell, no fog yet")
+	var sh: String = c.material.shader.code
+	ok(sh.find("shell_light") != -1 and sh.find("fog_mix") != -1, "mix look: opaque shell + fog centre")
+	ok(sh.find("blend_") == -1 and sh.find("ALPHA") == -1, "shell stays opaque (phone-light)")
+	var rx := RegEx.create_from_string("shell_light : source_color = vec4\\(([0-9.]+), ([0-9.]+), ([0-9.]+)")
+	var mt := rx.search(sh)
+	ok(mt != null and float(mt.get_string(1)) < 0.97 and float(mt.get_string(1)) > float(mt.get_string(3)), "shell is warm off-white, not pure white")
+	var ld := RegEx.create_from_string("lump_depth = ([0-9.]+)").search(sh); var lc := RegEx.create_from_string("lump_count = ([0-9.]+)").search(sh)
+	ok(float(ld.get_string(1)) >= 0.25 and float(lc.get_string(1)) >= 9.0, "bold comic lumps")
 	c.advance(0.124); ok(c.frame == 0, "frame holds before 1/8 s")
 	c.advance(0.002); ok(c.frame == 1, "frame steps at 8 fps")
 	ok(c.projection > 0.0 and c.projection < 1.0, "fading in")
 	for i in 8: c.advance(0.125)
 	ok(c.frame == 1, "flipbook loops (8 frames)")
 	ok(c.state == GHThoughtCloud.State.SHOWING and formed == [&"placeholder_walk"], "fully formed + signal")
+	ok(c.fog_mix == 1.0 and c.material.get_shader_parameter("fog_mix") == 1.0, "fog fully open while showing")
 	ok(c.material.get_shader_parameter("projection") == 1.0 and c.material.get_shader_parameter("frame") == 1.0, "shader params pushed")
 	# switch: dissolve old, then form new
 	c.show_thought(&"placeholder_boat")
@@ -49,8 +60,11 @@ func _run() -> void:
 	c.clear(); ok(c.state == GHThoughtCloud.State.DISSOLVING, "clear dissolves")
 	for i in 10: c.advance(0.1)
 	ok(c.state == GHThoughtCloud.State.IDLE and c.current_id == &"" and c.projection == 0.0 and cleared.size() == 1, "clear ends idle + signal")
+	ok(c.fog_mix > 0.0, "fog lingers a moment after the movie goes")
+	for i in 15: c.advance(0.1)
+	ok(c.fog_mix == 0.0 and c.material.get_shader_parameter("fog_mix") == 0.0, "settles back to solid white shell")
 	c.show_thought(&"placeholder_point"); c.advance(0.3); c.clear_now()
-	ok(c.state == GHThoughtCloud.State.IDLE and c.projection == 0.0, "clear_now is instant")
+	ok(c.state == GHThoughtCloud.State.IDLE and c.projection == 0.0 and c.fog_mix == 0.0, "clear_now is instant (solid shell)")
 	# eye push-in
 	var cam := Camera3D.new(); root.add_child(cam); cam.position = Vector3(0, 0, 3); cam.look_at(Vector3.ZERO)
 	var start := cam.global_transform; var fov := cam.fov
