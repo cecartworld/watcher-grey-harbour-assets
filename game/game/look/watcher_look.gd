@@ -16,7 +16,7 @@ const LOOK := {
 	"male_casualsuit01": [Color(0.30, 0.30, 0.32), 1.0, 1.1, 0.0, false, true],
 	"shoes03": [Color(0.20, 0.20, 0.20), 1.0, 1.0, 0.0, false, true],
 	"short02": [Color(0.92, 0.92, 0.92), 1.0, 0.8, 0.0, false, true],
-	"WatcherTripoMat": [Color(0.86, 0.83, 0.78), 0.3, 0.9, 0.0, false, true],   # Tripo single-atlas body (v3 mesh, coat A; v4 weld re-fit)
+	"WatcherTripoMat": [Color(0.66, 0.67, 0.69), 1.0, 0.9, 0.0, false, true],   # Tripo single-atlas body (v3 mesh, coat A; v4 weld re-fit)
 	"Human.body": [Color(0.95, 0.95, 0.95), 1.0, 0.5, 0.0, false, true]   # CEC 16 Oct: paler grey skin, no stubble (blurred mip + lifted darks), creases kept
 }
 
