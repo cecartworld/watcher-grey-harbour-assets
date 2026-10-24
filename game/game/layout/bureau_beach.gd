@@ -52,6 +52,7 @@ static func sample_beach_albedo(bureau: Node3D) -> Color:
 	var main := bureau.get_parent()
 	var town := main.get_node_or_null("Town") if main else null
 	if town == null: return SAND
+	if main.has_meta("beach_tan"): return SAND   # GHBeachTan (CEC 23 Oct) lit the beach to this apron's look: keep the apron as is
 	var c := bureau.global_position
 	var hist := {}
 	for n in town.get_children():

@@ -18,6 +18,7 @@ func _ready() -> void:
 		args[kv[0]] = kv[1] if kv.size() > 1 else "1"
 	var main := MAIN.instantiate()
 	add_child(main)
+	GHBeachTan.apply(main)
 	GHWorldV2.apply(main)     # same runtime layers as rooms/demo/demo_world.gd
 	GHLayoutV3.apply(main)
 	await _frames(30)
