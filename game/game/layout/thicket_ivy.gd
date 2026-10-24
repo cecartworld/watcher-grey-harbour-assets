@@ -41,7 +41,7 @@ func _sp() -> PhysicsDirectSpaceState3D: return world.get_world_3d().direct_spac
 
 static func is_wall(c: Object) -> bool:
 	var n := String(c.name)
-	return n == "GH_COL_Land" or n.begins_with("GH_COL_CliffWall")
+	return n == "GH_COL_Land" or n.begins_with("GH_COL_CliffWall") or (c is Node and (c as Node).is_in_group("gh_foliage_col"))   # troupe screen: solid planting
 
 func _hotspot_points() -> Array:
 	var pts := []
@@ -73,13 +73,15 @@ func ground_ok(p: Vector3, r: float, hp: Array) -> bool:
 	for h in hp:
 		if Vector2(p.x - h.x, p.z - h.z).length() < HOTSPOT_CLEAR + r: return false
 	var sp := _sp()
-	var g := sp.intersect_ray(PhysicsRayQueryParameters3D.create(p + Vector3(0, 8, 0), p + Vector3(0, -3, 0)))
+	var fol: Array[RID] = []
+	for n in get_tree().get_nodes_in_group("gh_foliage_col"): fol.append((n as CollisionObject3D).get_rid())   # solid planting (troupe screen) is not a prop
+	var g := sp.intersect_ray(PhysicsRayQueryParameters3D.create(p + Vector3(0, 8, 0), p + Vector3(0, -3, 0), 0xFFFFFFFF, fol))
 	if g.is_empty() or String(g.collider.name) != "GH_COL_Land" or absf(g.position.y) > 0.4: return false
 	var sh := SphereShape3D.new(); sh.radius = r + PROP_CLEAR
 	var qs := PhysicsShapeQueryParameters3D.new(); qs.shape = sh; qs.collide_with_areas = false
 	qs.transform = Transform3D(Basis(), Vector3(p.x, g.position.y + r + PROP_CLEAR + 0.25, p.z))
 	for c in sp.intersect_shape(qs, 16):
-		if String(c.collider.name) != "GH_COL_Land": return false
+		if String(c.collider.name) != "GH_COL_Land" and not (c.collider as Node).is_in_group("gh_foliage_col"): return false
 	return true
 
 func _build() -> void:

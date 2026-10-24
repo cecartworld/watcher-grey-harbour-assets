@@ -1109,6 +1109,517 @@ wren: The silver ones hum in the dunes tonight; tomorrow they'll come with the f
 -> exit
 ```
 
+### 1.41 Terrific Lynn [CEC approved v33]
+```
+:lynn_hello
+lynn: Uff da, Mister Watcher! Sit, sit. You look like a wet Sunday. Jelly Joy?
+1 What are folk saying tonight? -> lynn_story
+2 Why "Terrific"? -> lynn_name
+3 Nothing, thank you. -> exit
+:lynn_name
+lynn: They called me Terrible Lynn once. Dropped six plates a day. Then the purple machine came, ja, and now I drop only two. Terrific!
+-> lynn_hello
+:lynn_story
+lynn: A fisherman, the one with the face like a boiled ham, says the Pier 1 booth rang for him at midnight. A pirate! Asking what day it is, and could he send rum. Up there, he said. Up there!
+!J.moon_rumour = 1
+-> exit
+```
+**Lynn's Day stories (hint table, one per Day, furthest open thread):** Moon line → *"the booth rings from up there"* · Ravenhill → *"Miss Ravenhill cried in here; her brother reads in the sea"* · crows → *"Cookie feeds the crows his crusts, and they bring him buttons. Buttons! Imagine if it were money"* · Ingrid → *"the new flower girl jumped at the Victrola; she only wants somebody to explain"* · Little Rook → *"the Major says his beast is homesick, ja, homesick, after eating a whole ship"*.
+
+### 1.42 Valiant [CEC approved v33]
+```
+:valiant_hello
+valiant: I salute your harbour. Kindly direct me to its commander.
+1 There isn't one. -> valiant_none
+2 What brings you here? -> valiant_why
+3 Want to buy a shell? -> valiant_shell
+:valiant_none
+valiant: Then I shall wait for him. I am very good at waiting. I have waited across a great deal of dark.
+-> valiant_hello
+:valiant_why
+valiant: That is a sensible question. I will answer it when I know.
+-> exit
+:valiant_shell
+valiant: A spiral one. Excellent. Your treasury is most generous with its beaches. Take this decorative disc.
+!I.groten = +1
+-> exit
+:valiant_moon
+valiant: A voice from the Moon? Naturally. Where else would one telephone from?
+-> exit
+```
+
+### 1.43 Ingrid [CEC approved v33]
+```
+:ingrid_hello
+ingrid: Ach! You came from nowhere. Forgive me. Everything here comes from nowhere.
+1 What frightened you? -> ingrid_fright
+2 Those are lovely flowers. -> ingrid_flowers
+:ingrid_fright
+ingrid: A cold wind, inside, with the doors shut. And it whispered my name. Eins, zwei, drei.
+1 That was a ghost. A kind one. -> ingrid_named
+2 Probably the sea air. -> exit
+:ingrid_named
+ingrid: A ghost. So. If I know what it is, I can plant around it.
+!ingrid_calm_n = +1
+-> exit
+:ingrid_flowers
+ingrid: Tagetes. Studentenblumen, my grandmother said. They grow where nothing else will.
+-> ingrid_hello
+```
+
+### 1.44 The Moon line (booth) [CEC approved v33]
+```
+:moon_call
+op: Crater exchange. Mind the static, it comes a long way.
+1 Anything I should know? -> moon_hint
+2 Who is this, really? -> moon_reveal
+:moon_hint
+op: Furthest thing ye've not finished, matey, look where the gulls won't. ...I mean, connecting you.
+-> exit
+:moon_reveal
+pirate: Ye caught me. There's no operator. There's only me and a great deal of rock.
+pirate: Ship came down in a crater, she did. Built a booth from the stern rail. Tell us the news?
+!moon_pirate_known = 1
+-> exit
+```
+
+### 1.45 Ravenhill, the Rookbys, the Coffee-Headed Man [CEC approved v33]
+```
+:ravenhill_tide
+prudence: Barnaby! The tide! The obituaries can wait, you'll be in them!
+barnaby: One more column, Prudence. The shipping news is extraordinarily gripping today.
+-> exit
+:rookby_pier
+major: Splendid creature. Ate a whole brigantine, you know. Spat out the cannon, of course; he's not a savage.
+hester: He only wants his mother. Don't we all, Alaric.
+-> exit
+:coffee_wake
+coffee: Drink up. It's always fresh. I don't know how either.
+!F_COFFEE = 1
+-> exit
+```
+**Cookie (Salvoltar) bark:** *"Seed for tokens, tokens for Salvoltar. He says my fortune's coming. Nine nights running."*
+
+### 1.46 Mr. Nimbus [CEC approved v33]
+```
+:nimbus_bench
+tobias: Hey. What's the bright idea?
+nimbus: I AM. I AM. I AM.
+tobias: WHAT?
+-> exit
+:nimbus_ask
+nimbus: Wanted: one fact. Seen, not said. Bring it, and I shall show you what it is.
+1 Offer something from the journal. -> nimbus_give
+2 What are you? -> nimbus_what
+3 Good day. -> exit
+:nimbus_what
+nimbus: I AM. A collector, sir. Of what is so.
+1 What is in your cloud? -> nimbus_cloud
+2 Never mind. -> nimbus_ask
+:nimbus_cloud
+nimbus: A board, sir. White. Thick. Write upon it a fact, and it draws itself in dots. Mind the fog at the edges; it is only the rumours leaving.
+-> nimbus_ask
+:nimbus_give
+nimbus: Item. A fact. Received with thanks. Observe.
+!nimbus_fact_n = +1
+-> exit
+:nimbus_rumour
+nimbus: Rumour. Declined. The fog has enough of those.
+-> nimbus_ask
+:nimbus_close
+nimbus: Three facts. Ledger closed. Good evening.
+!nimbus_eye_seen = 1
+-> exit
+```
+
+### 1.47 Rowena and the Watcher's overdue book [CEC approved v33]
+```
+:rowena_tally
+rowena: The Watcher? Overdue again. One Groten a day, and I chalk every one.
+1 Will he ever bring it back? -> rowena_back
+2 Can I pay it for him? -> rowena_pay
+3 Never mind. -> exit
+:rowena_back
+rowena: He brings it back every spring. Then he borrows it again before the ink on the stamp is dry.
+-> rowena_tally
+:rowena_pay
+rowena: You may. He'll only borrow it again. That's the whole of the law, dear.
+!watcher_tally_forgiven = 1
+-> exit
+:watcher_book
+watcher: I keep meaning to bring it back... and then the tide comes in.
+watcher: The old man is still out there... with his fish. I can't leave him alone in the fog.
+-> exit
+```
+
+### 1.48 Townsfolk T0: barks & pass-bys [CEC approved v34]
+
+Barks are 3–6 lines. Time codes: D = day, E = evening, N = night.
+
+**Jack Marlow** (Plaza → cliff path, D/E): "Three years out of Valparaíso and the cliff's still the only thing that sits still." / "Ship's bell in me head. Can't get it out." / "Fair wind tomorrow. Or none. Sea doesn't sign its letters." / "Top of the cliff, you can see the whole lie of the harbour."
+**Ned Barrow** (Tavern T2, E/N): "Rope burns heal. Pride don't." / "I've rounded the Horn twice, and this stool's the worst weather yet." / "Vespera waters the rum. Don't tell her I said." / "Mind the sea serpent pages. Half of 'em are true."
+**Barnaby** (barrel stool, N), singing: "*Oh the Groten's in the gutter and the gull is in the pie…*" / "*…and me heart is in the harbour, and I cannot tell you why…*" / "Everyone sing! No? Suit yourselves." / "Last verse is the saddest. I forget it every time."
+**Terrific Lynn** (behind the bar, on the barmaid model; matches v33 §1.41), barks: "Uff da, elbows! Plates coming, ja?" / "Two for the corner, one for the clown, none for the man who stares." / "Only two plates dropped tonight. Terrific!" / "Cookie says the stew is lively. I say nothing. Jelly Joy?"
+**Peg** (pot-girl, unseen behind the kitchen door R2.06k, voice only): "Back door's for kitchen, sir, not for ghosts." / "Lynn! Clean pots!"
+**Brisket / Saveloy / Chuckles / Gristle** (MEAT party, Arcade), pooled: Brisket "Ocean Nuggets! From the ocean! Mostly!" / Saveloy "Three years with the company and I've never once seen a cow." / Chuckles "I laugh on the hour. It's in the contract." / Gristle "...I wanted to be a lighthouse keeper." / Gristle "Do you ever wonder what's *in* the Angel Wings?"
+**Scuttle / Carapace / Hermitage** (Bureau of Sand): Scuttle "Form 7-C, sideways please." / Carapace "Fees are payable in Groten, shells, or tears." / Hermitage "I moved desks. I moved shells. Same thing." / Scuttle "Sunday surf lesson is cancelled. Tide filed a complaint."
+**Old Crowther** (Tavern, plaid, E): "MEAT Clown's from the moon. I've said it for years." / "Cutlets don't have bones. Fish have bones. Think about it." / "My father saw the Overland go under. Said it *waved*."
+**Hob Rookwood** (Tavern, green hood): "Cold out. Colder in, if you sit near the Professor." / "I knit my own scarves. The stripes are a map. Of nowhere." / "Hood stays up. My ears are shy."
+**Bosun Scaldcrow** (Pier 3, D): "Orange a day keeps the gums in the face!" / "Lost three teeth to the Finkman's prices. Worth it." / "Peel? Throw it to the gulls. They're scurvy-proof, the devils."
+**Tam Dawlish** (Tavern, N): "TO THE HARBOUR!" / "Another round! On Ned! Ned's paying!" / "I'm not shouting, the room's quiet."
+**Dental Doc** (pier planks, early D): "Open wide, Pier Three." / "Plaque in the third plank. Barnacle decay. Shameful." / "Floss with rope, rinse with tide."
+**Chester Pockett** (Pier 3 end, E): plays; between tunes: "Harmonica's got two voices. One for the sea, one back." / "Requests? I only know the ones the fog likes."
+**Count Sipula** (night pier): "Good evening. Do you know your blood type? Purely conversational." / "I'm an *accountant*. Of sorts." / "The garlic stall shuts at six. A mercy."
+**Mister Tuxford** (penguin cobbler): "Seashell soles, size gull." / "Gulls never pay. They just *leave*." / "Hold still, sir, I'm measuring your shadow."
+**Wobblesworth** (jellyfish janitor, Arcade after close): "*Mop… mop… sting… mop.*" / "Don't step there. That's me." / "Salvoltar leaves crumbs. Crystal crumbs."
+**The Rook Creek Boys** (UNO table): "Draw four, partner." / "That ain't a rule." / "It is in Grey Harbour."
+**Old Magpie Moss** (lamplighter, dusk route Plaza → pier): "Lamp's lit. Fog's welcome." / "Forty-one lamps. Forty, some nights. The forty-first won't take a flame." / "I light, you wander, the Watcher watches. Fair division." (*ties to the Alley: the unlit lamp is the Alley mouth.*)
+**Mrs. Grackle** (window above the Times, D/E, heard not walked to): "I *saw* that." / "Mr. Thorne's at the board again. Fourth time today." / "That child's talking to the sea again."
+**Market crowd / dockers chorus:** "Mind your back!" / "Fresh mackerel, fresh-ish cod!" / "Two shells and a promise." / "Who's that tall fellow in grey?"
+
+**Pass-by exchanges (NPC to NPC):**
+1. *Plaza, D:* **Ned Harrow:** "Quay fee's up again, Mr Thorne." **Thorne:** "The ledger rises like the tide, Mr Harrow. I merely record it." **Harrow:** "Tide goes *down* sometimes."
+2. *Market, D:* **Martha Pell:** "Elsie! Shoes on!" **Elsie:** "The sand likes my feet better, Mama."
+3. *Tavern, N:* **Barnaby** (singing) … **Ned Barrow:** "Barnaby, I'll pay you to stop." **Barnaby:** "That's how I *earn*, Ned."
+4. *Pier 1, E:* **Tobias Wren:** "Anything, Abel?" **Abel Crane:** "Net came up heavy and empty. Same as my pockets." **Tobias:** "That's not possible." **Abel:** "Harbour don't care what's possible."
+5. *Plaza, E:* **Magpie Moss:** "Evening, Mrs. Grackle." **Mrs. Grackle** (from the window): "You missed one." **Moss:** "I always miss that one."
+6. *Arcade party:* **Gristle:** "Do you think the boss is real?" **Chuckles:** "Ha. Ha. Ha. (hourly)." **Mortadella:** "Smile, gentlemen, guests."
+
+---
+
+
+### 1.49 Townsfolk T1 exchanges [CEC approved v34]
+
+```
+:tobias_wren
+tobias: You're the fellow on the bench at dawn. Old Tobias says you don't sleep.
+1 "Old Tobias?" -> tw_name
+2 "Any luck?" -> tw_luck
+:tw_name
+tobias: No kin. Two Tobiases in one harbour, that's all. He got the bench. I got the cold end of the pier.
+-> exit
+:tw_luck
+tobias: Line went taut last night and sang. Like a bow on a fiddle. Then nothing.
+-> exit
+```
+```
+:ned_harrow
+ned_h: Porterage is a penny, mister. Fees is another penny. Breathing's free, for now.
+1 "Who sets the fees?" -> nh_fees
+:nh_fees
+ned_h: Thorne writes 'em. Somebody higher signs 'em. Nobody I've ever seen.
+!heard_fee_signer = 1
+-> exit
+```
+```
+:pip_doyle
+pip: Times! Times! Read all about it, sir, half a Groten, the sea serpent's on page two again!
+1 Buy a paper -> pd_buy
+2 "What isn't in the paper?" -> pd_secret
+:pd_buy
+pip: Ta! (whispers) There's a misprint on the back. Always is. Somebody puts 'em there.
+-> exit
+:pd_secret
+pip: The bits Mr. Pages cuts out. I sweep 'em up. Miss Jay buys 'em off me.
+!heard_jay_scraps = 1
+-> exit
+```
+```
+:silas_quill
+silas: Find the lady, friend. One Groten to play.
+1 "I'll watch first." -> sq_watch
+:sq_watch
+silas: Watchin's the dearest game of all. ...You've been at it a long while, I'd wager.
+watcher: ...Longer than cards.
+-> exit
+```
+```
+:dozy_dan
+dan: (snoring)
+1 Leave him -> exit
+2 (with the Coffee-Headed Man nearby) -> dd_wake
+:dd_wake
+dan: — WHA. Whose turn? Did the whale come back?
+dan: ...Dreamt I was a net. Everyone kept walking through me.
+-> exit
+```
+```
+:mortadella
+mortadella: Name, please, for the sign-in book. Company policy. Everyone signs.
+1 Sign "The Watcher" -> mo_sign
+:mo_sign
+mortadella: Lovely. You're the second Watcher tonight. The other one signed in grey ink.
+-> exit
+```
+```
+:pinchley_nipper
+pinchley: Lunch is twelve to twelve-oh-four.
+nipper: Twelve-oh-five if the gulls are kind.
+watcher: ...And if they are not?
+pinchley: Then it's a form.
+-> exit
+```
+```
+:kit_jackdaw
+kit: Hold still, sir, that's it. (click) ...Odd. You've come out a little behind yourself.
+1 "Behind?" -> kj_behind
+:kj_behind
+kit: Like the camera was late. Father says the chemicals are cheap. Sisters say it's you.
+-> exit
+```
+```
+:mr_chough
+chough: Anemones, sir. They glow when you tell them the truth. Watch. "I am handsome." ...See? Dark.
+1 "I have been here a long time." -> mc_true
+:mc_true
+chough: (the tank lights softly) ...Well. That's a sad one. No charge for that one.
+-> exit
+```
+```
+:brother_corvin
+corvin: The barnacles chose me. It is rude to refuse a gift that holds on so.
+watcher: ...I understand that better than you'd think.
+-> exit
+```
+```
+:jack_lumber
+lumber: Ark's for when the fog becomes water. It's halfway already, you can smell it.
+1 "How many animals?" -> jl_count
+:jl_count
+lumber: Two of everything, and one Watcher. You're a kind of animal. No offence.
+-> exit
+```
+```
+:mail_pelican
+pelican: (opens beak; a letter, damp, addressed "To Whoever Sits Here")
+1 Take it -> mp_take
+:mp_take
+!J_pelican_letter = 1
+watcher: (reading) ...Unsigned. Only, "Thank you for the bench."
+-> exit
+```
+
+---
+
+
+### 1.50 Townsfolk T2 trees [CEC approved v34]
+
+**Abel Crane:** old, slow-spoken, grieving a brother lost in the '72 blow. He mends nets at dawn. *Payoff:* a rumour of the "net that came up dry".
+```
+:abel
+abel: Morning. Or what passes.
+1 "You mend early." -> ab_mend
+2 "The net?" -> ab_net
+:ab_mend
+abel: Holes don't wait. Neither did my brother. Went out in the 'seventy-two blow and the sea kept him.
+-> ab_net
+:ab_net
+abel: Last week it came up full of dry sand. Dry, mind. From forty fathom.
+1 "Where did you cast?" -> ab_where
+2 Say nothing -> ab_quiet
+:ab_where
+abel: Off the stagecoach end. Where the wheel ruts go into the water.
+!rumour_dry_net = 1
+-> exit
+:ab_quiet
+abel: ...You listen like he did. Go on. Sea's got enough talkers.
+-> exit
+```
+
+**Mrs Martha Pell:** brisk fishwife and laundress who hears everything over the washtub. Fond of Elsie, frightened by what the girl says. *Payoff:* gossip that points to Thorne.
+```
+:martha
+martha: Mind the sheets, they're cleaner than you. What d'you want, tall and grey?
+1 "News?" -> mp_news
+2 "Your daughter." -> mp_elsie
+:mp_news
+martha: Mr Thorne's collars come back with fog on them. Fog! Who gets fog on a collar indoors?
+!rumour_thorne_fog = 1
+-> exit
+:mp_elsie
+martha: She says things. True things, sometimes, and that's worse. Says a girl lives in the waves and wants her moon back.
+1 "Do you believe her?" -> mp_believe
+:mp_believe
+martha: I believe in soap. ...And I keep a lamp in her window. Just in case.
+-> exit
+```
+
+**"One-Hook" Harker:** a pirate captain gone soft; he paints his old battles on beer mats. *Payoff:* he points to the tavern painting easter egg.
+```
+:harker
+harker: Sit, sit. You've the look of a man who's lost a ship.
+1 "Only time." -> hk_time
+2 "Tell me about the hook." -> hk_hook
+:hk_time
+harker: Worse than a ship. Ships you can raise.
+-> exit
+:hk_hook
+harker: A shark took the hand. A Bureau-Crab took the fee for the paperwork. I don't know which I hate more.
+1 "Your mats?" -> hk_mats
+:hk_mats
+harker: Every battle I lost, painted as won. The one over the hearth? That's mine. Look at the sky in it. Wrong moon.
+!harker_wrong_moon = 1
+-> exit
+```
+
+**Old Jory:** one eye, and a glass eye he swears "sees fog-things." Dry and wry. *Payoff:* the glass eye shows Echo silhouettes in the Alley; flavour only, never required.
+```
+:jory
+jory: Don't stare at the glass one. It stares back.
+1 "What does it see?" -> jo_sees
+2 "How did you lose the eye?" -> jo_lost
+:jo_lost
+jory: Bet it on a hand of cards with Silas Quill's grandfather. Quills never lose. Remember that.
+-> exit
+:jo_sees
+jory: Fog-things. Hoods in the Alley that aren't there when I look with the real one.
+1 "May I borrow it?" -> jo_borrow
+:jo_borrow
+jory: For a night. Hold it to the Alley lamp, the dead one. Bring it back or I'll haunt you, and I've practised.
+!I_jory_eye = 1
+-> exit
+```
+
+**The Widow Ravensworth:** in black, with a feathered hat; she hands the Watcher a black rose. She may be a ghost; never confirmed. She remembers rather than performs, like the Watcher. *Payoff:* the rose (I.black_rose) shows a tide time in the journal.
+```
+:widow
+widow: You're late. ...No. I'm early. One of us is always the wrong year.
+1 "Have we met?" -> wi_met
+2 Take off your hat -> wi_hat
+:wi_hat
+widow: Manners. They used to be everywhere. Like lamplight.
+-> wi_met
+:wi_met
+widow: On this beach. Many times. You never stay to the end of the sentence.
+1 "Then finish it." -> wi_finish
+:wi_finish
+widow: (she presses a black rose into your hand) ...When it opens, the tide is right.
+!I_black_rose = 1
+watcher: ...(the petals are closed, cold as a stone)
+-> exit
+```
+
+**The Pale Child:** seen in the surf on moonlit nights, pointing at the Moon. Says almost nothing. Only Elsie can coax her in (see T3).
+```
+:pale_child
+pale_child: (points at the Moon)
+1 Look up -> pc_look
+:pc_look
+watcher: ...The Moon. And something missing beside it.
+-> exit
+```
+
+---
+
+
+### 1.51 Townsfolk T3 chains [CEC approved v34]
+
+#### 4a. Mr Josiah Thorne: the ledger that adds itself
+A shipping agent and harbour-office clerk: precise, polite, with a secret appetite for gossip. His ledger at the harbour master's board shows crates to "P.C. Research" arriving *before* the ships that carry them. He is frightened, not villainous.
+```
+:thorne
+thorne: Mr... Watcher. Bills of lading, manifests, fees. Is your business any of those?
+1 "Gossip." -> th_gossip
+2 "The fees." (needs heard_fee_signer) -> th_fees
+:th_gossip
+thorne: (a small, guilty smile) I couldn't possibly. ...Mrs Grackle saw the Professor buy two pounds of Jelly Joy.
+-> exit
+:th_fees
+thorne: I write what I'm sent. The signature's a stamp. A raven, or a crow. One can never tell them apart.
+1 Show I.pages_memo -> th_memo
+:th_memo
+thorne: "Harbour Calm Trial"... Oh dear. Those crates. They're entered in *my* hand. I don't remember writing them.
+!thorne_shaken = 1
+-> exit
+```
+(Puzzle rows: PUZZLES.md P2.212–219.)
+**Fairness:** all three dates are on the board and the ledger, side by side, no external knowledge. **Payoff:** Thorne quietly hands over a duplicate page (`I.thorne_page`) that feeds the Pages papers chain. Optional; no soft-lock.
+
+#### 4b. Elsie Pell: the child who sees
+She is nine, collects shells, and says true things nobody wants to hear. She can see the Pale Child and talk to her.
+```
+:elsie
+elsie: You've got two birds and no shadow at noon.
+1 "Who told you that?" -> el_who
+2 "What are you collecting?" -> el_shells
+:el_who
+elsie: Nobody. I just look properly. Grown-ups look *quickly*.
+-> el_shells
+:el_shells
+elsie: Moon shells. The girl in the waves wants one for each night it was gone.
+1 "How many?" -> el_count
+:el_count
+elsie: Seven. I've got four. The rest are where the lamp won't light.
+!elsie_quest = 1
+-> exit
+```
+(Puzzle rows: PUZZLES.md P2.212–219.)
+The shells glint visibly; each is signposted by Elsie ("where the lamp won't light", "where the trees listen", "where the phone sleeps"). **Ending stays open:** the Pale Child is never explained.
+
+#### 4c. Miss Augusta Jay: the stringer
+A young freelance writer in a newsboy cap and trench, with a satchel. She files "Complaints" for the Times and buys Pip's scraps of the paragraphs Pages cut. Quick, ironic, brave.
+```
+:augusta
+augusta: Augusta Jay, Grey Harbour Times. Unofficially. They print me when I'm right and blame me when I'm early.
+1 "Pip says you buy scraps." (needs heard_jay_scraps) -> aj_scraps
+2 "What do you write?" -> aj_write
+:aj_write
+augusta: Complaints. People tell a complaint the truth faster than a priest.
+-> exit
+:aj_scraps
+augusta: Cut columns. Pages' office trims every edition at midnight. I'm piecing one together. Missing the middle.
+1 Offer I.thorne_page -> aj_page
+:aj_page
+augusta: ...That's the middle. Oh, that's the *middle*. Listen for the radio tonight. I've a friend on the band.
+!jay_column_whole = 1
+-> exit
+```
+(Puzzle rows: PUZZLES.md P2.212–219.)
+
+#### 4d. The Merriweathers and the Grey Fedora: the waltz at Pier 3
+A couple waltz at the pier end, with no music audible, on fog nights. A pale man in a grey fedora watches them, never moves, and is gone if you look away. The Merriweathers were married on the pier the night the band stopped at a quarter past nine. The Fedora is unnamed in canon; I keep it as a title. He mirrors the Watcher without being him, and that is left unresolved for Act 3.
+```
+:merriweathers
+mr_merri: Do forgive us. We can't stop until the band does.
+mrs_merri: And the band stopped long ago, dear.
+1 "What band?" -> mw_band
+:mw_band
+mr_merri: The pier orchestra. Quarter past nine. Every clock in town agrees, except the one that matters.
+!heard_0915 = 1
+-> exit
+```
+```
+:fedora
+fedora: (does not turn) ...You also stand very still.
+watcher: ...It is how I remember things.
+fedora: I am how they remember *you*.
+-> exit
+```
+(Puzzle rows: PUZZLES.md P2.212–219.)
+(0915 is unused; existing channels include 0606, 0842, 0888 and 1920.)
+
+
+### 1.52 v34b answers: names, the Widow, the Grey Fedora [CEC approved v34]
+
+**Name disambiguation (in-game names kept, as they are) [CEC v34b]:**
+- **Tobias Wren:** young pier fisherman. He is not Old Tobias (the bench man) and no kin to Wren of the coach troupe. His own line already says so (`:tobias_wren`).
+- **Ned Harrow** is the quay porter (outdoors, fees). **Ned Barrow** is the Tavern sailor (indoors). Two Neds; the townsfolk confuse them on purpose. One optional bark for Harrow: "Barrow's the one with the stool. I'm the one with the back."
+- **Barnaby** (the singing patron) is a regular called just "Barnaby." He is not Barnaby Ravenhill, and nobody uses a surname for him.
+- **Silas Quill** is the card-sharp. Silas the fisherman and Silas the cooper (1846) are different men; "Silas is a harbour name," says Jory.
+
+**The Widow Ravensworth [CANON v34b]:** she IS the canon "ghost woman with a black rose" (CITIZENS.md). In-world, her ghost status stays **unconfirmed**: no NPC states it and no item proves it.
+
+**The Grey Fedora: concept [PROPOSAL, invented per CEC v34b]:** he is the harbour's **Keeper of Unfinished Moments**. Wherever something on the pier was left half-done (a dance, a goodbye, a sentence), he stands and keeps it, so that it isn't lost. He doesn't haunt it; he holds its place, like a finger in a closed book. When a moment is finished, he lets it go and tips his hat. He is not the Watcher and not PSY-CORP, and he has no tie to the Echoes. He is simply very old, and patient in a different way. Act 3 stays open: nobody learns who keeps *his* place.
+```
+:fedora_after
+fedora: ...They finished. Thank you. I have held that quarter past nine for a long time.
+watcher: ...And what do you hold now?
+fedora: A sentence on the beach. A woman with a rose began it. You never stay to the end.
+-> exit
+```
+**Payoff hint:** after P2.219 he leaves a grey hatband on the Pier 3 rail (`I.fedora_band`, journal only). It is stitched with a single word, *"Later."* That word quietly links him to the Widow's unfinished sentence (`:wi_met`), and it is left unresolved for Act 3.
+
+
 ### 1.27 Tourists (baseline regulars + waves 1–5) [PROPOSAL v26c]
 *Baseline tourists (every 3rd Day from Act 1) keep the canon barks in §2 (Jelly Joy, Pier 3); the lines below arrive with each wave.*
 - Parasol lady (wave 1): *"Is the ghost included in the tour price?"* / *"I was told the sea here was quaint. It's rather busy."*
@@ -1179,6 +1690,20 @@ Each `T_DAY_n`, 1–2 NPCs (bench, Tavern, Pier 3, Market) read the Times; Eye o
 | H44 | **Gulls Spell "STAY" Over Harbour; Mayor Takes Credit** | `W_` random sky day | filler | Folding The Fog 5 |
 | H45 | **Library Books Found "Annotated by Unknown Party"; Librarian Denies Using Black** | `J.marginalia_n` ≥ 10 | foreshadow | P2.181 note 30 |
 | H46 | **Stargazer Descends Lookout at Dawn "to Meet a Friend"; Friend Is Four Feet Tall** | `wren_vane_met` | reactive | Lookout telescope free at dawn |
+| H47 | **Sea Beast Sinks Pirate Brigantine off Pier 2; Crew Rowed Ashore "Unharmed but Insulted"** | `W_TENTACLE` (first) | reactive | Pier 2 crowds; Rookbys appear |
+| H48 | **Gentleman in Red Pays Gold for Seashells; Beach Economy Booms** (dateline: *"the morning after the fog"*, early clue) | `met_valiant` | reactive | +tourists collecting shells |
+| H49 | **Local Man Finishes Paper in Rising Tide; Sister "Not Speaking to Him"** | `ravenhill_saved` | reactive | Ravenhill reads ashore after |
+| H50 | **Marigolds Appear Overnight Across Town; Florist Credits "A Cold Draught"** | `town_flowers` | reactive (Act 3) | flower beds |
+| H51 | **Telephone Exchange Denies "Crater" Is a Real District** | `moon_pirate_known` | foreshadow | Act 3 seed |
+| H53 | **Dead Beach Telephone Rings at Midnight; Echoes Deny Everything** | `moon_line_beach` | reactive (Act 3) | Echoes avoid the beach booth |
+| H54 | **Gentleman in Red Seen Saluting the Fog; Silversliver "Dipped," Say Witnesses** | `valiant_silver_known` | reactive (Act 3 seed) | Silversliver nights draw a small crowd |
+| H55 | **Library Fine Reaches One Hundred Groten; Librarian "Delighted," Borrower "Still Reading"** | `watcher_tally_n >= 100` | filler (running gag) | Rowena's 100 line |
+| H52 | **Mr. Nimbus "Closes His Ledger" and Walks Into the Fog; Tobias Says He "Never Heard a Word"** | `nimbus_eye_seen` | reactive (Act 3 seed) | fog-night eye sighting |
+| H56 | **Pier Couple "Finally Sat Down," Says Lamplighter** | `radio_0915` + P2.219 | after P2.219 | Merriweathers [v34] |
+| H57 | **Harbour Ledger Dates "A Clerical Curiosity," Says Office** | `J.ledger_before_ships` | next morning | Thorne P2.213 [v34] |
+| H58 | **Child's Shell Collection "Complete"; Mother Relieved, Sea Quiet** | `J.pale_child_moon` | next morning | Elsie P2.215 [v34] |
+| H59 | **Column Reprinted in Full: "We Regret the Trim"** | P2.217 | next morning | Augusta Jay [v34] |
+| H60 | **Patron's Polaroids Show "Man Slightly Behind Himself"** | `kit_jackdaw` talked | ambient | Kit Jackdaw [v34] |
 | Tip | **Reader Reports Sea Serpent Near Pier 5** (any player tip, printed verbatim with one typo) | `tip_n_posted` | player | +2 tourists next wave |
 
 ---

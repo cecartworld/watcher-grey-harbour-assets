@@ -55,7 +55,9 @@ func _run() -> void:
 			if Vector2(p.x - h.x, p.z - h.z).length() < GHCliffFoliage.HOTSPOT_CLEAR: bad_hs += 1
 		if Vector2(p.x - s.face.x, p.z - s.face.z).length() > GHCliffFoliage.BAND + 0.4: bad_band += 1
 		if Vector2(p.x - GHCaveFoliage.CAVE_POS.x, p.z - GHCaveFoliage.CAVE_POS.z).length() < GHCliffFoliage.CAVE_CLEAR: bad_cave += 1
-		var g := sp.intersect_ray(PhysicsRayQueryParameters3D.create(p + Vector3(0, 6, 0), p + Vector3(0, -3, 0)))
+		var fol: Array[RID] = []
+		for fc in w.get_tree().get_nodes_in_group("gh_foliage_col"): fol.append(fc.get_rid())   # troupe screen = solid planting, not a prop
+		var g := sp.intersect_ray(PhysicsRayQueryParameters3D.create(p + Vector3(0, 6, 0), p + Vector3(0, -3, 0), 0xFFFFFFFF, fol))
 		if g.is_empty() or String(g.collider.name) != "GH_COL_Land": bad_body += 1
 	ok(bad_hs == 0, "clear of every hotspot + walk-to spot (%d hits)" % bad_hs)
 	ok(bad_body == 0, "never on stairs, buildings or props, only open land (%d)" % bad_body)
