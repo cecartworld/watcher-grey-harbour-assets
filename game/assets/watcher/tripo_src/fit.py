@@ -1,6 +1,6 @@
 import bpy, bmesh, math, numpy as np, mathutils, json, sys
 from mathutils import Vector, Quaternion
-W='/workspace/harbour-finish/tripo/watcher/work/'
+W='/workspace/harbour-finish/watcher-look/work/'
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath="/workspace/harbour-tripo-wt/game/assets/watcher/watcher-game.glb")
 arm=bpy.data.objects["Human.rig_export"]
@@ -22,6 +22,9 @@ M=mathutils.Matrix.Translation((0,0,SOLE))@mathutils.Matrix.Scale(s,4)@mathutils
 tr.data.transform(M); tr.parent=None; tr.matrix_world=mathutils.Matrix.Identity(4)
 bpy.data.objects.remove(root)
 tr.name="WatcherTripo"; tr.data.name="WatcherTripo"
+# weld the Tripo import's UV-seam vertex splits first (UVs stay per-loop): v3 decimated + smoothed ~200 loose islands,
+# which pulled every seam apart into see-through cracks (14.5k open edges on LOD0 = the black/background blotches in game)
+bm=bmesh.new(); bm.from_mesh(tr.data); nv=len(bm.verts); bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=1e-5); print("WELD",nv,"->",len(bm.verts)); bm.to_mesh(tr.data); bm.free()
 co=np.array([v.co[:] for v in tr.data.vertices])
 # old rest mesh points
 dg=bpy.context.evaluated_depsgraph_get()
@@ -153,7 +156,7 @@ for o in (lod0,lod1): o.data.materials.clear(); o.data.materials.append(mat)
 # cleanup scene objects not exported
 for o in [tr,srcj,tmp]+olds: bpy.data.objects.remove(o)
 bpy.ops.wm.save_as_mainfile(filepath=W+'watcher_tripo_rigged.blend')
-out='/workspace/harbour-tripo-wt/game/assets/watcher/'
+out='/workspace/harbour-finish/watcher-look/work/out/'
 for keep,fn in ((lod0,'watcher-tripo.glb'),(lod1,'watcher-tripo-lod1.glb')):
     other=lod1 if keep is lod0 else lod0
     other.hide_set(True); keep.hide_set(False)

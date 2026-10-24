@@ -16,13 +16,25 @@ const LOOK := {
 	"male_casualsuit01": [Color(0.30, 0.30, 0.32), 1.0, 1.1, 0.0, false, true],
 	"shoes03": [Color(0.20, 0.20, 0.20), 1.0, 1.0, 0.0, false, true],
 	"short02": [Color(0.92, 0.92, 0.92), 1.0, 0.8, 0.0, false, true],
-	"WatcherTripoMat": [Color(0.74, 0.74, 0.76), 0.6, 1.0, 0.0, false, true],   # Tripo v3 single-atlas body (harbour-finish-watcher-tripo)
+	"WatcherTripoMat": [Color(0.86, 0.83, 0.78), 0.3, 0.9, 0.0, false, true],   # Tripo single-atlas body (v3 mesh, coat A; v4 weld re-fit)
 	"Human.body": [Color(0.95, 0.95, 0.95), 1.0, 0.5, 0.0, false, true]   # CEC 16 Oct: paler grey skin, no stubble (blurred mip + lifted darks), creases kept
 }
 
-## Native crown-to-sole span of watcher-game.glb (mesh AABB: y -0.0281 .. 1.9255).
+## Native crown-to-sole span of watcher-game.glb; watcher-tripo.glb is fitted to the same span (mesh AABB: y -0.0281 .. 1.9255).
 const NATIVE_SPAN := 1.9255 + 0.0281
 const NATIVE_SOLE := -0.0281
+
+## Tripo mesh variant of the ink shader, drawn in the transparent pass AFTER the full-screen ink_v6 quad
+## (render_priority -128 reads the opaque depth): ink_v6's depth-crease lines fire all over the dense ~15k-tri
+## Tripo cloth and turn the coat into black scribble. His own toon bands + hatch and the canvas ink's luminance
+## lines (outline) still ink him. Built once from the same shader source, so the two never drift.
+const OVER_INK := false   # v4 welded mesh inks cleanly under ink_v6; flip to true to draw him after the ink pass
+static var _over: Shader
+static func _over_shader() -> Shader:
+	if _over == null:
+		_over = Shader.new()
+		_over.code = SHADER.code.replace("render_mode ", "render_mode depth_draw_always, ").replace("\tROUGHNESS = 1.0;", "\tROUGHNESS = 1.0;\n\tALPHA = 1.0;")
+	return _over
 
 static func apply(watcher: Node3D) -> void:
 	var model := watcher.get_node_or_null("Model") as Node3D
@@ -51,9 +63,19 @@ static func _restyle(n: Node) -> void:
 				sm.set_shader_parameter("contrast", d[2])
 				sm.set_shader_parameter("rib", d[3])
 				sm.set_shader_parameter("rib_vertical", d[4])
-				if k == "WatcherTripoMat":   # Tripo atlas has baked dark creases: lift + soften so ink_v6 dark-hatching doesn't speckle the coat
-					sm.set_shader_parameter("floor_l", 0.42)
-					sm.set_shader_parameter("skin_lod", 1.5)
+				if k == "WatcherTripoMat":
+					if OVER_INK: sm.shader = _over_shader(); sm.render_priority = 1
+					# v4 look (mesh re-fit welded, no open seams): fog-bone coat keeps a little colour (desat 0.3), no blurred
+					# mip, local-average speck floor clears baked crease flecks, smooth wrap light + camera-facing normals
+					# (Tripo winding/normals are mixed), softened self-shadow and hatch so folds stay grey, not black.
+					sm.set_shader_parameter("floor_l", 0.14)
+					sm.set_shader_parameter("hatch", 0.18)
+					sm.set_shader_parameter("band_mid", 0.74)
+					sm.set_shader_parameter("band_dark", 0.5)
+					sm.set_shader_parameter("soft", 1.0)
+					sm.set_shader_parameter("two_sided_normal", true)
+					sm.set_shader_parameter("self_shadow", 0.6)
+					sm.set_shader_parameter("speck_floor", 0.8)
 				if k == "Human.body":
 					sm.set_shader_parameter("floor_l", 0.72)
 					sm.set_shader_parameter("skin_lod", 3.0)

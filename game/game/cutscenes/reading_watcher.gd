@@ -7,7 +7,7 @@ extends Node3D
 ## Poses are set bone by bone on this copy (aim each bone at a target direction): SEATED (hips/knees bent) or
 ## STANDING, both with the arms brought in so both hands hold the book in front of the chest.
 
-const MODEL := preload("res://assets/watcher/watcher-game.glb")
+const MODEL := preload("res://assets/watcher/watcher-tripo.glb")   # same Tripo v3 mesh + 53-bone rig as the pier Watcher (main.tscn)
 const SEAT_PELVIS_ABOVE_SEAT := 0.12
 
 var skel: Skeleton3D
