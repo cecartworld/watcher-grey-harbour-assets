@@ -1698,6 +1698,40 @@ watcher: ...A waiting room. ...Everyone here was waiting for something. ...I kno
 -> exit
 ```
 
+### 1.56 v37: corvids, posies, Nevermore [CEC approved v37]
+*Nevermore: the Times' name for the stranded squid (after the poem; the corvid name for an unnamed thing).*
+```
+:rummage_posy
+rummage: (sniffs, goes quiet) My ship had a garland on her figurehead. Sweet peas.
+rummage: Whoever's sailing her now let them die, I'd wager. A nose for a bargain, never for a bloom.
+!rummage_garland = 1
+-> exit
+:crumb_posy
+crumb: Marigolds. (writes) "One posy, received. Owed: one kindness." There. It's in the Magpie Book now.
+-> exit
+:corbie_posy
+corbie: I sweep up petals every morning. Nobody ever handed me one whole.
+-> corbie_swept
+:widow_forgetmenot
+ingrid: Vergissmeinnicht. Forget-me-not.
+widow: ...I tried. It didn't take.
+-> exit
+:cart_day_barks
+thorne: Hm. Ledger balances better near the marigolds.
+tourist: Is the smell included in the tour price?
+-> exit
+:surfers_squid
+big_dune: Whoa. A squid? On the sand? Not cool, little dead dude. Not cool at all.
+big_dune: Paddle easy, big lady. Tide's got you now.
+kelpie: (giggling) She waved! Did you see? Eight times!
+mossback: Ten, little sister. Squid have ten.
+!surfers_squid = 1
+-> exit
+:watcher_nevermore
+watcher: ...Nevermore. ...She said that about the beach, I think. ...Not about us.
+-> exit
+```
+
 ## 1A. Grey Harbour Times headlines (newspaper system, W_PAPER_n) [PROPOSAL v26b]
 Each `T_DAY_n`, 1–2 NPCs (bench, Tavern, Pier 3, Market) read the Times; Eye over the shoulder to read it (`J.headline_n`). Priority: newest unlocked reactive headline first, else a foreshadow headline, else filler. Player tips (P2.115) take the next Day's slot.
 | # | Headline | Flag (REQ) | Type | NPC chatter / effect |
@@ -1763,6 +1797,8 @@ Each `T_DAY_n`, 1–2 NPCs (bench, Tavern, Pier 3, Market) read the Times; Eye o
 | H59 | **Column Reprinted in Full: "We Regret the Trim"** | P2.217 | next morning | Augusta Jay [v34] |
 | H60 | **Patron's Polaroids Show "Man Slightly Behind Himself"** | `kit_jackdaw` talked | ambient | Kit Jackdaw [v34] |
 | H61 | **Ghost Taps Out Interview; Editor Demands Byline** | telegraph returned to the Times (P2.221) | reactive | Magdalene Corvus [v36] |
+| H62 | **Clinicians Routed at Fountain; Crows Decline Comment** | P2.229 | reactive | Old Hoodie [v37] |
+| H63 | **Crows Clear Beach, Squid Clears Off; Visitors' Polaroids 'Mostly Tentacle'** | `squid_freed` | reactive | Nevermore [v37] |
 | Tip | **Reader Reports Sea Serpent Near Pier 5** (any player tip, printed verbatim with one typo) | `tip_n_posted` | player | +2 tourists next wave |
 
 ---
