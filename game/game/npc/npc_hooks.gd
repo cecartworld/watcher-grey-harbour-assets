@@ -126,6 +126,7 @@ static func attach(world: Node3D) -> Array:
 	if GHCarnivalPier.enabled(): GHCarnivalPier.attach(world)   # CEC 23 Oct: Act 3 Ferris wheel + carnival slots on the Middle pier (hidden until Act 3)
 	if GHAlleyMood.enabled(): GHAlleyMood.attach(world)   # CEC 22 Oct: Grey Harbour Alley + Woods mood (art only: pines, fog, glow, Times scraps)
 	if GHBillboardRadio.enabled(): GHBillboardRadio.attach(world)   # CEC 22 Oct: MEAT Clown billboard + Vane's Aetherphone (art only)
+	if GHBenchCorner.enabled(): GHBenchCorner.attach(world)   # CEC 23 Oct: rough bench corner by the beach booth (reading bench, branch booth + gulls, late-fine crab, mail stork)
 	var buoy = main.get_meta("layout_buoy") if main.has_meta("layout_buoy") else null
 	if buoy and buoy.get("sirena"):
 		made.append(sirena_hook(world, buoy))
