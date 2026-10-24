@@ -397,6 +397,10 @@ Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript befor
 | Grey Harbour Halt clock stopped at 9:15 [v36] | CEC v36 | FL (echoes the Merriweathers' waltz) | R2.16 prop |
 | Departure board platform chalked "Later" [v36] | CEC v36 | FL (Fedora nod) | R2.16 prop |
 | Unpunched third-class tickets, no year [v36] | CEC v36 | FL | R2.16 drawer |
+| Pinball tilt card reads "Ingredients: yes." [v38] | CEC v38 | FL | R2.05 pinball |
+| Ring the Bell sign tops out at WATCHER [v38] | CEC v38 | FL | R2.05 |
+| Tin gull hits set the roof gulls squawking [v38] | CEC v38 | FL | R2.05 |
+| Salvoltar: "BEWARE THE MAN WHO COUNTS IN FORTY-THREES." [v38] | CEC v38 | FL (no answer) | R2.05 slip |
 
 ---
 

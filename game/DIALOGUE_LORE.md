@@ -1732,6 +1732,71 @@ watcher: ...Nevermore. ...She said that about the beach, I think. ...Not about u
 -> exit
 ```
 
+### 1.57 v38: the Arcade and the Kraken Claw [CEC approved v38]
+Salvoltar's slips (P2.238; after the canon first slip): SALVOLTAR SEES A SONG WITH A LIGHT IN IT. PLAY IT, AND BE TIPPED. / FEED THE BLACK-COATED BANKERS. THEY PAY INTEREST IN BUTTONS. / WHAT GOES OUT WITH THE TIDE COMES IN WITH IT. MIND THE LINE AT DAWN. / A LADY HAS LOST HER HEART. IT IS SILVER, AND IT HAS A HINGE. / THE WIRE IS FOR NEWS. BE NEWS. / A MAN IN A FISH IS OWED A FLOWER. / KEEP SHUT, SAYS THE DOOR. KEEP LOOKING, SAYS SALVOLTAR. / YOUR FORTUNE IS COMING. SALVOLTAR IS NOT RESPONSIBLE FOR ITS ARRIVAL TIME. / BEWARE THE MAN WHO COUNTS IN FORTY-THREES. / TOMORROW WILL BE MUCH LIKE TODAY, BUT WETTER.
+```
+:dorcas_counter
+dorcas: Tickets on the counter, love, prizes on the shelf, and never the twain shall meet till I've counted.
+1 The locket on the top shelf? -> dorcas_locket
+2 Any work going? -> dorcas_errand
+-> exit
+:dorcas_locket
+dorcas: That? Bird brought it in. Traded it for a button. Best bargain I ever made, and the worst for somebody.
+-> exit
+:dorcas_errand
+dorcas: Sweep the skee lanes and I'll stand you five. Once a Day, mind. I count.
+!dorcas_errand_done = 1
+-> exit
+:vespera_locket
+vespera: Dropped my gran's locket on the Plaza. Gone before I'd turned round. Silver, with a hinge.
+revenant: Silver, with a hinge. ...Like she said.
+-> exit
+:vespera_locket_return
+vespera: (opens it) Gran. Behind this very bar, when it was the old Tavern. She always said the best bottle was under the third board from the till.
+vespera: Your grog's on the house. For good.
+!locket_returned = 1
+-> exit
+:rowena_plush
+rowena: Eight arms and not one overdue book. A model citizen.
+-> exit
+:rummage_plush
+rummage: That's me house! Smaller. Cleaner.
+-> exit
+:ingrid_kelp
+ingrid: Seegras! Under marigolds, it is magic.
+-> exit
+:crowther_bark
+crowther: Haven't dreamt in a month. Not since that jar off the Professor's table.
+crowther: Lie down, shut my eyes, and... nothing. Like a theatre with the curtain nailed.
+crowther: MEAT Clown's from the moon. I'd dream about it, if I could.
+-> exit
+:crowther_helmet
+crowther: PSY-CORP made it, so it's wicked. But it's wicked in my favour.
+!crowther_helmet = 1
+-> exit
+:crowther_dream
+crowther: I dreamt I was in the queue at the Professor's table. Mr Thorne was ahead of me.
+crowther: He drank his jar, and the Professor put a pen in his hand and moved it for him. Crates. Dates. Signed.
+crowther: Thorne never knew.
+!J.crowther_dream = 1
+-> exit
+:thorne_slate
+thorne: There was something. Important. Tuesday, possibly. Or a Tuesday-shaped Thursday.
+thorne: (writes) WIND THE HARBOUR CLOCK. FEED THE CAT (WHAT CAT?). OPEN THE PLAN CABINET FOR THE GENTLEMAN WITH THE LIGHT.
+!thorne_list = 1
+-> exit
+:thorne_plan
+thorne: The cabinet. Yes. Here: the old survey. Rails under Pier 1, if you can credit it.
+!I.pier_plan = 1
+1 (with J.crowther_dream) -> thorne_plan_dream
+-> exit
+:thorne_plan_dream
+thorne: If my hand signed for crates, it can sign for the truth. Ask me again after the procession.
+-> exit
+```
+Bottle note (P2.251, old green glass): *"Pier 3, a quarter past nine. If the band has stopped, I shall hum. Bring your dancing shoes, Albert, and leave your pocket watch at home. Your E."*
+Ring the Bell sign: WEAKLING · FAIR · MANLY · WATCHER. Pinball tilt card: "Ingredients: yes."
+
 ## 1A. Grey Harbour Times headlines (newspaper system, W_PAPER_n) [PROPOSAL v26b]
 Each `T_DAY_n`, 1–2 NPCs (bench, Tavern, Pier 3, Market) read the Times; Eye over the shoulder to read it (`J.headline_n`). Priority: newest unlocked reactive headline first, else a foreshadow headline, else filler. Player tips (P2.115) take the next Day's slot.
 | # | Headline | Flag (REQ) | Type | NPC chatter / effect |
@@ -1799,6 +1864,8 @@ Each `T_DAY_n`, 1–2 NPCs (bench, Tavern, Pier 3, Market) read the Times; Eye o
 | H61 | **Ghost Taps Out Interview; Editor Demands Byline** | telegraph returned to the Times (P2.221) | reactive | Magdalene Corvus [v36] |
 | H62 | **Clinicians Routed at Fountain; Crows Decline Comment** | P2.229 | reactive | Old Hoodie [v37] |
 | H63 | **Crows Clear Beach, Squid Clears Off; Visitors' Polaroids 'Mostly Tentacle'** | `squid_freed` | reactive | Nevermore [v37] |
+| H64 | **Arcade Floor Yields 1840s Bottle; Clerk 'Always Knew That Board Squeaked'** | P2.243 | next morning | Dorcas Pica [v38] |
+| H65 | **Local Man Rings Bell; Bell Rings Back** | first BELL on Ring the Bell (P2.239) | reactive | Arcade [v38] |
 | Tip | **Reader Reports Sea Serpent Near Pier 5** (any player tip, printed verbatim with one typo) | `tip_n_posted` | player | +2 tourists next wave |
 
 ---
