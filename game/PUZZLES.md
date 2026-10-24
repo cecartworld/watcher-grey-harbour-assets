@@ -1017,6 +1017,18 @@ Optional for the Act 2 canoe (not a key thread), but it sets up the Selkie revea
 | P2.253 | R2.06 | **[CEC approved v38]** **What he dreamt** (next meeting): Pages moved Thorne's pen to sign the crates; explains P2.212 ("Entered in my hand"). Names no Employer | `crowther_helmet` + next meeting | `J.crowther_dream` | — |
 | P2.254 | harbour office | **[CEC approved v38]** **Thorne's slate** (`I.slate_board`): he writes a list (§1.57); next Day two items ticked, the third done while you watch | claw | `thorne_list` | — |
 | P2.255 | harbour office | **[CEC approved v38]** **The plan cabinet:** lends `I.pier_plan` (1840s survey, old depot rails under Pier 1): a second route to the Halt hatch (P2.224), no detector needed. With `J.crowther_dream`, Act 3 flavour line | `thorne_list` + next Day | `I.pier_plan` | — |
+| P2.256 | R2.14s Carrion Row (night) | **[CEC approved v39]** **The bowing:** on `T_NIGHT_n` Hooded Echoes crossing Carrion Row bow to Old Hoodie's roost. Corbie: "They do that. Manners, I suppose." Revenant: "They bow... to a bird." The count-keeper (P2.78) gains a fragment: "...the grey one carries..." | `T_NIGHT_n` | `seen_bowing` | — |
+| P2.257 | R2.14s roost → R2.10a | **[CEC approved v39]** **The dropped note:** at `corvid_kin` ≥2 a curl of paper under the roost in the Echoes' figures (2-3-0-3, P2.113); Vane reads it (old messenger's note; crows carried before the wire). It moves the night's dig: a hint for P2.114 | `corvid_kin` ≥2 | `J.hoodie_messenger` | — |
+| P2.258 | Carrion Row (robe) | **[CEC approved v39]** **Clue, the robe (P2.100):** robed, Echoes passing murmur "Elder" toward the steps. Chough: "Not me, son. Mistook." | `robe_worn` | `clue_elder_robe` | — |
+| P2.259 | Carrion Row, next Day | **[CEC approved v39]** **Clue, the empty steps (P2.114):** on the wrong-beach night Chough's steps and the roost are empty; next Day sand in his cuffs: "Walked the shore. Old men do." | P2.114 night | `clue_empty_steps` | — |
+| P2.260 | R1.01 booth (night) | **[CEC approved v39]** **Clue, the Midnight Caller:** "...the grey one's late. The Elder will want it in his hand." Mood only | Thread C booth | `clue_caller_elder` | — |
+| P2.261 | Carrion Row (night) | **[CEC approved v39]** **The tell:** at `corvid_kin` ≥4 Old Hoodie drops the night's folded order (sealed with his white feather) at the Watcher's feet. Low-kin route: `J.hoodie_messenger` + any 2 of P2.258–260, wait on the steps at night and see the hand-off. Either route; no soft-lock | kin ≥4 OR (messenger + 2 clues) | `I.echo_order` | — |
+| P2.262 | Carrion Row steps | **[CEC approved v39]** **Confronting Abel Chough:** he takes his hood down: "Forty year I've led 'em... I hand on what the table gives. I don't ask whose table." On who the Professor answers to: "Ask the crow. He don't know either." (unanswered). H66 | `I.echo_order` | `J.chough_elder`, H66 | — |
+| P2.263 | Carrion Row steps | **[CEC approved v39]** **The rope debt (motive):** years ago a rope Chough made failed and a woman was lost at sea (revealed late, P3.21). The table promised the nightly digging would bring back what the sea took; he dulls the guilt with Liquid Lief (Thorne's forgetting). Old Hoodie stays because he fed the crows through the bad years. Confession §1.58 | `J.chough_elder` + talk | `J.chough_rope` | — |
+| P2.264 | Carrion Row | **[CEC approved v39]** **Widow clue 1:** Chough won't look at the black rose: "Put that away, sir. Roses and rope, I've had enough of both." | `I.black_rose` | — | — |
+| P2.265 | journal | **[CEC approved v39]** **Widow clue 2:** the black rose's journal tide time (canon payoff) is the hour the Echoes start digging each night; noted, never explained | `I.black_rose` + P2.256 | `J.rose_tide_dig` | — |
+| P2.266 | R2.09 Lighthouse Beach (dusk) | **[CEC approved v39]** **Widow clue 3:** a frayed end of tarred rope tied round the rose's stem: "It held. Until it didn't. Ropes are like promises, sir." | dusk + Widow met | — | — |
+| P2.267 | Carrion Row (dusk) | **[CEC approved v39]** **Widow clue 4:** at `corvid_kin` ≥3 Old Hoodie drops a black rose petal on Chough's step; he pockets it without a word | `corvid_kin` ≥3 | — | — |
 **v38 Arcade chart [CEC approved v38]:**
 ```
 P2.239 | I.gha_token | tickets
@@ -1160,6 +1172,18 @@ About 25% of the time is dialogue. CEC slot beats (§5) add 5–10 min each.
 | P3.17 | Lamp room | **The Revenant's choice:** the Watcher gives back the journal (CS.01 *"until some of my questions are answered"*). The Revenant tends the lamp for one sweep, then rests or stays. The choice is the player's and mirrors P2.187a/b; both are valid | `tide_right` or 01:30 (fallback) | `revenant_rest` / `revenant_stay` | Both |
 | P3.18 | Lamp room gallery | **Endings:** pick from unlocked Endings 1–5 (§5A). If `sentence_finished`, the coda **Ending 6** follows any of them, then CS.12 (the bottle, a light out at the Sea Lab) | any | Ending n, Ending 6, CS.12 | — |
 | P3.19 | Tavern table (or Times, if returned) | **[CEC approved v36; M3]** **Later, on the wire:** the Times telegraph taps by itself (Magdalene has gone, P2.26): · – · · / · – / – / · / · – · = LATER. Read with the chart before meeting the Fedora. Flavour only, no gate | `F_TELEGRAPH` + Act 3 | `heard_later_wire` | — |
+| P3.20 | Carrion Row → procession | **[CEC approved v39]** **Chough and the procession:** with `J.chough_elder`, the Watcher can sit and talk with him. If `corvid_kin` ≥4 he stops handing on orders ("The crow's chose you. Happen he knows better than me."); the Echoes walk behind Mr. Nimbus, hoods down, with no master, Chough watching from the steps with Old Hoodie. Otherwise he walks at their head, hood down, Old Hoodie on his shoulder; at the pier end the crow visits the Watcher's bench for one beat. Epilogue card either way; without the flag the canon procession is unchanged | `J.chough_elder` | `chough_stood_down` or `chough_leads` | W: talk |
+| P3.21 | Pier end → Carrion Row | **[CEC approved v39]** **The Widow's rope:** only after P3.15 (`sentence_finished`) and `J.chough_rope`: the Widow Ravensworth says her finished sentence: "Tell the ropemaker it was the sea, not the rope. Tell Abel." Carry it to the steps; Chough: "...Forty year. And she sends me that." He sets the rope end on the water. Her ghost status stays unconfirmed; her husband is an open slot | `sentence_finished` + `J.chough_rope` | `J.widow_rope`, epilogue card | W: carry |
+**v39 Chough chart [CEC approved v39]:**
+```
+P2.257 | corvid_kin >= 2 | J.hoodie_messenger
+P2.261 | corvid_kin >= 4 OR (J.hoodie_messenger + 2 of P2.258-260) | I.echo_order
+P2.262 | I.echo_order | J.chough_elder
+P2.263 | J.chough_elder + talk | J.chough_rope
+P3.20  | J.chough_elder (+ corvid_kin >= 4) | chough_stood_down / chough_leads
+P3.21  | sentence_finished + J.chough_rope | J.widow_rope
+```
+**Name note (add-only, canon kept):** two Choughs. **Mr. Chough** (v34, the anemone-tank merchant in the beanie, Market) and **Old Abel Chough** (Carrion Row steps, the Echoes' Elder). Townsfolk call Abel "Old Chough"; any kinship is left open. **Open slot:** the Widow Ravensworth's late husband (unnamed).
 **No soft-locks:** every gate has a time or alternative fallback. The wick always drops items safely, and missed beats are saved to the Journal.
 
 ```mermaid

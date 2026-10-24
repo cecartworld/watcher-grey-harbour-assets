@@ -203,6 +203,7 @@ Public sources only; patterns, not content.
 **Lore dialogue:** starter NPC topic trees and overheard exchanges drawn from the archives are in **`DIALOGUE_LORE.md`** (same folder).
 
 ## 8. Open
+- The Widow Ravensworth's late husband: unnamed open slot (v39).
 - Act 3 content (only outlined here).
 - Which ending variants CEC wants, and whether endings show as epilogue cards or full scenes.
 - Hour estimates need a paper playtest once Act 1 is playable.

@@ -1797,6 +1797,56 @@ thorne: If my hand signed for crates, it can sign for the truth. Ask me again af
 Bottle note (P2.251, old green glass): *"Pier 3, a quarter past nine. If the band has stopped, I shall hum. Bring your dancing shoes, Albert, and leave your pocket watch at home. Your E."*
 Ring the Bell sign: WEAKLING · FAIR · MANLY · WATCHER. Pinball tilt card: "Ingredients: yes."
 
+### 1.58 v39: Old Hoodie, Abel Chough, the Widow's rope [CEC approved v39]
+*Abel Chough: old man in a frayed grey hood on the Carrion Row steps, feeding Old Hoodie crusts; "retired ropemaker"; the Hooded Echoes' Elder, who hands on the table's orders by crow. Soft, dry, bird proverbs. Not Mr. Chough the anemone merchant.*
+```
+:chough_steps
+abel: One for sorrow, two for mirth. He's always one. Never minds it.
+abel: Retired? Forty year. Rope don't need me, and I don't need rope.
+abel: Crows remember a face, sir. I'd keep a kind one.
+-> exit
+:chough_robe
+abel: Not me, son. Mistook.
+-> exit
+:chough_sand
+abel: Walked the shore. Old men do.
+-> exit
+:chough_rose
+abel: Put that away, sir. Roses and rope, I've had enough of both.
+-> exit
+:chough_confront
+abel: (the hood comes down) Forty year I've led 'em. Kept 'em digging, kept 'em quiet.
+abel: I hand on what the table gives. I don't ask whose table.
+!J.chough_elder = 1
+1 Who does the Professor answer to? -> chough_crow
+2 Why? -> chough_confession
+-> exit
+:chough_crow
+abel: Ask the crow. He don't know either.
+-> exit
+:chough_confession
+abel: I laid that rope myself. Every strand. It parted all the same, and the sea kept what it was holding.
+abel: The table said dig, Abel, and the sand will give it back. Forty year we've dug. Sand gives back sand.
+abel: A sup of the Professor's jar, and I forget whose order it is. I never forget the rope.
+!J.chough_rope = 1
+-> exit
+:chough_stand_down
+abel: The crow's chose you. Happen he knows better than me.
+!chough_stood_down = 1
+-> exit
+:widow_rope_dusk
+widow: It held. Until it didn't. Ropes are like promises, sir.
+-> exit
+:widow_rope_sentence
+widow: Tell the ropemaker it was the sea, not the rope. Tell Abel.
+-> chough_widow
+:chough_widow
+abel: ...Forty year. And she sends me that.
+!J.widow_rope = 1
+-> exit
+```
+Echo fragments: count-keeper adds "...the grey one carries..."; Midnight Caller: "...the grey one's late. The Elder will want it in his hand."
+
 ## 1A. Grey Harbour Times headlines (newspaper system, W_PAPER_n) [PROPOSAL v26b]
 Each `T_DAY_n`, 1–2 NPCs (bench, Tavern, Pier 3, Market) read the Times; Eye over the shoulder to read it (`J.headline_n`). Priority: newest unlocked reactive headline first, else a foreshadow headline, else filler. Player tips (P2.115) take the next Day's slot.
 | # | Headline | Flag (REQ) | Type | NPC chatter / effect |
@@ -1866,6 +1916,7 @@ Each `T_DAY_n`, 1–2 NPCs (bench, Tavern, Pier 3, Market) read the Times; Eye o
 | H63 | **Crows Clear Beach, Squid Clears Off; Visitors' Polaroids 'Mostly Tentacle'** | `squid_freed` | reactive | Nevermore [v37] |
 | H64 | **Arcade Floor Yields 1840s Bottle; Clerk 'Always Knew That Board Squeaked'** | P2.243 | next morning | Dorcas Pica [v38] |
 | H65 | **Local Man Rings Bell; Bell Rings Back** | first BELL on Ring the Bell (P2.239) | reactive | Arcade [v38] |
+| H66 | **Ropemaker 'Never Retired,' Say Crows** | `J.chough_elder` | next morning | Abel Chough [v39] |
 | Tip | **Reader Reports Sea Serpent Near Pier 5** (any player tip, printed verbatim with one typo) | `tip_n_posted` | player | +2 tourists next wave |
 
 ---
