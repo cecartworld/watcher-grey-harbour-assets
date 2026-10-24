@@ -1682,6 +1682,22 @@ fedora: A sentence on the beach. A woman with a rose began it. You never stay to
 > Oh, roll, Grey Harbour, roll and sigh,
 > The sea's got secrets and a long green eye.
 
+### 1.55 v36: telegraph, crossing, the Halt [CEC approved v36]
+```
+:corvus_wire
+corvus: Dots and dashes, sir. The dead are dreadful spellers, but they are punctual.
+1 Where's the wire? -> times_slot
+-> exit
+:rummage_plate
+!halt_plate_shown = 1
+rummage: 'Keep shut.' Well. Not a red herring after all. A red kipper.
+rummage: Still not your lighthouse, mind.
+-> exit
+:watcher_halt
+watcher: ...A waiting room. ...Everyone here was waiting for something. ...I know the feeling.
+-> exit
+```
+
 ## 1A. Grey Harbour Times headlines (newspaper system, W_PAPER_n) [PROPOSAL v26b]
 Each `T_DAY_n`, 1–2 NPCs (bench, Tavern, Pier 3, Market) read the Times; Eye over the shoulder to read it (`J.headline_n`). Priority: newest unlocked reactive headline first, else a foreshadow headline, else filler. Player tips (P2.115) take the next Day's slot.
 | # | Headline | Flag (REQ) | Type | NPC chatter / effect |
@@ -1746,6 +1762,7 @@ Each `T_DAY_n`, 1–2 NPCs (bench, Tavern, Pier 3, Market) read the Times; Eye o
 | H58 | **Child's Shell Collection "Complete"; Mother Relieved, Sea Quiet** | `J.pale_child_moon` | next morning | Elsie P2.215 [v34] |
 | H59 | **Column Reprinted in Full: "We Regret the Trim"** | P2.217 | next morning | Augusta Jay [v34] |
 | H60 | **Patron's Polaroids Show "Man Slightly Behind Himself"** | `kit_jackdaw` talked | ambient | Kit Jackdaw [v34] |
+| H61 | **Ghost Taps Out Interview; Editor Demands Byline** | telegraph returned to the Times (P2.221) | reactive | Magdalene Corvus [v36] |
 | Tip | **Reader Reports Sea Serpent Near Pier 5** (any player tip, printed verbatim with one typo) | `tip_n_posted` | player | +2 tourists next wave |
 
 ---

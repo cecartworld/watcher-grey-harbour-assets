@@ -394,6 +394,9 @@ Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript befor
 | Egg | Source | Tag | Reuse |
 |---|---|---|---|
 | Hull lettering **PSY-CORP JELLY JOY**; an eye logo on a barrel of glowing pills in the window | Ep121, Ep28, Ep33 | PZ: P1.07 / P2.16 | Lens close-up |
+| Grey Harbour Halt clock stopped at 9:15 [v36] | CEC v36 | FL (echoes the Merriweathers' waltz) | R2.16 prop |
+| Departure board platform chalked "Later" [v36] | CEC v36 | FL (Fedora nod) | R2.16 prop |
+| Unpunched third-class tickets, no year [v36] | CEC v36 | FL | R2.16 drawer |
 
 ---
 
