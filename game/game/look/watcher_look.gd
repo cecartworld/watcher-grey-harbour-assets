@@ -28,7 +28,7 @@ const NATIVE_SOLE := -0.0281
 ## (render_priority -128 reads the opaque depth): ink_v6's depth-crease lines fire all over the dense ~15k-tri
 ## Tripo cloth and turn the coat into black scribble. His own toon bands + hatch and the canvas ink's luminance
 ## lines (outline) still ink him. Built once from the same shader source, so the two never drift.
-const OVER_INK := false   # v4 welded mesh inks cleanly under ink_v6; flip to true to draw him after the ink pass
+const OVER_INK := true    # CEC 24 Oct: clean solid Tripo look (matches *_grey_clean previews); drawn after the ink pass
 static var _over: Shader
 static func _over_shader() -> Shader:
 	if _over == null:
@@ -69,7 +69,7 @@ static func _restyle(n: Node) -> void:
 					# mip, local-average speck floor clears baked crease flecks, smooth wrap light + camera-facing normals
 					# (Tripo winding/normals are mixed), softened self-shadow and hatch so folds stay grey, not black.
 					sm.set_shader_parameter("floor_l", 0.14)
-					sm.set_shader_parameter("hatch", 0.18)
+					sm.set_shader_parameter("hatch", 0.0)   # CEC 24 Oct clean look: no hatching
 					sm.set_shader_parameter("band_mid", 0.74)
 					sm.set_shader_parameter("band_dark", 0.5)
 					sm.set_shader_parameter("soft", 1.0)
