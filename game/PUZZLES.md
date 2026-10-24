@@ -971,6 +971,14 @@ Optional for the Act 2 canoe (not a key thread), but it sets up the Selkie revea
 | P2.209 | R1.03 overdue board | **[CEC idea v33d; PROPOSAL; running gag]** **The tally:** each Day the chalk tally under *"W. (Pier 3)"* goes up by 1 Groten; Bureau-Crabs leave a fresh overdue slip on his bench (P2.87 flavour). Looking at the board gives a new Rowena line at 5, 10, 25, 50 and 100. | `watcher_book_borrowed` | `watcher_tally_n` (+1/Day, display only) | — | Rowena (at 25): *"Twenty-five Groten. I could buy a new copy. I won't."* |
 | P2.210 | R1.02 / R1.01 bench | **[CEC idea v33d; PROPOSAL; optional]** **Ask him about it:** at any tally, the Watcher explains (once per milestone). | `watcher_tally_n >= 5` | `J.watcher_book` | — | Watcher: *"I keep meaning to bring it back... and then the tide comes in, and the old man is still out there, with his fish... and I can't leave him alone."* |
 | P2.211 | R1.03 | **[CEC idea v33d; PROPOSAL; optional payoff]** **Paying it (or not):** the player may pay off the tally with Groten crows bring (P2.197) or let it grow. Paid: Rowena stamps the slip *"FORGIVEN"* and lends it to him again the same day (it never leaves him). Unpaid: nothing happens; the tally keeps growing, purely for laughs. Headline H55 either way at 100. | `watcher_tally_n >= 5` + optional `I.groten` | `watcher_tally_forgiven` (optional) | — | Rowena: *"Paid. Stamped. Borrowed again. That's the whole of the law, dear."* |
+| P2.212 | harbour master's board / Plaza | **[CEC approved v34; PROPOSAL]** **Thorne's ledger:** show Pages' memo to Mr Josiah Thorne after hearing who signs the fees | `I.pages_memo` + `heard_fee_signer` | `thorne_shaken`, `J.thorne_ledger` | — | Thorne: *"Entered in my hand. I don't remember writing them."* |
+| P2.213 | harbour master's board | **[v34]** **Crates before ships:** compare 3 ship dates on the board vs the ledger (in place, no outside knowledge) → Thorne hands over a duplicate page | `thorne_shaken` + board read (P2.165) | `J.ledger_before_ships`, `I.thorne_page`, H57 | — |  |
+| P2.214 | R2.14 Alley / Woods edge / R2.01 booth | **[v34]** **Elsie's moon shells:** 3 missing shells, signposted ("where the lamp won't light", "where the trees listen", "where the phone sleeps") | `elsie_quest` | `I.moon_shells_7` | — |  |
+| P2.215 | R1.01 surf, night | **[v34; Act 3 open]** **The Pale Child comes ashore:** Elsie gives her the shells; she is never explained | `I.moon_shells_7` + night | `J.pale_child_moon`, H58 | — |  |
+| P2.216 | R2.04 Plaza / Times door | **[v34]** **The cut column:** Pip's scraps + Thorne's page complete Augusta Jay's trimmed column | `heard_jay_scraps` + `I.thorne_page` | `jay_column_whole`, `J.cut_column` | — |  |
+| P2.217 | R2.10a radio, night | **[v34]** **On air:** Augusta reads the column over Vane's radio; reprinted next day | `jay_column_whole` + radio on (P2.163) | H59 | — | Vane: *"...Somebody's brave tonight."* |
+| P2.218 | R1.02 Pier 3 / radio | **[v34]** **Quarter past nine:** tune Vane's radio to 0915 (new channel, unused) so the Merriweathers' waltz can finish | `heard_0915` | `radio_0915`, `J.merriweather_waltz` | — |  |
+| P2.219 | R1.02 Pier 3, fog night | **[v34; Act 3 open]** **The last bow:** the couple fade; dance card left; the Grey Fedora tips his hat and leaves a hatband stitched *"Later."* | `radio_0915` + fog night | `I.dance_card`, `I.fedora_band`, H56 | — |  |
 
 **v33 (Inspira; CEC approved 2026-10-23) notes:**
 **Canon reconciliations (no edits, only notes):**
@@ -1010,6 +1018,7 @@ Optional for the Act 2 canoe (not a key thread), but it sets up the Selkie revea
 - Startled by everything: frog rain, the Revenant's draught, a man with a coffee mug for a head. Drops her basket at least once a Day.
 - Voice: precise, a little stiff, German interjections ("Ach!", "Mein Gott", "So."), names every flower in Latin and German, counts to calm herself ("eins, zwei, drei").
 - Grows braver as the player helps her name what scared her; each named fright becomes a flower bed.
+- **v34 amendment [Arthur via CEC]:** her hair changes from day to day: some Days long loose double braids, some Days a braided crown. Also glasses, freckles, a grey Nordic sweater, a navy pinafore and yellow flowers. (The v33 line above stands; this adds to it.)
 - Near the end of Act 3 she plants marigolds and forget-me-nots around town where ghosts have walked (P2.200), which is the visible "healing" of the town whatever ending is chosen.
 - Puzzle hooks: P2.197–P2.198, P2.200.
 
@@ -1059,6 +1068,10 @@ Three "facts he lacks", one per thread, any order. He wants things **seen with y
 **v33 open (Act 3):** Why Valiant came and what the Silversliver wants with him (only the link is known, P2.207); whether Lynn's joy is the candy; how the pirate reached the Moon. None are answered here.
 
 ---
+
+**Townsfolk tiers (v34) [CEC approved]:** the figures already in town get characters. T0 ambient (23): Jack Marlow, Ned Barrow, Barnaby, Peg (voice-only pot-girl), the MEAT party guests Brisket/Saveloy/Chuckles/Gristle, the Bureau-Crabs Scuttle/Carapace/Hermitage, Old Crowther, Hob Rookwood, Bosun Scaldcrow, Tam Dawlish, Dental Doc, Chester Pockett, Count Sipula, Mister Tuxford (penguin cobbler), Wobblesworth (jellyfish janitor), the Rook Creek Boys, Old Magpie Moss (lamplighter), Mrs. Grackle (window watcher), the market chorus. T1 (12): Tobias Wren, Ned Harrow, Pip Doyle, Silas Quill, Dozy Dan, Mortadella, Pinchley & Nipper, Kit Jackdaw, Mr. Chough, Brother Corvin (Barnacle Monk), Jack Lumber, the Mail Pelican; plus **Terrific Lynn on the barmaid model** (`INT_TAVERN_Patron_Peg.glb`; file name unchanged) [CEC v34b]. T2 (6): Abel Crane, Mrs Martha Pell, "One-Hook" Harker, Old Jory, the Widow Ravensworth [CANON = the ghost woman with the black rose; ghost status unconfirmed in-world], the Pale Child. T3 (4): Mr Josiah Thorne, Elsie Pell, Miss Augusta Jay, the Merriweathers + the Grey Fedora (P2.212–219). Dialogue: DIALOGUE_LORE §1.48–1.52. *Note: several figures (tripo-refs background, market merchant, dancing couple, Fedora, and CITIZENS-only figures) lack full-body/multi-angle refs; see the lore draft.*
+
+**Items/journal (v34):** `I.jory_eye` (returnable), `I.black_rose`, `I.thorne_page`, `I.moon_shells_7`, `I.dance_card`, `I.fedora_band`; `J.thorne_ledger`, `J.ledger_before_ships`, `J.pale_child_moon`, `J.cut_column`, `J.merriweather_waltz`, `J_pelican_letter`.
 
 **Curio City Curio Shop [CEC rename v28b]:** the Market's curio booth (built *"SELKIE & SIRENA CURIOS"*) is renamed **Curio City Curio Shop** (name only; stock, place and seller unchanged).
 
@@ -1299,6 +1312,14 @@ P2.208 | met_nimbus or book_recognized              | watcher_book_borrowed, wat
 P2.209 | watcher_book_borrowed (+1 per Day)         | watcher_tally_n (display; never collected)
 P2.210 | watcher_tally_n >= 5                       | J.watcher_book
 P2.211 | watcher_tally_n >= 5 (+ optional I.groten) | watcher_tally_forgiven (optional)
+P2.212 | I.pages_memo + heard_fee_signer | thorne_shaken, J.thorne_ledger
+P2.213 | thorne_shaken + board read (P2.165) | J.ledger_before_ships, I.thorne_page, H57
+P2.214 | elsie_quest | I.moon_shells_7
+P2.215 | I.moon_shells_7 + night | J.pale_child_moon, H58
+P2.216 | heard_jay_scraps + I.thorne_page | jay_column_whole, J.cut_column
+P2.217 | jay_column_whole + radio on (P2.163) | H59
+P2.218 | heard_0915 | radio_0915, J.merriweather_waltz
+P2.219 | radio_0915 + fog night | I.dance_card, I.fedora_band, H56
 ```
 
 **Pier Echo fragments (P2.78) [PROPOSAL]:**

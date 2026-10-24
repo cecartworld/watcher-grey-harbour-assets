@@ -296,6 +296,18 @@ Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript befor
 | Ingrid, the first time she sees him: *"Ach. Even the weather walks here."* | v33 Ingrid | FL | Bark |
 | The Times small ads: *"Wanted, facts. Apply in person, Pier 3. No rumours."* | v33b | FL | Paper prop |
 
+## Townsfolk eggs (v34) [CEC approved]
+- The Barnaby song verse "*Groten in the gutter*" is the same tune Wren whistles wrong (P2.179).
+- Harker's hearth painting has a *wrong moon*: the same one the Pale Child points at.
+- Old Jory's glass eye at the dead Alley lamp shows hooded silhouettes (Hooded Echoes) for 3 seconds. Flavour.
+- Mortadella's sign-in book: "The Watcher" appears twice, once in grey ink.
+- Kit Jackdaw's Polaroids hang behind the bar (tie to the Polaroid system).
+- The anemone tank lights only for true lines. Feeding it a lie from the lie compass gives a dark tank.
+- The Merriweathers' dance card lists the orchestra under corvid names (Rook, Daw, Chough, Raven, Jay, Pie).
+- Magpie Moss's 41st lamp is the Alley mouth, the one that won't light.
+- The Pelican's letter is a "Thank you for the bench," a gentle nod to Old Tobias.
+- Gristle "wanted to be a lighthouse keeper": a nod to Hawthorne Melody.
+
 ## Lighthouse great glass & far views (v26b)
 | Egg | Source | Tag | Reuse |
 |---|---|---|---|
