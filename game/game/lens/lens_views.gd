@@ -26,13 +26,22 @@ const VIEWS := ["blimp", "lighthouse"]
 const VIEW_NAMES := {"blimp": "The airship", "lighthouse": "The lighthouse"}
 ## Vane's coin telescope (top of the cliff stairs, beside GHLookout.KEEPER_POS); eye just past the rail.
 const TELESCOPE_EYE := Vector3(-9.0, 14.8, 48.2)   # coin telescope at the lookout rail, leaning out over the stairs
-const TELESCOPE_VIEWS := ["selkie_cave", "pages_stand", "blimp"]
-const TELESCOPE_NAMES := {"selkie_cave": "Down, below the stairs", "pages_stand": "Out over the Market pier", "blimp": "The airship, close"}
+const TELESCOPE_VIEWS := ["selkie_cave", "pages_stand", "blimp", "moon", "lighthouse_details", "sealab_rig", "bureau_shells", "sirena_buoy"]
+const TELESCOPE_NAMES := {"selkie_cave": "Down, below the stairs", "pages_stand": "Out over the Market pier", "blimp": "The airship, close",
+	"moon": "Up, at the moon", "lighthouse_details": "The lighthouse gallery", "sealab_rig": "Out to the PSY-CORP rig",
+	"bureau_shells": "Down on the Bureau sands", "sirena_buoy": "The buoy off the Library pier"}
+## Telescope-stairs pass (CEC canon 17 Oct, t153u/t154u): flavour views, each sets telescope_saw_<id> only (no gate
+## depends on them yet). Availability: moon only after dark; lighthouse gallery + Sirena only by day (Sirena only
+## while she is actually on the buoy); rig / Bureau sands only if their nodes exist.
+const SCOPE_MOON := "The moon, close: a wrecked galleon keeled over in the grey dust. A peg-legged mariner hops away from it like a spooked dog. Beside the wreck, a telephone booth, its little light on."
+const SCOPE_GALLERY := "The lighthouse by day: the gallery rail, the keeper's window, brass gears of the lamp standing still. Someone has chalked a 4 and a 3 on the lantern glass."
+const SCOPE_RIG := "The PSY-CORP rig on the horizon: a crane arm, a row of lit portholes, and one small figure on the deck, looking straight back."
+const SCOPE_SHELLS := "The Bureau's sands: pale shells scattered like dropped paperclips. One sits too neatly. A crab glances at it, then away, very casually."
+const SCOPE_SIRENA := "The buoy off the Library pier: Sirena sits on the rim in the daylight, singing to the gulls. She stops, and waves at the telescope."
+const SCOPE_EMPTY_BUOY := "Just the buoy, nodding in the swell. Gulls. No one."
+const MOON_POS := Vector3(-60.0, 150.0, -400.0)     # where the scope points when there is no moon node
 ## Planned telescope views (TODO stubs, not offered yet): id -> note.
 const TELESCOPE_TODO := {
-	"moon": "TODO: the moon, close: crashed pirate ship, peg-leg pirate, a phone booth on the regolith.",
-	"lighthouse_details": "TODO: lantern-room details (keeper's window, gallery rail, the lamp mechanism by day).",
-	"sealab_rig": "TODO: the PSY-CORP Sea Lab rig offshore (P2.94): crane, lit portholes, a figure on the deck.",
 	"warehouse_roof": "TODO: Warehouse No. 3 roof, the broken stairs (P2.90-P2.92).",
 	"pier_watcher": "TODO: the Watcher at the pier end, telescope still turned toward the pier (P2.93).",
 }
@@ -283,6 +292,11 @@ func view(id: String) -> Dictionary:
 	elif id == "selkie_cave": r = await _view_scope_cave()
 	elif id == "pages_stand": r = await _view_scope_pages()
 	elif id == "scope_blimp": r = await _view_scope_blimp()
+	elif id == "moon": r = await _view_scope_moon()
+	elif id == "lighthouse_details": r = await _scope_look(lamp_pos + Vector3(0, -1.0, 0), 14.0, SCOPE_GALLERY, id, 70.0, 0.05)
+	elif id == "sealab_rig": r = await _scope_look(_rig_pos() + Vector3(0, 6.0, 0), 40.0, SCOPE_RIG, id, 60.0)
+	elif id == "bureau_shells": r = await _scope_look(_node_pos("BureauBeach", Vector3.ZERO) + Vector3(0, 0.3, 0), 40.0, SCOPE_SHELLS, id, 2.2, 1.3)
+	elif id == "sirena_buoy": r = await _view_scope_sirena()
 	else: r = await _view_lighthouse()
 	viewing = ""
 	lens_lowered.emit()
@@ -309,6 +323,11 @@ func telescope_views() -> Array:
 	var out := []
 	for id in TELESCOPE_VIEWS:
 		if id == "blimp" and not blimp_passing(): continue
+		if id == "moon" and not is_night(): continue
+		if id in ["lighthouse_details", "sirena_buoy"] and is_night(): continue
+		if id == "sirena_buoy" and not _sirena_here(): continue
+		if id == "sealab_rig" and main.find_child("PsyCorpRig", true, false) == null: continue
+		if id == "bureau_shells" and main.find_child("BureauBeach", true, false) == null: continue
 		out.append(id)
 	return out
 
@@ -353,6 +372,82 @@ func _view_scope_pages() -> Dictionary:
 	jar.queue_free()
 	st.set_lens_reveal(false)
 	return {"inked": [], "line": SCOPE_PAGES, "flags": [GHLiefStand.FLAG_SCOPE]}
+
+static func saw_flag(id: String) -> String: return "telescope_saw_" + id
+
+func _set_saw(id: String) -> void:
+	GHLiefStand.set_flag(saw_flag(id))
+
+func _node_pos(nm: String, fallback: Vector3) -> Vector3:
+	var n := main.find_child(nm, true, false) as Node3D
+	return n.global_position if n else fallback
+
+func _rig_pos() -> Vector3:
+	var p = main.find_child("PsyCorpRig", true, false)
+	var r = p.get("_rig") if p else null
+	return (r as Node3D).global_position if r is Node3D else Vector3(-10.0, -1.85, -470.0)
+
+func _sirena_here() -> bool:
+	var b = main.find_child("SirenaBuoy", true, false)
+	return b != null and b.has_method("is_present") and bool(b.is_present())
+
+## One pinned telephoto look from the coin telescope with a caption. Sets telescope_saw_<id>.
+## Nearby poles, roofs and rocks block the long sightline, so the camera sits `near` m from the target on the
+## telescope's side, raised so it looks down a little the way the cliff-top scope does (nothing in front of it).
+func _scope_look(at: Vector3, fov: float, line: String, id: String, near := 22.0, rise := 0.45) -> Dictionary:
+	var eye := TELESCOPE_EYE
+	var flat := (TELESCOPE_EYE - at) * Vector3(1, 0, 1)
+	if TELESCOPE_EYE.distance_to(at) > near and flat.length() > 0.1:
+		eye = at + flat.normalized() * near + Vector3(0, near * rise, 0)
+	var saved := _pin(eye, at, fov)
+	var cl := _mask_layer(); overlay = cl
+	_mask(cl); _caption(cl, line)
+	await _wait(2.6)
+	_set_saw(id)
+	cl.queue_free(); overlay = null
+	_unpin(saved)
+	return {"inked": [], "line": line, "flags": [saw_flag(id)]}
+
+func _view_scope_sirena() -> Dictionary:
+	var at := _node_pos("SirenaBuoy", Vector3.ZERO) + Vector3(0, 2.2, 0)
+	if not _sirena_here(): return await _scope_look(at, 30.0, SCOPE_EMPTY_BUOY, "buoy_empty", 10.0)
+	return await _scope_look(at, 30.0, SCOPE_SIRENA, "sirena_buoy", 10.0)
+
+## The moon is painted (phone-light 2D panel inside the lens mask): wreck, peg-leg mariner, lit booth.
+func _view_scope_moon() -> Dictionary:
+	var saved := _pin(TELESCOPE_EYE, MOON_POS, 4.0)
+	var cl := _mask_layer(); overlay = cl
+	var panel := Control.new(); panel.set_anchors_preset(Control.PRESET_FULL_RECT); panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.name = "MoonPanel"; panel.draw.connect(func(): _paint_moon(panel))
+	cl.add_child(panel)
+	_mask(cl); _caption(cl, SCOPE_MOON)
+	await _wait(3.0)
+	_set_saw("moon")
+	cl.queue_free(); overlay = null
+	_unpin(saved)
+	return {"inked": [], "line": SCOPE_MOON, "flags": [saw_flag("moon")]}
+
+func _paint_moon(c: Control) -> void:
+	var s := c.size; var u := s.y / 720.0; var m := s * 0.5
+	c.draw_rect(Rect2(Vector2.ZERO, s), Color("#141a22"))
+	c.draw_circle(m, 330 * u, Color("#8d8a80"))                       # moon face, murky bone-grey
+	for cr in [[-140, -120, 46], [120, -60, 30], [40, 150, 58], [-200, 90, 24], [190, 140, 20]]:
+		c.draw_circle(m + Vector2(cr[0], cr[1]) * u, cr[2] * u, Color("#6f6c64"))
+	var g := m + Vector2(-60, 60) * u                                  # the galleon, keeled over
+	c.draw_colored_polygon(PackedVector2Array([g + Vector2(-150, 0) * u, g + Vector2(130, -40) * u, g + Vector2(110, 30) * u, g + Vector2(-120, 50) * u]), Color("#3b2c22"))
+	c.draw_line(g + Vector2(-20, 10) * u, g + Vector2(-90, -170) * u, Color("#2a201a"), 9 * u)
+	c.draw_line(g + Vector2(60, -10) * u, g + Vector2(30, -150) * u, Color("#2a201a"), 7 * u)
+	c.draw_colored_polygon(PackedVector2Array([g + Vector2(-86, -160) * u, g + Vector2(-20, -120) * u, g + Vector2(-70, -80) * u]), Color("#a79c86"))
+	var p := m + Vector2(150, 40) * u                                  # peg-leg mariner, mid-hop
+	c.draw_rect(Rect2(p + Vector2(-14, -60) * u, Vector2(28, 50) * u), Color("#4a3a2c"))
+	c.draw_circle(p + Vector2(0, -74) * u, 14 * u, Color("#b49a7c"))
+	c.draw_colored_polygon(PackedVector2Array([p + Vector2(-22, -84) * u, p + Vector2(22, -84) * u, p + Vector2(0, -100) * u]), Color("#1d1814"))
+	c.draw_line(p + Vector2(-6, -10) * u, p + Vector2(-16, 26) * u, Color("#4a3a2c"), 9 * u)
+	c.draw_line(p + Vector2(8, -10) * u, p + Vector2(26, 22) * u, Color("#7a6a52"), 5 * u)
+	var b := m + Vector2(-230, -10) * u                                # telephone booth, its lamp lit
+	c.draw_rect(Rect2(b + Vector2(-22, -90) * u, Vector2(44, 90) * u), Color("#3e4a52"))
+	c.draw_rect(Rect2(b + Vector2(-14, -78) * u, Vector2(28, 50) * u), Color("#5f6f74"))
+	c.draw_circle(b + Vector2(0, -98) * u, 7 * u, Color("#e0c078"))
 
 ## Telescope on the airship: same gondola interior as the binoculars (gull scientist at the slate).
 ## TODO(crew): more airship crew in the painted cabin (pilot gull at the wheel, a second figure by the hatch);
@@ -446,6 +541,16 @@ func _paint_cabin(c: Control, written: String) -> void:
 	c.draw_circle(Vector2(gx + 18 * u, gy - 92 * u), 7 * u, Color("#16120f"))
 	c.draw_colored_polygon(PackedVector2Array([Vector2(gx + 44 * u, gy - 86 * u), Vector2(gx + 100 * u, gy - 74 * u), Vector2(gx + 44 * u, gy - 66 * u)]), Color("#e0a93a"))
 	c.draw_line(Vector2(gx + 50 * u, gy - 10 * u), Vector2(win.position.x + 330 * u, win.position.y + 200 * u), Color("#e8e4d8"), 22 * u)
+	# crew (CEC 17 Oct): pilot gull at the wheel, a hooded figure by the hatch; clue spots on the wall
+	var px := win.end.x - 90 * u; var py := win.end.y - 120 * u
+	c.draw_arc(Vector2(px - 70 * u, py + 10 * u), 46 * u, 0.0, TAU, 16, Color("#6b4e33"), 8 * u)
+	c.draw_rect(Rect2(px - 40 * u, py - 30 * u, 80 * u, 140 * u), Color("#3e4a52"))
+	c.draw_circle(Vector2(px, py - 60 * u), 36 * u, Color("#d9d8d2"))
+	c.draw_colored_polygon(PackedVector2Array([Vector2(px - 30 * u, py - 64 * u), Vector2(px - 72 * u, py - 56 * u), Vector2(px - 30 * u, py - 48 * u)]), Color("#e0a93a"))
+	var hx := win.position.x + 70 * u
+	c.draw_colored_polygon(PackedVector2Array([Vector2(hx, win.end.y - 20 * u), Vector2(hx + 70 * u, win.end.y - 20 * u), Vector2(hx + 35 * u, win.end.y - 230 * u)]), Color("#1d1814"))
+	c.draw_rect(Rect2(slate.position.x, slate.end.y + 30 * u, 120 * u, 80 * u), Color("#c9b98f"))   # manifest
+	c.draw_rect(Rect2(slate.position.x + 150 * u, slate.end.y + 30 * u, 150 * u, 80 * u), Color("#7f8f94"))   # rig chart
 	# window frame + PSY-CORP stencil on the sill
 	c.draw_rect(win, Color("#e8dcc0"), false, 14 * u)
 	c.draw_string(ThemeDB.fallback_font, Vector2(win.position.x + 20 * u, win.end.y + 50 * u), "PSY-CORP  AIRSHIP  No. 2", HORIZONTAL_ALIGNMENT_LEFT, -1, int(30 * u), Color("#c9b98f"))

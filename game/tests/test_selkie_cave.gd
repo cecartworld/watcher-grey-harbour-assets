@@ -29,7 +29,7 @@ func _run() -> void:
 	# telescope views
 	var lens := w.main.get_node("Lens") as GHLens
 	GHLens.time_scale = 50.0
-	ok("selkie_cave" in GHLens.TELESCOPE_VIEWS and GHLens.TELESCOPE_TODO.has("moon") and GHLens.TELESCOPE_TODO.has("sealab_rig"), "telescope views + TODO stubs")
+	ok("selkie_cave" in GHLens.TELESCOPE_VIEWS and "moon" in GHLens.TELESCOPE_VIEWS and "sealab_rig" in GHLens.TELESCOPE_VIEWS and GHLens.TELESCOPE_TODO.has("warehouse_roof"), "telescope views (moon/rig now live) + remaining TODO stubs")
 	GHLens.time_scale = 1.0
 	lens.view_telescope("selkie_cave")
 	for i in 3: await process_frame
