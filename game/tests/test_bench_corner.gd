@@ -37,6 +37,8 @@ func _run() -> void:
 	ok(c.find_children("*", "CollisionShape3D", true, false).is_empty(), "no colliders")
 	ok(c.instance_count() < 400, "phone-light (%d parts)" % c.instance_count())
 	ok(c.gulls.size() == 3 and c.gulls[0][1].y >= c.roof_y - 0.01, "3 gulls on the booth roof")
+	ok(c.gulls.all(func(g): return absf((g[0] as Node3D).scale.x - GHBenchCorner.GULL_SCALE) < 0.01), "roof gulls scaled up 1.43x")
+	ok(c.booth_red_verts > 500 and c.booth_chunks.size() > 0 and c.booth_chunks.all(func(b): return b[0].mesh != b[1]), "beach booth repainted murky red (%d verts)" % c.booth_red_verts)
 	var txt := ""
 	for l in c.find_children("*", "Label3D", true, false): txt += (l as Label3D).text + "\n"
 	ok(not txt.contains("Old Man") and txt.contains("RETURN DUE"), "only the late-fine slip has text (book is GHOldManCover's)")
@@ -58,7 +60,9 @@ func _run() -> void:
 	ok(not c.cover.book.visible, "book set down while he reads the letter")
 	for i in 80: c.step(0.1)
 	ok(c.active == "" and not c.stork.visible and c.cover.book.visible, "stork flew off, back to the book")
+	var swapped: Array = c.booth_chunks.duplicate()
 	GHBenchCorner.remove(w)
+	ok(swapped.all(func(b): return b[0].mesh == b[1]), "remove() restores the grey booth chunk")
 	ok(w.main.get_node_or_null("BenchCorner") == null, "remove() clean")
 	print("bench_corner: %d fail(s)" % fails)
 	quit(1 if fails else 0)

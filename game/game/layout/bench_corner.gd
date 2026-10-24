@@ -6,7 +6,8 @@ extends Node3D
 ## (GHBoothHelpline.BEACH_BOOTH). Nothing of theirs is moved or edited; no second bench or Watcher is made.
 ## Placeholders, to be redone with Tripo.
 ##  - The beach booth gets bare branches growing up out of it and gulls on its roof (idle bob, occasional flutter).
-##    The booth itself is untouched (stays red); this layer only adds nodes beside / on it.
+##    The booth is baked grey into Arthur's TownSolid chunk; this layer swaps that chunk's mesh at runtime for a
+##    copy whose booth vertices are recoloured a murky classic red (no file of his is edited; off = original mesh).
 ##  - Event "crab" (only while he is reading there, GHOldManCover.reading()): now and then a Bureau-Crab scuttles from the Bureau of Sand, hands over a RETURN DUE late-fine
 ##    slip, and scuttles back.
 ##  - Event "stork": now and then the mailman Stork (navy coat, red cap, satchel) lands, sits on the bench and hands
@@ -24,6 +25,7 @@ const WOOD := Color("#5a4b3c"); const WOOD_DARK := Color("#3e342b"); const IRON 
 const COAT := Color("#1d1f22"); const SKIN := Color("#b9ad9e"); const BARK := Color("#3a322b")
 const NAVY := Color("#24304a"); const CAP_RED := Color("#8e2a24"); const LEATHER := Color("#5a3a22")
 const PAPER := Color("#d9ceb6"); const STORK_W := Color("#cfcac0"); const BEAK := Color("#b8763a")
+const BOOTH_RED := Color("#8a2b24"); const BOOTH_TRIM := Color("#6e221d"); const GULL_SCALE := 0.4  # 1.43x the old 0.28
 const PIGEON := Color("#5b6068"); const SHELL := Color("#4b5540")
 
 var world: Node3D
@@ -40,6 +42,8 @@ var gulls: Array = []          # [node, base_pos, phase]
 var guests: Array = []         # gull / pigeon / turtle waiting for post
 var guest_letters: Array = []
 var branches_mm: MultiMeshInstance3D
+var booth_chunks: Array = []     # [town chunk MeshInstance3D, its original Mesh] swapped for red-booth copies
+var booth_red_verts := 0
 var bureau_pos := Vector3.ZERO
 var active := ""
 var phase_t := 0.0
@@ -60,7 +64,7 @@ static func attach(w: Node3D) -> GHBenchCorner:
 static func remove(w: Node3D) -> void:
 	var m: Node3D = w.main
 	if m.has_node("BenchCorner"):
-		var n := m.get_node("BenchCorner"); m.remove_child(n); n.free()
+		var n := m.get_node("BenchCorner") as GHBenchCorner; n._unpaint_booth(); m.remove_child(n); n.free()
 
 func _ray(p: Vector3, land_only: bool) -> float:
 	var q := PhysicsRayQueryParameters3D.create(Vector3(p.x, 30.0, p.z), Vector3(p.x, -10.0, p.z))
@@ -104,6 +108,7 @@ func _build() -> void:
 	booth_pos = ground(GHBoothHelpline.BEACH_BOOTH)
 	roof_y = _ray(GHBoothHelpline.BEACH_BOOTH, false)
 	if roof_y < booth_pos.y + 1.6: roof_y = booth_pos.y + 2.5
+	_paint_booth()
 	var b = world.main.get("bureau")
 	bureau_pos = ground((b as Node3D).global_position) if b is Node3D else ground(Vector3(38.0, 0, 31.0))
 	cover = world.main.get_node_or_null("OldManCover")
@@ -133,6 +138,51 @@ func _place_hands() -> void:
 	if cover and cover.get("reader") and cover.reader.has_method("head_world"):
 		hands.global_position = cover.reader.head_world() + Vector3(0, -0.4, 0) + FRONT * 0.32
 	else: hands.global_position = r + Vector3(0, 0.9, 0) + FRONT * 0.3
+
+## Classic red booth: find the town chunk(s) holding the beach booth, copy its mesh, and recolour only the vertices
+## inside the booth's own collider (GH_COL_BeachBooth) - cool-grey panels and roof go murky red; glazing and the baked tree are left as they are.
+func _paint_booth() -> void:
+	var body: CollisionObject3D = world.main.get_node_or_null("TownColliders/GH_COL_BeachBooth") as CollisionObject3D
+	var town: Node = world.main.get_node_or_null("Town")
+	if body == null or town == null: return
+	var ss := world.get_world_3d().direct_space_state
+	var q := PhysicsPointQueryParameters3D.new(); q.collide_with_areas = false
+	var c := Vector2(GHBoothHelpline.BEACH_BOOTH.x, GHBoothHelpline.BEACH_BOOTH.z)
+	for n in town.find_children("Town*", "MeshInstance3D", true, false):
+		if String(n.name).begins_with("TownGround"): continue
+		var mi := n as MeshInstance3D
+		if mi.mesh == null or not (mi.global_transform * mi.get_aabb()).grow(0.1).has_point(Vector3(c.x, 0.0, c.y)): continue
+		var nm := ArrayMesh.new(); var hits := 0
+		for s in mi.mesh.get_surface_count():
+			var arr := mi.mesh.surface_get_arrays(s)
+			var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			if arr[Mesh.ARRAY_COLOR] == null:
+				var w := PackedColorArray(); w.resize(v.size()); w.fill(Color.WHITE); arr[Mesh.ARRAY_COLOR] = w
+			var col: PackedColorArray = arr[Mesh.ARRAY_COLOR]
+			for i in v.size():
+				var p := mi.global_transform * v[i]
+				if Vector2(p.x, p.z).distance_to(c) > 1.6: continue
+				if p.y < booth_pos.y + 0.25: continue                     # sand / puddle disc at the foot stays as is
+				q.position = p
+				var roof := p.y > roof_y - 0.75 and p.y < roof_y + 0.6 and Vector2(p.x, p.z).distance_to(c) < 1.0
+				if not roof and not ss.intersect_point(q, 8).any(func(r): return r.collider == body): continue
+				var l := col[i].get_luminance()
+				# only the booth's cool-grey paint: glazing / bars stay near-black, the baked tree (warm bark, pale birch) is left alone
+				if l < (0.12 if roof else 0.2) or col[i].b < col[i].r - 0.01: continue
+				var t := clampf(l / 0.3, 0.8, 1.15)
+				col[i] = (BOOTH_TRIM if roof else BOOTH_RED) * t          # roof cap: slightly darker red trim
+				col[i].a = 1.0; hits += 1
+			arr[Mesh.ARRAY_COLOR] = col
+			nm.add_surface_from_arrays(mi.mesh.surface_get_primitive_type(s), arr)
+			nm.surface_set_material(s, mi.mesh.surface_get_material(s))
+		if hits > 0:
+			booth_chunks.append([mi, mi.mesh]); booth_red_verts += hits
+			mi.mesh = nm
+
+func _unpaint_booth() -> void:
+	for bc in booth_chunks:
+		if is_instance_valid(bc[0]): (bc[0] as MeshInstance3D).mesh = bc[1]
+	booth_chunks.clear()
 
 ## Bare branches up through the booth (one MultiMesh of twigs, no shadows): a trunk out of the roof, forked limbs.
 func _build_branches() -> void:
@@ -173,8 +223,8 @@ func _gull_node() -> Node3D:
 
 func _build_gulls() -> void:
 	for k in 3:
-		var g := _gull_node(); g.name = "RoofGull%d" % k; add_child(g)
-		var p := Vector3(booth_pos.x - 0.35 + k * 0.35, roof_y, booth_pos.z + [0.15, -0.2, 0.1][k])
+		var g := _gull_node(); g.name = "RoofGull%d" % k; add_child(g); g.scale = Vector3.ONE * GULL_SCALE
+		var p := Vector3(booth_pos.x - 0.4 + k * 0.4, roof_y, booth_pos.z + [0.15, -0.2, 0.1][k])
 		g.global_position = p; g.rotation.y = [0.6, 2.4, -1.2][k]
 		gulls.append([g, p, rng.randf() * TAU, 0.0])
 
