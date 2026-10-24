@@ -41,7 +41,7 @@
      "code": "", "text": "Alistair Brackett, the lantern man, gave me the key to his brother's chain when he heard Plume was after Vane. Something about a bath.",
      "trigger": "give:lookout_key", "puzzle": "P2.34 / Lookout errand (CEC 16 Oct)", "gates": ["P2.35"], "status": "PLACEHOLDER"},
     {"id": "stairs_repaired", "page": "Faces", "title": "Mended stairs",
-     "code": "", "text": "A crafty merchant mended the bottom of the cliff stairs with my planks. The chain post came out of the rot. The stairs are open, though the keeper may not be.",
+     "code": "", "text": "The bottom of the cliff stairs... mended now. The post came up out of the rot. The way is open. The keeper may not be.",
      "trigger": "lookout:stairs_repaired", "puzzle": "Lookout errand, second solution (CEC 23 Oct)", "gates": [], "status": "PLACEHOLDER"}
   ]
 }

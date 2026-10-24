@@ -65,7 +65,11 @@ func _run() -> void:
 	var hm := []
 	sr.hammering.connect(func(): hm.append(1))
 	var r := sr.interact("crafty_merchant")
-	ok(r.size() == 5 and r.any(func(l): return String(l).contains("third step")), "B: repair, 3 more info lines")
+	ok(r.size() == 6 and r.any(func(l): return String(l).contains("third step")), "B: repair, 4 more info lines")
+	ok(r.any(func(l): return String(l).contains("His brother has something")), "B: merchant hints Alistair (P2.42)")
+	ok(not sr.is_watcher() and r.any(func(l): return String(l).contains("plank just float")) and not r.any(func(l): return String(l).contains("light as fog")), "B: Revenant (Acts 1-2) energy-rule variant, never addressed as visible")
+	ok(not r.any(func(l): return String(l).contains("bath")), "B: no bath lore")
+	ok(GHStairRepair.M_REPAIR_WATCHER_01.text.contains("light as fog"), "B: Watcher (Act 3) keeps original line")
 	for i in 3: await physics_frame
 	var state_b := _state(lk)
 	ok(go == [1] and hm == [1] and lk.gate_open and _ray(w, gate_a, gate_b).is_empty(), "B: chain drops via GHLookout.open_gate, stairs walkable")
@@ -74,6 +78,14 @@ func _run() -> void:
 	ok(not w.main.has_meta("has_lookout_key") and not GHJournal.has_entry("lookout_key") and not w.main.dialogue.flags.has("has_lookout_key") and not lk.unlocked(), "B: no key handed out (%s/%s), Vane's message still needed (%s)" % [lk.has_key(), GHJournal.has_entry("lookout_key"), lk.unlocked()])
 	ok(lk.interact("lookout_gate") == ["The chain's down. The stairs creak just looking at them."] if lk.near("lookout_gate") else true, "B: gate reads open")
 	ok(sr.interact("crafty_merchant")[0].contains("Stairs are open"), "B: after line")
+	ok(FileAccess.get_file_as_string("res://game/journal/journal_entries.json").contains("\"The bottom of the cliff stairs... mended now. The post came up out of the rot. The way is open. The keeper may not be.\""), "B: journal Watcher-voice text")
+	ok(not w.main.has_meta("brother_lantern") and not w.main.dialogue.flags.has("brother_lantern") and not GHJournal.has_entry("brother_lantern"), "B: no I.brother_lantern")
+	# lookout_unlocked: same flag as route A, set by Vane when told (not by either gate route)
+	ok(not w.main.dialogue.flags.has("lookout_unlocked"), "B: repair alone doesn't set lookout_unlocked (route A doesn't either)")
+	GHJournal.trigger("call:wrong_number_lookout")
+	if lk._player != null: w.place_player(lk.keeper.global_position + Vector3(0.5, 0.2, 0.5))
+	lk.interact("lookout_keeper")
+	ok(w.main.dialogue.flags.has("lookout_unlocked") and lk.unlocked(), "B: telling Vane after repair sets lookout_unlocked (P2.93/94, Wren)")
 	# persistence: reload-like reset of gate but repaired flag kept
 	lk.gate_open = false; (lk.gate_body.get_child(0) as CollisionShape3D).disabled = false
 	for i in 3: await process_frame
