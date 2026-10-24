@@ -60,9 +60,58 @@ func _run() -> void:
 	ok(not c.cover.book.visible, "book set down while he reads the letter")
 	for i in 80: c.step(0.1)
 	ok(c.active == "" and not c.stork.visible and c.cover.book.visible, "stork flew off, back to the book")
+	# ---- CEC 24 Oct (t248u): after CS.18 he walks back to the bench and reads (GHBenchReturn)
+	var r := c.ret
+	ok(r != null and r.state == GHBenchReturn.S.WAIT and not r.seated(), "bench return waits for CS.18")
+	r.set_process(false)
+	w.place_player(bp + Vector3(-6.0, 0.3, -4.0))
+	for i in 10: await physics_frame
+	GHOldManCover.set_flag(GHOldManCover.ID)
+	for i in 3: await process_frame          # GHOldManCover hides its reader + restores the post
+	ok(not c.cover.reading(), "CS.18 done: GHOldManCover's bench reader is gone")
+	r.step(0.1)
+	ok(r.state == GHBenchReturn.S.WALK_OUT and r.walker.visible and not w.main.get_node("Watcher").visible, "he gets up and strolls off with the book (post hidden)")
+	# stand the player in his path: he must sidestep
+	var mid: Vector3 = r.walker.global_position.lerp(Vector3(GHBenchReturn.STROLL_TO.x, r.walker.global_position.y, GHBenchReturn.STROLL_TO.y), 0.5)
+	w.place_player(mid + Vector3(0, 0.3, 0))
+	for i in 10: await physics_frame
+	var pl: Node3D = w.get("player")
+	var min_d := INF; var looked := false; var secs := 0.0
+	while secs < 60.0 and r.state != GHBenchReturn.S.READ:
+		r.step(0.1); secs += 0.1
+		if r.walker.visible: min_d = minf(min_d, Vector2(r.walker.global_position.x - pl.global_position.x, r.walker.global_position.z - pl.global_position.z).length())
+		if r.state == GHBenchReturn.S.LOOK: looked = true
+	ok(looked, "he stops to look at the gulls on the booth")
+	ok(min_d > 0.45, "steers round the player in his way (closest %.2f m)" % min_d)
+	ok(r.state == GHBenchReturn.S.READ and r.seated() and c.reading(), "walked back and sits reading (%.0f s)" % secs)
+	ok(r.model_path == GHBenchReturn.TRIPO_LOD1 and r.reader.get_node("Model").find_child("WatcherTripo_LOD1", true, false) != null and r.walker.get_node("Model").find_child("WatcherTripo_LOD1", true, false) != null, "CEC t249u: bench reader + walker are the Tripo Watcher (single-mesh coat, no trouser poke-through)")
+	ok(r.reader.get_node("Model").find_child("WatcherTripo_LOD1", true, false).get_surface_override_material(0).resource_name.begins_with("v2_"), "CEC t249u: bench reader styled by GHWatcherLook (same as the pier Watcher)")
+	ok(r.reader.get_node("Model").find_child("WatcherTripo_LOD1", true, false).get_surface_override_material(0).render_priority > 0 and r.walker.get_node("Model").find_child("WatcherTripo_LOD1", true, false).get_surface_override_material(0).get_shader_parameter("hatch") == 0.0, "CEC t255u: bench Watcher gets Arthur's solid over-ink look (drawn after ink, no hatch)")
+	ok(r.reader.global_position.distance_to(GHOldManCover.BENCH_SEAT) < 0.05 and not r.walker.visible, "seated on GH_PF_BeachBench")
+	ok(not w.main.get_node("Watcher").visible, "pier post hidden while he reads")
+	var rtxt := ""
+	for l in r.find_children("*", "Label3D", true, false) + r.reader.find_children("*", "Label3D", true, false): rtxt += (l as Label3D).text + "\n"
+	ok(rtxt.contains("THE OLD MAN") and rtxt.contains("HEMINGWAY") and rtxt.split("\n", false).size() <= 4, "book shows the cover: title + author only")
+	ok(r.book.get_node_or_null("Open/Board_R/FrontCover") != null, "front cover faces out from his hands")
+	for i in 400: r.step(0.1)
+	ok(r.turns >= 1, "occasional page turn (%d in 40 s)" % r.turns)
+	ok(c.active_reader() == r.reader and c.reader_pos().distance_to(r.reader.global_position) < 0.01, "events target the returned reader")
+	c.active = ""; c.crab_wait = 0.01; c.step(0.1)
+	ok(c.active == "crab", "crab late-fine starts with him seated")
+	for i in 70: c.step(0.1)
+	ok(c.slip.visible and c.crab.global_position.distance_to(c.ground(c.hand_pos())) < 0.3, "crab hands him the late-fine slip")
+	for i in 80: c.step(0.1)
+	ok(c.active == "" and c.start_event("stork"), "stork event with him seated")
+	for i in 110: c.step(0.1)
+	ok(c.letter.visible and not r.book.visible, "he sets the book down for the stork's letter")
+	for i in 80: c.step(0.1)
+	ok(c.active == "" and r.book.visible, "back to the book")
+	w.set("act3", true); r.step(0.1)
+	ok(r.state == GHBenchReturn.S.AT_POST and not r.reader.visible and w.main.get_node("Watcher").visible, "Act 3: back at his post")
+	w.set("act3", false)
 	var swapped: Array = c.booth_chunks.duplicate()
 	GHBenchCorner.remove(w)
 	ok(swapped.all(func(b): return b[0].mesh == b[1]), "remove() restores the grey booth chunk")
-	ok(w.main.get_node_or_null("BenchCorner") == null, "remove() clean")
+	ok(w.main.get_node_or_null("BenchCorner") == null and w.main.get_node_or_null("BenchReturn") == null and w.main.get_node_or_null("ReadingWatcher_BenchReturn") == null, "remove() clean")
 	print("bench_corner: %d fail(s)" % fails)
 	quit(1 if fails else 0)

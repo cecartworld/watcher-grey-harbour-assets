@@ -32,6 +32,7 @@ var world: Node3D
 var booth_pos := Vector3.ZERO
 var roof_y := 2.5
 var bench: Node3D
+var ret: GHBenchReturn          # after CS.18 he walks back here and reads (GHBenchReturn)
 var cover: Node                 # GHOldManCover (owns the reading Watcher + book); may be null
 var hands: Node3D               # follows the reading Watcher's hands: slip / letter props
 var letter: Node3D
@@ -59,12 +60,16 @@ static func attach(w: Node3D) -> GHBenchCorner:
 	if m.has_node("BenchCorner"): return m.get_node("BenchCorner")
 	var n := GHBenchCorner.new(); n.name = "BenchCorner"; n.world = w; m.add_child(n)
 	n._build()
+	n.ret = GHBenchReturn.attach(w, n)
 	return n
 
 static func remove(w: Node3D) -> void:
 	var m: Node3D = w.main
 	if m.has_node("BenchCorner"):
-		var n := m.get_node("BenchCorner") as GHBenchCorner; n._unpaint_booth(); m.remove_child(n); n.free()
+		var n := m.get_node("BenchCorner") as GHBenchCorner; n._unpaint_booth()
+		if n.ret and is_instance_valid(n.ret):
+			n.ret.remove(); m.remove_child(n.ret); n.ret.free()
+		m.remove_child(n); n.free()
 
 func _ray(p: Vector3, land_only: bool) -> float:
 	var q := PhysicsRayQueryParameters3D.create(Vector3(p.x, 30.0, p.z), Vector3(p.x, -10.0, p.z))
@@ -118,10 +123,18 @@ func _build_bench() -> void:
 	bench = Node3D.new(); bench.name = "BenchAnchor"; add_child(bench)   # marker only: the bench itself is GH_PF_BeachBench
 	bench.global_position = ground(BENCH)
 
-func reading() -> bool: return cover != null and cover.has_method("reading") and bool(cover.reading())
+func reading() -> bool:
+	if ret and is_instance_valid(ret) and ret.seated(): return true
+	return cover != null and cover.has_method("reading") and bool(cover.reading())
+
+## Whichever reader is on the bench now: GHBenchReturn's (after CS.18) or GHOldManCover's (sighting 1).
+func active_reader() -> Node3D:
+	if ret and is_instance_valid(ret) and ret.seated(): return ret.reader
+	if cover and cover.get("reader") is Node3D: return cover.reader
+	return null
 
 func reader_pos() -> Vector3:
-	if cover and cover.get("watcher") is Node3D: return (cover.watcher as Node3D).global_position
+	if active_reader(): return active_reader().global_position
 	return bench.global_position + Vector3(-0.45, 0, 0)
 
 func _build_hands() -> void:
@@ -135,8 +148,9 @@ func _build_hands() -> void:
 
 func _place_hands() -> void:
 	var r := reader_pos()
-	if cover and cover.get("reader") and cover.reader.has_method("head_world"):
-		hands.global_position = cover.reader.head_world() + Vector3(0, -0.4, 0) + FRONT * 0.32
+	var rd := active_reader()
+	if rd and rd.has_method("head_world"):
+		hands.global_position = rd.head_world() + Vector3(0, -0.4, 0) + FRONT * 0.32
 	else: hands.global_position = r + Vector3(0, 0.9, 0) + FRONT * 0.3
 
 ## Classic red booth: find the town chunk(s) holding the beach booth, copy its mesh, and recolour only the vertices
@@ -340,7 +354,8 @@ func _stork_step() -> void:
 
 ## The reading book belongs to GHOldManCover; only its visibility is toggled while he reads a letter.
 func _book(on: bool) -> void:
-	if cover and cover.get("book") is Node3D: (cover.book as Node3D).visible = on
+	if ret and is_instance_valid(ret) and ret.seated(): ret.book.visible = on
+	elif cover and cover.get("book") is Node3D: (cover.book as Node3D).visible = on
 
 func instance_count() -> int:
 	var n := branches_mm.multimesh.instance_count
