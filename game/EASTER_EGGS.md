@@ -305,7 +305,7 @@ Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript befor
 - The anemone tank lights only for true lines. Feeding it a lie from the lie compass gives a dark tank.
 - The Merriweathers' dance card lists the orchestra under corvid names (Rook, Daw, Chough, Raven, Jay, Pie).
 - Magpie Moss's 41st lamp is the Alley mouth, the one that won't light.
-- The Pelican's letter is a "Thank you for the bench," a gentle nod to Old Tobias.
+- The Pelican's letter is a "Thank you for the bench," a gentle nod to Tobias.
 - Gristle "wanted to be a lighthouse keeper": a nod to Hawthorne Melody.
 
 ## Act 3 eggs (v35) [CEC approved]

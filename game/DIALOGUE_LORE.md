@@ -409,7 +409,7 @@ bureau_crab: Late. Since eighteen ninety-one. Cap applies. Five. Processing, two
 - **"The sea."** (1x) → Morwenna: *"Every name you set back to the sea, it remembers."* (quote {Ep259})
 - **"The pier lot?"** (P) → *"Clementine and Gideon. Old salts. Good for a tow, bad for a secret."*
 
-### 1.13 Ambrose Crowley (Arcade)
+### 1.13 Mordecai Crowley (Arcade)
 - **"Salvoltar?"** (P) → *"It is all gonna change! Salvoltar says so!"* (quote {Ep18}, name fixed)
 - **"Favours."** [needs I.gha_token ×2] → P2.52
 - **"Tarot and tides."** (1x) → *"The cards say the tide turns at four. Salvoltar says three. I'm going with Salvoltar."*
@@ -673,7 +673,7 @@ hawthorne: Every one? Then I'd best write something worth keeping. "To the sea's
 
 ### 1.32 Attractions and the Humanfish (P2.137–P2.144) [PROPOSAL v28b]
 *Wheelman: fairground patter. Captain Puffington: brass-lunged naval bluster. Pirate guide: showman-pirate, unreliable. Cookie Grout: weary ship's-cook gravel, proud of odd dishes. Eels: eight tiny voices (below).*
-**The eight Humanfish:** **Augustus** (pompous alderman), **Mabel** (parlour gossip), **Pip** and **Squeak** (twins, finish each other's sentences), **Old Tobias** (deaf, shouts), **Constance** (prim governess), **Brother Felix** (whispering monk), **Nell** (small, Cockney, practical).
+**The eight Humanfish:** **Augustus** (pompous alderman), **Mabel** (parlour gossip), **Pip** and **Squeak** (twins, finish each other's sentences), **Old Tobias** (deaf, shouts), **Constance** (prim governess), **Brother Felix** (whispering monk), **Dolly Winkle** (small, Cockney, practical).
 ```
 :humanfish_first
 augustus: Supper? I say, supper, my good man.
@@ -1256,7 +1256,7 @@ watcher: The old man is still out there... with his fish. I can't leave him alon
 
 Barks are 3–6 lines. Time codes: D = day, E = evening, N = night.
 
-**Jack Marlow** (Plaza → cliff path, D/E): "Three years out of Valparaíso and the cliff's still the only thing that sits still." / "Ship's bell in me head. Can't get it out." / "Fair wind tomorrow. Or none. Sea doesn't sign its letters." / "Top of the cliff, you can see the whole lie of the harbour."
+**Ishmael Marlow** (Plaza → cliff path, D/E): "Three years out of Valparaíso and the cliff's still the only thing that sits still." / "Ship's bell in me head. Can't get it out." / "Fair wind tomorrow. Or none. Sea doesn't sign its letters." / "Top of the cliff, you can see the whole lie of the harbour."
 **Ned Barrow** (Tavern T2, E/N): "Rope burns heal. Pride don't." / "I've rounded the Horn twice, and this stool's the worst weather yet." / "Vespera waters the rum. Don't tell her I said." / "Mind the sea serpent pages. Half of 'em are true."
 **Barnaby** (barrel stool, N), singing: "*Oh the Groten's in the gutter and the gull is in the pie…*" / "*…and me heart is in the harbour, and I cannot tell you why…*" / "Everyone sing! No? Suit yourselves." / "Last verse is the saddest. I forget it every time."
 **Terrific Lynn** (behind the bar, on the barmaid model; matches v33 §1.41), barks: "Uff da, elbows! Plates coming, ja?" / "Two for the corner, one for the clown, none for the man who stares." / "Only two plates dropped tonight. Terrific!" / "Cookie says the stew is lively. I say nothing. Jelly Joy?"
@@ -1281,7 +1281,7 @@ Barks are 3–6 lines. Time codes: D = day, E = evening, N = night.
 1. *Plaza, D:* **Ned Harrow:** "Quay fee's up again, Mr Thorne." **Thorne:** "The ledger rises like the tide, Mr Harrow. I merely record it." **Harrow:** "Tide goes *down* sometimes."
 2. *Market, D:* **Martha Pell:** "Elsie! Shoes on!" **Elsie:** "The sand likes my feet better, Mama."
 3. *Tavern, N:* **Barnaby** (singing) … **Ned Barrow:** "Barnaby, I'll pay you to stop." **Barnaby:** "That's how I *earn*, Ned."
-4. *Pier 1, E:* **Tobias Wren:** "Anything, Abel?" **Abel Crane:** "Net came up heavy and empty. Same as my pockets." **Tobias:** "That's not possible." **Abel:** "Harbour don't care what's possible."
+4. *Pier 1, E:* **Tobias Wren:** "Anything, Amos?" **Amos Crane:** "Net came up heavy and empty. Same as my pockets." **Tobias:** "That's not possible." **Amos:** "Harbour don't care what's possible."
 5. *Plaza, E:* **Magpie Moss:** "Evening, Mrs. Grackle." **Mrs. Grackle** (from the window): "You missed one." **Moss:** "I always miss that one."
 6. *Arcade party:* **Gristle:** "Do you think the boss is real?" **Chuckles:** "Ha. Ha. Ha. (hourly)." **Mortadella:** "Smile, gentlemen, guests."
 
@@ -1292,11 +1292,11 @@ Barks are 3–6 lines. Time codes: D = day, E = evening, N = night.
 
 ```
 :tobias_wren
-tobias: You're the fellow on the bench at dawn. Old Tobias says you don't sleep.
-1 "Old Tobias?" -> tw_name
+tobias: You're the fellow on the bench at dawn. The other Tobias, the bench one, says you don't sleep.
+1 "The other Tobias?" -> tw_name
 2 "Any luck?" -> tw_luck
 :tw_name
-tobias: No kin. Two Tobiases in one harbour, that's all. He got the bench. I got the cold end of the pier.
+tobias: No kin. Two Tobiases in one harbour, three if you count Old Tobias the Humanfish. He got the bench. I got the cold end of the pier.
 -> exit
 :tw_luck
 tobias: Line went taut last night and sang. Like a bow on a fiddle. Then nothing.
@@ -1404,25 +1404,25 @@ watcher: (reading) ...Unsigned. Only, "Thank you for the bench."
 
 ### 1.50 Townsfolk T2 trees [CEC approved v34]
 
-**Abel Crane:** old, slow-spoken, grieving a brother lost in the '72 blow. He mends nets at dawn. *Payoff:* a rumour of the "net that came up dry".
+**Amos Crane:** old, slow-spoken, grieving a brother lost in the '72 blow. He mends nets at dawn. *Payoff:* a rumour of the "net that came up dry".
 ```
 :abel
-abel: Morning. Or what passes.
+amos: Morning. Or what passes.
 1 "You mend early." -> ab_mend
 2 "The net?" -> ab_net
 :ab_mend
-abel: Holes don't wait. Neither did my brother. Went out in the 'seventy-two blow and the sea kept him.
+amos: Holes don't wait. Neither did my brother. Went out in the 'seventy-two blow and the sea kept him.
 -> ab_net
 :ab_net
-abel: Last week it came up full of dry sand. Dry, mind. From forty fathom.
+amos: Last week it came up full of dry sand. Dry, mind. From forty fathom.
 1 "Where did you cast?" -> ab_where
 2 Say nothing -> ab_quiet
 :ab_where
-abel: Off the stagecoach end. Where the wheel ruts go into the water.
+amos: Off the stagecoach end. Where the wheel ruts go into the water.
 !rumour_dry_net = 1
 -> exit
 :ab_quiet
-abel: ...You listen like he did. Go on. Sea's got enough talkers.
+amos: ...You listen like he did. Go on. Sea's got enough talkers.
 -> exit
 ```
 
@@ -1469,7 +1469,7 @@ jory: Don't stare at the glass one. It stares back.
 1 "What does it see?" -> jo_sees
 2 "How did you lose the eye?" -> jo_lost
 :jo_lost
-jory: Bet it on a hand of cards with Silas Quill's grandfather. Quills never lose. Remember that.
+jory: Bet it on a hand of cards with Silas Piquet's grandfather. Piquets never lose. Remember that.
 -> exit
 :jo_sees
 jory: Fog-things. Hoods in the Alley that aren't there when I look with the real one.
@@ -1602,10 +1602,10 @@ fedora: I am how they remember *you*.
 ### 1.52 v34b answers: names, the Widow, the Grey Fedora [CEC approved v34]
 
 **Name disambiguation (in-game names kept, as they are) [CEC v34b]:**
-- **Tobias Wren:** young pier fisherman. He is not Old Tobias (the bench man) and no kin to Wren of the coach troupe. His own line already says so (`:tobias_wren`).
+- **Tobias Wren:** young pier fisherman. He is not Tobias the bench man, nor Old Tobias the Humanfish, and no kin to Wren of the coach troupe. His own line already says so (`:tobias_wren`).
 - **Ned Harrow** is the quay porter (outdoors, fees). **Ned Barrow** is the Tavern sailor (indoors). Two Neds; the townsfolk confuse them on purpose. One optional bark for Harrow: "Barrow's the one with the stool. I'm the one with the back."
 - **Barnaby** (the singing patron) is a regular called just "Barnaby." He is not Barnaby Ravenhill, and nobody uses a surname for him.
-- **Silas Quill** is the card-sharp. Silas the fisherman and Silas the cooper (1846) are different men; "Silas is a harbour name," says Jory.
+- **Silas Piquet** is the card-sharp. Silas the fisherman and Silas the cooper (1846) are different men; "Silas is a harbour name," says Jory.
 
 **The Widow Ravensworth [CANON v34b]:** she IS the canon "ghost woman with a black rose" (CITIZENS.md). In-world, her ghost status stays **unconfirmed**: no NPC states it and no item proves it.
 
@@ -1797,55 +1797,104 @@ thorne: If my hand signed for crates, it can sign for the truth. Ask me again af
 Bottle note (P2.251, old green glass): *"Pier 3, a quarter past nine. If the band has stopped, I shall hum. Bring your dancing shoes, Albert, and leave your pocket watch at home. Your E."*
 Ring the Bell sign: WEAKLING · FAIR · MANLY · WATCHER. Pinball tilt card: "Ingredients: yes."
 
-### 1.58 v39: Old Hoodie, Abel Chough, the Widow's rope [CEC approved v39]
-*Abel Chough: old man in a frayed grey hood on the Carrion Row steps, feeding Old Hoodie crusts; "retired ropemaker"; the Hooded Echoes' Elder, who hands on the table's orders by crow. Soft, dry, bird proverbs. Not Mr. Chough the anemone merchant.*
+### 1.58 v39: Old Hoodie, Abel Kaye, the Widow's rope [CEC approved v39]
+*Abel Kaye: old man in a frayed grey hood on the Carrion Row steps, feeding Old Hoodie crusts; "retired ropemaker"; the Hooded Echoes' Elder, who hands on the table's orders by crow. Soft, dry, bird proverbs. Not Mr. Chough the anemone merchant.*
 ```
-:chough_steps
-abel: One for sorrow, two for mirth. He's always one. Never minds it.
-abel: Retired? Forty year. Rope don't need me, and I don't need rope.
-abel: Crows remember a face, sir. I'd keep a kind one.
+:kaye_steps
+abel_kaye: One for sorrow, two for mirth. He's always one. Never minds it.
+abel_kaye: Retired? Forty year. Rope don't need me, and I don't need rope.
+abel_kaye: Crows remember a face, sir. I'd keep a kind one.
 -> exit
-:chough_robe
-abel: Not me, son. Mistook.
+:kaye_robe
+abel_kaye: Not me, son. Mistook.
 -> exit
-:chough_sand
-abel: Walked the shore. Old men do.
+:kaye_sand
+abel_kaye: Walked the shore. Old men do.
 -> exit
-:chough_rose
-abel: Put that away, sir. Roses and rope, I've had enough of both.
+:kaye_rose
+abel_kaye: Put that away, sir. Roses and rope, I've had enough of both.
 -> exit
-:chough_confront
-abel: (the hood comes down) Forty year I've led 'em. Kept 'em digging, kept 'em quiet.
-abel: I hand on what the table gives. I don't ask whose table.
-!J.chough_elder = 1
-1 Who does the Professor answer to? -> chough_crow
-2 Why? -> chough_confession
+:kaye_confront
+abel_kaye: (the hood comes down) Forty year I've led 'em. Kept 'em digging, kept 'em quiet.
+abel_kaye: I hand on what the table gives. I don't ask whose table.
+!J.kaye_elder = 1
+1 Who does the Professor answer to? -> kaye_crow
+2 Why? -> kaye_confession
 -> exit
-:chough_crow
-abel: Ask the crow. He don't know either.
+:kaye_crow
+abel_kaye: Ask the crow. He don't know either.
 -> exit
-:chough_confession
-abel: I laid that rope myself. Every strand. It parted all the same, and the sea kept what it was holding.
-abel: The table said dig, Abel, and the sand will give it back. Forty year we've dug. Sand gives back sand.
-abel: A sup of the Professor's jar, and I forget whose order it is. I never forget the rope.
-!J.chough_rope = 1
+:kaye_confession
+abel_kaye: I laid that rope myself. Every strand. It parted all the same, and the sea kept what it was holding.
+abel_kaye: The table said dig, Abel, and the sand will give it back. Forty year we've dug. Sand gives back sand.
+abel_kaye: A sup of the Professor's jar, and I forget whose order it is. I never forget the rope.
+!J.kaye_rope = 1
 -> exit
-:chough_stand_down
-abel: The crow's chose you. Happen he knows better than me.
-!chough_stood_down = 1
+:kaye_stand_down
+abel_kaye: The crow's chose you. Happen he knows better than me.
+!kaye_stood_down = 1
 -> exit
 :widow_rope_dusk
 widow: It held. Until it didn't. Ropes are like promises, sir.
 -> exit
 :widow_rope_sentence
 widow: Tell the ropemaker it was the sea, not the rope. Tell Abel.
--> chough_widow
-:chough_widow
-abel: ...Forty year. And she sends me that.
+-> kaye_widow
+:kaye_widow
+abel_kaye: ...Forty year. And she sends me that.
 !J.widow_rope = 1
 -> exit
 ```
 Echo fragments: count-keeper adds "...the grey one carries..."; Midnight Caller: "...the grey one's late. The Elder will want it in his hand."
+
+### 1.59 v40: Mister's flask and the tired Surfer [CEC approved v40]
+```
+:coffee_flask
+coffee: Take it. Somebody'll want it tonight. I don't know who either.
+1 Why? -> coffee_why
+-> exit
+:coffee_why
+coffee: Coffee knows where it's needed. I'm just the pot.
+!I.coffee_flask = 1
+-> exit
+:revenant_flask
+revenant: It's warm. I'd forgotten warm.
+-> exit
+:tiny_tired
+tiny: (flat on the sand) ...Zero, little dead dude. Running on zero.
+big_dune: Tiny's running on, like, zero.
+mossback: Even the big ones need a little fire inside.
+1 (if squid_freed) -> tiny_nevermore
+2 (otherwise) -> tiny_echoes
+:tiny_nevermore
+tiny: Paddled Nevermore round the point all night. She gets lonely.
+-> exit
+:tiny_echoes
+tiny: Them hood guys keep digging under our fire. Had to stay up stamping it back.
+-> exit
+:tiny_coffee
+tiny: Whoa. Whoa. That's... warm on the inside. Coffman's juice?
+kelpie: (giggling) Coffman!
+tiny: Found it where the trees listen. Kept whispering. You have it.
+!tiny_perked = 1
+big_dune: Tell Coffman we owe him. Like, a whole s'more.
+-> exit
+:tiny_mope
+tiny: Gonna... nap in the trees.
+-> exit
+```
+
+
+:hundred_eyes
+!J.hundred_eyes = 1
+watcher: (Eyes. In every crate. Dozens of them. Not blinking.)
+watcher: ...Good evening?
+old_hoodie: KRAAA!
+watcher: (A hundred crows go up at once, laughing at me, I'd swear it.)
+old_hoodie: Krk. (bows, drops a button, preens)
+watcher: You did that on purpose. All of you.
+!corvid_kin = corvid_kin + 1
+-> exit
 
 ## 1A. Grey Harbour Times headlines (newspaper system, W_PAPER_n) [PROPOSAL v26b]
 Each `T_DAY_n`, 1–2 NPCs (bench, Tavern, Pier 3, Market) read the Times; Eye over the shoulder to read it (`J.headline_n`). Priority: newest unlocked reactive headline first, else a foreshadow headline, else filler. Player tips (P2.115) take the next Day's slot.
@@ -1916,7 +1965,8 @@ Each `T_DAY_n`, 1–2 NPCs (bench, Tavern, Pier 3, Market) read the Times; Eye o
 | H63 | **Crows Clear Beach, Squid Clears Off; Visitors' Polaroids 'Mostly Tentacle'** | `squid_freed` | reactive | Nevermore [v37] |
 | H64 | **Arcade Floor Yields 1840s Bottle; Clerk 'Always Knew That Board Squeaked'** | P2.243 | next morning | Dorcas Pica [v38] |
 | H65 | **Local Man Rings Bell; Bell Rings Back** | first BELL on Ring the Bell (P2.239) | reactive | Arcade [v38] |
-| H66 | **Ropemaker 'Never Retired,' Say Crows** | `J.chough_elder` | next morning | Abel Chough [v39] |
+| H66 | **Ropemaker 'Never Retired,' Say Crows** | `J.kaye_elder` | next morning | Abel Kaye [v39] |
+| H67 | **Beach Giant 'Wide Awake,' Reports Unnamed Gentleman With Flask** | `tiny_perked` | next morning | Tiny, Mister [v40] |
 | Tip | **Reader Reports Sea Serpent Near Pier 5** (any player tip, printed verbatim with one typo) | `tip_n_posted` | player | +2 tourists next wave |
 
 ---
