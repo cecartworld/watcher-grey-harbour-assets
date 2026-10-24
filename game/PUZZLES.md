@@ -979,6 +979,7 @@ Optional for the Act 2 canoe (not a key thread), but it sets up the Selkie revea
 | P2.217 | R2.10a radio, night | **[v34]** **On air:** Augusta reads the column over Vane's radio; reprinted next day | `jay_column_whole` + radio on (P2.163) | H59 | — | Vane: *"...Somebody's brave tonight."* |
 | P2.218 | R1.02 Pier 3 / radio | **[v34]** **Quarter past nine:** tune Vane's radio to 0915 (new channel, unused) so the Merriweathers' waltz can finish | `heard_0915` | `radio_0915`, `J.merriweather_waltz` | — |  |
 | P2.219 | R1.02 Pier 3, fog night | **[v34; Act 3 open]** **The last bow:** the couple fade; dance card left; the Grey Fedora tips his hat and leaves a hatband stitched *"Later."* | `radio_0915` + fog night | `I.dance_card`, `I.fedora_band`, H56 | — |  |
+| P2.220 | R2.08 Whale belly | **[CEC approved v35]** **The baton, early:** `F_DUAL` (free switching) now arrives right after meeting Rummage (P2.21). P2.68 stays as "The baton, part two" (no new flag if `F_DUAL` set); charts treat P2.68 as satisfied by `F_DUAL` or `I.lighthouse_key`. See Act 3 / v35 amendment section | P2.21 completed (`W_WHALE`) | `F_DUAL`, CS.29 | — | Watcher: *"...Walk where I cannot. I will stand where you cannot."* |
 
 **v33 (Inspira; CEC approved 2026-10-23) notes:**
 **Canon reconciliations (no edits, only notes):**
@@ -1072,6 +1073,108 @@ Three "facts he lacks", one per thread, any order. He wants things **seen with y
 **Townsfolk tiers (v34) [CEC approved]:** the figures already in town get characters. T0 ambient (23): Jack Marlow, Ned Barrow, Barnaby, Peg (voice-only pot-girl), the MEAT party guests Brisket/Saveloy/Chuckles/Gristle, the Bureau-Crabs Scuttle/Carapace/Hermitage, Old Crowther, Hob Rookwood, Bosun Scaldcrow, Tam Dawlish, Dental Doc, Chester Pockett, Count Sipula, Mister Tuxford (penguin cobbler), Wobblesworth (jellyfish janitor), the Rook Creek Boys, Old Magpie Moss (lamplighter), Mrs. Grackle (window watcher), the market chorus. T1 (12): Tobias Wren, Ned Harrow, Pip Doyle, Silas Quill, Dozy Dan, Mortadella, Pinchley & Nipper, Kit Jackdaw, Mr. Chough, Brother Corvin (Barnacle Monk), Jack Lumber, the Mail Pelican; plus **Terrific Lynn on the barmaid model** (`INT_TAVERN_Patron_Peg.glb`; file name unchanged) [CEC v34b]. T2 (6): Abel Crane, Mrs Martha Pell, "One-Hook" Harker, Old Jory, the Widow Ravensworth [CANON = the ghost woman with the black rose; ghost status unconfirmed in-world], the Pale Child. T3 (4): Mr Josiah Thorne, Elsie Pell, Miss Augusta Jay, the Merriweathers + the Grey Fedora (P2.212–219). Dialogue: DIALOGUE_LORE §1.48–1.52. *Note: several figures (tripo-refs background, market merchant, dancing couple, Fedora, and CITIZENS-only figures) lack full-body/multi-angle refs; see the lore draft.*
 
 **Items/journal (v34):** `I.jory_eye` (returnable), `I.black_rose`, `I.thorne_page`, `I.moon_shells_7`, `I.dance_card`, `I.fedora_band`; `J.thorne_ledger`, `J.ledger_before_ships`, `J.pale_child_moon`, `J.cut_column`, `J.merriweather_waltz`, `J_pelican_letter`.
+
+## Act 3: The Procession Night (v35) [CEC approved 2026-10-24]
+One night, about 2 h of play; dual play (Watcher ⇄ Revenant) throughout; Ending 6 "The End of the Sentence" is an optional coda after any of Endings 1–5 (STRUCTURE §5A). The marginalia-30 hand is the Watcher's future self. **Pale Child reflection = the Widow Ravensworth** (feathered hat, black rose), one person young and old; in-world it stays understated. Guard rails unchanged.
+**Tag-team rule:** every P3 puzzle has one obvious split; the hint line always states it. Revenant: walls/doors, unseen, no pickup (nudge/tip), brief carry on the spirit-energy wick, water floats. Watcher: body, spirit sight (P2.148), spectacles, loupe, binoculars, compass.
+
+**Pacing:**
+| Clock (in game) | Play time | Block | P3 |
+|---|---|---|---|
+| 21:00 | 0:00–0:15 | Lamp lit; paper boats arrive | P3.01–03 |
+| 22:00 | 0:15–0:40 | The wet-ink desk; the 41st lamp | P3.04–07 |
+| 23:00 | 0:40–1:05 | The Pale Child sings under Pier 2; the older reflection | P3.08–10 |
+| 00:00 | 1:05–1:30 | The procession forms; Nimbus; booths ring; Woods question | P3.11–14 |
+| 01:00 | 1:30–1:50 | The Fedora's sentence; Widow; Revenant's choice | P3.15–17 |
+| 02:00 | 1:50–2:00 | Ending choice (1–5); optional Ending 6 coda | P3.18 |
+About 25% of the time is dialogue. CEC slot beats (§5) add 5–10 min each.
+
+| id | Room | Puzzle | REQ | UNLOCK | Split |
+|---|---|---|---|---|---|
+| P3.01 | Lighthouse lamp room | **Night begins:** Hawthorne lights the lamp; its beam crosses the Moon | P2.26, `Globals.set_act(3)` | `A3_NIGHT`, CS.23 | — |
+| P3.02 | R1.01 beach | **50 Folded Messengers:** paper boats beach along the tideline; the Revenant floats out for the 3 stuck past the surf, the Watcher lifts the wet ones | `A3_NIGHT` | `J.messenger_1..7` (photos of the Watcher at different ages; **3 left blank [CEC SLOT]**) | R: water float + carry (1 boat per wick). W: wet things |
+| P3.03 | Lighthouse keeper's room | **Hawthorne's logbook:** the Watcher reads it with spectacles; one line is in the Revenant's own lamp-maker hand | `J.messenger_3+` + `F_SPECS` | `J.logbook_maker`, Revenant line | W: specs |
+| P3.04 | R1.03 Library (after hours) | **Getting in:** the Library is locked; the Revenant passes the door and nudges the latch bar up | `A3_NIGHT` | `library_night_open` | R: walls/nudge |
+| P3.05 | Library back carrel | **The wet-ink desk:** note 30 is still wet. With the loupe, the Watcher sees the hand matches his own journal, older and slower | `marginalia_complete` (P2.181) **or** 10+ notes (fallback) + `F_LOUPE` | `J.note30_hand`, CS.24 | W: loupe |
+| P3.06 | Same | **The pen:** a pen lies under the desk, too far under for the Watcher. The Revenant tips it out (a nudge, not a pickup) | `J.note30_hand` | `I.future_pen` | R: nudge |
+| P3.07 | R2.14 Alley mouth | **The 41st lamp:** it won't take Moss's flame. The Revenant carries one ember from the Tavern hearth (one wick, short route marked by puddle light); the Watcher opens the lamp glass | `I.future_pen` or 22:00 | `lamp41_lit`; Old Magpie Moss: *"...Well. Forty-one."* | R: carry. W: body |
+| P3.08 | Under Pier 2 | **The singing:** at 23:00 a child's song comes from under the pier. The Watcher can't get through the pilings; the Revenant drifts in and Anchors | `lamp41_lit` + 23:00 | `heard_pale_song` | R: pilings/unseen |
+| P3.09 | Under Pier 2 (water) | **The reflection:** the Revenant sees the Pale Child singing, and in the black water in front of her, **her reflection is much older**: it **is the Widow Ravensworth** [CEC v35b], in the feathered hat, with the black rose at her breast. He can't hold the image. He reports it; the Watcher, at the vortex under the pier steps, uses spirit sight and sees it too | `heard_pale_song` + Watcher at vortex | `J.older_reflection`, CS.25 | R: unseen witness. W: spirit sight |
+| P3.10 | Same | **What she sings:** she sings the Merriweathers' waltz (radio 0915) and stops on one bar. The Watcher plays 0915 on Vane's radio, carried down by Vane or left at the pier steps | `J.older_reflection` + (`radio_0915` or Vane met) | `pale_song_finished`; she points at the beam on the Moon | W: radio. (Fallback: the Watcher hums it; the voice line works if no radio) |
+| P3.11 | Pier 3 | **The procession forms:** Mr. Nimbus closes his ledger and steps in front. The unfinished follow: the Merriweathers (if P2.219 isn't done), the Echoes with hoods down, Valiant glowing (Silversliver night) | `pale_song_finished` + 00:00 | `procession_on`, CS.26 | — |
+| P3.12 | R2.01 Pier 1 booth + sky | **Red Booth:** the booth rings, and so does a red booth in the sky. The Watcher answers on the beach; the Revenant, at the Lookout telescope, says when the sky booth is in view | `procession_on` | `J.red_booth_voice` (*"...still breathing. Still here."*: the canon line, now a kind one) | Two places |
+| P3.13 | Woods edge | **The last question:** the Woods (KEEPER, P2.157) answer one more question. The Watcher asks it, since the Woods ignore the dead | `procession_on` + P2.157 | `J.woods_last`: *"Who keeps the keeper?" → "Whoever stays."* | W |
+| P3.14 | Procession route | **Roster:** walk the line and meet each walker once (one line each). **CEC SLOT ×4–6** | `procession_on` | `procession_met_n` (any 3 is enough) | Either |
+| P3.15 | R2.09 Lighthouse Beach | **The Fedora's sentence:** the Grey Fedora waits with the Widow Ravensworth. He has been holding her sentence. The Watcher must **stay** (Anchor, no input, about 20 s). Walking off retries with no penalty | `J.older_reflection` + `procession_met_n >= 3` + `I.black_rose` (or the Widow gives it here: fallback) | `sentence_finished`, CS.27 | W: stillness |
+| P3.16 | Same | **The rose opens:** "when it opens, the tide is right." The Revenant tips the tide-bell on the groyne (a nudge) | `sentence_finished` | `tide_right`; the Widow and the Pale Child walk into the surf together | R: nudge |
+| P3.17 | Lamp room | **The Revenant's choice:** the Watcher gives back the journal (CS.01 *"until some of my questions are answered"*). The Revenant tends the lamp for one sweep, then rests or stays. The choice is the player's and mirrors P2.187a/b; both are valid | `tide_right` or 01:30 (fallback) | `revenant_rest` / `revenant_stay` | Both |
+| P3.18 | Lamp room gallery | **Endings:** pick from unlocked Endings 1–5 (§5A). If `sentence_finished`, the coda **Ending 6** follows any of them, then CS.12 (the bottle, a light out at the Sea Lab) | any | Ending n, Ending 6, CS.12 | — |
+**No soft-locks:** every gate has a time or alternative fallback. The wick always drops items safely, and missed beats are saved to the Journal.
+
+```mermaid
+flowchart TD
+  P301["P3.01 Lamp lit"] --> P302["P3.02 Paper boats"] --> P303["P3.03 Logbook"]
+  P301 --> P304["P3.04 Library night"] --> P305{"P3.05 Wet ink = his hand"} --> P306["P3.06 The pen"] --> P307["P3.07 41st lamp"]
+  P307 --> P308["P3.08 Song under Pier 2"] --> P309{"P3.09 Older reflection"} --> P310["P3.10 The waltz bar"]
+  P310 --> P311["P3.11 Procession"]
+  P311 --> P312["P3.12 Red Booth"]
+  P311 --> P313["P3.13 Woods: who keeps the keeper"]
+  P311 --> P314["P3.14 Roster (CEC slots)"]
+  P309 --> P315
+  P314 --> P315{"P3.15 The Fedora's sentence"} --> P316["P3.16 Rose opens"] --> P317{"P3.17 Revenant: rest / stay"} --> P318(("P3.18 Endings 1-5 + coda 6"))
+  P312 -.-> P318
+  P313 -.-> P318
+```
+
+**Open slots for CEC:**
+- **Procession walkers ×4–6** (P3.14): one line each, no puzzle needed.
+- **3 blank messenger photos** (P3.02): memories CEC chooses.
+- **Return When Ready crate** (opens at `A3_NIGHT`): contents TBD.
+- **One optional side beat per hour** (21:00–01:00): each is a 5–10 min CEC character hook.
+- **Epilogue cards** for any new characters.
+
+**Flags (v35):**
+- New flags and journal entries: `A3_NIGHT`, `J.messenger_1..7`, `J.logbook_maker`, `library_night_open`, `J.note30_hand`, `I.future_pen`, `lamp41_lit`, `heard_pale_song`, `J.older_reflection`, `pale_song_finished`, `procession_on`, `J.red_booth_voice`, `J.woods_last`, `procession_met_n`, `sentence_finished`, `tide_right`, `revenant_rest`/`revenant_stay`.
+- No art or code specs.
+
+### v35 amendment: earlier Watcher unlock (P2.220)
+**Change:** `F_DUAL` (free switching) now arrives **right after the whale**: when the player meets Rummage in the whale, **P2.21**, the earliest canon puzzle with him [CANON]. This used to come at P2.68, once the key was won (P2.22). Nothing is deleted. P2.68 stays as a later beat (see below).
+
+| id | REQ | UNLOCK |
+|---|---|---|
+| P2.220 (new) | P2.21 completed (Rummage met, `W_WHALE`) | `F_DUAL` (switch button), CS.29. Each character keeps his own inventory (as P2.68 says) |
+**CS.29, "Two in the whale" (~40 s, skippable):** Rummage squints from the Revenant to the Watcher: *"Two of you. One shadow. Odd sort of crew."* The Watcher, stooping under the whale's ribs, offers the Revenant the journal back, then thinks again and keeps it.
+**Watcher line:** *"...He sees you too. ...Then I am not the only one keeping you. ...Go on. Walk where I cannot. I will stand where you cannot."*
+
+**P2.68 (unchanged text, amendment note):** it now plays as **"The baton, part two"**, a dialogue beat once the key is won (P2.22). The line *"Two of us. Two places. Let's be clever."* still plays. If `F_DUAL` is already true, P2.68 grants no new flag; it introduces the two-places puzzles (P2.69–71). Charts treat P2.68 as satisfied by `F_DUAL` **or** `I.lighthouse_key`.
+
+**Downstream references to P2.68 / F_DUAL, and how each still works:**
+| Ref | Old REQ | Still works because |
+|---|---|---|
+| PUZZLES §1.6 tools note ("after the hand-off, P2.68, the player uses them directly") | P2.68 | Read as `F_DUAL`: the Watcher's tools are usable from P2.220 |
+| P2.69 Two places at once | after P2.68 | Also needs Hawthorne's clues and the Pier 1 booth state, so it stays in place naturally |
+| P2.70 Distract and search | after P2.68 | Needs `J.pages_questions` (P2.64); available earlier and harmless |
+| P2.71 Watcher rows to the lighthouse | after P2.68 | Needs `I.lighthouse_key` (P2.22), unchanged |
+| P2.73/P2.74 eavesdrop loops | F_DUAL implied | Can start earlier; just more content |
+| P2.80 Library book haul (chart `P2.80 \| P2.68`) | P2.68 | Read as `F_DUAL`; the Library loop opens a little sooner |
+| P2.87 late notice (`P2.86 + P2.68`) | P2.68 | Read as `F_DUAL`; still needs P2.86 |
+| P2.98 / P2.99 Selkie wall, Echo hideout | F_DUAL + flags | Still needs `selkie_room_seen`, `hooded_echo_hideout_path`, `selkie_wall_worry` |
+| P2.107 typewriter | almanack_returned + F_DUAL + T_DAWN | Still needs the almanack |
+| P2.126 reading glasses | P2.43 or Rowena after F_DUAL | Earlier specs; P2.181 marginalia still needs the Library loop |
+| EF1 Echo fragment ("Watcher, 1st visit after P2.68") | P2.68 | Read as the Watcher's first visit after `F_DUAL` |
+| PUZZLES §1167 "Revenant phase [CANON v26]: sighting + first Lookout visit before the hand-off" | before P2.68 | Those happen before the whale (A2.2 stage), so they are still before P2.220 |
+| DIALOGUE Finkman `[F_DUAL == 1]` beam option | F_DUAL | Simply available sooner |
+| STRUCTURE §5B "Hand-off (P2.68)" | P2.68 | Amendment note: the hand-off is P2.220 (after the whale); P2.68 is part two |
+
+**Where an earlier Watcher could skip puzzles, and the gentle gates I propose:**
+1. **Boathouse rowboat** (Watcher rows): he could row to the lighthouse before the key. **Gate:** the rowboat stays chained to the slipway until `I.lighthouse_key`. Watcher: *"...Not yet. ...The light has not asked for me."*
+2. **Atlantean stalls** (P2.73): the Watcher could just question them directly. **Gate (canon motive):** he won't go near them while hiding Selkie. *"...Not near them. ...Not while she hides."* The Revenant has to eavesdrop.
+3. **Hawthorne** (P2.26): the Watcher is a body Hawthorne can see. **Gate:** the lighthouse door stays locked and unanswered until P2.71, as in canon. *"...He does not open the door to knocking. ...Only to the right thing."*
+4. **Rummage's barter** (P2.22): the Watcher could carry heavy items in. **Gate:** Rummage takes trades only from the one who asked first, the Revenant. *"Your ghost made the offer, tall fellow. Ghost closes it."*
+5. **Library after hours / wet-ink desk:** these are Act 3 only. **Gate:** Rowena locks up at dusk in Act 2, and the Library night state only exists under `A3_NIGHT`.
+6. **Spirit sight at vortices** (P2.148): it already needs the vortex finds, so there is no change.
+7. **Bureau of Sand / crab-scale rooms:** the Watcher is too big for R1.04 (crab scale), which is the existing logic, so there is no change.
+Gates are dialogue refusals with a stated reason, never moon logic. Each one points at the intended route.
 
 **Curio City Curio Shop [CEC rename v28b]:** the Market's curio booth (built *"SELKIE & SIRENA CURIOS"*) is renamed **Curio City Curio Shop** (name only; stock, place and seller unchanged).
 
@@ -1320,6 +1423,7 @@ P2.216 | heard_jay_scraps + I.thorne_page | jay_column_whole, J.cut_column
 P2.217 | jay_column_whole + radio on (P2.163) | H59
 P2.218 | heard_0915 | radio_0915, J.merriweather_waltz
 P2.219 | radio_0915 + fog night | I.dance_card, I.fedora_band, H56
+P2.220 | P2.21 completed | F_DUAL, CS.29
 ```
 
 **Pier Echo fragments (P2.78) [PROPOSAL]:**

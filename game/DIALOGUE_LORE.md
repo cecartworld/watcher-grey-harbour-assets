@@ -1620,6 +1620,48 @@ fedora: A sentence on the beach. A woman with a rose began it. You never stay to
 **Payoff hint:** after P2.219 he leaves a grey hatband on the Pier 3 rail (`I.fedora_band`, journal only). It is stitched with a single word, *"Later."* That word quietly links him to the Widow's unfinished sentence (`:wi_met`), and it is left unresolved for Act 3.
 
 
+### 1.53 Act 3: the Procession Night, Watcher lines [CEC approved v35]
+- P3.01: *"...The light is lit. The sea... will want to say things tonight."*
+- P3.02: *"...I do not remember being this young. ...I remember being remembered."*
+- P3.05: *"...My hand. ...Older. ...Slower. ...It has been waiting for me to catch up."*
+- P3.07: *"...Forty-one. Some lamps wait for the right night."*
+- P3.09: *"...She sings young. ...The water... sings her old."*
+- P3.10 (hint): *"...She stops on the same bar. Every time. ...Someone else must finish it."*
+- P3.13: *"...Whoever stays. ...Yes. ...That I can do."*
+- P3.15: *"...I always leave... before the end of a sentence. ...Not tonight."*
+- P3.17: *"...You may rest. ...Or stay. The light does not mind... which."*
+- Split hint (any): *"...I cannot pass through. ...He cannot be seen. ...Between us, we are one good door."*
+**Design truth [CEC v35b]:** the older reflection IS the Widow (feathered hat, black rose); the Pale Child and the Widow are one person, young and old. **In-world it stays understated:** nobody says it outright. The only cues are the hat, the rose, and the song.
+- P3.09 Revenant (reporting): *"...The water had a hat on. Feathers. And a rose."*
+- P3.10 the Watcher: *"...I have been given that rose before."*
+- P3.16, the two walking into the surf: they hold hands, then there is one figure, then none. No line. Elsie, if met (P2.214), has one line: *"She's getting older from the bottom up."*
+
+### 1.54 Ending 6: The End of the Sentence [CEC approved v35; optional coda]
+**Beats (slow, with pauses, melancholic, nothing performed):**
+1. **Opener: 50 Folded Messengers.** Paper boats wash up carrying photos of the Watcher at different ages, up to the canon white-bearded future self. *"...I do not remember being this young. I remember being remembered."*
+2. **Marginalia 30.** The note *"KEEP TURNING PAGES. IT GETS CLOSER."* is in ink that is still wet. When it's compared with the Watcher's own journal, the hand is **his, written later**: the future self has been leaving notes for him. Nothing explains how.
+3. **The procession.** Mr. Nimbus leads the walk (his ledger closed, P2.204), and the night's unfinished things follow him down the pier: the Merriweathers (if their dance wasn't finished), the Pale Child, the Echoes with their hoods down, and the Hooded Caller's booth ringing. Old Magpie Moss's **41st lamp** at the Alley mouth finally lights.
+4. **The Grey Fedora's "Later."** He has been holding one sentence: the Widow's *"Do you remember my funeral?"* (Do You Remember?). For the first time, **the Watcher stays to the end of the sentence**. The black rose opens (`I.black_rose`), because the tide is right. Whether she is a ghost stays unconfirmed. She says *"...There. Now you've been."* and walks into the surf with the Pale Child, who finally has her moon: the lighthouse beam crossing it.
+5. **The Revenant.** The lamp-maker, Hawthorne's great-grandfather, gets his questions answered (CS.01, *"until some of my questions are answered"*). The Watcher gives back the journal. The Revenant tends his lamp for one more sweep and then chooses whether to rest or stay. That choice echoes the player's Wren/Vane choice (P2.187a/b, both valid).
+6. **The poetic answer.** We never learn what he watches *for*. We learn **how** he watches: he remembers each thing in the harbour all the way to its end, so that nothing there finishes alone. The Fedora tips his hat and stops holding; the Watcher is now the one holding. His last line: *"...Later. ...Yes. I will be here, later."* Then the canon cliffhanger plays: the last bottle, and a light going out at the Sea Lab.
+
+**How the threads converge (one rule: "unfinished moments"):**
+| Thread | Lands in |
+|---|---|
+| Marginalia 30 / future self | Beat 2 (the hand is his) |
+| Grey Fedora "Later" / Widow / black rose | Beat 4 |
+| Pale Child / Elsie's shells (P2.215) | Beat 4 (her moon is the beam) |
+| Mr. Nimbus eye & procession | Beat 3 leads; the eye watches and is never explained |
+| Valiant / Silversliver | The procession night is a Silversliver night; Valiant glows the whole way and walks at the back, still silver |
+| Woods force (KEEPER, P2.157) | The Woods answer one final question: *"Who keeps the keeper?"* Answer: *"Whoever stays."* |
+| Liquid Lief / Harbour Calm | Ending 3 is unchanged. In Ending 6, the jars on the shelf stop glowing as the beam passes (calm lifted for one night only) |
+| Oliver / Subject B | Untouched (part two). His pier-light code blinks once inside the procession: *"still here"* |
+| Revenant identity | Beat 5 |
+| Wren/Vane endings | Recap card and the Revenant's choice |
+| Merriweathers / Thorne / Augusta (v34) | Epilogue cards |
+
+**Epilogue cards (add to the existing four):** the Merriweathers, Elsie & Martha, Thorne's ledger balanced, Augusta's column, Lynn's last story, Ingrid's flower beds (one bed per named fright), and a **[CEC SLOT]** row for his new characters.
+
 ### 1.27 Tourists (baseline regulars + waves 1–5) [PROPOSAL v26c]
 *Baseline tourists (every 3rd Day from Act 1) keep the canon barks in §2 (Jelly Joy, Pier 3); the lines below arrive with each wave.*
 - Parasol lady (wave 1): *"Is the ghost included in the tour price?"* / *"I was told the sea here was quaint. It's rather busy."*

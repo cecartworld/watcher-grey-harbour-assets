@@ -308,6 +308,14 @@ Episode refs below ("Ep27") are from the Bible/INDEX; check the transcript befor
 - The Pelican's letter is a "Thank you for the bench," a gentle nod to Old Tobias.
 - Gristle "wanted to be a lighthouse keeper": a nod to Hawthorne Melody.
 
+## Act 3 eggs (v35) [CEC approved]
+- Note 30's ink is still wet. Under the loupe the hand is the Watcher's own, older and slower.
+- Old Magpie Moss's 41st lamp lights only on the procession night: *"...Well. Forty-one."*
+- Elsie (if met): *"She's getting older from the bottom up."*
+- Under Pier 2 the water wears a feathered hat; the Revenant: *"...The water had a hat on. Feathers. And a rose."*
+- The Red Booth's old *"still breathing"* line comes back kind: *"...still breathing. Still here."*
+- The Woods' last answer: *"Who keeps the keeper?" → "Whoever stays."*
+
 ## Lighthouse great glass & far views (v26b)
 | Egg | Source | Tag | Reuse |
 |---|---|---|---|
