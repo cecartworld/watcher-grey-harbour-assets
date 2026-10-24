@@ -34,6 +34,7 @@ func _ready() -> void:
 	cam = view.get_node("Camera")
 	var w := main.get_node_or_null("Watcher") as Node3D
 	if w: GHWatcherLook.apply(w)
+	GHBeachTan.apply(main)                # CEC 23 Oct: whole beach in the Bureau of Sand's light tan (vertex colours, runtime)
 	GHWorldV2.apply(main)                 # Bureau sand/shading, orange-red crabs, north peninsula + beam          # CEC v2 look + 1.905 m (pier NPC and Act 3 body: same node)
 	GHLayoutV3.apply(main)                # CEC 16 Oct layout: lighthouse west, 2.5 ft Bureau by the bench, 3 piers, buoy + Sirena, far whale
 	GHStorefronts.attach(main, player)     # storefront see-through near the Times / Arcade / Tavern doors (fc6a02f)
