@@ -25,7 +25,7 @@ const WOOD := Color("#5a4b3c"); const WOOD_DARK := Color("#3e342b"); const IRON 
 const COAT := Color("#1d1f22"); const SKIN := Color("#b9ad9e"); const BARK := Color("#3a322b")
 const NAVY := Color("#24304a"); const CAP_RED := Color("#8e2a24"); const LEATHER := Color("#5a3a22")
 const PAPER := Color("#d9ceb6"); const STORK_W := Color("#cfcac0"); const BEAK := Color("#b8763a")
-const BOOTH_RED := Color("#8a2b24"); const GULL_SCALE := 0.4  # 1.43x the old 0.28
+const BOOTH_RED := Color("#8a2b24"); const BOOTH_TRIM := Color("#6e221d"); const GULL_SCALE := 0.4  # 1.43x the old 0.28
 const PIGEON := Color("#5b6068"); const SHELL := Color("#4b5540")
 
 var world: Node3D
@@ -164,13 +164,13 @@ func _paint_booth() -> void:
 				if Vector2(p.x, p.z).distance_to(c) > 1.6: continue
 				if p.y < booth_pos.y + 0.25: continue                     # sand / puddle disc at the foot stays as is
 				q.position = p
-				var roof := p.y > roof_y - 0.5 and p.y < roof_y + 0.6 and Vector2(p.x, p.z).distance_to(c) < 0.85
+				var roof := p.y > roof_y - 0.75 and p.y < roof_y + 0.6 and Vector2(p.x, p.z).distance_to(c) < 1.0
 				if not roof and not ss.intersect_point(q, 8).any(func(r): return r.collider == body): continue
 				var l := col[i].get_luminance()
 				# only the booth's cool-grey paint: glazing / bars stay near-black, the baked tree (warm bark, pale birch) is left alone
-				if l < 0.2 or col[i].b < col[i].r - 0.01: continue
+				if l < (0.12 if roof else 0.2) or col[i].b < col[i].r - 0.01: continue
 				var t := clampf(l / 0.3, 0.8, 1.15)
-				col[i] = BOOTH_RED * t
+				col[i] = (BOOTH_TRIM if roof else BOOTH_RED) * t          # roof cap: slightly darker red trim
 				col[i].a = 1.0; hits += 1
 			arr[Mesh.ARRAY_COLOR] = col
 			nm.add_surface_from_arrays(mi.mesh.surface_get_primitive_type(s), arr)
