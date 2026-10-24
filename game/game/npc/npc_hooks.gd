@@ -109,6 +109,7 @@ static func attach(world: Node3D) -> Array:
 			made.append(_rider(world, b.crabs[k]["node"], String(k), "crab", Vector3(0.25, 0.2, 0.25), 0.08))
 	if GHBoothHelpline.enabled(): GHBoothHelpline.attach(world)   # CEC 16 Oct: ringing booths, hint line
 	GHLookout.attach(world)   # CEC 16 Oct: cliff stairs gate + Vane Brackett
+	GHStairRepair.attach(world)   # CEC 23 Oct: second solution, crafty merchant repairs the stairs
 	GHCaveFoliage.attach(world)   # CEC 22 Oct: bush row + gated Selkie cave mouth under the cliff stairs
 	GHLens.attach(world)      # CEC 17 Oct: the Watcher's binoculars (airship window, lighthouse at night)
 	GHCoinTelescope.attach(world)   # CEC 22 Oct: Vane's coin telescope (1 Groten a look, first free)
@@ -243,6 +244,14 @@ static func handle(room: Node, hs: Node, cmd: int) -> bool:
 			return true
 		if not cmd in [V.USE, V.OPEN, V.PICK_UP, V.PULL]: return false
 		for l in crate.use(): await _psay(room, String(l))
+		return true
+	if kind in ["crafty_merchant", "repair_planks"]:   # CEC 23 Oct: GHStairRepair (second stairs solution)
+		var sr = hs.get_meta("stair_repair")
+		if cmd == V.LOOK_AT:
+			await _psay(room, sr.look_line(kind))
+			return true
+		if not cmd in [V.USE, V.TALK_TO, V.OPEN, V.PICK_UP, V.WALK_TO]: return false
+		for l in sr.interact(kind): await _psay(room, String(l))
 		return true
 	if kind in ["lookout_gate", "lookout_keeper", "lantern_merchant"]:   # CEC 16 Oct: GHLookout errand
 		var lk = hs.get_meta("lookout")
