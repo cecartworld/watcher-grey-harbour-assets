@@ -1372,7 +1372,7 @@
    "id": "w_town_012",
    "topic": "town",
    "speaker": "watcher",
-   "text": "Abel Crane mends nets on the east beach and counts the tide by the posts.\nYoung Tobias Wren works a line off the pier, and catches mostly cold.\nBoth swear the fog gives back what it takes. Mostly.",
+   "text": "Amos Crane mends nets on the east beach and counts the tide by the posts.\nYoung Tobias Wren works a line off the pier, and catches mostly cold.\nBoth swear the fog gives back what it takes. Mostly.",
    "voice": "res://audio/voice/watcher/w_town_012.ogg",
    "choices": [
     {
@@ -1393,7 +1393,7 @@
    "id": "w_town_003",
    "topic": "town",
    "speaker": "watcher",
-   "text": "Mr Thorne checks his watch as if time owed him money.\nJack Marlow tells tall tales and sways on dry land.\nNed Harrow carries one more sack, always one more, and curses the Bureau.",
+   "text": "Mr Thorne checks his watch as if time owed him money.\nIshmael Marlow tells tall tales and sways on dry land.\nNed Harrow carries one more sack, always one more, and curses the Bureau.",
    "voice": "res://audio/voice/watcher/w_town_003.ogg",
    "choices": [
     {
@@ -2534,7 +2534,7 @@
    "id": "w_time_001",
    "topic": "time",
    "speaker": "watcher",
-   "text": "Morning, by the fog. It has gone the colour of milk.\nThe Market is unpacking. Abel Crane is already on the beach.\nThe dead keep early hours too, it seems.",
+   "text": "Morning, by the fog. It has gone the colour of milk.\nThe Market is unpacking. Amos Crane is already on the beach.\nThe dead keep early hours too, it seems.",
    "voice": "res://audio/voice/watcher/w_time_001.ogg",
    "next": "w_time_menu"
   },
