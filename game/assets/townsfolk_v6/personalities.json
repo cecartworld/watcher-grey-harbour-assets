@@ -10,7 +10,7 @@
  "characters": [
   {
    "id": "FishermanOilskin",
-   "name": "Abel Crane",
+   "name": "Amos Crane",
    "role": "old net-fisherman, mends nets on the east beach",
    "temperament": "weary, patient, few words; kind under the salt",
    "habits": [
@@ -93,7 +93,7 @@
   },
   {
    "id": "SailorStriped",
-   "name": "Jack Marlow",
+   "name": "Ishmael Marlow",
    "role": "merchant sailor ashore between voyages",
    "temperament": "cheerful, boastful, restless on dry land",
    "habits": [
@@ -237,7 +237,7 @@
    ],
    "dialogue": {
     "greeting": [
-     "Abel.",
+     "Amos.",
      "Evening, Mr Thorne."
     ],
     "idle": [
@@ -247,7 +247,7 @@
     "talk": [
      "The gulls know everything first, and tell it worse.",
      "There's a bottle come up by the steps. No, I'd not open it.",
-     "The baker's boy says the tide left a door on the sand. A door, Abel."
+     "The baker's boy says the tide left a door on the sand. A door, Amos."
     ],
     "listen": [
      "Well!",

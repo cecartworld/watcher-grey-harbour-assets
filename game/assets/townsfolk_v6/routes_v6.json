@@ -44,7 +44,7 @@
  "npcs": [
   {
    "name": "FishermanOilskin",
-   "display_name": "Abel Crane",
+   "display_name": "Amos Crane",
    "glb": "townsfolk/FishermanOilskin.glb",
    "root_node": "FishermanOilskin.rig",
    "height_m": 1.733,
@@ -102,7 +102,7 @@
   },
   {
    "name": "SailorStriped",
-   "display_name": "Jack Marlow",
+   "display_name": "Ishmael Marlow",
    "glb": "townsfolk/SailorStriped.glb",
    "root_node": "SailorStriped.rig",
    "height_m": 1.641,
@@ -2025,7 +2025,7 @@
    "npc": "WomanBonnet",
    "mode": "pingpong",
    "kind": "quay+beach",
-   "note": "east quay -> beach step-bridge -> boardwalk -> beside the bench (meets Abel)",
+   "note": "east quay -> beach step-bridge -> boardwalk -> beside the bench (meets Amos)",
    "length_m": 35.6,
    "points": [
     [
@@ -2848,7 +2848,7 @@
    ],
    "first_speaker": "WomanBonnet",
    "chat_s": 20.0,
-   "note": "Abel and Martha beside the beach bench",
+   "note": "Amos and Martha beside the beach bench",
    "lines_from": "personalities.json characters[].dialogue.talk / listen"
   },
   {
