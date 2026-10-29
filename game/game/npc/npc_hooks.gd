@@ -110,6 +110,7 @@ static func attach(world: Node3D) -> Array:
 	if GHBoothHelpline.enabled(): GHBoothHelpline.attach(world)   # CEC 16 Oct: ringing booths, hint line
 	GHLookout.attach(world)   # CEC 16 Oct: cliff stairs gate + Vane Brackett
 	GHStairRepair.attach(world)   # CEC 23 Oct: second solution, crafty merchant repairs the stairs
+	GHHaltDepot.attach(world)     # v36 R2.16 Grey Harbour Halt: Pier 1 hatch + buried waiting room (P2.224-226)
 	GHCaveFoliage.attach(world)   # CEC 22 Oct: bush row + gated Selkie cave mouth under the cliff stairs
 	GHLens.attach(world)      # CEC 17 Oct: the Watcher's binoculars (airship window, lighthouse at night)
 	GHCoinTelescope.attach(world)   # CEC 22 Oct: Vane's coin telescope (1 Groten a look, first free)
