@@ -38,6 +38,7 @@ func _ready() -> void:
 	var fm := StandardMaterial3D.new(); fm.albedo_color = Color(0.30, 0.31, 0.32); floor_m.material_override = fm; add_child(floor_m)
 	cam = Camera3D.new(); cam.position = Vector3(0.3, 1.85, 1.9); add_child(cam); cam.look_at(Vector3(0, 1.75, 0))
 	eye = GHThoughtEyePushIn.new(); add_child(eye)
+	var snd := GHThoughtCloudAudio.new(); cloud.add_child(snd); snd.hook_eye(eye)  # Mr. Nimbus audio
 
 func _unhandled_input(ev: InputEvent) -> void:
 	if not (ev is InputEventKey and ev.pressed) or eye.playing: return
