@@ -1,0 +1,6 @@
+# Kraken Claw (P2.248-P2.254) - Arthur, procedural Blender 4.5 (not wired into scenes)
+Cabinet: models/kraken_claw_cabinet.glb, 1.0 W x 0.85 D x ~2.4 H m, Y-up, origin floor centre, front faces -Z (Godot).
+Hierarchy: KrakenClaw > Cabinet_Body, Cabinet_Glass, Cabinet_Crest, Prize_Floor, Prize_Chute > Prize_DropHole, Prize_Door, Control_Box, Joystick (pivot base), Coin_Slot, Claw_Rails_X, Claw_Gantry_X (move X) > Claw_Carriage_Z (move Z) > Claw_Cable (origin top; scale Y = drop) + Claw_Head (move Y) > Claw_Hub, Claw_Finger_0/1/2 (origin at hinge; rotate local X to open/close).
+Markers: Marker_ClawHome, Marker_DropPoint, Marker_PlayMin, Marker_PlayMax. Play floor top y=0.99, claw head rest y=1.40.
+Props: models/prop_*.glb, origin bottom centre; dims in models/props_dims.json (Blender XYZ, Z=up).
+Rebuild: blender -b -P scripts/build_kraken_claw.py
