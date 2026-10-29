@@ -4,3 +4,5 @@ Hierarchy: KrakenClaw > Cabinet_Body, Cabinet_Glass, Cabinet_Crest, Prize_Floor,
 Markers: Marker_ClawHome, Marker_DropPoint, Marker_PlayMin, Marker_PlayMax. Play floor top y=0.99, claw head rest y=1.40.
 Props: models/prop_*.glb, origin bottom centre; dims in models/props_dims.json (Blender XYZ, Z=up).
 Rebuild: blender -b -P scripts/build_kraken_claw.py
+
+v2 (2026-10-29): scrollwork trim, pilasters, finials, painted octopus panels (textures/octopus_panel.jpg, inside Cabinet_Body). Node names/origins/markers unchanged. v1 kept in models/v1, renders/v1. Tripo refs in tripo-refs/<slug>/front.png. scripts/swap_tripo_prop.py swaps a Tripo GLB into a prop or Cabinet_Crest (backs up to models/pre_swap).
