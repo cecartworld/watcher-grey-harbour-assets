@@ -799,7 +799,7 @@ func _on_helpline_call_line(line_id: String, speaker: String) -> void:
 		st.set("loop", false)
 	_call_voice.stop()
 	_call_voice.stream = st
-	_call_voice.volume_db = -2.0
+	_call_voice.volume_db = 0.0   # voice files are level-matched (-16 LUFS); files decide the level
 	_call_voice.play()
 	print("[audio] helpline pirate: ", line_id)
 

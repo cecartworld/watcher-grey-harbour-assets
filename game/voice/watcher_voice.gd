@@ -29,7 +29,7 @@ var num_step := 0              # 0 = server default (16)
 var chunk_sentences := false   # see NOTES.md "Voice": on this CPU chunking is slower overall
 var positional := true
 var reverb := true
-var volume_db := 3.0
+var volume_db := 0.0
 
 var speaking := false
 var last_latency_ms := -1
