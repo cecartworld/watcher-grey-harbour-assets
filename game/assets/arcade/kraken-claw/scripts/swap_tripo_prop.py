@@ -9,6 +9,7 @@ from mathutils import Vector
 OUT = "/workspace/harbour-finish/arcade/kraken-claw"; M = OUT + "/models"
 ap = argparse.ArgumentParser(); ap.add_argument("--tripo", required=True); ap.add_argument("--prop"); ap.add_argument("--crest", action="store_true")
 ap.add_argument("--keep-aspect", action="store_true", default=True)
+ap.add_argument("--max-faces", type=int, default=40000); ap.add_argument("--tex", type=int, default=1024)
 a = ap.parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else [])
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
@@ -24,6 +25,16 @@ def import_tripo(path):
     if len(meshes) > 1: bpy.ops.object.join()
     o = bpy.context.active_object; o.parent = None
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    nf = len(o.data.polygons)
+    if nf > a.max_faces:
+        md = o.modifiers.new("dec", 'DECIMATE'); md.ratio = a.max_faces / nf
+        bpy.ops.object.modifier_apply(modifier="dec")
+    for m in o.data.materials:
+        if m and m.use_nodes:
+            for n in m.node_tree.nodes:
+                if n.type == 'TEX_IMAGE' and n.image and max(n.image.size) > a.tex:
+                    w, h = n.image.size; f = a.tex / max(w, h); n.image.scale(int(w*f), int(h*f))
+    print("FACES", nf, "->", len(o.data.polygons))
     for e in new:
         if e != o and e.name in bpy.data.objects: bpy.data.objects.remove(e)
     return o
@@ -41,7 +52,7 @@ def backup(p):
 def export(objs, p):
     bpy.ops.object.select_all(action='DESELECT')
     for o in objs: o.select_set(True)
-    bpy.ops.export_scene.gltf(filepath=p, use_selection=True, export_yup=True, export_format='GLB', export_apply=True)
+    bpy.ops.export_scene.gltf(filepath=p, use_selection=True, export_yup=True, export_format='GLB', export_apply=True, export_image_format='JPEG')
 
 if a.prop:
     name = "Prop_" + a.prop

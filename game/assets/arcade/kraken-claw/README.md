@@ -6,3 +6,5 @@ Props: models/prop_*.glb, origin bottom centre; dims in models/props_dims.json (
 Rebuild: blender -b -P scripts/build_kraken_claw.py
 
 v2 (2026-10-29): scrollwork trim, pilasters, finials, painted octopus panels (textures/octopus_panel.jpg, inside Cabinet_Body). Node names/origins/markers unchanged. v1 kept in models/v1, renders/v1. Tripo refs in tripo-refs/<slug>/front.png. scripts/swap_tripo_prop.py swaps a Tripo GLB into a prop or Cabinet_Crest (backs up to models/pre_swap).
+
+v3 (2026-10-29): Tripo crest + helmet/raven/octopus/whale swapped in via swap_tripo_prop.py (decimated to 40k faces, 1K JPEG textures). Raw Tripo sources kept off-repo in harbour-finish/tripo-src/kraken-claw/. Pre-swap primitives in models/pre_swap.
