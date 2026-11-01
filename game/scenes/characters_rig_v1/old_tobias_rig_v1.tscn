@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/rig_v1/old-tobias-lod1_rig_v1.glb" id="1_m"]
+[ext_resource type="PackedScene" path="res://assets/characters/rig_v1/prop_tobias_pail_polish.glb" id="2_p"]
+
+[node name="OldTobias" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_m")]
+
+[node name="Pail" parent="." instance=ExtResource("2_p")]
