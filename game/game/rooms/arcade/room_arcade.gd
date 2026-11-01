@@ -20,6 +20,8 @@ func _setup_world() -> void:
 		["Salvoltar", POCKET + Vector3(-15.215, 1.3, 34.0), Vector3(1.4, 2.2, 1.0),
 			"Salvoltar, the fortune-teller, asleep behind the glass. His orb glows a faint purple.",
 			"", false, true],
+		["Mordecai Crowley", POCKET + Vector3(-13.6, 0.9, 33.4), Vector3(0.8, 1.8, 0.8),
+			GHMordecaiMask.LOOK, "", false, true],   # P2.274
 		["Arcade door", interior.empty_global("INT_ARCADE_SpawnIn") + Vector3(0, 1.2, -0.6), Vector3(2, 2.4, 0.6),
 			"The door back out to the quay.", "", true, true],
 	])
@@ -33,6 +35,13 @@ func _verb(hs, cmd: int) -> bool:
 		await world.arrived
 		if not interior.interact():
 			await C.player.say("He's busy reading someone else's fate.")
+		return true
+	if hs.name == "Mordecai_Crowley" and cmd in [V.TALK_TO, V.GIVE]:   # P2.274: the mask for the ship's mooring
+		var has_mask := I.is_item_in_inventory(GHMordecaiMask.ITEM)
+		var r := GHMordecaiMask.respond(has_mask)
+		if r.gives: await C.player.say(GHMordecaiMask.HAND_OVER)
+		await C.player.say("\"%s\"" % r.line)   # someone else's words are quoted (GHNpcHooks convention)
+		if r.gives: await GHMordecaiMask.give(I)
 		return true
 	if hs.name == "Arcade_door" and cmd in [V.OPEN, V.USE, V.WALK_TO]:
 		R.goto_room("Beach")

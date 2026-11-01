@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/inventory_items/prize_mask/inventory_item_prize_mask_state.gd" id="1_state"]
+
+[resource]
+resource_name = "PrizeMask"
+script = ExtResource("1_state")
+script_name = "PrizeMask"
+scene = "res://game/inventory_items/prize_mask/inventory_item_prize_mask.tscn"
