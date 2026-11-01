@@ -40,6 +40,9 @@
     {"id": "lookout_key", "page": "Faces", "title": "The key to the chain",
      "code": "", "text": "Alistair Brackett, the lantern man, gave me the key to his brother's chain when he heard Plume was after Vane. Something about a bath.",
      "trigger": "give:lookout_key", "puzzle": "P2.34 / Lookout errand (CEC 16 Oct)", "gates": ["P2.35"], "status": "PLACEHOLDER"},
+    {"id": "rummage_ship", "page": "Debts", "title": "Where the stolen ship lies",
+     "text": "Mordecai whispered the stolen ship's new name and where she's moored. Rummage will want to hear it.",
+     "trigger": "give:prize_mask", "puzzle": "P2.274 (P2.52 favour 1, early)", "gates": ["P2.52"], "status": "CEC approved 2026-11-01"},
     {"id": "stairs_repaired", "page": "Faces", "title": "Mended stairs",
      "code": "", "text": "The bottom of the cliff stairs... mended now. The post came up out of the rot. The way is open. The keeper may not be.",
      "trigger": "lookout:stairs_repaired", "puzzle": "Lookout errand, second solution (CEC 23 Oct)", "gates": [], "status": "PLACEHOLDER"}
