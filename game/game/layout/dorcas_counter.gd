@@ -9,7 +9,7 @@ extends Node3D
 ## Payouts are fixed glue values inside the canon ranges until the minigames exist (skee ball 0-10, pinball 0-15).
 
 const LS := preload("res://game/library/library_state.gd")
-const MASK_GLB := "res://assets/props/prize_shelf/prop_PrizeMask_Salvoltar_v4.glb"   # Arthur interim v4 (v3 kept)
+const MASK_GLB := "res://assets/props/prize_shelf/prop_PrizeMask_Salvoltar_v5b.glb"   # Arthur v5b (v3, v4 kept)
 const CENTER := Vector3(-13.0, 0.0, 31.85)    # counter centre; long side runs along z, front faces the aisle (-x)
 const SIZE := Vector3(0.55, 1.0, 1.1)
 const DORCAS_AT := Vector3(-12.35, 0.0, 31.85)
