@@ -9,7 +9,7 @@ extends Node3D
 ## Payouts are fixed glue values inside the canon ranges until the minigames exist (skee ball 0-10, pinball 0-15).
 
 const LS := preload("res://game/library/library_state.gd")
-const MASK_GLB := "res://assets/props/prize_shelf/prop_PrizeMask_Salvoltar_v3.glb"
+const MASK_GLB := "res://assets/props/prize_shelf/prop_PrizeMask_Salvoltar_v4.glb"   # Arthur interim v4 (v3 kept)
 const CENTER := Vector3(-13.0, 0.0, 31.85)    # counter centre; long side runs along z, front faces the aisle (-x)
 const SIZE := Vector3(0.55, 1.0, 1.1)
 const DORCAS_AT := Vector3(-12.35, 0.0, 31.85)
@@ -181,7 +181,7 @@ func _build() -> void:
 		t.modulate = Color("#f2e6c4"); t.outline_size = 8; t.rotation_degrees.y = -90.0
 		t.position = s + at[p.id] + Vector3(-0.09, dims[p.id].y / 2 + 0.04, 0); add_child(t)
 	_box("Prize_Locket", Vector3(0.06, 0.02, 0.05), c + Vector3(0, 1.02, -0.3), brass)
-	_place_mask(s + Vector3(-0.02, 1.22, 0))
+	_place_mask(s + Vector3(-0.02, 1.26, 0))   # lifted 4 cm so the shelf lip clears the chin
 	# pinballs end ~z 30.6, Mordecai stands at z 33.4: the counter sits between them (z 31.3..32.4)
 	# one static box for counter + Dorcas's standing room + shelf, so the walker routes around it
 	var body := StaticBody3D.new(); body.name = "DorcasCounter_Col"; add_child(body)
