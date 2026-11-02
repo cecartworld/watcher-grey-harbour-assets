@@ -173,7 +173,10 @@ func _build() -> void:
 		"tide_pouch": Vector3(0.12, 0.18, 0.16), "clown_whistle": Vector3(0.05, 0.05, 0.16), "kazoo": Vector3(0.04, 0.04, 0.17)}
 	for p in SHELF:
 		if not at.has(p.id): continue
-		_box("Prize_" + String(p.id), dims[p.id], s + at[p.id], _mat(Color(String(p.color))))
+		var ps := load("res://assets/props/prize_shelf/prop_%s.glb" % ("JellyJoyBag" if p.id == "jelly_joy_bag" else String(p.item))) as PackedScene
+		if ps:   # CEC 2026-11-01: low-poly prize props (built procedurally, /workspace/prizebuild/build.py)
+			var g: Node3D = ps.instantiate(); g.name = "Prize_" + String(p.id); g.position = s + at[p.id]; add_child(g)
+		else: _box("Prize_" + String(p.id), dims[p.id], s + at[p.id], _mat(Color(String(p.color))))
 		var t := Label3D.new(); t.name = "Price_" + String(p.id); t.text = str(p.price); t.font_size = 40; t.pixel_size = 0.0018
 		t.modulate = Color("#f2e6c4"); t.outline_size = 8; t.rotation_degrees.y = -90.0
 		t.position = s + at[p.id] + Vector3(-0.09, dims[p.id].y / 2 + 0.04, 0); add_child(t)
