@@ -7,7 +7,7 @@ extends RefCounted
 ## windows, beam, water). Strength follows day_night so night never gets darker. Off: env GH_CROSSHATCH=0.
 const SHADER := preload("res://game/look/crosshatch/crosshatch.gdshader")
 const TEX := preload("res://game/look/crosshatch/hatch_tile.png")
-const STRENGTH := {"morning": 0.5, "noon": 0.52, "twilight": 0.4, "dark": 0.18}
+const STRENGTH := {"morning": 0.5, "noon": 0.34, "twilight": 0.4, "dark": 0.18}   # CEC 1 Nov 6:07 PM "Lighten the noon ink": noon 0.52 -> 0.34 (~35% lighter)
 const SAND_STRENGTH := 0.35     # light-tan beach sand: softer hatch so it stays light tan
 ## world ShaderMaterials that take the layer (town ground/walls, Kenney props, north peninsula); every other
 ## ShaderMaterial (Bureau sand, beach apron, Watcher ink, toon NPCs, water, ghost) keeps its own look.
