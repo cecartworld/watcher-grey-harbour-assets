@@ -24,13 +24,14 @@ func _run() -> void:
 	var st = p.placed.filter(func(x): return x.name == "band_stage")
 	ok(st.size() == 1, "Polyfork band stage placed once")
 	var e: Array = GHPolyforkDressing.PIECES["band_stage"][1][0]
-	ok(e[2] == GHTroupeCamp.STAGE_ROT, "same facing as the old stage (%s deg)" % e[2])
+	ok(absf(wrapf(e[2] - GHTroupeCamp.STAGE_ROT - 180.0, -180.0, 180.0)) < 30.0, "faces the fire, flipped vs the old stage per CEC t290u (%s deg)" % e[2])
 	var s2 := Vector2(e[0], e[1])
 	ok(s2.distance_to(GHTroupeCamp.STAGE) < 2.0, "stands on the old stage spot (%.2f m off)" % s2.distance_to(GHTroupeCamp.STAGE))
 	ok(not GHTroupeCamp.OLD_STAGE_ENABLED and not c.has_node("StageCol") and not c.has_node("StagePlanksMM"), "old plank stage off (flag), no StageCol")
 	ok(FileAccess.file_exists("res://game/layout/troupe_camp.gd"), "old stage code kept")
 	ok(st.size() == 1 and st[0].pos.y > -1.0, "on dry sand (y %.2f)" % (st[0].pos.y if st.size() else NAN))
-	var hx := 5.93 / 2.0; var hz := 2.96 / 2.0
+	var ks: float = float(GHPolyforkDressing.PIECES["band_stage"][2]) / 4.0   # v3 scales the 4.0 m stage
+	var hx := 5.93 * ks / 2.0; var hz := 2.96 * ks / 2.0
 	var fire := Vector2(c.fire_pos.x, c.fire_pos.z)
 	ok(_rect_d(fire, s2, e[2], hx, hz) > 1.6, "fire pit clear (%.2f m)" % _rect_d(fire, s2, e[2], hx, hz))
 	for se in c.seats: ok(_rect_d(Vector2(se.x, se.z), s2, e[2], hx, hz) > 0.4, "log seat clear %s" % se)

@@ -13,7 +13,10 @@ const PIECES := {
 	"sloop": ["pirate-sloop-d8ead0.glb", [[-27.0, -44.0, 65.0]], 9.0, "harbour", {"y": WATER - 0.35, "free": true}],
 	"cave_mouth": ["smuggler-cave-mouth-69a07e.glb", [[-11.0, 47.1, 180.0]], 2.3, "selkie_cave", {"free": true}],
 	# CEC 2 Nov t288u: moved from the west yard (-42, 30) onto the old troupe-camp stage spot (GHTroupeCamp.STAGE 43.6,32.2 rot 12), nudged +1.4 x so its 5.9 m deck clears the built GH_COL_BeachDeadTree (41.3,31.3); same facing (front to the fire/sea)
-	"band_stage": ["band-stage-bf9117.glb", [[45.0, 32.4, 12.0]], 4.0, "troupe", {}],
+	# CEC 2 Nov t290u: "The stage is faced backwards right now, towards the trees. Please flip it the other way ... I drew the stage
+	# to fit in that area so it isn't cramped." v3: flipped (model front = local +Z now faces SSE to the fire/beach/sea, was NNE to the
+	# trees at rot 12), angled along his sketch outline (rot 166.4), centre on the outline (44.8, 31.7), 1.05x (height 4.2 m; 4.4 m or further south hits the built GH_COL_BeachDeadTree). v2 was [45.0, 32.4, 12.0], 4.0.
+	"band_stage": ["band-stage-bf9117.glb", [[44.8, 31.7, 166.4]], 4.2, "troupe", {}],
 	"railing": ["boardwalk-railing-run-4851f1.glb", [[-41.5, -0.45, 0.0]], 0.37, "boardwalk", {"free": true}],
 	"lifebuoy": ["lifebuoy-on-a-post-57421b.glb", [[-24.0, -0.4, 0.0], [5.5, -0.4, 0.0]], 1.55, "boardwalk", {"free": true}],
 	"lobster_pots": ["lobster-pot-stack-d870f0.glb", [[-15.2, -0.2, 20.0], [-8.4, 2.0, 200.0]], 0.87, "boardwalk", {"free": true}],
