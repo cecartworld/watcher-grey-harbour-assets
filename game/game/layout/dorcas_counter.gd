@@ -181,7 +181,7 @@ func _build() -> void:
 		t.modulate = Color("#f2e6c4"); t.outline_size = 8; t.rotation_degrees.y = -90.0
 		t.position = s + at[p.id] + Vector3(-0.09, dims[p.id].y / 2 + 0.04, 0); add_child(t)
 	_box("Prize_Locket", Vector3(0.06, 0.02, 0.05), c + Vector3(0, 1.02, -0.3), brass)
-	_place_mask(s + Vector3(-0.02, 1.26, 0))   # lifted 4 cm so the shelf lip clears the chin
+	_place_mask(s + Vector3(-0.02, 1.24, 0))   # lifted 2 cm so the shelf lip clears the chin
 	# pinballs end ~z 30.6, Mordecai stands at z 33.4: the counter sits between them (z 31.3..32.4)
 	# one static box for counter + Dorcas's standing room + shelf, so the walker routes around it
 	var body := StaticBody3D.new(); body.name = "DorcasCounter_Col"; add_child(body)
