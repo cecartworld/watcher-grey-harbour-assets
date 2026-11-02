@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/inventory_items/jelly_joy/inventory_item_jelly_joy_state.gd" id="1_state"]
+
+[resource]
+resource_name = "JellyJoy"
+script = ExtResource("1_state")
+script_name = "JellyJoy"
+scene = "res://game/inventory_items/jelly_joy/inventory_item_jelly_joy.tscn"

@@ -8,6 +8,9 @@ var fails := 0
 func ok(c: bool, m: String) -> void:
 	print(("PASS " if c else "FAIL ") + m)
 	if not c: fails += 1
+func cfg_has(n: String) -> bool:
+	var c := ConfigFile.new(); c.load("res://game/popochiu_data.cfg")
+	return c.has_section_key("inventory_items", n)
 func _init() -> void: _run.call_deferred()
 func _run() -> void:
 	LS.store_override = {}; GHJournal.store_override = {"entries": [], "hints": {}}
@@ -39,7 +42,23 @@ func _run() -> void:
 	ok(built.get_node_or_null("Counter_Body") != null and built.get_node_or_null("DorcasCounter_Col") != null, "geometry + collider built")
 	ok(built.get_node_or_null("Prize_SalvoltarMask") != null, "Arthur's mask GLB on the shelf")
 	var src := FileAccess.get_file_as_string("res://game/rooms/arcade/room_arcade.gd")
-	ok(src.contains("GHDorcasCounter.attach(interior)") and src.contains("\"Dorcas Pica\"") and src.contains("D.redeem_mask(I)"), "Arcade room wires the counter")
+	ok(src.contains("GHDorcasCounter.attach(interior)") and src.contains("\"Dorcas Pica\"") and src.contains("D.redeem(id, I)") and src.contains("D.choose("), "Arcade room wires the counter")
+	for id in ["rubber_squid", "jelly_joy_bag", "souvenir_shell", "clown_whistle", "kazoo", "tide_pouch"]:
+		ok(built.get_node_or_null("Prize_" + id) != null and built.get_node_or_null("Price_" + id) != null, "shelf shows " + id)
 	room.queue_free()
+	# CEC 2026-11-01: six more prizes, redeemable
+	var want := {"kazoo": 15, "jelly_joy_bag": 6, "rubber_squid": 5, "clown_whistle": 10, "tide_pouch": 30, "souvenir_shell": 9}
+	for id in want:
+		var p := D.prize(id)
+		ok(p.get("price", -1) == want[id] and String(p.get("item", "")) != "" and cfg_has(String(p.item)), "%s %d tickets, item %s registered" % [id, want[id], p.get("item", "?")])
+	ok(not (await D.redeem("kazoo", null)).ok, "kazoo refused at 0 tickets")
+	D.S().tickets = 81   # 15+6+5+10+30+9 = 75, +6 for a second Jelly Joy bag
+	for id in want: ok((await D.redeem(id, null)).ok, "redeemed " + id)
+	ok(D.jelly_joys() == 3, "Jelly Joy bag gives 3 I.jelly_joy")
+	ok(D.has_tide_pouch(), "tide-proof pouch flag set")
+	ok(not (await D.redeem("kazoo", null)).ok, "only one kazoo")
+	ok((await D.redeem("jelly_joy_bag", null)).ok and D.jelly_joys() == 6 and D.tickets() == 0, "Jelly Joys restock (second bag)")
+	ok(not D.stocked().any(func(p): return p.id == "kazoo"), "sold prizes leave the menu")
+	ok(not (await D.redeem("locket", null)).ok, "locket still on order")
 	print("RESULT: %s" % ("PASS" if fails == 0 else "FAIL (%d)" % fails))
 	quit(fails)

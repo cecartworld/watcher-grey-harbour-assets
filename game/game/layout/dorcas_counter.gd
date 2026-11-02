@@ -23,9 +23,23 @@ const SHELF := [
 	{"id": "prize_magnifier", "name": "celluloid magnifier", "price": 18, "item": ""},
 	{"id": "prize_mask", "name": "paper Salvoltar mask", "price": 22, "item": "PrizeMask"},
 	{"id": "locket", "name": "silver locket", "price": 120, "item": ""},
+	# CEC approved 2026-11-01 (DORCAS_PRIZES_PROPOSED.md): six more
+	{"id": "rubber_squid", "name": "rubber squid", "price": 5, "item": "RubberSquid", "color": "#f08caa",
+		"line": "Rubber squid. Squeaks. Fair warning, the MEAT Clown gets ideas when he sees one."},
+	{"id": "jelly_joy_bag", "name": "bag of Jelly Joys", "price": 6, "item": "JellyJoy", "color": "#e65a96",
+		"line": "Jelly Joys, three to a bag. I don't eat 'em meself. Too calm-making for counting."},
+	{"id": "souvenir_shell", "name": "souvenir shell", "price": 9, "item": "SouvenirShell", "color": "#ebd7b4",
+		"line": "Hold it to your ear and you hear the sea. Hold it to mine and you hear the till."},
+	{"id": "clown_whistle", "name": "MEAT Clown whistle", "price": 10, "item": "ClownWhistle", "color": "#c82828",
+		"line": "Blow it on Market Day and he comes running. Blow it any other day and I come running, to take it off you."},
+	{"id": "kazoo", "name": "Wonder Kazoo", "price": 15, "item": "Kazoo", "color": "#c8aa3c",
+		"line": "Wonder Kazoo. The wonder is how it ended up here. Fifteen."},
+	{"id": "tide_pouch", "name": "tide-proof pouch", "price": 30, "item": "TidePouch", "color": "#6e5a32",
+		"line": "Tide-proof. Says so on the label, and labels don't lie. Mostly."},
 ]
+const JELLY_PER_BAG := 3
 const LOOK_DORCAS := "Miss Dorcas Pica behind the ticket counter, counting tickets aloud, one eye on anything that glints."
-const LOOK_SHELF := "The prize shelf: birdseed 8, a tin gull whistle 12, a celluloid magnifier 18, a paper Salvoltar mask 22, and a silver locket 120 under the glass."
+const LOOK_SHELF := "The prize shelf: birdseed 8, a tin gull whistle 12, a celluloid magnifier 18, a paper Salvoltar mask 22, a silver locket 120 under the glass, and new stock: rubber squid 5, Jelly Joys 6, souvenir shell 9, MEAT Clown whistle 10, Wonder Kazoo 15, tide-proof pouch 30."
 const HELLO := "Tickets, love? Count 'em out. One, two, three. Prizes on the shelf, prices on the cards."
 const SHORT := "That's %d tickets, and the mask is twenty-two. Back to the machines with you."
 const SOLD := "Twenty-two, on the nose. One paper Salvoltar, mind the ribbons. Shiny little thing, ain't he?"
@@ -63,6 +77,48 @@ static func redeem_mask(inv: Node = null) -> Dictionary:
 		var it = inv.get_item_instance("PrizeMask")
 		if it: await it.add()
 	return {"ok": true, "line": SOLD}
+
+static func prize(id: String) -> Dictionary:
+	for p in SHELF: if p.id == id: return p
+	return {}
+static func sold(id: String) -> bool: return S().get("sold", {}).has(id)
+static func jelly_joys() -> int: return int(S().get("jelly_joy", 0))
+static func has_tide_pouch() -> bool: return sold("tide_pouch")   # TODO: +1 slot once the grid has a capacity cap
+## Prizes she can actually hand over (an item exists in code and it isn't sold yet). Jelly Joys restock.
+static func stocked() -> Array:
+	return SHELF.filter(func(p): return String(p.item) != "" and (p.id == "jelly_joy_bag" or not sold(p.id)) and not (p.id == "prize_mask" and (bool(S().mask_sold) or GHMordecaiMask.given())))
+
+## Redeem any stocked prize. {ok, line}
+static func redeem(id: String, inv: Node = null) -> Dictionary:
+	if id == "prize_mask": return await redeem_mask(inv)
+	var p := prize(id)
+	if p.is_empty() or String(p.item) == "": return {"ok": false, "line": "That one's still on order, love."}
+	if id != "jelly_joy_bag" and sold(id): return {"ok": false, "line": "Only had the one, love."}
+	if tickets() < int(p.price): return {"ok": false, "line": "That's %d tickets, and the %s is %d. Back to the machines with you." % [tickets(), p.name, p.price]}
+	S().tickets = tickets() - int(p.price)
+	if not S().has("sold"): S()["sold"] = {}
+	S().sold[id] = true
+	if id == "jelly_joy_bag": S()["jelly_joy"] = jelly_joys() + JELLY_PER_BAG
+	if inv and inv.has_method("get_item_instance") and not (id == "jelly_joy_bag" and inv.is_item_in_inventory("JellyJoy")):
+		var it = inv.get_item_instance(String(p.item))
+		if it: await it.add()
+	return {"ok": true, "line": String(p.line)}
+
+## Button menu of stocked prizes (like GHLens.choose). Returns a prize id or "".
+static func choose(tree: SceneTree) -> String:
+	var cl := CanvasLayer.new(); cl.layer = 60; tree.root.add_child(cl)
+	var box := VBoxContainer.new(); box.add_theme_constant_override("separation", 8); cl.add_child(box)
+	var picked := [""]; var done := [false]
+	var opts: Array = stocked().map(func(p): return [p.id, "%s, %d tickets" % [String(p.name).capitalize(), p.price]])
+	opts.append(["", "Nothing, thanks (%d tickets)" % tickets()])
+	for o in opts:
+		var b := Button.new(); b.text = o[1]; b.custom_minimum_size = Vector2(380, 40); b.add_theme_font_size_override("font_size", 22)
+		b.pressed.connect(func(): picked[0] = o[0]; done[0] = true)
+		box.add_child(b)
+	box.position = Vector2(tree.root.get_visible_rect().size) * 0.5 - box.get_combined_minimum_size() * 0.5
+	while not done[0] and is_instance_valid(cl): await tree.process_frame
+	if is_instance_valid(cl): cl.queue_free()
+	return picked[0]
 
 static func has_mask(inv: Node = null) -> bool:
 	if inv and inv.has_method("is_item_in_inventory"): return inv.is_item_in_inventory("PrizeMask")
@@ -107,8 +163,20 @@ func _build() -> void:
 	_box("Shelf_SideS", Vector3(0.3, 1.7, 0.04), s + Vector3(0, 0.85, -0.5), wood)
 	_box("Shelf_Back", Vector3(0.03, 1.7, 1.04), s + Vector3(0.14, 0.85, 0), dark)
 	for i in 3: _box("Shelf_Board_%d" % i, Vector3(0.3, 0.03, 1.0), s + Vector3(0, 0.55 + i * 0.5, 0), wood)
-	var tag := [Color("#c8b27a"), Color("#9aa3a8"), Color("#c9a24a"), Color("#e9e0c8")]
+	var tag := [Color("#c8b27a"), Color("#9aa3a8"), Color("#c9a24a"), Color("#e9e0c8")]   # birdseed, whistle, magnifier, spare
 	for i in 4: _box("Prize_%d" % i, Vector3(0.12, 0.1, 0.12), s + Vector3(-0.02, 1.62, -0.36 + i * 0.24), _mat(tag[i]))
+	# CEC 2026-11-01: six new prizes, simple placeholders on the bottom board (y 0.55) and beside the mask (y 1.05)
+	var at := {"rubber_squid": Vector3(-0.02, 0.62, -0.36), "jelly_joy_bag": Vector3(-0.02, 0.64, -0.12),
+		"souvenir_shell": Vector3(-0.02, 0.6, 0.12), "tide_pouch": Vector3(-0.02, 0.65, 0.36),
+		"clown_whistle": Vector3(-0.02, 1.1, -0.34), "kazoo": Vector3(-0.02, 1.09, 0.34)}
+	var dims := {"rubber_squid": Vector3(0.1, 0.12, 0.1), "jelly_joy_bag": Vector3(0.1, 0.16, 0.12), "souvenir_shell": Vector3(0.12, 0.07, 0.12),
+		"tide_pouch": Vector3(0.12, 0.18, 0.16), "clown_whistle": Vector3(0.05, 0.05, 0.16), "kazoo": Vector3(0.04, 0.04, 0.17)}
+	for p in SHELF:
+		if not at.has(p.id): continue
+		_box("Prize_" + String(p.id), dims[p.id], s + at[p.id], _mat(Color(String(p.color))))
+		var t := Label3D.new(); t.name = "Price_" + String(p.id); t.text = str(p.price); t.font_size = 40; t.pixel_size = 0.0018
+		t.modulate = Color("#f2e6c4"); t.outline_size = 8; t.rotation_degrees.y = -90.0
+		t.position = s + at[p.id] + Vector3(-0.09, dims[p.id].y / 2 + 0.04, 0); add_child(t)
 	_box("Prize_Locket", Vector3(0.06, 0.02, 0.05), c + Vector3(0, 1.02, -0.3), brass)
 	_place_mask(s + Vector3(-0.02, 1.22, 0))
 	# pinballs end ~z 30.6, Mordecai stands at z 33.4: the counter sits between them (z 31.3..32.4)

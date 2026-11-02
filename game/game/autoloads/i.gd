@@ -11,6 +11,12 @@ const PIIBookB2 := preload("res://game/inventory_items/book_b2/inventory_item_bo
 const PIIBookB3 := preload("res://game/inventory_items/book_b3/inventory_item_book_b3.gd")
 const PIILateNotice := preload("res://game/inventory_items/late_notice/inventory_item_late_notice.gd")
 const PIIPrizeMask := preload("res://game/inventory_items/prize_mask/inventory_item_prize_mask.gd")
+const PIIKazoo := preload("res://game/inventory_items/kazoo/inventory_item_kazoo.gd")
+const PIIJellyJoy := preload("res://game/inventory_items/jelly_joy/inventory_item_jelly_joy.gd")
+const PIIRubberSquid := preload("res://game/inventory_items/rubber_squid/inventory_item_rubber_squid.gd")
+const PIIClownWhistle := preload("res://game/inventory_items/clown_whistle/inventory_item_clown_whistle.gd")
+const PIITidePouch := preload("res://game/inventory_items/tide_pouch/inventory_item_tide_pouch.gd")
+const PIISouvenirShell := preload("res://game/inventory_items/souvenir_shell/inventory_item_souvenir_shell.gd")
 # ---- classes
 
 # nodes ----
@@ -23,6 +29,12 @@ var BookB2: PIIBookB2 : get = get_BookB2
 var BookB3: PIIBookB3 : get = get_BookB3
 var LateNotice: PIILateNotice : get = get_LateNotice
 var PrizeMask: PIIPrizeMask : get = get_PrizeMask
+var Kazoo: PIIKazoo : get = get_Kazoo
+var JellyJoy: PIIJellyJoy : get = get_JellyJoy
+var RubberSquid: PIIRubberSquid : get = get_RubberSquid
+var ClownWhistle: PIIClownWhistle : get = get_ClownWhistle
+var TidePouch: PIITidePouch : get = get_TidePouch
+var SouvenirShell: PIISouvenirShell : get = get_SouvenirShell
 # ---- nodes
 
 # functions ----
@@ -35,5 +47,11 @@ func get_BookB2() -> PIIBookB2: return get_item_instance("BookB2")
 func get_BookB3() -> PIIBookB3: return get_item_instance("BookB3")
 func get_LateNotice() -> PIILateNotice: return get_item_instance("LateNotice")
 func get_PrizeMask() -> PIIPrizeMask: return get_item_instance("PrizeMask")
+func get_Kazoo() -> PIIKazoo: return get_item_instance("Kazoo")
+func get_JellyJoy() -> PIIJellyJoy: return get_item_instance("JellyJoy")
+func get_RubberSquid() -> PIIRubberSquid: return get_item_instance("RubberSquid")
+func get_ClownWhistle() -> PIIClownWhistle: return get_item_instance("ClownWhistle")
+func get_TidePouch() -> PIITidePouch: return get_item_instance("TidePouch")
+func get_SouvenirShell() -> PIISouvenirShell: return get_item_instance("SouvenirShell")
 # ---- functions
 

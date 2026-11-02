@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/inventory_items/rubber_squid/inventory_item_rubber_squid_state.gd" id="1_state"]
+
+[resource]
+resource_name = "RubberSquid"
+script = ExtResource("1_state")
+script_name = "RubberSquid"
+scene = "res://game/inventory_items/rubber_squid/inventory_item_rubber_squid.tscn"

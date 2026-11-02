@@ -22,4 +22,5 @@ func _run() -> void:
 	await _shot(world, o + "/dorcas_counter_door_view.png", [Vector3(-15.2, 2.0, 27.4), Vector3(-13.4, 1.0, 31.9), 62.0])
 	await _shot(world, o + "/dorcas_counter_from_salvoltar.png", [Vector3(-15.6, 2.2, 33.6), Vector3(-12.8, 1.0, 30.4), 62.0])
 	await _shot(world, o + "/dorcas_counter_from_east.png", [Vector3(-10.4, 2.6, 28.0), Vector3(-13.4, 0.8, 31.9), 66.0])
+	await _shot(world, o + "/dorcas_shelf_closeup.png", [Vector3(-12.75, 1.15, 31.85), Vector3(-11.95, 1.0, 31.85), 78.0])
 	quit(0)

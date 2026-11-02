@@ -62,10 +62,11 @@ func _verb(hs, cmd: int) -> bool:
 		await C.player.say(D.play("skee_ball" if hs.name == "Skee-ball" else "pinball").line)
 		return true
 	if hs.name in ["Dorcas_Pica", "Prize_shelf"] and cmd in [V.TALK_TO, V.GIVE, V.USE, V.PICK_UP]:
-		if hs.name == "Dorcas_Pica" and cmd == V.TALK_TO and D.tickets() < 22:
-			await C.player.say("\"%s\"" % D.HELLO)
-		var r: Dictionary = await D.redeem_mask(I)
-		await C.player.say("\"%s\"" % r.line)
+		await C.player.say("\"%s\"" % D.HELLO)
+		var id := await D.choose(get_tree())   # CEC 2026-11-01: pick any stocked prize
+		if id != "":
+			var r: Dictionary = await D.redeem(id, I)
+			await C.player.say("\"%s\"" % r.line)
 		return true
 	if hs.name == "Arcade_door" and cmd in [V.OPEN, V.USE, V.WALK_TO]:
 		R.goto_room("Beach")
