@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/inventory_items/kazoo/inventory_item_kazoo_state.gd" id="1_state"]
+
+[resource]
+resource_name = "Kazoo"
+script = ExtResource("1_state")
+script_name = "Kazoo"
+scene = "res://game/inventory_items/kazoo/inventory_item_kazoo.tscn"

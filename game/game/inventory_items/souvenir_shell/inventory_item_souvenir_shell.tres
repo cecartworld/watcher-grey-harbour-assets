@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/inventory_items/souvenir_shell/inventory_item_souvenir_shell_state.gd" id="1_state"]
+
+[resource]
+resource_name = "SouvenirShell"
+script = ExtResource("1_state")
+script_name = "SouvenirShell"
+scene = "res://game/inventory_items/souvenir_shell/inventory_item_souvenir_shell.tscn"

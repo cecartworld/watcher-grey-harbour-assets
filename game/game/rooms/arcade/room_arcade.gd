@@ -8,6 +8,7 @@ const POCKET := Vector3(800, 0, 0)
 
 var state: Data = load("res://game/rooms/arcade/room_arcade.tres")
 var interior: Node3D
+var counter: GHDorcasCounter
 
 func _setup_world() -> void:
 	var door = world.main.get("arcade_door")
@@ -16,7 +17,17 @@ func _setup_world() -> void:
 	world.place_player(interior.empty_global("INT_ARCADE_SpawnIn") + Vector3(0.9, 0.1, 2.2))  # step aside, clear of the camera
 	world.set_camera(POCKET + Vector3(-15.2, 2.0, 27.4), POCKET + Vector3(-15.215, 1.1, 34.0), 62.0)
 	var ia: Vector3 = interior.empty_global("INT_ARCADE_IA_Salvoltar")
+	counter = GHDorcasCounter.attach(interior)   # P2.240, middle of the Arcade
+	var D := GHDorcasCounter
 	world.add_hotspots([
+		["Dorcas Pica", POCKET + D.DORCAS_AT + Vector3(0, 0.9, 0), Vector3(0.6, 1.8, 0.6), D.LOOK_DORCAS, "", false, true],
+		["Prize shelf", POCKET + D.SHELF_AT + Vector3(0, 1.1, 0), Vector3(0.4, 1.4, 1.2), D.LOOK_SHELF, "", false, true],
+		["Groten exchange", interior.empty_global("INT_ARCADE_IA_GrotenExchange") + Vector3(0.6, 1.1, 0), Vector3(1.0, 2.0, 1.2),
+			"The exchange booth. A brass plate: 1 GROTEN. Four tokens back through the grille.", "", false, true],
+		["Skee-ball", interior.empty_global("INT_ARCADE_IA_SkeeBall_B") + Vector3(0, 0.6, -0.4), Vector3(0.8, 1.2, 0.8),
+			"Skee-ball, lane B. One token a go.", "", false, true],
+		["Pinball", interior.empty_global("INT_ARCADE_IA_Pinball_A") + Vector3(0.4, 1.0, -0.5), Vector3(1.6, 1.6, 0.8),
+			"PSY-CORP JELLY JOY pinball. One token a go.", "", false, true],
 		["Salvoltar", POCKET + Vector3(-15.215, 1.3, 34.0), Vector3(1.4, 2.2, 1.0),
 			"Salvoltar, the fortune-teller, asleep behind the glass. His orb glows a faint purple.",
 			"", false, true],
@@ -42,6 +53,20 @@ func _verb(hs, cmd: int) -> bool:
 		if r.gives: await C.player.say(GHMordecaiMask.HAND_OVER)
 		await C.player.say("\"%s\"" % r.line)   # someone else's words are quoted (GHNpcHooks convention)
 		if r.gives: await GHMordecaiMask.give(I)
+		return true
+	var D := GHDorcasCounter   # P2.240 / P2.51: tokens, tickets, Dorcas's counter
+	if hs.name == "Groten_exchange" and cmd in [V.USE, V.GIVE, V.TALK_TO, V.PUSH, V.PULL]:
+		await C.player.say(D.exchange().line)
+		return true
+	if hs.name in ["Skee-ball", "Pinball"] and cmd in [V.USE, V.PUSH, V.PULL]:
+		await C.player.say(D.play("skee_ball" if hs.name == "Skee-ball" else "pinball").line)
+		return true
+	if hs.name in ["Dorcas_Pica", "Prize_shelf"] and cmd in [V.TALK_TO, V.GIVE, V.USE, V.PICK_UP]:
+		await C.player.say("\"%s\"" % D.HELLO)
+		var id := await D.choose(get_tree())   # CEC 2026-11-01: pick any stocked prize
+		if id != "":
+			var r: Dictionary = await D.redeem(id, I)
+			await C.player.say("\"%s\"" % r.line)
 		return true
 	if hs.name == "Arcade_door" and cmd in [V.OPEN, V.USE, V.WALK_TO]:
 		R.goto_room("Beach")
