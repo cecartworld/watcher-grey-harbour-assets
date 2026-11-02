@@ -14,6 +14,9 @@ const COACH := Vector3(51.0, 0.0, 25.0)
 const FIRE := Vector2(45.8, 28.0)
 const STAGE := Vector2(43.6, 32.2)
 const STAGE_SIZE := Vector3(3.2, 0.32, 2.0)
+## CEC 2 Nov (t288u "switch out the new stage for the one we used to have by the stagecoach"): the in-house plank
+## stage is OFF; the Polyfork band stage (GHPolyforkDressing "band_stage") now stands on STAGE / STAGE_ROT. Set true to restore.
+const OLD_STAGE_ENABLED := false
 const STAGE_ROT := 12.0                       # deg about Y: front faces the fire pit (seaward-ish)
 const SEATS := [[1.65, 200.0], [1.7, 300.0], [1.6, 30.0]]   # [radius, angle deg from +x] (stage side left open)
 const FOREST_X := Vector2(46.0, 66.0)
@@ -298,6 +301,7 @@ func _fire() -> void:
 func _stage() -> void:
 	var g := _ground(STAGE.x, STAGE.y)
 	stage_pos = g.position if g else Vector3(STAGE.x, -0.3, STAGE.y)
+	if not OLD_STAGE_ENABLED: return   # spot kept (stage_pos) for the Polyfork stage + camp tests
 	var rot := deg_to_rad(STAGE_ROT)
 	var bas := Basis().rotated(Vector3.UP, rot)
 	var plank := BoxMesh.new(); plank.size = Vector3(STAGE_SIZE.x, 0.06, STAGE_SIZE.z / 8.0 - 0.02)

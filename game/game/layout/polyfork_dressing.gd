@@ -12,7 +12,8 @@ const WATER := -1.85
 const PIECES := {
 	"sloop": ["pirate-sloop-d8ead0.glb", [[-27.0, -44.0, 65.0]], 9.0, "harbour", {"y": WATER - 0.35, "free": true}],
 	"cave_mouth": ["smuggler-cave-mouth-69a07e.glb", [[-11.0, 47.1, 180.0]], 2.3, "selkie_cave", {"free": true}],
-	"band_stage": ["band-stage-bf9117.glb", [[-42.0, 30.0, 0.0]], 4.0, "eighth_channel", {}],
+	# CEC 2 Nov t288u: moved from the west yard (-42, 30) onto the old troupe-camp stage spot (GHTroupeCamp.STAGE 43.6,32.2 rot 12), nudged +1.4 x so its 5.9 m deck clears the built GH_COL_BeachDeadTree (41.3,31.3); same facing (front to the fire/sea)
+	"band_stage": ["band-stage-bf9117.glb", [[45.0, 32.4, 12.0]], 4.0, "troupe", {}],
 	"railing": ["boardwalk-railing-run-4851f1.glb", [[-41.5, -0.45, 0.0]], 0.37, "boardwalk", {"free": true}],
 	"lifebuoy": ["lifebuoy-on-a-post-57421b.glb", [[-24.0, -0.4, 0.0], [5.5, -0.4, 0.0]], 1.55, "boardwalk", {"free": true}],
 	"lobster_pots": ["lobster-pot-stack-d870f0.glb", [[-15.2, -0.2, 20.0], [-8.4, 2.0, 200.0]], 0.87, "boardwalk", {"free": true}],
