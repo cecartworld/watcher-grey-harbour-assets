@@ -76,7 +76,7 @@ func _run() -> void:
 		var spot := (b.get("_castle") as Node3D).find_child("BUREAU_LunchSpot", true, false) as MeshInstance3D
 		var lsc := spot.global_transform * spot.get_aabb().get_center()
 		var sz := (ls.get_node("Face") as MeshInstance3D).mesh.get_aabb().size
-		ok(spot.get_aabb().grow(0.01).has_point(b.LUNCH_CARD_CENTRE) and sz.x <= 0.125 and sz.y <= 0.06, "tiny card kept: same size and spot as the GLB's table sign")
+		ok(spot.get_aabb().grow(0.01).has_point(b.LUNCH_CARD_CENTRE) and sz.x <= 0.125 and sz.y <= 0.06 and b.LUNCH_CARD_SCALE >= 1.25 and b.LUNCH_CARD_SCALE <= 1.4 and is_equal_approx(ls.scale.x, b.LUNCH_CARD_SCALE), "card on the GLB's table spot, scaled 1.25-1.4x (CEC 1 Nov)")
 		ok(ls.rotation_degrees.x < -5.0, "card tilted back to read from above")
 		ok(b.get_node_or_null("OutToLunchSign/Hook_OutToLunchSign") != null and b.find_children("OutToLunchSign*", "", false, false).size() == 1, "one sign only")
 	var wn := m.get_node_or_null("Watcher") as Node3D

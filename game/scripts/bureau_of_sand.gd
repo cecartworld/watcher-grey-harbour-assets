@@ -34,6 +34,7 @@ const LUNCH_SIGN_TEXT := "OUT TO\nLUNCH"
 const LUNCH_SIGN_LOOK := "A tiny \"Out To Lunch\" sign propped on the crabs' lunch table, bone-white letters painted on a dark card."
 const LUNCH_CARD_CENTRE := Vector3(0.80, 0.2175, 0.8235)   # castle-local, the GLB card's front-face centre
 const LUNCH_CARD_SIZE := Vector2(0.12, 0.055)
+const LUNCH_CARD_SCALE := 1.3                            # CEC 1 Nov "make it bigger": whole card + letters
 const LUNCH_CARD_TILT := -22.0                             # deg about X, top leans back
 var lunch_sign: Node3D
 var _decor_frames := 0
@@ -169,7 +170,10 @@ func set_peek(on: bool) -> void:
 var archway: Node3D
 func _build_lunch_sign() -> void:
 	lunch_sign = Node3D.new(); lunch_sign.name = "OutToLunchSign"; add_child(lunch_sign)
-	lunch_sign.position = LUNCH_CARD_CENTRE + Vector3(0, 0, 0.012)   # clear of the tilted card's lower edge
+	# grown about its centre; lift + lean so the lower edge stays where the 1x card sat (no clipping into the table)
+	var _grow := LUNCH_CARD_SIZE.y * (LUNCH_CARD_SCALE - 1.0) * 0.5
+	lunch_sign.position = LUNCH_CARD_CENTRE + Vector3(0, 0, 0.012) + Vector3(0, _grow * cos(deg_to_rad(LUNCH_CARD_TILT)), -_grow * sin(deg_to_rad(LUNCH_CARD_TILT)))
+	lunch_sign.scale = Vector3.ONE * LUNCH_CARD_SCALE
 	lunch_sign.rotation_degrees = Vector3(LUNCH_CARD_TILT, 0, 0)
 	var face := MeshInstance3D.new(); face.name = "Face"; var bm := BoxMesh.new()
 	bm.size = Vector3(LUNCH_CARD_SIZE.x, LUNCH_CARD_SIZE.y, 0.002); face.mesh = bm
