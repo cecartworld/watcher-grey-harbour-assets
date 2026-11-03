@@ -24,7 +24,7 @@ func _run() -> void:
 	ok(c.instance_count() < 1500, "camp + screen phone-light (%d instances)" % c.instance_count())
 	var col := c.get_node_or_null("ScreenCol") as StaticBody3D
 	ok(col != null and c.screen_col_boxes >= 20 and c.screen_col_boxes <= 300, "screen is solid: ScreenCol with %d merged box strips" % c.screen_col_boxes)
-	ok(c.colliders == 3, "3 camp colliders (fire ring, stage, screen body)")
+	ok(c.colliders == (3 if GHTroupeCamp.OLD_STAGE_ENABLED else 2), "camp colliders (fire ring, screen body; old stage off since CEC t288u)")
 	var shed := GHCliffWindows.body_aabb(w.find_children("GH_COL_CoalShed", "StaticBody3D", true, false)[0])
 	var p := w.main.get_node("PropDressing") as GHPropDressing
 	var radio: Vector3 = p.placed.filter(func(x): return x.name == "radio_crate")[0].pos

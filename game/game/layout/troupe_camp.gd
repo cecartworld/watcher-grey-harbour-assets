@@ -14,6 +14,9 @@ const COACH := Vector3(51.0, 0.0, 25.0)
 const FIRE := Vector2(45.8, 28.0)
 const STAGE := Vector2(43.6, 32.2)
 const STAGE_SIZE := Vector3(3.2, 0.32, 2.0)
+## CEC 2 Nov (t288u "switch out the new stage for the one we used to have by the stagecoach"): the in-house plank
+## stage is OFF; the Polyfork band stage (GHPolyforkDressing "band_stage") now stands on STAGE / STAGE_ROT. Set true to restore.
+const OLD_STAGE_ENABLED := false
 const STAGE_ROT := 12.0                       # deg about Y: front faces the fire pit (seaward-ish)
 const SEATS := [[1.65, 200.0], [1.7, 300.0], [1.6, 30.0]]   # [radius, angle deg from +x] (stage side left open)
 const FOREST_X := Vector2(46.0, 66.0)
@@ -45,6 +48,12 @@ const SCREEN_X := Vector2(36.0, 41.6)
 const SCREEN_Z := Vector2(25.8, 44.5)
 const SCREEN_KEEP := [[Vector2(35.5, 46.5), 2.6]]   # foot of the cliff path ramp (x 34-38, z 44-48)
 const SCREEN_STEP := 0.8
+## CEC 2 Nov t290u: "Please take out the tree I highlighted in yellow so the stage fits better." One screen pine (crown + its low
+## skirt bush) is skipped at these ground spots; every other screen tree, the ScreenCol boxes and the code are unchanged.
+const REMOVED_SCREEN_TREES_ENABLED := true
+## CEC 2 Nov t292u: "Yes hide that other tree that is currently encroaching on the stage." -> second entry (v2 index 59, s 1.82).
+## CEC 2 Nov t293s1360: "yes hide tree 60 too" -> third entry (v2 index 60, s 1.92, overhung the stage's right end).
+const REMOVED_SCREEN_TREES := [Vector2(41.45, 29.67), Vector2(41.10, 30.58), Vector2(41.03, 32.37)]   # [0] v2 #58 (t290u yellow tree); [1] #59 t292u; [2] #60 t293s1360
 var screen_trees: Array = []    # [Vector3 base, scale]
 var screen_bushes: Array = []   # [Vector3 base, radius, height]
 
@@ -159,7 +168,10 @@ func _screen() -> void:
 			var g := _ground(px, pz)
 			if not skip and g and String(g.collider.name) == "GH_COL_Land" and g.position.y > -1.2 and g.position.y < 1.5:
 				var p: Vector3 = g.position
-				if (row + int(z * 2.0)) % 3 != 0 and clear_at(p, 0.45):
+				var removed := REMOVED_SCREEN_TREES_ENABLED and REMOVED_SCREEN_TREES.any(func(r): return Vector2(p.x, p.z).distance_to(r) < 0.15)
+				if removed and (row + int(z * 2.0)) % 3 != 0 and clear_at(p, 0.45):   # CEC t290u: yellow-highlighted tree taken out
+					for rr in [[1.5, 2.1], [-0.4, 0.4], [0.7, 0.95], [0.75, 1.05]]: srng.randf_range(rr[0], rr[1])   # same RNG draws, so no other tree moves
+				elif (row + int(z * 2.0)) % 3 != 0 and clear_at(p, 0.45):
 					screen_trees.append([p, srng.randf_range(1.5, 2.1)])
 					screen_bushes.append([p + Vector3(srng.randf_range(-0.4, 0.4), 0, 0.4), srng.randf_range(0.7, 0.95), srng.randf_range(0.75, 1.05)])   # low skirt
 				elif clear_at(p, 0.35): screen_bushes.append([p, srng.randf_range(0.8, 1.15), srng.randf_range(0.9, 1.35)])
@@ -298,6 +310,7 @@ func _fire() -> void:
 func _stage() -> void:
 	var g := _ground(STAGE.x, STAGE.y)
 	stage_pos = g.position if g else Vector3(STAGE.x, -0.3, STAGE.y)
+	if not OLD_STAGE_ENABLED: return   # spot kept (stage_pos) for the Polyfork stage + camp tests
 	var rot := deg_to_rad(STAGE_ROT)
 	var bas := Basis().rotated(Vector3.UP, rot)
 	var plank := BoxMesh.new(); plank.size = Vector3(STAGE_SIZE.x, 0.06, STAGE_SIZE.z / 8.0 - 0.02)
