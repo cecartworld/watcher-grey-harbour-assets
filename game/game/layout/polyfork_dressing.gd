@@ -24,6 +24,11 @@ const PIECES := {
 	"net_pile": ["net-pile-0bd489.glb", [[-28.5, 1.95, 0.0]], 0.63, "boardwalk", {"free": true}],
 	"lamp_post": ["seafront-lamp-post-28bada.glb", [[-30.5, 2.05, 0.0], [-17.0, 2.05, 0.0], [-5.5, 2.05, 0.0], [8.0, 2.05, 0.0]], 4.0, "boardwalk", {"free": true}],
 }
+## CEC 2 Nov t292u: "please write 'Eighth Channel' on this stage banner." Painted showbill lettering (Alfa Slab One, OFL) as a
+## separate alpha decal quad just in front of the model's tan banner (model-local x -3..3, y 4.0..5.2, front face z -1.835);
+## the stage's own colours are untouched.
+const BANNER_TEXT_V4 := true
+const BANNER_TEX := "res://assets/props/polyfork/band-stage-banner-eighth-channel_v4.png"
 var world: Node3D
 var placed: Array = []      # [{name, area, pos}]
 var skipped: Array = []     # [{name, pos, why}]
@@ -89,6 +94,7 @@ func _build() -> void:
 			for gi in inst.find_children("*", "GeometryInstance3D", true, false):
 				(gi as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			holder.add_child(inst)
+			if nm == "band_stage" and BANNER_TEXT_V4: _add_banner(inst)
 			placed.append({"name": nm, "area": e[3], "pos": Vector3(x, y, z)})
 		if nm == "cave_mouth": cave_holder = holder
 	_sync_cave()
@@ -102,3 +108,13 @@ func _sync_cave() -> void:
 	if cave_holder.visible != want: cave_holder.visible = want
 
 func _process(_dt: float) -> void: _sync_cave()
+
+func _add_banner(inst: Node3D) -> void:
+	var q := QuadMesh.new(); q.size = Vector2(5.8, 1.16)
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = load(BANNER_TEX); m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.roughness = 0.95; m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	var mi := MeshInstance3D.new(); mi.name = "BannerText_v4"; mi.mesh = q; mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.position = Vector3(0.0, 4.6, -1.835 + 0.012)   # faces +Z = stage front
+	inst.add_child(mi)

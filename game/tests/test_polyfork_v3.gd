@@ -26,7 +26,7 @@ func _run() -> void:
 	ok(GHTroupeCamp.REMOVED_SCREEN_TREES_ENABLED, "removed-tree flag on")
 	var near := c.screen_trees.filter(func(t): return Vector2(t[0].x, t[0].z).distance_to(Vector2(41.45, 29.67)) < 0.3)
 	ok(near.is_empty(), "yellow tree (41.45, 29.67) gone")
-	for q in [Vector2(41.0962, 30.5756), Vector2(40.4008, 30.0623), Vector2(39.6825, 29.1904), Vector2(41.0350, 32.3734)]:
+	for q in [Vector2(40.4008, 30.0623), Vector2(39.6825, 29.1904), Vector2(41.0350, 32.3734)]:
 		ok(c.screen_trees.any(func(t): return Vector2(t[0].x, t[0].z).distance_to(q) < 0.01), "neighbour tree kept in place %s" % q)
 	print("screen_trees=", c.screen_trees.size())
 	print("RESULT %s" % ("OK" if fails == 0 else "FAIL %d" % fails))

@@ -51,7 +51,8 @@ const SCREEN_STEP := 0.8
 ## CEC 2 Nov t290u: "Please take out the tree I highlighted in yellow so the stage fits better." One screen pine (crown + its low
 ## skirt bush) is skipped at these ground spots; every other screen tree, the ScreenCol boxes and the code are unchanged.
 const REMOVED_SCREEN_TREES_ENABLED := true
-const REMOVED_SCREEN_TREES := [Vector2(41.45, 29.67)]   # screen_trees[58] in v2 (s 2.0), right of the sketched stage
+## CEC 2 Nov t292u: "Yes hide that other tree that is currently encroaching on the stage." -> second entry (v2 index 59, s 1.82).
+const REMOVED_SCREEN_TREES := [Vector2(41.45, 29.67), Vector2(41.10, 30.58)]   # [0] screen_trees[58] in v2 (t290u yellow tree); [1] t292u
 var screen_trees: Array = []    # [Vector3 base, scale]
 var screen_bushes: Array = []   # [Vector3 base, radius, height]
 
