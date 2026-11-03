@@ -15,9 +15,9 @@ func _run() -> void:
 	await physics_frame
 	var p := w.main.get_node("PolyforkDressing_v1") as GHPolyforkDressing
 	var c := w.main.get_node("TroupeCamp") as GHTroupeCamp
-	for q in [Vector2(41.45, 29.67), Vector2(41.10, 30.58)]:
+	for q in [Vector2(41.45, 29.67), Vector2(41.10, 30.58), Vector2(41.03, 32.37)]:
 		ok(c.screen_trees.filter(func(t): return Vector2(t[0].x, t[0].z).distance_to(q) < 0.3).is_empty(), "screen tree %s hidden (t290u/t292u)" % q)
-	for q in [Vector2(40.4008, 30.0623), Vector2(39.6825, 29.1904), Vector2(41.0350, 32.3734)]:
+	for q in [Vector2(40.4008, 30.0623), Vector2(39.6825, 29.1904), Vector2(41.1896, 33.0194), Vector2(40.5243, 32.0778)]:   # t293s1360: #60 now hidden
 		ok(c.screen_trees.any(func(t): return Vector2(t[0].x, t[0].z).distance_to(q) < 0.01), "neighbour tree kept %s" % q)
 	ok(c.has_node("ScreenCol"), "tree-line wall kept")
 	var bt := p.find_children("BannerText_v4", "MeshInstance3D", true, false)

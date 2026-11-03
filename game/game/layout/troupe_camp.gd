@@ -52,7 +52,8 @@ const SCREEN_STEP := 0.8
 ## skirt bush) is skipped at these ground spots; every other screen tree, the ScreenCol boxes and the code are unchanged.
 const REMOVED_SCREEN_TREES_ENABLED := true
 ## CEC 2 Nov t292u: "Yes hide that other tree that is currently encroaching on the stage." -> second entry (v2 index 59, s 1.82).
-const REMOVED_SCREEN_TREES := [Vector2(41.45, 29.67), Vector2(41.10, 30.58)]   # [0] screen_trees[58] in v2 (t290u yellow tree); [1] t292u
+## CEC 2 Nov t293s1360: "yes hide tree 60 too" -> third entry (v2 index 60, s 1.92, overhung the stage's right end).
+const REMOVED_SCREEN_TREES := [Vector2(41.45, 29.67), Vector2(41.10, 30.58), Vector2(41.03, 32.37)]   # [0] v2 #58 (t290u yellow tree); [1] #59 t292u; [2] #60 t293s1360
 var screen_trees: Array = []    # [Vector3 base, scale]
 var screen_bushes: Array = []   # [Vector3 base, radius, height]
 
