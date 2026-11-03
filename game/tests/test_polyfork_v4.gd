@@ -20,6 +20,7 @@ func _run() -> void:
 	for q in [Vector2(40.4008, 30.0623), Vector2(39.6825, 29.1904), Vector2(41.1896, 33.0194), Vector2(40.5243, 32.0778)]:   # t293s1360: #60 now hidden
 		ok(c.screen_trees.any(func(t): return Vector2(t[0].x, t[0].z).distance_to(q) < 0.01), "neighbour tree kept %s" % q)
 	ok(c.has_node("ScreenCol"), "tree-line wall kept")
+	ok(c.seats.filter(func(se): return Vector2(se.x, se.z).distance_to(Vector2(44.25, 27.44)) < 0.5).is_empty() and c.seats.size() == 2, "floating log seat (CEC t196u) hidden, other 2 seats kept")
 	var bt := p.find_children("BannerText_v4", "MeshInstance3D", true, false)
 	ok(bt.size() == 1, "Eighth Channel banner decal present")
 	if bt.size() == 1:

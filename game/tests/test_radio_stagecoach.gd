@@ -66,7 +66,7 @@ func _run() -> void:
 		var e0 := c.light.light_energy
 		for i in 5: await process_frame
 		ok(not is_equal_approx(e0, c.light.light_energy), "fire light flickers")
-		ok(c.seats.size() == 3, "three log seats (%d)" % c.seats.size())
+		ok(c.seats.size() == 2, "two log seats; 200 deg seat hidden per CEC t196u (%d)" % c.seats.size())
 		ok(c.stage_pos.distance_to(c.fire_pos) < 6.0 and c.stage_pos.y > -1.0, "band stage near the fire on dry sand")
 		ok(c.colliders == (3 if GHTroupeCamp.OLD_STAGE_ENABLED else 2) and c.has_node("ScreenCol"), "colliders only on fire ring + (old stage, off since CEC t288u) + solid troupe screen")
 		ok(c.find_children("*", "Area3D", true, false).is_empty() and c.find_children("*", "CharacterBody3D", true, false).is_empty(), "camp static: no hotspot / NPC")

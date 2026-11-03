@@ -19,6 +19,10 @@ const STAGE_SIZE := Vector3(3.2, 0.32, 2.0)
 const OLD_STAGE_ENABLED := false
 const STAGE_ROT := 12.0                       # deg about Y: front faces the fire pit (seaward-ish)
 const SEATS := [[1.65, 200.0], [1.7, 300.0], [1.6, 30.0]]   # [radius, angle deg from +x] (stage side left open)
+## CEC 2 Nov t196u: "Please erase this" (the 200 deg log seat: its ground ray lands on the beach boulder, so it floated at y ~0.86
+## behind the stage's right end in the walk-up view). Skipped by this flag; SEATS and the other two seats unchanged.
+const HIDDEN_SEAT_ANGLES_ENABLED := true
+const HIDDEN_SEAT_ANGLES := [200.0]
 const FOREST_X := Vector2(46.0, 66.0)
 const FOREST_DEPTH := 13.0                    # metres back from the cliff edge
 const KEEP := [[Vector2(49.6, 17.0), 2.2], [Vector2(51.0, 22.6), 2.6], [Vector2(39.5, 25.5), 2.0], [Vector2(38.4, 30.9), 1.6]]
@@ -297,6 +301,7 @@ func _fire() -> void:
 	var seat := CylinderMesh.new(); seat.top_radius = 0.17; seat.bottom_radius = 0.19; seat.height = 1.2; seat.radial_segments = 7; seat.rings = 1
 	var pos := []
 	for sd in SEATS:
+		if HIDDEN_SEAT_ANGLES_ENABLED and sd[1] in HIDDEN_SEAT_ANGLES: continue   # CEC t196u
 		var a := deg_to_rad(sd[1]); var p := fire_pos + Vector3(cos(a) * sd[0], 0, sin(a) * sd[0])
 		var gs := _ground(p.x, p.z)
 		if gs and clear_at(gs.position, 0.3): pos.append([gs.position, a])
