@@ -27,7 +27,10 @@ const PROPS := {
 	"rowboat_small": ["k_boat-row-small.glb", [[3.6, -9.0, 0.0], [36.2, 21.4, 120.0]], 0.8, "pier", {"y": WATER - 0.15}],
 	"rowboat_large": ["k_boat-row-large.glb", [[-3.8, -18.0, 180.0]], 1.0, "pier", {"y": WATER - 0.2}],
 	"mast_ropes": ["k_mast-ropes.glb", [[-3.8, -18.0, 180.0]], 4.0, "pier", {"y": WATER + 0.1}],
-	"small_ship": ["q_small_ship.glb", [[-16.0, -6.0, 60.0]], 5.0, "pier", {"y": WATER - 0.4}],
+	# CEC t226u: at (-16, -6) the hull (about 7.2 m toward +X and 7.9 m toward +Z after the 60° turn)
+	# ran through MiddlePier and onto the boardwalk. Slid west so the nearest corner is ~2 m off the
+	# west rail (x -13.45) and seaward so the north corner clears the boardwalk (z -0.6). Still moored beside it.
+	"small_ship": ["q_small_ship.glb", [[-22.7, -10.0, 60.0]], 5.0, "pier", {"y": WATER - 0.4}],
 	"ocean_buoy": ["ph_ocean_buoy.glb", [[9.0, -22.0, 0.0], [-12.0, -36.0, 0.0]], 1.6, "pier", {"y": WATER - 0.5}],
 	"nav_beacon": ["polyfork/nav-beacon-1211c9.glb", [[7.0, -46.0, 0.0]], 3.2, "pier", {"y": WATER - 0.6}],
 	# ---- market / plaza / Bureau / Times
