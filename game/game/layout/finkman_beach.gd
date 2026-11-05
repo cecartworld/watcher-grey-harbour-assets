@@ -4,12 +4,15 @@ extends Node3D
 ## Tourist-day pitch on the shingle near the beach telephone booth. Market / pier roam is OUT OF SCOPE
 ## for this pass (W_FINKMAN_n day routing later). Accordion stays out (CEC removed). Assets: arthur-rig-v1
 ## finkman_rig_v8 on main (2613e4c). Branch cornelius-place-finkman — no merge/push without further CEC yes.
+##
+## Placement uses GHNpcPlacement (CEC pt345u): feet on walkable Land, body clear of trees/props/racks.
 
 const RIG := "res://scenes/characters_rig_v1/finkman_rig_v8.tscn"
-## Tourist pitch on the sand, a few paces seaward of the beach booth (booth = 39.5, 0, 25.5).
-const PITCH := Vector3(37.4, 0.0, 23.6)
+## Preferred tourist pitch: sand beside the beach booth (booth = 39.5, 0, 25.5).
+## Old hint (37.4, 0, 23.6) snapped onto GH_COL_BeachNetRack_1 — looked like standing in a tree.
+const PITCH_HINT := Vector3(34.0, 0.0, 21.0)  # open seaward sand (clear of booth tree, Bureau, PeriodDressing poles)
 ## Face roughly toward the open beach / approaching visitors (local +Z = front after yaw).
-const YAW_DEG := 25.0
+const YAW_DEG := 200.0  # face back toward booth / tourist approach from shore
 const LOOK := "The Marvelous Finkman, showman of Grey Harbour: tall banded cap with a white gull perched on top, flowing cape, high-collared tunic, freckled round face open in a barker's smile. He pitches wonders to the tourists on the beach. No accordion today."
 const OVERHEARD := [
 	"Ladies, gentlemen and the recently deceased! Wonders for the salt air!",
@@ -25,6 +28,7 @@ var main: Node3D
 var world: Node3D
 var body: Node3D
 var hook: GHHotspot
+var placed: Dictionary = {}
 
 static func attach(w: Node3D) -> GHFinkmanBeach:
 	var m: Node3D = w.main
@@ -37,16 +41,6 @@ static func attach(w: Node3D) -> GHFinkmanBeach:
 	n._build()
 	return n
 
-func _ray(p: Vector3) -> float:
-	if world == null or world.get_world_3d() == null: return p.y
-	var q := PhysicsRayQueryParameters3D.create(p + Vector3(0, 8, 0), p + Vector3(0, -20, 0))
-	q.collision_mask = 1
-	var hit := world.get_world_3d().direct_space_state.intersect_ray(q)
-	return hit.position.y if not hit.is_empty() else p.y
-
-func ground(p: Vector3) -> Vector3:
-	return Vector3(p.x, _ray(p), p.z)
-
 func _build() -> void:
 	var ps: PackedScene = load(RIG)
 	if ps == null:
@@ -55,7 +49,23 @@ func _build() -> void:
 	body = ps.instantiate()
 	body.name = "Finkman"
 	add_child(body)
-	global_position = ground(PITCH)
+	# Beach booth has a baked tree with no dedicated trunk collider — keep feet out of its visual volume.
+	var booth := GHBoothHelpline.BEACH_BOOTH
+	var bureau := Vector3(39.26, 0.0, 30.6)  # Bureau of Sand sandcastle
+	var rack := Vector3(37.4, 0.0, 23.6)  # BeachNetRack that ate the first pitch
+	placed = GHNpcPlacement.place_on_ground(world, PITCH_HINT, {
+		"radius": 1.2,  # clear thin poles / trunks without named colliders
+		"height": 1.75,
+		"prefer_y_max": 1.0,
+		"keep_out": [[booth, 3.5], [bureau, 3.0], [rack, 2.5]],
+	})
+	if placed.is_empty():
+		push_error("GHFinkmanBeach: no clear ground near %s" % PITCH_HINT)
+		global_position = PITCH_HINT
+	else:
+		global_position = placed.position
+		print("[finkman_beach] placed at %s floor=%s nudged=%s (hint %s)" % [
+			placed.position, placed.floor, placed.nudged, PITCH_HINT])
 	rotation_degrees.y = YAW_DEG
 	_hook()
 

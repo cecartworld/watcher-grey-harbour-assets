@@ -116,7 +116,6 @@ static func attach(world: Node3D) -> Array:
 	GHCoinTelescope.attach(world)   # CEC 22 Oct: Vane's coin telescope (1 Groten a look, first free)
 	GHCrate.attach(world)     # CEC 17 Oct: the PSY-CORP crate (Act 2+)
 	GHLiefStand.attach(world)     # CEC 22 Oct: CS.19 Pages' Liquid Lief stand (slot 1: Market pier deck)
-	GHFinkmanBeach.attach(world)  # CEC 2026-11-05: Finkman Beach R1.01 home (tourist pitch; roam later)
 	GHLibraryLoop.attach(world)   # CEC 22 Oct: Octopus Librarian book loop, reading sightings 2-3, MISSING signs
 	GHOldManCover.attach(world)   # CEC 22 Oct: old_man_cover_cutscene (CS.18), first sighting of the Watcher reading
 	GHCliffFoliage.attach(world)  # CEC 22 Oct: phone-light bushes along the whole cliff wall foot (MultiMesh); last, so it sees every hotspot
@@ -125,6 +124,7 @@ static func attach(world: Node3D) -> Array:
 	GHPropDressing.attach(world)  # CEC 22 Oct: the 39 free shortlist props (MultiMesh, no shadows, keep-out zones; typewriters hidden)
 	GHPolyforkDressing.attach(world)   # CEC 2 Nov t283u: Polyfork placeholders (sloop, Selkie cave facade, band stage, boardwalk extras), original colours
 	GHTroupeCamp.attach(world)    # CEC 22 Oct: forest behind the Troupe coach, fire pit + log seats, band stage (static, MultiMesh)
+	GHFinkmanBeach.attach(world)  # CEC 2026-11-05: Finkman Beach R1.01; after dressing so clearance sees ScreenCol etc.
 	if GHWorldDetail.enabled(): GHWorldDetail.attach(world)   # CEC 23 Oct: detail pass 1 (rooftops, pier, sheds/fences, Woods edge; MultiMesh)
 	if GHCarnivalPier.enabled(): GHCarnivalPier.attach(world)   # CEC 23 Oct: Act 3 Ferris wheel + carnival slots on the Middle pier (hidden until Act 3)
 	if GHAlleyMood.enabled(): GHAlleyMood.attach(world)   # CEC 22 Oct: Grey Harbour Alley + Woods mood (art only: pines, fog, glow, Times scraps)
