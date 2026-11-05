@@ -125,6 +125,7 @@ static func attach(world: Node3D) -> Array:
 	GHPolyforkDressing.attach(world)   # CEC 2 Nov t283u: Polyfork placeholders (sloop, Selkie cave facade, band stage, boardwalk extras), original colours
 	GHPolyforkExtras.attach(world)     # background walkers + Times boxes; new layer only, stage and landscape untouched
 	GHTroupeCamp.attach(world)    # CEC 22 Oct: forest behind the Troupe coach, fire pit + log seats, band stage (static, MultiMesh)
+	GHFinkmanBeach.attach(world)  # CEC 2026-11-05: Finkman Beach R1.01; after dressing so clearance sees ScreenCol etc.
 	if GHWorldDetail.enabled(): GHWorldDetail.attach(world)   # CEC 23 Oct: detail pass 1 (rooftops, pier, sheds/fences, Woods edge; MultiMesh)
 	if GHCarnivalPier.enabled(): GHCarnivalPier.attach(world)   # CEC 23 Oct: Act 3 Ferris wheel + carnival slots on the Middle pier (hidden until Act 3)
 	if GHAlleyMood.enabled(): GHAlleyMood.attach(world)   # CEC 22 Oct: Grey Harbour Alley + Woods mood (art only: pines, fog, glow, Times scraps)
