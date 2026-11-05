@@ -29,11 +29,22 @@ const WALKERS := [
 	{"id": "saloon_keeper", "file": "saloon-keeper-5eed40.glb", "meet": -1, "partner": "", "start": 0, "dir": 1, "say": "", "area": "tavern",
 		"xz": [[2.4, 32.05], [3.45, 32.05], [4.5, 32.05], [5.55, 32.05], [6.6, 32.05]]},
 ]
-## Static dressing. Newspaper boxes are the Grey Harbour Times layer; crate + bench are the light street props.
+## CEC t224u: these are Times machines. One at the tavern's beach-side door, one at each playable pier's
+## landward rail (main, middle, building), one on the Market deck's south edge. Not the pier walk line.
+## [x, z, rot_deg, tag]. Rot faces the paper toward the approach.
+const NEWSPAPERS := [
+	[-42.4, 1.72, 0.0, "boardwalk_west"],
+	[14.7, 1.72, 180.0, "boardwalk_east"],
+	[1.55, 32.45, 180.0, "tavern_beach"],
+	[1.25, -1.7, -90.0, "pier_main"],
+	[-10.85, -2.05, -90.0, "pier_middle"],
+	[-37.1, -2.4, 115.0, "pier_building"],
+	[13.2, 3.4, 180.0, "market_day"],
+	[-18.5, 24.5, 15.0, "arcade"],
+	[14.2, 23.6, 0.0, "times_front"],
+]
+## Crates and the bench stay on the boardwalk fringe. Bollards and lamps are already in GHPolyforkDressing.
 const PROPS := [
-	["newspaper", "newspaper-box-3f2c0e.glb", 1.10, [
-		[-42.4, 1.72, 0.0], [14.7, 1.72, 180.0], [4.6, 30.4, 15.0],
-		[-18.5, 24.5, 15.0], [-1.05, -8.6, 90.0], [14.2, 23.6, 0.0]]],
 	["crate", "cargo-crate-9afc44.glb", 0.80, [[-43.1, -0.18, 18.0], [-37.9, -0.12, -12.0]]],
 	["bench", "back-to-back-promenade-8c153b.glb", 0.95, [[-16.5, 1.42, 0.0]]],
 ]
@@ -102,6 +113,7 @@ func _build() -> void:
 		_add_walker(spec)
 	if _donor == null:
 		skipped.append({"name": "walk_clip", "pos": Vector3.ZERO, "why": "no Walk on fisherman-in-waders"})
+	_place_static("newspaper", "newspaper-box-3f2c0e.glb", 1.10, NEWSPAPERS)
 	for e in PROPS:
 		_place_static(e[0], e[1], e[2], e[3])
 	_donor = null
@@ -288,6 +300,7 @@ func _place_static(id: String, file: String, height: float, spots: Array) -> voi
 	var xfs: Array = []
 	for at in spots:
 		var x := float(at[0]); var z := float(at[1])
+		var tag := String(at[3]) if at.size() > 3 else id
 		var why := _blocked(x, z)
 		var y := floor_y(x, z)
 		if why == "" and not _floor_ok(y):
@@ -301,10 +314,10 @@ func _place_static(id: String, file: String, height: float, spots: Array) -> voi
 			if hit != "":
 				why = "overlaps " + hit
 		if why != "":
-			skipped.append({"name": id, "pos": Vector3(x, y, z), "why": why})
+			skipped.append({"name": id, "tag": tag, "pos": Vector3(x, y, z), "why": why})
 			continue
 		xfs.append(xf)
-		placed.append({"name": id, "area": id, "pos": Vector3(x, y, z), "kind": "prop"})
+		placed.append({"name": id, "tag": tag, "area": id, "pos": Vector3(x, y, z), "kind": "prop"})
 	if xfs.is_empty():
 		return
 	var holder := Node3D.new(); holder.name = "Prop_" + id; add_child(holder)

@@ -25,7 +25,13 @@ While a pair chats, each shows one reversed line on a small billboard (`the tide
 
 ## Static props (MultiMesh, no shadows)
 
-- Newspaper box, 6: boardwalk west end, boardwalk east end, tavern plaza (4.6, 30.4), arcade front, main pier west fringe, Times front (14.2, 23.6). Grey Harbour Times dressing. One mesh.
+- Newspaper machines (CEC t224u: "Is this a newspaper machine?"), one mesh, nine instances. No colliders.
+  - Tavern beach entrance: (1.55, 32.45), southeast of the door (−0.07, 34.1), outside the door keep-out and off the saloon keeper's loop.
+  - Main pier landward rail: (1.25, −1.7), east fringe. The old mid-pier box at (−1.05, −8.6) is gone.
+  - Middle pier landward rail: (−10.85, −2.05), east fringe.
+  - Building pier landward rail: (−37.1, −2.4), about 2.5 m onto the pier and 1.15 m off the centre line.
+  - Market Day: (13.2, 3.4) on the south edge of the market deck, not the aisle.
+  - Kept: boardwalk west, boardwalk east, arcade front, Times front. None of those sit on a walker path.
 - Two cargo crates on the boardwalk ends.
 - One back-to-back promenade bench on the boardwalk between the two walker loops (x -16.5). Bollards and seafront lamps were already placed by `GHPolyforkDressing`, so they were not duplicated.
 

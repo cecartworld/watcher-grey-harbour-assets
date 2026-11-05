@@ -25,7 +25,36 @@ func _run() -> void:
 	ok(extras != null, "PolyforkExtras_v1 attached")
 	ok(GHPolyforkExtras.attach(w) == extras, "attach is idempotent")
 	ok(extras.walkers.size() == 8, "8 walkers (%d) skipped=%s" % [extras.walkers.size(), extras.skipped])
-	ok(extras.newspaper_count >= 4, "newspaper boxes instanced (%d)" % extras.newspaper_count)
+	ok(extras.newspaper_count >= 8, "newspaper machines instanced (%d)" % extras.newspaper_count)
+	var papers := {}
+	for p in extras.placed:
+		if p.name == "newspaper":
+			papers[p.tag] = p.pos
+	for need in ["tavern_beach", "pier_main", "pier_middle", "pier_building", "market_day"]:
+		ok(papers.has(need), "Times machine " + need)
+	if papers.has("tavern_beach"):
+		var tb: Vector3 = papers.tavern_beach
+		var door := Vector2(-0.065, 34.1)
+		var td := Vector2(tb.x, tb.z).distance_to(door)
+		ok(td > 1.7 and td < 4.0 and tb.z < 33.2, "tavern box is beach-side of the door, not in it (%.2f, %.2f)" % [tb.x, tb.z])
+	if papers.has("pier_main"):
+		var pm: Vector3 = papers.pier_main
+		ok(absf(pm.x) > 0.9 and pm.z > -3.5, "main pier box is the landward rail, not the walk line")
+	if papers.has("pier_middle"):
+		var md: Vector3 = papers.pier_middle
+		ok(absf(md.x + 12.0) > 0.8 and md.z > -5.0, "middle pier box is the landward rail")
+	if papers.has("pier_building"):
+		var bd: Vector3 = papers.pier_building
+		ok(Vector2(bd.x, bd.z).distance_to(Vector2(-35.0, -0.6)) < 5.0, "building pier box stays at the landward end")
+	if papers.has("market_day"):
+		var mk: Vector3 = papers.market_day
+		ok(mk.x > 8.0 and (mk.z < 4.8 or mk.z > 7.6), "market box is off the aisle (%.2f, %.2f)" % [mk.x, mk.z])
+	for p in extras.placed:
+		if p.name != "newspaper":
+			continue
+		var pp: Vector3 = p.pos
+		ok(not (absf(pp.x) < 0.75 and pp.z < 16.0 and pp.z > -46.0), "no Times box on the main pier walk line")
+		ok(Vector2(pp.x, pp.z).distance_to(Vector2(-1.05, -8.6)) > 2.0, "mid-pier box moved off")
 	ok(extras.find_children("*", "CollisionObject3D", true, false).is_empty(), "extras add no colliders")
 	ok(extras.find_children("*", "GeometryInstance3D", true, false).all(func(g): return g.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF), "no shadows")
 	ok(w.find_children("GH_COL_*", "StaticBody3D", true, false).size() == cols_before, "landscape colliders not added or removed")
@@ -72,7 +101,7 @@ func _run() -> void:
 	var b := extras.get_node("hanga_roa") as GHPolyforkPathFollow
 	ok(a.did_chat and b.did_chat, "boardwalk pair stops to talk")
 	ok(a.murmur == GHPolyforkPathFollow.reversed_line("the tide") and a.murmur != "the tide", "murmur is the line backwards")
-	var papers := extras.get_node_or_null("Prop_newspaper")
-	ok(papers != null and papers.get_child_count() >= 1, "newspaper MultiMesh holder")
+	var paper_node := extras.get_node_or_null("Prop_newspaper")
+	ok(paper_node != null and paper_node.get_child_count() >= 1, "newspaper MultiMesh holder")
 	print("RESULT %s" % ("OK" if fails == 0 else "FAIL %d" % fails))
 	quit(fails)
