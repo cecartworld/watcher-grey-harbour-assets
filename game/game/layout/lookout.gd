@@ -7,8 +7,8 @@ extends Node3D
 ##  * I.lookout_key (P2.34): Alistair Brackett, the lantern merchant (Market pier, LAMPS & LANTERNS booth). The canon
 ##    trigger (Finkman's Bottle of Laughter) isn't built yet, so for now telling Alistair about Plume's call for his
 ##    brother gets the key (inventory item LookoutKey + journal lookout_key). Swap in the bottle trade later.
-##  * Top of the cliff (y ~12.8): Vane Brackett by the shed. Tell him Plume rang -> dialogue flag "lookout_unlocked" and
-##    journal lookout_open.
+##  * Top of the cliff (y ~12.8): Vane Brackett (arthur-rig vane_rig_v1) by the coin telescope. Tell him Plume rang ->
+##    dialogue flag "lookout_unlocked" and journal lookout_open. Shack R2.10a later.
 ## Signals for Cornelius: stair_creak(step: int, pos: Vector3) every ~0.55 m climbed on the rickety stairs,
 ## gate_opened (the chain drops), keeper_line(line_id).
 ## alistair_line(line_id) for his voice clips.
@@ -18,6 +18,9 @@ signal gate_opened
 signal keeper_line(line_id: String)
 signal alistair_line(line_id: String)
 
+const RIG := "res://scenes/characters_rig_v1/vane_rig_v1.tscn"
+## Hint for the cliff Lookout apron (R2.10). Feet snapped via GHNpcPlacement (CEC Nov 5).
+## Shack R2.10a is OUT OF SCOPE this pass.
 const GATE_CENTRE := Vector3(-13.1, 1.1, 43.25)
 const GATE_SIZE := Vector3(2.6, 2.2, 1.5)
 const STAIR_ZONE := AABB(Vector3(-14.2, 0.2, 42.4), Vector3(8.4, 13.5, 9.0))
@@ -41,7 +44,7 @@ const ALISTAIR_KEY := [
 	{"id": "alistair_key_03", "text": "And now Plume's after him. Somebody ought to warn the old goat. Here: the key to his chain. He gave it me the day he locked himself in. 'For emergencies.'"},
 	{"id": "alistair_key_04", "text": "A salesman counts. Tell him... tell him the bath still floats."}]
 const ALISTAIR_AFTER := [{"id": "alistair_after", "text": "Go on, then. Mind the third step from the top. It bit me too, once."}]
-const LOOK_KEEPER := "Vane Brackett, the lookout keeper. Eyes on the horizon, back to the town. He hasn't blinked since I got up here."
+const LOOK_KEEPER := "Vane Brackett, the lookout keeper — dark naval coat, brass buttons catching the fog light. Eyes on the horizon, back to the town. He hasn't blinked since I got up here."
 ## PLACEHOLDER dialogue, ids for voicing (voice/lookout/<id>.ogg).
 const KEEPER_CLOSED := [{"id": "vane_closed", "text": "Lookout's closed. I'm looking out. Go away."}]
 const KEEPER_REPLY := [
@@ -53,10 +56,12 @@ const KEEPER_REPLY := [
 const KEEPER_AFTER := [{"id": "vane_after", "text": "Telescope's yours, wind. Don't fog the lens."}]
 
 var main: Node3D
+var world: Node3D
 var gate_body: StaticBody3D
 var chain: Node3D
 var keeper: Node3D
 var alistair: Node3D
+var placed: Dictionary = {}  # GHNpcPlacement result for Vane
 var gate_open := false
 var steps := 0
 var _last := Vector3.INF
@@ -68,6 +73,7 @@ static func attach(world: Node3D) -> GHLookout:
 	var l := GHLookout.new(); l.name = "Lookout"; l.main = m
 	m.add_child(l)
 	l._player = world.get("player")
+	l.world = world
 	l._build(world)
 	return l
 
@@ -118,18 +124,35 @@ func _build(world: Node3D) -> void:
 		else: l.rotation_degrees.y = 0.0
 		sign.add_child(l)
 	_hook(world, "Cliff stairs", "lookout_gate", Vector3(-13.6, 0.9, 42.9), Vector3(1.6, 1.8, 1.6), LOOK_GATE, false)
-	# Vane Brackett: placeholder figure (oilskin coat, bone face, brass telescope)
-	keeper = Node3D.new(); keeper.name = "VaneBrackett"; add_child(keeper); keeper.global_position = KEEPER_POS
-	keeper.rotation_degrees.y = 200.0
-	var coat := CapsuleMesh.new(); coat.radius = 0.24; coat.height = 1.45
-	_prim(keeper, coat, Vector3(0, 0.73, 0), Color("#2f3b33"))
-	var head := SphereMesh.new(); head.radius = 0.13; head.height = 0.26
-	_prim(keeper, head, Vector3(0, 1.58, 0), Color("#e8dcc0"))
-	var hat := CylinderMesh.new(); hat.top_radius = 0.12; hat.bottom_radius = 0.2; hat.height = 0.1
-	_prim(keeper, hat, Vector3(0, 1.72, 0), Color("#16120f"))
-	var scope := CylinderMesh.new(); scope.top_radius = 0.03; scope.bottom_radius = 0.045; scope.height = 0.5
-	_prim(keeper, scope, Vector3(0.12, 1.5, 0.3), Color("#b08a4a"), Vector3(80, 0, 0))
-	_hook(world, "Vane Brackett", "lookout_keeper", KEEPER_POS + Vector3(0, 0.95, 0), Vector3(0.8, 1.9, 0.8), LOOK_KEEPER, true)
+	# Vane Brackett: arthur-rig vane_rig_v1 (CEC Nov 5 place-at-Lookout). Feet on Land via GHNpcPlacement.
+	# Keep-outs: coin telescope, cliff signpost MultiMesh, stair-top apron, decorative lookout telescope.
+	keeper = Node3D.new(); keeper.name = "VaneBrackett"; add_child(keeper)
+	var ps: PackedScene = load(RIG)
+	if ps == null:
+		push_error("GHLookout: missing %s — leaving empty VaneBrackett" % RIG)
+	else:
+		var rig: Node3D = ps.instantiate()
+		rig.name = "Vane"
+		keeper.add_child(rig)
+	var telescope := Vector3(-9.0, 12.8, 48.75)   # GHCoinTelescope.POS xz
+	var signpost := Vector3(-3.9, 12.8, 52.7)     # prop_dressing signpost (no collider)
+	var stair_top := Vector3(-6.7, 12.8, 51.8)    # stair top apron
+	var cliff_scope := Vector3(7.0, 12.8, 53.6)   # decorative telescope_lookout
+	placed = GHNpcPlacement.place_on_ground(world, KEEPER_POS, {
+		"radius": 0.7,
+		"height": 1.75,
+		"prefer_y_max": 14.5,  # cliff Lookout deck (~y 12.8), not beach
+		"keep_out": [[telescope, 2.0], [signpost, 1.8], [stair_top, 2.2], [cliff_scope, 2.0]],
+	})
+	if placed.is_empty():
+		push_error("GHLookout: no clear Lookout ground near %s" % KEEPER_POS)
+		keeper.global_position = KEEPER_POS
+	else:
+		keeper.global_position = placed.position
+		print("[lookout] Vane at %s floor=%s nudged=%s (hint %s)" % [
+			placed.position, placed.floor, placed.nudged, KEEPER_POS])
+	keeper.rotation_degrees.y = 200.0  # face the horizon; back toward town (Archives keeper mood)
+	_hook(world, "Vane Brackett", "lookout_keeper", keeper.global_position + Vector3(0, 0.95, 0), Vector3(0.8, 1.9, 0.8), LOOK_KEEPER, true)
 	_build_alistair(world)
 	_sync()
 
