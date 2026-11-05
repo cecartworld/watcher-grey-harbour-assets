@@ -10,7 +10,7 @@ const RIG := "res://scenes/characters_rig_v1/old_tobias_rig_v1.tscn"
 ## Pier 3 end (R1.02): near Watcher post (-0.35, 0, -43.6) but clear; seaward of mid-pier reading bench (1.15,0,-20).
 const BENCH_HINT := Vector3(1.6, 0.0, -40.5)
 const YAW_DEG := 180.0  # face back toward harbour / approaching pier traffic
-const LOOK := "Old Tobias: Humanfish-scale elder on the Pier 3 end bench, ear trumpets cocked, a battered pail at his boots. Not Tobias Wren of Pier 1. He watches the tide the way other men watch a clock."
+const LOOK := "Old Tobias: only his head and ear trumpets poke from a water-filled pail on the Pier 3 end bench — the rest of him is the herring-aid bath. Not Tobias Wren of Pier 1. He watches the tide the way other men watch a clock."
 const OVERHEARD := [
 	"Mmm. Tide's late. Or I am.",
 	"(A wet cough into an ear trumpet.) Fish don't write, lad.",
@@ -46,11 +46,8 @@ func _build() -> void:
 	body = ps.instantiate()
 	body.name = "OldTobias"
 	add_child(body)
-	# Keep pail (already a child of the rig scene). Nudge beside his feet if still at origin.
-	var pail: Node3D = body.get_node_or_null("Pail")
-	if pail and pail.position.length() < 0.05:
-		pail.position = Vector3(0.35, 0.02, 0.15)
-		pail.scale = Vector3(0.85, 0.85, 0.85)
+	# CEC 2026-11-05: giant pail with water; Tobias sits inside, only head popping out.
+	_seat_in_pail()
 	var watcher := Vector3(-0.35, 0.0, -43.6)
 	var pier_bench := Vector3(1.15, 0.0, -20.0)  # GHLibraryLoop mid-pier reading bench — not his seat
 	var lantern := Vector3(1.0, 0.0, -42.6)
@@ -71,6 +68,46 @@ func _build() -> void:
 	_hook()
 	call_deferred("_pose")
 
+
+func _seat_in_pail() -> void:
+	var pail: Node3D = body.get_node_or_null("Pail")
+	var model: Node3D = body.get_node_or_null("Model")
+	if pail == null:
+		push_warning("GHOldTobiasBench: no Pail on rig")
+		return
+	# Pail mesh is ~0.49m tall / ~0.32m wide at rest. Scale up so Tobias fits inside;
+	# keep rim near chest height so a vertical coil only shows the head + ear trumpets.
+	pail.position = Vector3(0.0, 0.0, 0.0)
+	pail.scale = Vector3(3.7, 2.55, 3.7)
+	pail.rotation_degrees = Vector3(0, 12.0, 0)
+	_fill_pail_water(pail)
+	if model:
+		# Model AABB is ~1.0m along X and only ~0.22m tall; stand him on end in the pail.
+		# Rim ≈ 0.486 * 2.6 ≈ 1.26m. Half-length ≈ 0.45 → head peeks ~0.2m above rim.
+		model.position = Vector3(0.0, 1.04, 0.0)
+		model.rotation_degrees = Vector3(5.0, 50.0, 88.0)
+		model.scale = Vector3(0.95, 0.95, 0.95)
+
+func _fill_pail_water(pail: Node3D) -> void:
+	if pail.has_node("PailWater"): return
+	var water := MeshInstance3D.new()
+	water.name = "PailWater"
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 0.44
+	cyl.bottom_radius = 0.44
+	cyl.height = 0.1
+	cyl.radial_segments = 16
+	water.mesh = cyl
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.30, 0.45, 0.55, 0.62)
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.roughness = 0.15
+	mat.metallic = 0.05
+	water.material_override = mat
+	# Local to unscaled pail root: sit just under the rim after pail scale.
+	water.position = Vector3(0.0, 0.39, 0.0)
+	pail.add_child(water)
+
 func _pose() -> void:
 	if body:
 		GHRigRestPose.apply(body)
@@ -84,7 +121,7 @@ func _hook() -> void:
 	hook.monitoring = false
 	hook.look_only = false
 	add_child(hook)
-	hook.position = Vector3(0, 0.85, 0)
+	hook.position = Vector3(0, 1.55, 0)
 	hook.walk_to = global_position + global_transform.basis.z * 1.7
 	hook.set_meta("npc_id", "OldTobias")
 	hook.set_meta("npc_kind", "pier_elder")

@@ -16,13 +16,14 @@ func _run() -> void:
 	GHNpcHooks.attach(world)
 	for i in 20: await process_frame
 	var ot: Node3D = world.main.get_node("OldTobiasBench")
-	var c: Vector3 = ot.global_position + Vector3(0, 0.9, 0)
+	var c: Vector3 = ot.global_position + Vector3(0, 1.35, 0)
 	world.place_player(ot.global_position + Vector3(2.0, 0.2, 2.0))
 	for i in 20: await physics_frame
 	if world.main.get("day_night"):
 		world.main.day_night.set_period("noon", true)
 	for i in 20: await process_frame
-	await _shot(world, o + "/tobias_bench_close.png", c + Vector3(2.0, 0.35, 1.8), c + Vector3(0, 0.05, 0), 44.0)
+	# High 3/4 looking down into the pail so the head peek reads clearly.
+	await _shot(world, o + "/tobias_bench_close.png", c + Vector3(1.6, 1.4, 1.4), c + Vector3(0, 0.05, 0), 42.0)
 	await _shot(world, o + "/tobias_bench_wide.png", Vector3(6.0, 5.0, -28.0), c, 55.0)
 	await _shot(world, o + "/tobias_bench_from_watcher.png", Vector3(-0.35, 2.2, -43.6) + Vector3(1.5, 0, 2.0), c, 48.0)
 	quit()
