@@ -25,6 +25,7 @@ const MUTTER_SHOW_S := 4.0
 ## CEC 22 Oct canon: the FIRST sighting of Pages' table is through Vane's coin telescope ("pages_stand" view).
 ## Until telescope_saw_pages_stand the stand (Pages, table, crate, Echo) is not on the pier and CS.19 can't run.
 const FLAG_SCOPE := "telescope_saw_pages_stand"
+const RIG := "res://scenes/characters_rig_v1/pages_rig_v1.tscn"
 
 const LOOK_PAGES := "A gentleman in a white laboratory coat and spectacles, a sheaf of loose papers under one arm, smiling at everyone as though they owed him a kindness."
 const LOOK_TABLE := "A folding table with neat rows of little jars, each glowing a sickly green. No sign. No price. Just jars, and a smile."
@@ -68,6 +69,7 @@ var _mutters_this_visit := 0
 var _idle_t := 0.0
 var _rot := 0
 var _echo_home := Vector3.ZERO
+var placed_pages: Dictionary = {}
 
 # ------------------------------------------------------------ flags (Globals.watcher_flags, persisted)
 static func _flags() -> Dictionary:
@@ -144,16 +146,34 @@ func _build() -> void:
 		_cyl(j, 0.045, 0.13, Vector3.ZERO, Color("#7fbf6a"), "Glass", 1.4)
 		_cyl(j, 0.03, 0.03, Vector3(0, 0.08, 0), Color("#5b4636"), "Cork")
 		jars.append(j)
-	# Pages behind the table, facing its front (+Z here)
+	# Pages behind the table: arthur-rig pages_rig_v1 (CEC 2026-11-05 2:49 PM). Feet on real deck via GHNpcPlacement.
+	# Echo / table / crate stay primitive until art pass. Telescope gate FLAG_SCOPE unchanged.
 	pages = Node3D.new(); pages.name = "ProfessorPages"; add_child(pages)
-	pages.position = Vector3(0, 0, -0.75)
-	_cyl(pages, 0.22, 1.2, Vector3(0, 0.6, 0), Color("#d8d6cf"), "LabCoat")
-	_cyl(pages, 0.2, 0.3, Vector3(0, 1.32, 0), Color("#3b3f46"), "Waistcoat")
-	var hm := SphereMesh.new(); hm.radius = 0.13; hm.height = 0.28
-	_mesh(pages, hm, Vector3(0, 1.62, 0), Color("#b9a99a"), "Head")
-	for gx in [-0.05, 0.05]: _cyl(pages, 0.03, 0.01, Vector3(gx, 1.64, 0.125), Color("#2b2723"), "Spectacle").rotation_degrees.x = 90
-	var papers := _box(pages, Vector3(0.24, 0.1, 0.3), Vector3(0.25, 1.05, 0.08), Color("#cfc9b8"), "LoosePapers")
-	papers.rotation_degrees = Vector3(0, 15, 8)
+	var ps: PackedScene = load(RIG)
+	if ps == null:
+		push_error("GHLiefStand: missing %s — falling back to empty Pages node" % RIG)
+	else:
+		var rig: Node3D = ps.instantiate()
+		rig.name = "Pages"
+		pages.add_child(rig)
+	# Hint: behind table front (+Z here is visitor-facing; Pages stands at local -Z)
+	var hint: Vector3 = global_position + global_transform.basis * Vector3(0.0, 0.0, -0.75)
+	# Table is primitive (no collider); keep_out only soft — hint is 0.75 m behind centre so radius must be <0.75.
+	placed_pages = GHNpcPlacement.place_on_ground(world, hint, {
+		"radius": 0.45,
+		"height": 1.75,
+		"prefer_y_max": 2.5,
+		"keep_out": [[global_position, 0.55]],
+	})
+	if placed_pages.is_empty():
+		push_error("GHLiefStand: no clear deck near Pages hint %s" % hint)
+		pages.global_position = hint
+	else:
+		pages.global_position = placed_pages.position
+		print("[lief_stand] Pages at %s floor=%s nudged=%s (hint %s)" % [
+			placed_pages.position, placed_pages.floor, placed_pages.nudged, hint])
+	pages.rotation_degrees.y = 0.0  # face table front (+Z local); _turn_pages clamps yaw later
+	call_deferred("_pose_pages")
 	# crate beside him, front-left of his body: always in front of his shoulders
 	crate = Node3D.new(); crate.name = "LiefCrate"; add_child(crate)
 	crate.position = Vector3(-1.05, 0, -0.35)
@@ -184,6 +204,11 @@ func _build() -> void:
 	_apply_gate()
 
 var _hooks: Array = []
+
+func _pose_pages() -> void:
+	if pages:
+		GHRigRestPose.apply(pages)
+
 var _open := false
 var lens_reveal := false
 static func revealed() -> bool: return flag(FLAG_SCOPE)
