@@ -116,6 +116,7 @@ static func attach(world: Node3D) -> Array:
 	GHCoinTelescope.attach(world)   # CEC 22 Oct: Vane's coin telescope (1 Groten a look, first free)
 	GHCrate.attach(world)     # CEC 17 Oct: the PSY-CORP crate (Act 2+)
 	GHLiefStand.attach(world)     # CEC 22 Oct: CS.19 Pages' Liquid Lief stand (slot 1: Market pier deck)
+	GHFinkmanBeach.attach(world)  # CEC 2026-11-05: Finkman Beach R1.01 home (tourist pitch; roam later)
 	GHLibraryLoop.attach(world)   # CEC 22 Oct: Octopus Librarian book loop, reading sightings 2-3, MISSING signs
 	GHOldManCover.attach(world)   # CEC 22 Oct: old_man_cover_cutscene (CS.18), first sighting of the Watcher reading
 	GHCliffFoliage.attach(world)  # CEC 22 Oct: phone-light bushes along the whole cliff wall foot (MultiMesh); last, so it sees every hotspot
