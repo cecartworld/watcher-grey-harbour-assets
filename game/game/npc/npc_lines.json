@@ -1,25 +1,100 @@
 {
   "note": "Per-NPC talk/look hook data (CEC via Ops 16 Oct). Townsfolk lines come from assets/townsfolk_v6/personalities.json; entries here override or add. Drop real dialogue into 'overheard' (Acts 1-2: they can't see the Revenant, so it is chatter you overhear) and 'act3' (the Watcher is the player and they can address him). talkable=false = look-only for now (switch on later).",
-  "BureauCrab_Nipper": {"display": "Nipper", "kind": "crab", "talkable": true,
+  "BureauCrab_Nipper": {
+    "display": "Nipper",
+    "kind": "crab",
+    "talkable": true,
     "look": "Nipper, the Bureau's junior clerk: a small orange crab in a paper collar, forever late back from lunch.",
-    "overheard": ["Form 7-B, in triplicate. Sand does not file itself.", "Is it lunch? It feels like lunch."],
-    "act3": ["Watcher, sir. Your sand permit is... still pending."]},
-  "BureauCrab_Pinchley": {"display": "Pinchley", "kind": "crab", "talkable": true,
+    "overheard": [
+      "Form 7-B, in triplicate. Sand does not file itself.",
+      "Is it lunch? It feels like lunch."
+    ],
+    "act3": [
+      "Watcher, sir. Your sand permit is... still pending."
+    ]
+  },
+  "BureauCrab_Pinchley": {
+    "display": "Pinchley",
+    "kind": "crab",
+    "talkable": true,
     "look": "Pinchley, senior clerk of the Bureau of Sand: red shell, tiny tie, a stamp held like a sceptre.",
-    "overheard": ["Stamped, stamped, and stamped again.", "The tide has filed another complaint."],
-    "act3": ["The Bureau does not discuss open files, Watcher."]},
-  "BureauCrab_Carapace": {"display": "Carapace", "kind": "crab", "talkable": true,
+    "overheard": [
+      "Stamped, stamped, and stamped again.",
+      "The tide has filed another complaint."
+    ],
+    "act3": [
+      "The Bureau does not discuss open files, Watcher."
+    ]
+  },
+  "BureauCrab_Carapace": {
+    "display": "Carapace",
+    "kind": "crab",
+    "talkable": true,
     "look": "Carapace, typing at a typewriter almost as big as she is. Clack, clack, ding.",
-    "overheard": ["Clack, clack... ding. Clack."],
-    "act3": ["One moment, Watcher. I'm mid-sentence."]},
-  "BureauCrab_Hermitage": {"display": "Hermitage", "kind": "crab", "talkable": true,
+    "overheard": [
+      "Clack, clack... ding. Clack."
+    ],
+    "act3": [
+      "One moment, Watcher. I'm mid-sentence."
+    ]
+  },
+  "BureauCrab_Hermitage": {
+    "display": "Hermitage",
+    "kind": "crab",
+    "talkable": true,
     "look": "Hermitage, the archivist, half-hidden behind a tower of files.",
-    "overheard": ["Misfiled under 'Fog'. Again."],
-    "act3": ["Your file is thick, Watcher. Very thick."]},
-  "BureauCrab_Scuttle": {"display": "Scuttle", "kind": "crab", "talkable": true,
+    "overheard": [
+      "Misfiled under 'Fog'. Again."
+    ],
+    "act3": [
+      "Your file is thick, Watcher. Very thick."
+    ]
+  },
+  "BureauCrab_Scuttle": {
+    "display": "Scuttle",
+    "kind": "crab",
+    "talkable": true,
     "look": "Scuttle, on the telephone, nodding as if the caller could see him.",
-    "overheard": ["Yes. Yes. No. Bureau of Sand, please hold."],
-    "act3": ["It's for you, Watcher. They hung up."]},
-  "_patron_default": {"kind": "patron", "talkable": false, "overheard": ["(placeholder: tavern talk to come)"], "act3": ["(placeholder)"]},
-  "_clown_default": {"kind": "clown", "talkable": false, "overheard": ["(placeholder: MEAT Clown chatter to come)"], "act3": ["(placeholder)"]}
+    "overheard": [
+      "Yes. Yes. No. Bureau of Sand, please hold."
+    ],
+    "act3": [
+      "It's for you, Watcher. They hung up."
+    ]
+  },
+  "_patron_default": {
+    "kind": "patron",
+    "talkable": false,
+    "overheard": [
+      "(placeholder: tavern talk to come)"
+    ],
+    "act3": [
+      "(placeholder)"
+    ]
+  },
+  "_clown_default": {
+    "kind": "clown",
+    "talkable": false,
+    "overheard": [
+      "(placeholder: MEAT Clown chatter to come)"
+    ],
+    "act3": [
+      "(placeholder)"
+    ]
+  },
+  "Finkman": {
+    "display": "The Marvelous Finkman",
+    "kind": "showman",
+    "talkable": true,
+    "look": "The Marvelous Finkman, showman of Grey Harbour: tall banded cap with a white gull perched on top, flowing cape, high-collared tunic, freckled round face open in a barker's smile. He pitches wonders to the tourists on the beach. No accordion today.",
+    "overheard": [
+      "Ladies, gentlemen and the recently deceased! Wonders for the salt air!",
+      "Step right up, step right in \u2014 Laughter in a Bottle, scurvy oranges, spectacles that see what the fog won't!",
+      "A free smile with every purchase! The smile is free; the bottle is not."
+    ],
+    "act3": [
+      "Watcher! Just the man. Fog got your tongue? I've a tonic for that \u2014 well, a bottle of laughter, near enough.",
+      "Don't mind the gull. He works for tips."
+    ]
+  }
 }
