@@ -49,6 +49,10 @@ Headless check:
 godot --headless --path game -s res://tests/test_polyfork_extras.gd
 ```
 
+## Small pirate ship (CEC t226u)
+
+`small_ship` (`q_small_ship.glb` in `GHPropDressing`) was at (−16, −6, rot 60). After the height scale the hull reached about 7.2 m toward the middle pier, so crates and deck sat in the planks. It is now (−22.7, −10, rot 60): nearest corner about 2 m west of the rail (x −13.45), north corner about 1.5 m south of the boardwalk. Same water height. Not the Building-pier ship and not the Polyfork sloop. Landscape colliders and the stage were not edited.
+
 ## Open questions for CEC
 
 - Quay pair walks just off the existing townsfolk lane (z 22.75). They have no colliders, so townsfolk and the player pass through them. If that reads as a crowd, pull them onto the boardwalk only.
