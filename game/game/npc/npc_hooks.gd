@@ -109,6 +109,7 @@ static func attach(world: Node3D) -> Array:
 			made.append(_rider(world, b.crabs[k]["node"], String(k), "crab", Vector3(0.25, 0.2, 0.25), 0.08))
 	if GHBoothHelpline.enabled(): GHBoothHelpline.attach(world)   # CEC 16 Oct: ringing booths, hint line
 	GHLookout.attach(world)   # CEC 16 Oct: cliff stairs gate + Vane Brackett
+	GHLookoutForest.attach(world)  # CEC 2026-11-05 pt348u: forest belt behind Lookout (no enter)
 	GHStairRepair.attach(world)   # CEC 23 Oct: second solution, crafty merchant repairs the stairs
 	GHHaltDepot.attach(world)     # v36 R2.16 Grey Harbour Halt: Pier 1 hatch + buried waiting room (P2.224-226)
 	GHCaveFoliage.attach(world)   # CEC 22 Oct: bush row + gated Selkie cave mouth under the cliff stairs

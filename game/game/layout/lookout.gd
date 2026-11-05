@@ -25,7 +25,8 @@ const GATE_CENTRE := Vector3(-13.1, 1.1, 43.25)
 const GATE_SIZE := Vector3(2.6, 2.2, 1.5)
 const STAIR_ZONE := AABB(Vector3(-14.2, 0.2, 42.4), Vector3(8.4, 13.5, 9.0))
 const STEP_M := 0.55
-const KEEPER_POS := Vector3(-2.4, 12.82, 52.7)
+const KEEPER_POS := Vector3(-2.4, 12.82, 52.7)  # legacy apron hint (pre-telescope)
+const NEAR_SCOPE := Vector3(-7.2, 12.8, 50.2)  # CEC pt348u: stand by coin telescope
 const LOOK_GATE := "A rusty chain across the foot of the cliff stairs. A tin sign: LOOKOUT CLOSED. KEEPER NOT RECEIVING."
 const LOOK_GATE_OPEN := "The chain lies in the weeds. The stairs go up the cliff in rickety switchbacks."
 const LOOK_ALISTAIR := "Alistair Brackett, the lantern merchant. Gloomy as a wet wick, polishing a lantern that's already clean."
@@ -124,35 +125,46 @@ func _build(world: Node3D) -> void:
 		else: l.rotation_degrees.y = 0.0
 		sign.add_child(l)
 	_hook(world, "Cliff stairs", "lookout_gate", Vector3(-13.6, 0.9, 42.9), Vector3(1.6, 1.8, 1.6), LOOK_GATE, false)
-	# Vane Brackett: arthur-rig vane_rig_v1 (CEC Nov 5 place-at-Lookout). Feet on Land via GHNpcPlacement.
-	# Keep-outs: coin telescope, cliff signpost MultiMesh, stair-top apron, decorative lookout telescope.
+	# Vane Brackett: arthur-rig vane_rig_v1 (CEC Nov 5). Feet on Land via GHNpcPlacement.
+	# Stand BESIDE the coin telescope (pt348u) — not on it. Rest pose (arms down): glb has bones, no anim clips.
 	keeper = Node3D.new(); keeper.name = "VaneBrackett"; add_child(keeper)
 	var ps: PackedScene = load(RIG)
+	var rig: Node3D = null
 	if ps == null:
 		push_error("GHLookout: missing %s — leaving empty VaneBrackett" % RIG)
 	else:
-		var rig: Node3D = ps.instantiate()
+		rig = ps.instantiate()
 		rig.name = "Vane"
 		keeper.add_child(rig)
-	var telescope := Vector3(-9.0, 12.8, 48.75)   # GHCoinTelescope.POS xz
-	var signpost := Vector3(-3.9, 12.8, 52.7)     # prop_dressing signpost (no collider)
-	var stair_top := Vector3(-6.7, 12.8, 51.8)    # stair top apron
-	var cliff_scope := Vector3(7.0, 12.8, 53.6)   # decorative telescope_lookout
-	placed = GHNpcPlacement.place_on_ground(world, KEEPER_POS, {
-		"radius": 0.7,
+	var telescope := Vector3(-9.0, 12.8, 48.75)   # GHCoinTelescope.POS xz (usable scope)
+	var signpost := Vector3(-3.9, 12.8, 52.7)
+	var stair_top := Vector3(-6.7, 12.8, 51.8)
+	var cliff_scope := Vector3(7.0, 12.8, 53.6)
+	# Hint: a step inland/right of the coin telescope so he can look through it with the player
+	var near_scope := Vector3(-7.2, 12.8, 50.2)
+	placed = GHNpcPlacement.place_on_ground(world, near_scope, {
+		"radius": 0.65,
 		"height": 1.75,
-		"prefer_y_max": 14.5,  # cliff Lookout deck (~y 12.8), not beach
-		"keep_out": [[telescope, 2.0], [signpost, 1.8], [stair_top, 2.2], [cliff_scope, 2.0]],
+		"prefer_y_max": 14.5,
+		"keep_out": [[telescope, 1.35], [signpost, 1.6], [stair_top, 2.0], [cliff_scope, 2.0]],
 	})
 	if placed.is_empty():
-		push_error("GHLookout: no clear Lookout ground near %s" % KEEPER_POS)
-		keeper.global_position = KEEPER_POS
+		push_error("GHLookout: no clear ground near telescope %s" % near_scope)
+		keeper.global_position = near_scope
 	else:
 		keeper.global_position = placed.position
-		print("[lookout] Vane at %s floor=%s nudged=%s (hint %s)" % [
-			placed.position, placed.floor, placed.nudged, KEEPER_POS])
-	keeper.rotation_degrees.y = 200.0  # face the horizon; back toward town (Archives keeper mood)
+		print("[lookout] Vane at %s floor=%s nudged=%s (hint %s, scope %s)" % [
+			placed.position, placed.floor, placed.nudged, near_scope, telescope])
+	# Face seaward toward the scope / harbour (coin telescope yaw ~180)
+	keeper.rotation_degrees.y = 185.0
+	if rig:
+		# Defer one frame: Skeleton3D global binds need the node in-tree with final xform.
+		call_deferred("_pose_vane")
 	_hook(world, "Vane Brackett", "lookout_keeper", keeper.global_position + Vector3(0, 0.95, 0), Vector3(0.8, 1.9, 0.8), LOOK_KEEPER, true)
+
+func _pose_vane() -> void:
+	if keeper:
+		GHVaneRestPose.apply(keeper)
 	_build_alistair(world)
 	_sync()
 
