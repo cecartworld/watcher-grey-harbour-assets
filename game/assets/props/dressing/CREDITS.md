@@ -14,6 +14,7 @@ Changes: decimated to <=1.5k tris, textures 512 px, colours desaturated to the G
 - "Ship wheel", Pixor — https://pixor.art/library/pirate/ship-wheel/ (ship_wheel)
 - Quaternius Pirate Kit — https://quaternius.com/packs/piratekit.html (q_*)
 - Kenney Pirate Kit / Fantasy Town Kit — https://kenney.nl (k_*)
+- q_small_ship_sailed.glb: Quaternius small ship with the under-keel cable lifted level, plus Kenney sail-a and sail-b scaled side-on onto its mast (CC0)
 - Poly Haven — https://polyhaven.com (ph_*: lifebuoy, barrel_03, painted_wooden_bench, rusted_wheel_rim_01, vintage_suitcase, vintage_oil_lamp, wooden_lantern_01, ocean_buoy, wooden_bucket_01, wooden_crate_02, wooden_ladder_02)
 - lobster_pot, coiled_rope, ships_bell: made in-house (tools/props/gaps.py)
 - troupe_stagecoach.glb (Tin-Pan Troupe coach home, 804 tris): made in-house in Blender (tools/props/build_radio_stagecoach.py), flat murky materials, no textures. No free Polyfork/CC0 stagecoach was available without the BlendSwap cap.
