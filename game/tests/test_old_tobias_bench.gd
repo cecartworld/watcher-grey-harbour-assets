@@ -36,6 +36,32 @@ func _run() -> void:
 	var look: Array = ot.interact("pier_elder", "look")
 	ok(look.size() >= 1 and String(look[0]).begins_with("Old Tobias"), "look line names Old Tobias")
 	ok(String(look[0]).contains("Not Tobias Wren"), "look line disambiguates Wren")
+	# CEC 2026-11-10: face peeks from the TOP of the pail; pail rattles when the player walks past.
+	ot._pose()  # restore in-game pail pose after the raw GHRigRestPose.apply() check above
+	for i in 5: await process_frame
+	var sk: Skeleton3D = ot.body.find_children("*", "Skeleton3D", true, false)[0]
+	var head_y: float = (sk.global_transform * sk.get_bone_global_pose(sk.find_bone("head")).origin).y - ot.global_position.y
+	var tail_y: float = (sk.global_transform * sk.get_bone_global_pose(sk.find_bone("spine_09")).origin).y - ot.global_position.y
+	var pm: MeshInstance3D = ot.pail.find_children("Prop_TobiasPail", "", true, false)[0]
+	var rim_y: float = (pm.global_transform * pm.get_aabb()).end.y - ot.global_position.y
+	ok(head_y > rim_y + 0.08, "head above pail rim (head %.2f rim %.2f)" % [head_y, rim_y])
+	ok(tail_y < rim_y - 0.25, "body/tail down in the pail (spine_09 %.2f)" % tail_y)
+	ok(ot.pail.get_node_or_null("PailWater") != null, "pail filled with water")
+	ok(ot.has_method("_apply_vibe") and ot.NEAR_R > 1.5 and ot.NEAR_R < 6.0, "walk-past rattle radius %.1fm" % ot.NEAR_R)
+	w.place_player(ot.global_position + Vector3(9.0, 0.3, 9.0))
+	for i in 40: await process_frame
+	var far_d: float = ot.player_xz_distance()
+	ok(not ot.player_near and ot.vibe < 0.01 and ot.pail.transform.is_equal_approx(ot.pail_base), "far: pail still (d=%.1f vibe=%.2f)" % [far_d, ot.vibe])
+	w.place_player(ot.global_position + Vector3(1.4, 0.3, 1.4))
+	var max_off := 0.0
+	for i in 40:
+		await process_frame
+		max_off = maxf(max_off, ot.pail.position.distance_to(ot.pail_base.origin))
+	ok(ot.player_near and ot.vibe > 0.5, "near: rattle on (d=%.1f vibe=%.2f)" % [ot.player_xz_distance(), ot.vibe])
+	ok(max_off > 0.002 and max_off < 0.04, "rattle subtle (max offset %.3fm)" % max_off)
+	w.place_player(ot.global_position + Vector3(9.0, 0.3, 9.0))
+	for i in 90: await process_frame
+	ok(ot.vibe < 0.01 and ot.pail.transform.is_equal_approx(ot.pail_base), "walked away: pail settles (vibe=%.2f)" % ot.vibe)
 	print("PLACE ", ot.global_position, " floor=", floor_nm, " watcher_dist=", d)
 	print("fails=", fails)
 	quit(fails)
