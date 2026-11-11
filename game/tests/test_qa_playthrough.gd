@@ -111,7 +111,7 @@ func _run() -> void:
 	ok(await click(gate) and lk.gate_open, "left-click the chain with call + key -> it drops")
 	# 8. climb the switchback (autopilot walk, waypoints up the three flights)
 	var pts := [Vector3(-13.9, 0, 43.2), Vector3(-7.4, 4, 43.2), Vector3(-7.2, 4, 44.5), Vector3(-13.3, 8, 44.5),
-		Vector3(-13.3, 8, 45.8), Vector3(-7.4, 12, 45.8), Vector3(-8.0, 12.2, 48.0), Vector3(-8.0, 13, 51.6), GHLookout.KEEPER_POS + Vector3(0, 0, 1.6)]
+		Vector3(-13.3, 8, 45.8), Vector3(-7.4, 12, 45.8), Vector3(-8.0, 12.2, 48.0), Vector3(-8.0, 13, 51.6), lk.keeper.global_position + Vector3(0, 0, 1.6)]
 	var creaks := [0]
 	lk.stair_creak.connect(func(n, p): creaks[0] += 1)
 	for p in pts:
@@ -124,7 +124,7 @@ func _run() -> void:
 	print("after climb: player at %s, %d creaks" % [top, creaks[0]])
 	ok(top.y > 11.5, "the player can walk up the cliff stairs (y %.1f)" % top.y)
 	ok(creaks[0] > 10, "stairs creak on the way (%d)" % creaks[0])
-	if top.y <= 11.5: w.place_player(GHLookout.KEEPER_POS + Vector3(0, 0.2, 1.6))
+	if top.y <= 11.5: w.place_player(lk.keeper.global_position + Vector3(0, 0.2, 1.6))
 	# 9. Vane
 	ok(await click(lk.get_node("Hook_lookout_keeper")) and w.main.dialogue.flags.has("lookout_unlocked") and GHJournal.has_entry("lookout_open"), "tell Vane -> lookout_unlocked + lookout_open")
 	# 10. the PSY-CORP crate before the code: refuses

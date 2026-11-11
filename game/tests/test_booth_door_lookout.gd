@@ -68,7 +68,7 @@ func _run() -> void:
 	w.place_player(Vector3(0.0, 0.2, -6.0))   # far away: hotspots pick at any range, the errand must not
 	ok(lk.interact("lookout_gate") == [GHLookout.TOO_FAR.lookout_gate] and lk.interact("lookout_keeper") == [GHLookout.TOO_FAR.lookout_keeper] and lk.interact("lantern_merchant") == [GHLookout.TOO_FAR.lantern_merchant], "too far: gate, Vane and Alistair need the player there")
 	var at_gate := Vector3(-14.6, 0.2, 42.1)
-	var at_vane := GHLookout.KEEPER_POS + Vector3(0, 0.2, 1.6)
+	var at_vane := lk.keeper.global_position + Vector3(0, 0.2, 1.6)  # beside coin telescope (pt348u)
 	var at_al := lk.alistair.global_position + Vector3(0, 0.2, 1.4)
 	w.place_player(at_gate)
 	ok(lk.interact("lookout_gate").any(func(l): return String(l).contains("Not my business")), "'not my business' at the chain")
