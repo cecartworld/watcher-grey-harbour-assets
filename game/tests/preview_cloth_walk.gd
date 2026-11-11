@@ -1,6 +1,9 @@
 extends SceneTree
-## Side-view stride and walk. xvfb:
-## godot --rendering-driver opengl3 --path game -s res://tests/preview_cloth_walk.gd -- OUTDIR
+## Godot debug shots of the cloth rigs. Not the comparison look.
+## The Nov 2 walks CEC okayed are Blender EEVEE: world grey 0.42, one sun at
+## energy 3.2, no fill. These shots add an ambient fill, so the same materials
+## read shiny. Compare with that EEVEE recipe, not with frames from this script.
+## xvfb: godot --rendering-driver opengl3 --path game -s res://tests/preview_cloth_walk.gd -- OUTDIR
 var _cam: Camera3D
 var _src_skel: Skeleton3D
 var _src_player: AnimationPlayer
