@@ -128,6 +128,7 @@ static func attach(world: Node3D) -> Array:
 	GHWildlifeDressing.attach(world)   # CEC 2026-11-10: Polyfork wildlife batch 1, props only, own layer
 	GHTroupeCamp.attach(world)    # CEC 22 Oct: forest behind the Troupe coach, fire pit + log seats, band stage (static, MultiMesh)
 	GHFinkmanBeach.attach(world)  # CEC 2026-11-05: Finkman Beach R1.01; after dressing so clearance sees ScreenCol etc.
+	GHOldTobiasBench.attach(world)  # CEC 2026-11-05 2:49 PM: Old Tobias Pier 3 end bench R1.02 (not Tobias Wren)
 	GHIngridPlaza.attach(world)   # CEC 2026-11-05 2:49 PM: Ingrid Plaza R2.04 + light pier/business wander
 	if GHWorldDetail.enabled(): GHWorldDetail.attach(world)   # CEC 23 Oct: detail pass 1 (rooftops, pier, sheds/fences, Woods edge; MultiMesh)
 	if GHCarnivalPier.enabled(): GHCarnivalPier.attach(world)   # CEC 23 Oct: Act 3 Ferris wheel + carnival slots on the Middle pier (hidden until Act 3)
