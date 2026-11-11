@@ -60,6 +60,11 @@ func _run() -> void:
 	var q := PhysicsRayQueryParameters3D.create(Vector3(-9.0, 14.3, 48.75), Vector3(-11.0, 0.6, 47.25))
 	var hit := sp.intersect_ray(q)
 	ok(not hit or not String(hit.collider.name).begins_with("PropCol_"), "telescope -> cave sightline clear of prop colliders")
+	# CEC t232u: anchor pulled east of the old (-22.7, -10) mooring. The rail gap is checked in
+	# test_small_ship.gd (headless MultiMesh buffers do not round-trip instance transforms).
+	var ship_at: Array = GHPropDressing.PROPS["small_ship"][1][0]
+	ok(GHPropDressing.PROPS["small_ship"][0] == "q_small_ship_sailed.glb", "small ship uses the sailed hull")
+	ok(ship_at[0] > -22.5 and ship_at[0] < -20.5 and ship_at[1] == -10.0, "small ship anchor pulled toward MiddlePier %s" % [ship_at])
 	print("props ", p.placed.size(), " MM ", p.mm_count, " colliders ", p.colliders)
 	print("RESULT %s (%d fails)" % ["PASS" if fails == 0 else "FAIL", fails])
 	quit(1 if fails else 0)

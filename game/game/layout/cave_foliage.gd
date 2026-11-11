@@ -154,6 +154,26 @@ func _build() -> void:
 	var pmi := MeshInstance3D.new(); pmi.mesh = pm; pmi.material_override = _mat(Color("#5a4e40")); pmi.position = Vector3(0.15, 0.015, -1.9); path.add_child(pmi)
 	_bush(path, Vector3(-1.55, 0, -1.45), 0.6, 0.65, 3)
 	_bush(path, Vector3(1.65, 0, -1.5), 0.6, 0.6, 1)
+	# CEC 2026-11-05 yellow marks on selkie_cave telescope still: denser bushes
+	# along path flanks (left post, right of path by stairs, top gap by mouth).
+	# Keep center path open so the parted-bushes beat still reads.
+	for b in [
+		# left flank / post
+		[Vector3(-1.35, 0, -0.85), 0.55, 0.7, 0],
+		[Vector3(-1.85, 0, -1.9), 0.65, 0.75, 2],
+		[Vector3(-1.5, 0, -2.55), 0.5, 0.55, 1],
+		# right flank / stair foot (largest yellow mark)
+		[Vector3(1.45, 0, -0.7), 0.7, 0.85, 3],
+		[Vector3(1.95, 0, -1.35), 0.75, 0.9, 0],
+		[Vector3(1.7, 0, -2.15), 0.65, 0.8, 2],
+		[Vector3(2.15, 0, -2.7), 0.55, 0.7, 1],
+		[Vector3(1.25, 0, -3.1), 0.5, 0.6, 3],
+		# top-center strip above the path toward the mouth
+		[Vector3(-0.85, 0, -0.35), 0.55, 0.65, 2],
+		[Vector3(0.95, 0, -0.4), 0.55, 0.7, 1],
+		[Vector3(-0.35, 0, -0.15), 0.45, 0.5, 0],
+	]:
+		_bush(path, b[0], b[1], b[2], b[3])
 	# ground hotspot (live only once unlocked)
 	hook = GHHotspot.new()
 	hook.setup("Gap in the bushes", Vector3.ZERO, Vector3(1.4, 1.3, 1.6), LOOK_GAP, "", true)
