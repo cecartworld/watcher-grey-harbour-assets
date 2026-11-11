@@ -36,7 +36,12 @@ var player_near := false
 var _t := 0.0
 
 const PAIL_SCALE := Vector3(3.7, 2.55, 3.7)
-const MODEL_POS := Vector3(0.0, 1.10, -0.10)
+## Zinc body rim of prop_tobias_pail_polish (pail-local y; the 0.486 AABB top is the handle arc).
+const PAIL_RIM_LOCAL := 0.35
+## CEC 2026-11-10 3:54 PM PT: water a tiny bit below the rim (visible inner wall band), not flush.
+const WATER_LOCAL := 0.32
+## Face peeks a little above the zinc rim (rim ≈ 0.35 * 2.55 ≈ 0.89m); neck/body below.
+const MODEL_POS := Vector3(0.0, 0.82, -0.10)
 ## Mesh face looks along model -X (crown +Y). Yaw -90 turns the face to body -Z (Godot forward:
 ## landward, toward walkers coming up the pier); nose-up tilt dips the eel body/tail into the pail.
 const MODEL_YAW_DEG := -90.0
@@ -96,8 +101,8 @@ func _seat_in_pail() -> void:
 	if pail == null:
 		push_warning("GHOldTobiasBench: no Pail on rig")
 		return
-	# Pail mesh is ~0.49m tall / ~0.32m wide at rest. Scale up so Tobias fits inside.
-	# Rim ≈ 0.486 * PAIL_SCALE.y ≈ 1.24m.
+	# Pail body is ~0.35m tall (handle arc to 0.486) / ~0.31m wide at rest. Scale up so Tobias fits.
+	# Zinc rim ≈ PAIL_RIM_LOCAL * PAIL_SCALE.y ≈ 0.89m; water surface ≈ 0.82m.
 	pail.position = Vector3.ZERO
 	pail.scale = PAIL_SCALE
 	pail.rotation_degrees = Vector3(0, 12.0, 0)
@@ -116,20 +121,21 @@ func _fill_pail_water(p: Node3D) -> void:
 	var water := MeshInstance3D.new()
 	water.name = "PailWater"
 	var cyl := CylinderMesh.new()
-	# Pail-local units (pail mesh inner radius ≈ 0.15): just inside the wall.
-	cyl.top_radius = 0.148
-	cyl.bottom_radius = 0.140
-	cyl.height = 0.36
-	cyl.radial_segments = 20
+	# Pail-local units: inner wall r ≈ 0.148 near the top, ≈ 0.117 at the base (tapered bucket).
+	var bottom := 0.02
+	cyl.top_radius = 0.145
+	cyl.bottom_radius = 0.115
+	cyl.height = WATER_LOCAL - bottom
+	cyl.radial_segments = 24
 	water.mesh = cyl
 	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.16, 0.30, 0.36, 0.86)
+	mat.albedo_color = Color(0.12, 0.26, 0.30, 0.9)
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.roughness = 0.08
 	mat.metallic = 0.1
 	water.material_override = mat
-	# Water surface ≈ 0.46 local (just under the 0.486 rim).
-	water.position = Vector3(0.0, 0.46 - cyl.height * 0.5, 0.0)
+	# Surface at WATER_LOCAL, a sliver under the PAIL_RIM_LOCAL zinc rim.
+	water.position = Vector3(0.0, bottom + cyl.height * 0.5, 0.0)
 	p.add_child(water)
 
 func _pose() -> void:

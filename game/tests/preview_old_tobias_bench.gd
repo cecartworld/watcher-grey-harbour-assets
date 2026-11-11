@@ -16,7 +16,8 @@ func _run() -> void:
 	GHNpcHooks.attach(world)
 	for i in 20: await process_frame
 	var ot: Node3D = world.main.get_node("OldTobiasBench")
-	var c: Vector3 = ot.global_position + Vector3(0, 1.35, 0)
+	# Aim a little above the zinc rim (~0.89m) where his face peeks out.
+	var c: Vector3 = ot.global_position + Vector3(0, 1.05, 0)
 	world.place_player(ot.global_position + Vector3(2.0, 0.2, 2.0))
 	for i in 20: await physics_frame
 	if world.main.get("day_night"):

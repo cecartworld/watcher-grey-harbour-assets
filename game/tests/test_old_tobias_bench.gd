@@ -42,11 +42,17 @@ func _run() -> void:
 	var sk: Skeleton3D = ot.body.find_children("*", "Skeleton3D", true, false)[0]
 	var head_y: float = (sk.global_transform * sk.get_bone_global_pose(sk.find_bone("head")).origin).y - ot.global_position.y
 	var tail_y: float = (sk.global_transform * sk.get_bone_global_pose(sk.find_bone("spine_09")).origin).y - ot.global_position.y
-	var pm: MeshInstance3D = ot.pail.find_children("Prop_TobiasPail", "", true, false)[0]
-	var rim_y: float = (pm.global_transform * pm.get_aabb()).end.y - ot.global_position.y
+	# Zinc body rim (the mesh AABB top is the handle arc, not the lip).
+	var rim_y: float = (ot.pail.global_transform * Vector3(0, ot.PAIL_RIM_LOCAL, 0)).y - ot.global_position.y
 	ok(head_y > rim_y + 0.08, "head above pail rim (head %.2f rim %.2f)" % [head_y, rim_y])
 	ok(tail_y < rim_y - 0.25, "body/tail down in the pail (spine_09 %.2f)" % tail_y)
-	ok(ot.pail.get_node_or_null("PailWater") != null, "pail filled with water")
+	var water := ot.pail.get_node_or_null("PailWater") as MeshInstance3D
+	ok(water != null, "pail filled with water")
+	if water:
+		# CEC 2026-11-10 3:54 PM PT: water a tiny bit below the rim — not flush, not drained.
+		var water_y: float = (water.global_transform * water.get_aabb()).end.y - ot.global_position.y
+		ok(water_y < rim_y - 0.03 and water_y > rim_y - 0.20, "water just below rim (water %.2f rim %.2f)" % [water_y, rim_y])
+		ok(head_y > rim_y + 0.08 and head_y < rim_y + 0.45, "face peeks a little above rim (head %.2f)" % head_y)
 	ok(ot.has_method("_apply_vibe") and ot.NEAR_R > 1.5 and ot.NEAR_R < 6.0, "walk-past rattle radius %.1fm" % ot.NEAR_R)
 	w.place_player(ot.global_position + Vector3(9.0, 0.3, 9.0))
 	for i in 40: await process_frame
