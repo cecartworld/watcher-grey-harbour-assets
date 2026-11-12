@@ -2,7 +2,7 @@ extends SceneTree
 ## Headless: godot --headless --path game -s res://tests/test_pier_dressing.gd
 ## Pier dressing: layer attaches, every placed holder sits under a real anchor,
 ## clutter has no colliders, FerrisSlot stays empty, wildlife_dressing.gd is unchanged.
-const WILDLIFE_SHA := "97cee08fd455116e422cd41c940d57b072fe1d5165371245cf3d9ca0e4cf3a31"
+const WILDLIFE_SHA := "577349a457f79fbcb7c6d6fc144c19988f798ea77abe094825dcf71ba737d2bd"
 
 var fails := 0
 func ok(c: bool, m: String) -> void:
@@ -84,6 +84,20 @@ func _run() -> void:
 	ok(layer.skipped.is_empty(), "no missing meshes or undecided anchors " + str(layer.skipped))
 	ok(layer.intrusions.is_empty(), "walk paths and launch lane stay clear " + str(layer.intrusions))
 	ok("q_small_ship.glb" not in layer.used_files and "q_small_ship_sailed.glb" not in layer.used_files, "did not instance q_small_ship")
+	ok("k_mast-ropes.glb" not in layer.used_files, "rowboats have no mast cross")
+	var lamps := shells.find_children("OilLight_*", "OmniLight3D", true, false)
+	ok(lamps.size() == 8, "eight oil-lamp pools (%d)" % lamps.size())
+	for lamp in lamps:
+		var light := lamp as OmniLight3D
+		ok(not light.shadow_enabled and light.omni_range < 6.0, "oil light is short and shadowless")
+		var owned := false
+		var n: Node = light
+		while n:
+			if n.has_meta("pier_dressing"):
+				owned = true
+				break
+			n = n.get_parent()
+		ok(owned, "oil light hangs on a dressing anchor")
 	ok(layer.draw_calls > 0 and layer.draw_calls < 190, "draw calls stay modest (%d)" % layer.draw_calls)
 	var mm := layer.find_children("*", "MultiMeshInstance3D", true, false).size()
 	var walkers: Array = []

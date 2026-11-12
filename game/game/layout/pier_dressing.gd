@@ -122,11 +122,11 @@ func _pier1() -> void:
 	_prop(1, "DockLantern", PF + "seafront-lamp-post-28bada.glb", {"h": 3.7, "mode": "stay"})
 	_prop(1, "MooringBollard", PF + "mooring-bollard-2d4bc9.glb", {"h": 0.64, "mode": "stay"})
 	_prop(1, "Lifebuoy", PF + "lifebuoy-on-a-post-57421b.glb", {"h": 1.5, "mode": "stay"})
-	# Sailboat tender is not under res://assets. Large rowboat + mast is the in-game stand-in.
+	# Sailboat tender is not under res://assets. Plain large rowboat; k_mast-ropes reads as a cross.
 	_boat(1, "Pier1_BoatSlot_A", [
 		{"path": DRESS + "k_boat-row-large.glb", "h": 0.85},
-		{"path": DRESS + "k_mast-ropes.glb", "h": 3.6, "lift": 0.15},
 	])
+	_oil_lights(1, "DockLantern", 2.9)
 	_boat(1, "Pier1_BoatSlot_B", [{"path": DRESS + "k_boat-row-small.glb", "h": 0.62}])
 	_walker(1, "Pier1_Dockworker_A", "fisherman_waders")
 	_walker(1, "Pier1_Dockworker_B", "cove_trader")
@@ -163,6 +163,7 @@ func _pier2() -> void:
 	})
 	_prop(2, "Fishermen", DRESS + "coiled_rope.glb", {"h": 0.2, "mode": "rail", "shifts": [0.55]})
 	_prop(2, "DockLantern", PF + "seafront-lamp-post-28bada.glb", {"h": 3.7, "mode": "stay"})
+	_oil_lights(2, "DockLantern", 2.9)
 	_prop(2, "MooringBollard", PF + "mooring-bollard-2d4bc9.glb", {"h": 0.64, "mode": "stay"})
 	_prop(2, "Lifebuoy", PF + "lifebuoy-on-a-post-57421b.glb", {"h": 1.5, "mode": "stay"})
 	# Grappling hook is MISSING and has no stand-in. Sloop sits further off the rail than the slot.
@@ -186,12 +187,14 @@ func _pier4() -> void:
 	_prop(4, "NightLanternLine", DRESS + "polyfork/hooded-lantern-b60021.glb", {
 		"h": 0.42, "mode": "boat_rail", "lift": 1.35, "shifts": [-6.0, -3.2, -0.4, 2.2],
 	})
+	_oil_lights(4, "NightLanternLine", 1.7, {"mode": "boat_rail", "shifts": [-6.0, -3.2, -0.4, 2.2]})
 	# Stork is MISSING a satchel. Pigeon is the in-game perch stand-in.
 	_prop(4, "StorkLanding", WILD + "pigeon-base.glb", {
 		"h": 0.34, "longest": true, "yaw": 25.0, "mode": "rail",
 	})
 	_prop(4, "NewspaperBox", PFX + "newspaper-box-3f2c0e.glb", {"h": 1.05, "yaw": -90.0, "mode": "stay"})
 	_prop(4, "DockLantern", PF + "seafront-lamp-post-28bada.glb", {"h": 3.7, "mode": "stay"})
+	_oil_lights(4, "DockLantern", 2.9)
 	_prop(4, "MooringBollard", PF + "mooring-bollard-2d4bc9.glb", {"h": 0.64, "mode": "stay"})
 	_prop(4, "Lifebuoy", PF + "lifebuoy-on-a-post-57421b.glb", {"h": 1.5, "mode": "stay"})
 	_prop(4, "Fishermen", DRESS + "coiled_rope.glb", {"h": 0.2, "mode": "rail"})
@@ -199,7 +202,6 @@ func _pier4() -> void:
 	_boat(4, "Pier4_BoatSlot_A", [{"path": DRESS + "k_boat-row-small.glb", "h": 0.62}])
 	_boat(4, "Pier4_BoatSlot_B", [
 		{"path": DRESS + "k_boat-row-large.glb", "h": 0.85},
-		{"path": DRESS + "k_mast-ropes.glb", "h": 3.6, "lift": 0.15},
 	])
 	_walker(4, "Pier4_Dockworker_A", "lake_angler")
 	_walker(4, "Pier4_Dockworker_B", "fisherman_waders")
@@ -215,7 +217,6 @@ func _pier5() -> void:
 	_boat(5, "Rowboat", [{"path": DRESS + "k_boat-row-small.glb", "h": 0.58}], {"mode": "out", "along": 1.5})
 	_boat(5, "Pier5_BoatSlot_B", [
 		{"path": DRESS + "k_boat-row-large.glb", "h": 0.85},
-		{"path": DRESS + "k_mast-ropes.glb", "h": 3.6, "lift": 0.15},
 	])
 	# No kelp GLB. Anemones, urchins, shells and a net pile are the waterline stand-in.
 	# Ghost-net drape is MISSING; the net pile stands in. Drying rack is not in res://assets.
@@ -257,6 +258,7 @@ func _pier5() -> void:
 	_prop(5, "Fishermen", DRESS + "q_barrel.glb", {"h": 0.78, "mode": "rail", "shifts": [1.05]})
 	_prop(5, "NewspaperBox", PFX + "newspaper-box-3f2c0e.glb", {"h": 1.05, "yaw": 90.0, "mode": "stay"})
 	_prop(5, "DockLantern", DRESS + "polyfork/hooded-lantern-b60021.glb", {"h": 0.42, "mode": "stay", "lift": 1.55})
+	_oil_lights(5, "DockLantern", 1.85)
 	_prop(5, "MooringBollard", PF + "mooring-bollard-2d4bc9.glb", {"h": 0.64, "mode": "stay"})
 	_prop(5, "Lifebuoy", PF + "lifebuoy-on-a-post-57421b.glb", {"h": 1.5, "mode": "stay"})
 	_walker(5, "Pier5_Dockworker_A", "fisherman_waders")
@@ -264,6 +266,30 @@ func _pier5() -> void:
 
 
 # ---------------------------------------------------------------- placement
+const OIL := Color(1.0, 0.64, 0.30)
+
+## Dim amber pool at a lantern. Shadows stay off. Does not touch the world environment or the sun.
+func _oil_lights(pier: int, anchor: String, height: float, o: Dictionary = {}) -> void:
+	var marker := _marker(pier, anchor)
+	if marker == null:
+		return
+	var holder := _holder(pier, anchor, marker)
+	var shifts: Array = o.get("shifts", [0.0])
+	var mode := String(o.get("mode", "stay"))
+	for shift in shifts:
+		var world := _world_at(pier, marker, mode, float(shift), 0.0)
+		world.y = height
+		var lamp := OmniLight3D.new()
+		lamp.name = "OilLight_%d_%d" % [pier, holder.get_child_count()]
+		lamp.position = world - marker.global_position
+		lamp.light_color = OIL
+		lamp.light_energy = 0.85
+		lamp.omni_range = 4.4
+		lamp.omni_attenuation = 1.8
+		lamp.shadow_enabled = false
+		holder.add_child(lamp)
+
+
 func _empty(pier: int, anchor: String, why: String) -> void:
 	empty["%d:%s" % [pier, anchor]] = why
 

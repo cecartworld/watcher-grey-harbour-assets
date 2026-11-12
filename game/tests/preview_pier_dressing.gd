@@ -33,7 +33,9 @@ func _run() -> void:
 		var b: Vector3 = shot[2]
 		var side := GHPierShells.harbour_side(a, b)
 		var cam: Vector3 = GHPierShells.along(a, b, shot[3]) + Vector3(0.0, 3.4, 0.0)
-		var look: Vector3 = GHPierShells.along(a, b, shot[4]) + Vector3(0.0, 0.35, 0.0) + side * 3.2
+		# Pier 4 looks down the deck. A wider aim east picks up the library-shore bread crust.
+		var aim := 1.15 if shot[0] == "pier4" else 3.2
+		var look: Vector3 = GHPierShells.along(a, b, shot[4]) + Vector3(0.0, 0.35, 0.0) + side * aim
 		world.set_camera(cam, look, 46.0)
 		for i in 14:
 			await process_frame
@@ -41,13 +43,9 @@ func _run() -> void:
 		var path := "%s/pier_dressing_%s.png" % [outdir, shot[0]]
 		root.get_texture().get_image().save_png(path)
 		print("WROTE ", path)
-	# On the slip, looking down the launch toward the west-side boats.
-	var a5 := Vector3(slip.x, 0.0, 15.4)
-	var b5 := Vector3(slip.x, 0.0, 5.2)
-	var side5 := GHPierShells.harbour_side(a5, b5)
-	var cam5 := GHPierShells.along(a5, b5, 0.10) + Vector3(0.0, 3.6, 0.0) + side5 * 0.35
-	var look5 := GHPierShells.along(a5, b5, 0.62) + Vector3(0.0, 0.25, 0.0) - side5 * 2.4
-	world.set_camera(cam5, look5, 50.0)
+	# Seaward of the slip mouth, on the boardwalk approach, looking up the launch
+	# so the shed walls are the far end and the boats and nets sit in the opening.
+	world.set_camera(Vector3(slip.x + 1.6, 5.8, -1.2), Vector3(slip.x - 1.6, 0.3, 8.2), 48.0)
 	for i in 14:
 		await process_frame
 	await RenderingServer.frame_post_draw

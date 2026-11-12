@@ -48,7 +48,8 @@ const CREATURES := [
 	{"id": "moon_jellyfish", "file": "moon-jellyfish-0fa43c.glb", "size": 0.55, "area": "jelly_fog", "spots": [
 		{"x": 4.2, "z": -15.5, "yaw": 20.0, "tag": "fog_east", "band": "water"},
 		{"x": -5.5, "z": -14.0, "yaw": 70.0, "tag": "fog_west", "band": "water"},
-		{"x": 16.5, "z": -18.0, "yaw": -25.0, "tag": "fog_off_beach", "band": "water"},
+		# Was (16.5, -18), which sat in Pier 4's east water and read as a stray pink float.
+		{"x": 4.0, "z": -42.0, "yaw": -25.0, "tag": "fog_off_beach", "band": "water"},
 	]},
 	{"id": "octopus", "file": "octopus-base.glb", "size": 0.48, "area": "librarian_scale", "spots": [
 		{"x": 15.4, "z": 9.6, "yaw": 200.0, "tag": "scale_ref", "band": "ground"},
