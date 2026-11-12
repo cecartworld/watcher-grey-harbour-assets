@@ -4,8 +4,9 @@ extends Node3D
 ## Polyfork wildlife batch 1 as a background / ambient / prop layer only.
 ## New node "WildlifeDressing_v1". Does not move landscape meshes or colliders, does not re-dress the
 ## locked Eighth Channel stage, and does not add hotspots, dialogue, or walk blockers.
-## Interactive NPCs stay Archives. Same idea as GHPolyforkExtras static props: one MultiMesh per mesh,
-## no shadows, keep-outs, stage rectangle is a hard skip. Own script so prop_dressing / cloth / shops stay put.
+## Interactive NPCs stay Archives. Mobile creatures are individual nodes on a short ping-pong
+## (GHWildlifePathFollow: transform plus a bob, no skeleton, no speech). Sessile props stay MultiMesh.
+## No shadows. Keep-outs and the stage rectangle are a hard skip. Own script so prop_dressing stays put.
 const DIR := "res://assets/props/polyfork_wildlife/"
 const STAGE_MIN := Vector2(39.0, 26.5)
 const STAGE_MAX := Vector2(51.0, 37.0)
@@ -71,11 +72,35 @@ const CREATURES := [
 		{"x": 26.6, "z": 19.6, "yaw": 30.0, "tag": "pool_urchin_upper", "band": "ground"},
 	]},
 ]
+## Clam, anemone, urchin, and fallen feathers stay where they were staged.
+const STILL := ["feather", "giant_clam", "sea_anemone", "sea_urchin"]
+## Offsets are metres from the staged spot, which is always the first path point.
+## Loops are short and biased away from keep-outs, the stage, Vane, and the buoys.
+const MOTION := {
+	"shore_crab": {"motion": "scuttle", "speed": 0.34, "amp": 0.028, "loop": [[0.42, 0.16], [-0.30, 0.20], [-0.16, -0.34]]},
+	"reef_crab": {"motion": "scuttle", "speed": 0.28, "amp": 0.024, "loop": [[-0.28, 0.14], [-0.10, 0.34]]},
+	"hermit_crab": {"motion": "scuttle", "speed": 0.24, "amp": 0.022, "loop": [[0.34, 0.12], [-0.26, 0.16], [0.04, -0.30]]},
+	"blue_leg_hermit": {"motion": "scuttle", "speed": 0.22, "amp": 0.020, "loop": [[0.30, 0.18], [0.06, 0.38], [-0.14, 0.16]]},
+	"frog": {"motion": "hop", "speed": 0.28, "amp": 0.13, "loop": [[0.36, 0.18], [-0.24, 0.26], [-0.06, -0.28]]},
+	"earthworm": {"motion": "wriggle", "speed": 0.12, "amp": 0.045, "loop": [[0.24, 0.05], [0.48, -0.03], [0.70, 0.06]]},
+	"moon_jellyfish": {"motion": "drift", "speed": 0.12, "amp": 0.16, "loop": [[0.95, 0.40], [-0.75, 0.90], [-0.20, 1.25]]},
+	"duck": {"motion": "waddle", "speed": 0.18, "amp": 0.035, "loop": [[0.50, 0.30], [0.95, 0.55], [0.42, 0.18]]},
+	"octopus": {"motion": "drift", "speed": 0.08, "amp": 0.05, "loop": [[0.40, 0.24], [0.10, 0.50], [-0.20, 0.20]]},
+	"pigeon": {"motion": "hop", "speed": 0.18, "amp": 0.055, "loop": [[-0.28, -0.12], [-0.08, -0.32]]},
+	"crow": {"motion": "glide", "speed": 0.32, "amp": 0.26, "loop": [[0.72, -0.30], [0.42, -0.88], [-0.10, -0.45]]},
+}
+const VANE_CLEAR := 2.5
+const PAGES_CLEAR := 2.5
+const TOBIAS_CLEAR := 2.0
+const INGRID_CLEAR := 1.6
+const BUOY_CLEAR := 4.0
+const PAGES_XZ := Vector2(3.0, 6.0)
 
 var world: Node3D
 var placed: Array = []
 var skipped: Array = []
 var mm_count := 0
+var movers: Array[GHWildlifePathFollow] = []
 
 static func attach(w: Node3D) -> GHWildlifeDressing:
 	var m: Node3D = w.main
@@ -91,13 +116,77 @@ static func attach(w: Node3D) -> GHWildlifeDressing:
 func _build() -> void:
 	for spec in CREATURES:
 		_place(spec)
-	print("WILDLIFE placed=", placed.size(), " mm=", mm_count)
+	print("WILDLIFE placed=", placed.size(), " movers=", movers.size(), " mm=", mm_count)
 	print("WILDLIFE skipped=", skipped)
 
-func _blocked(x: float, z: float) -> String:
+func scrub(seconds: float, dt := 1.0 / 30.0) -> void:
+	var n := int(round(seconds / dt))
+	for _i in n:
+		for w in movers:
+			w.advance(dt)
+
+## Stage, prop keep-outs, and the placed townsfolk. Id adds buoy / nook / librarian / forest rules.
+static func xz_why(id: String, x: float, z: float) -> String:
 	if x > STAGE_MIN.x and x < STAGE_MAX.x and z > STAGE_MIN.y and z < STAGE_MAX.y:
 		return "stage lock"
-	return GHPropDressing.in_keep_out(x, z)
+	var ko := GHPropDressing.in_keep_out(x, z)
+	if ko != "":
+		return ko
+	var p := Vector2(x, z)
+	if p.distance_to(Vector2(GHLookout.NEAR_SCOPE.x, GHLookout.NEAR_SCOPE.z)) <= VANE_CLEAR:
+		return "vane"
+	if p.distance_to(Vector2(GHLookout.KEEPER_POS.x, GHLookout.KEEPER_POS.z)) <= VANE_CLEAR:
+		return "vane"
+	if p.distance_to(PAGES_XZ) <= PAGES_CLEAR:
+		return "pages"
+	if p.distance_to(Vector2(GHOldTobiasBench.BENCH_HINT.x, GHOldTobiasBench.BENCH_HINT.z)) <= TOBIAS_CLEAR:
+		return "tobias"
+	if _near_ingrid(p):
+		return "ingrid"
+	if id == "moon_jellyfish":
+		for b in _buoys():
+			if p.distance_to(b) < BUOY_CLEAR:
+				return "buoy"
+	if id == "pigeon":
+		var bench := Vector2(GHLayoutV3.BENCH.x, GHLayoutV3.BENCH.z)
+		if x >= STAGE_MIN.x or z >= GHLayoutV3.BENCH.z or p.distance_to(bench) >= 3.2:
+			return "pigeon nook"
+	if id == "octopus":
+		var lib := Vector2(GHLayoutV4.LIBRARY.x, GHLayoutV4.LIBRARY.z)
+		if p.distance_to(lib) <= 2.2:
+			return "librarian"
+	if id == "crow" and z >= 53.5:
+		return "lookout forest"
+	return ""
+
+static func _near_ingrid(p: Vector2) -> bool:
+	var w: Array = GHIngridPlaza.WAYPOINTS
+	if w.size() < 2:
+		return false
+	for i in w.size():
+		var a: Vector3 = w[i]
+		var b: Vector3 = w[(i + 1) % w.size()]
+		if _seg_dist(p, Vector2(a.x, a.z), Vector2(b.x, b.z)) <= INGRID_CLEAR:
+			return true
+	return false
+
+static func _seg_dist(p: Vector2, a: Vector2, b: Vector2) -> float:
+	var ab := b - a
+	var den := ab.length_squared()
+	if den < 0.0001:
+		return p.distance_to(a)
+	var t := clampf((p - a).dot(ab) / den, 0.0, 1.0)
+	return p.distance_to(a + ab * t)
+
+static func _buoys() -> Array:
+	var out: Array = []
+	for at in GHPropDressing.PROPS["ocean_buoy"][1]:
+		out.append(Vector2(float(at[0]), float(at[1])))
+	out.append(Vector2(GHLayoutV4.BUOY4.x, GHLayoutV4.BUOY4.z))
+	return out
+
+func _blocked(id: String, x: float, z: float) -> String:
+	return xz_why(id, x, z)
 
 func _floor(x: float, z: float) -> Dictionary:
 	var q := PhysicsRayQueryParameters3D.create(Vector3(x, 40.0, z), Vector3(x, -8.0, z))
@@ -163,13 +252,16 @@ func _place(spec: Dictionary) -> void:
 		return
 	var span := maxf(ab.size.x, maxf(ab.size.y, ab.size.z))
 	var s: float = float(spec.size) / maxf(span, 0.001)
+	for p in parts:
+		GHPropDressing._vc_albedo(p[0])
+	var mobile: bool = MOTION.has(id)
 	var xfs: Array = []
 	for spot in spec.spots:
 		var x := float(spot.x)
 		var z := float(spot.z)
 		var band := String(spot.band)
 		var tag := String(spot.tag)
-		var why := _blocked(x, z)
+		var why := _blocked(id, x, z)
 		var y := WATER_Y
 		var hit := ""
 		if band != "water":
@@ -194,15 +286,22 @@ func _place(spec: Dictionary) -> void:
 		if why != "":
 			skipped.append({"name": id, "tag": tag, "pos": Vector3(x, y, z), "why": why})
 			continue
-		xfs.append(xf)
-		placed.append({"name": id, "tag": tag, "area": spec.area, "pos": Vector3(x, y, z), "kind": "prop", "band": band})
+		if mobile:
+			var pts := _loop_points(id, x, z, y, band)
+			if pts.size() < 2:
+				skipped.append({"name": id, "tag": tag, "pos": Vector3(x, y, z), "why": "path"})
+				continue
+			_add_mover(spec, spot, parts, ab, s, pts)
+			placed.append({"name": id, "tag": tag, "area": spec.area, "pos": Vector3(x, y, z), "kind": "mover", "band": band, "motion": String(MOTION[id].motion)})
+		else:
+			xfs.append(xf)
+			placed.append({"name": id, "tag": tag, "area": spec.area, "pos": Vector3(x, y, z), "kind": "prop", "band": band})
 	if xfs.is_empty():
 		return
 	var holder := Node3D.new()
 	holder.name = "Prop_" + id
 	add_child(holder)
 	for p in parts:
-		GHPropDressing._vc_albedo(p[0])
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.mesh = p[0]
@@ -215,3 +314,106 @@ func _place(spec: Dictionary) -> void:
 		mmi.visibility_range_end = 70.0
 		holder.add_child(mmi)
 		mm_count += 1
+
+func _loop_points(id: String, hx: float, hz: float, hy: float, band: String) -> PackedVector3Array:
+	var pts := PackedVector3Array()
+	pts.append(Vector3(hx, hy, hz))
+	var prev := Vector3(hx, hy, hz)
+	var offsets: Array = MOTION[id].loop
+	for off in offsets:
+		var fitted: Dictionary = _fit_point(id, prev, hx, hz, float(off[0]), float(off[1]), band)
+		if fitted.is_empty():
+			continue
+		var p: Vector3 = fitted.p
+		pts.append(p)
+		prev = p
+	if pts.size() < 2:
+		for nudge in [[0.16, 0.0], [-0.16, 0.0], [0.0, 0.16], [0.0, -0.16]]:
+			var tiny: Dictionary = _fit_point(id, pts[0], hx, hz, float(nudge[0]), float(nudge[1]), band)
+			if tiny.is_empty():
+				continue
+			pts.append(tiny.p)
+			break
+	return pts
+
+func _fit_point(id: String, prev: Vector3, hx: float, hz: float, ox: float, oz: float, band: String) -> Dictionary:
+	if is_zero_approx(ox) and is_zero_approx(oz):
+		return {}
+	for sc in [1.0, 0.72, 0.48, 0.3]:
+		var scale := float(sc)
+		var x := hx + ox * scale
+		var z := hz + oz * scale
+		if Vector2(x, z).distance_to(Vector2(hx, hz)) < 0.05:
+			continue
+		if _path_blocked(id, x, z, band) != "":
+			continue
+		if not _segment_ok(id, Vector2(prev.x, prev.z), Vector2(x, z), band):
+			continue
+		var y := hy_of(band, x, z, prev.y)
+		return {"p": Vector3(x, y, z)}
+	return {}
+
+func hy_of(band: String, x: float, z: float, fallback: float) -> float:
+	if band == "water":
+		return WATER_Y
+	var fl := _floor(x, z)
+	if fl.is_empty():
+		return fallback
+	return float(fl.y)
+
+func _path_blocked(id: String, x: float, z: float, band: String) -> String:
+	var why := xz_why(id, x, z)
+	if why != "":
+		return why
+	if band == "water":
+		return ""
+	var fl := _floor(x, z)
+	if fl.is_empty():
+		return "no floor"
+	if not _y_ok(float(fl.y), band, String(fl.hit)):
+		return "floor"
+	var y := float(fl.y)
+	var ov := _overlaps(Vector3(x, y + 0.12, z), Vector3(0.22, 0.2, 0.22))
+	if ov != "":
+		return "overlaps " + ov
+	return ""
+
+func _segment_ok(id: String, a: Vector2, b: Vector2, band: String) -> bool:
+	for t in [0.25, 0.5, 0.75]:
+		var p := a.lerp(b, float(t))
+		if _path_blocked(id, p.x, p.y, band) != "":
+			return false
+	return true
+
+func _add_mover(spec: Dictionary, spot: Dictionary, parts: Array, ab: AABB, s: float, pts: PackedVector3Array) -> void:
+	var id := String(spec.id)
+	var tag := String(spot.tag)
+	var mot: Dictionary = MOTION[id]
+	var follower := GHWildlifePathFollow.new()
+	# Stable name for the lookout crow so another branch can find the mover. No feeding here.
+	follower.name = "LookoutCrow" if id == "crow" else ("Move_%s_%s" % [id, tag])
+	add_child(follower)
+	if id == "crow":
+		follower.add_to_group("lookout_crow")
+	var bob := Node3D.new()
+	bob.name = "Bob"
+	follower.add_child(bob)
+	var model := Node3D.new()
+	model.name = "Model"
+	model.scale = Vector3.ONE * s
+	model.position = Vector3(-ab.get_center().x, -ab.position.y, -ab.get_center().z) * s
+	bob.add_child(model)
+	for p in parts:
+		var mi := MeshInstance3D.new()
+		mi.mesh = p[0]
+		mi.transform = p[1]
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.visibility_range_end = 70.0
+		model.add_child(mi)
+	follower.bob = bob
+	follower.setup(pts, String(mot.motion), float(mot.speed), float(mot.amp), deg_to_rad(float(spot.yaw)))
+	follower.rotation.y = deg_to_rad(float(spot.yaw))
+	follower.set_meta("creature", id)
+	follower.set_meta("tag", tag)
+	follower.set_meta("area", spec.area)
+	movers.append(follower)
