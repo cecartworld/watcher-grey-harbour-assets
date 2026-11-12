@@ -16,13 +16,16 @@ const FEATHER_FILE := "fallen-bird-feather-ffbc11.glb"
 const FEATHER_LEN := 0.14
 ## Local metres added to the crow rest: aside, and a little back toward the dish.
 const REST_NUDGE := Vector2(-0.16, -0.05)
-## Albedo is dark on purpose. Noon light hits the top faces, and the player
-## stands looking down, so a mid brown renders as pale tan.
-const TIN := Color("#3e3c36")
-const TIN_RIM := Color("#322f2a")
-const BED := Color("#1c1916")
-const WOOD := Color("#3a2e22")
-const WOOD_CAP := Color("#2e261c")
+## Noon ambient is bright and the player looks down on the top faces, so these
+## albedos are pulled down until the still reads in the archive range:
+## driftwood about #5b5348–#6b6257, dull tin about #6e6a62. Specular stays off.
+const TIN := Color("#333232")
+const TIN_RIM := Color("#2e2d2b")
+const BED := Color("#1a1816")
+const RUST := Color("#5c341c")
+const WOOD := Color("#2e2a25")
+const WOOD_CAP := Color("#201c18")
+const GUANO := Color("#4a4842")
 const SEED := Color("#6a5634")
 const HUSK := Color("#4a3e30")
 const INK := Color("#121110")
@@ -76,10 +79,11 @@ func _build() -> void:
 	_perch()
 	_feathers()
 
-func _mat(c: Color, metal := 0.0, rough := 0.92) -> StandardMaterial3D:
+func _mat(c: Color, rough := 0.94) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.albedo_color = c
-	m.metallic = metal
+	m.metallic = 0.0
+	m.metallic_specular = 0.02
 	m.roughness = rough
 	return m
 
@@ -115,24 +119,38 @@ func _floor_delta(local_xz: Vector2) -> float:
 	return float(hit.position.y) - global_position.y
 
 func _dish() -> void:
-	var tin := _mat(TIN, 0.12, 0.92)
-	var rim_m := _mat(TIN_RIM, 0.1, 0.94)
-	var bed_m := _mat(BED, 0.0, 0.96)
+	var g := Node3D.new()
+	g.name = "SeedTin"
+	# Beaten oval, not a fresh round pan.
+	g.scale = Vector3(1.08, 1.0, 0.9)
+	g.rotation_degrees.y = 16.0
+	add_child(g)
+	var tin := _mat(TIN, 0.9)
+	var rim_m := _mat(TIN_RIM, 0.92)
+	var bed_m := _mat(BED, 0.96)
 	var base := _cyl(0.096, 0.090, 0.012, 8)
-	_add_mesh(self, base, tin, Vector3(0, 0.006, 0), Vector3.ZERO, "SeedDish")
+	_add_mesh(g, base, tin, Vector3(0, 0.006, 0), Vector3.ZERO, "SeedDish")
 	var bed := _cyl(0.078, 0.078, 0.004, 8)
-	_add_mesh(self, bed, bed_m, Vector3(0, 0.014, 0), Vector3.ZERO, "SeedDishBed")
+	_add_mesh(g, bed, bed_m, Vector3(0, 0.014, 0), Vector3.ZERO, "SeedDishBed")
 	var rim := TorusMesh.new()
 	rim.outer_radius = 0.102
 	rim.inner_radius = 0.009
 	rim.rings = 8
 	rim.ring_segments = 5
-	_add_mesh(self, rim, rim_m, Vector3(0, 0.016, 0), Vector3.ZERO, "SeedDishRim")
+	_add_mesh(g, rim, rim_m, Vector3(0, 0.016, 0), Vector3.ZERO, "SeedDishRim")
+	var rust := _mat(RUST, 0.93)
+	var speck := BoxMesh.new()
+	speck.size = Vector3(0.016, 0.005, 0.011)
+	var angles := [28.0, 126.0, 214.0, 308.0]
+	for i in angles.size():
+		var a := deg_to_rad(angles[i])
+		var p := Vector3(cos(a) * 0.098, 0.02, sin(a) * 0.09)
+		_add_mesh(g, speck, rust, p, Vector3(0, angles[i], 0), "SeedDishRust%d" % i)
 	_mark("dish", "dish", global_position)
 
 func _scatter() -> void:
-	_bits("SeedScatter", SEED_AT, Vector3(0.012, 0.004, 0.007), _mat(SEED, 0.0, 0.94))
-	_bits("SeedHusks", HUSK_AT, Vector3(0.016, 0.003, 0.009), _mat(HUSK, 0.0, 0.96))
+	_bits("SeedScatter", SEED_AT, Vector3(0.012, 0.004, 0.007), _mat(SEED, 0.94))
+	_bits("SeedHusks", HUSK_AT, Vector3(0.016, 0.003, 0.009), _mat(HUSK, 0.96))
 
 func _bits(node_name: String, at: Array, size: Vector3, mat: Material) -> void:
 	var box := BoxMesh.new()
@@ -164,13 +182,16 @@ func _perch() -> void:
 	holder.position = Vector3(xz.x, y, xz.y)
 	add_child(holder)
 	var post := _cyl(0.024, 0.034, 0.32, 6)
-	var mi := _add_mesh(holder, post, _mat(WOOD, 0.0, 0.96), Vector3(0, 0.16, 0), Vector3(3.5, 8.0, -2.0), "PerchPost")
+	var mi := _add_mesh(holder, post, _mat(WOOD, 0.98), Vector3(0, 0.16, 0), Vector3(3.5, 8.0, -2.0), "PerchPost")
 	var cap := BoxMesh.new()
 	cap.size = Vector3(0.086, 0.016, 0.042)
-	_add_mesh(mi, cap, _mat(WOOD_CAP, 0.0, 0.95), Vector3(0.0, 0.168, 0.012), Vector3(0, 18, 0), "PerchCap")
+	var cap_mi := _add_mesh(mi, cap, _mat(WOOD_CAP, 0.98), Vector3(0.0, 0.168, 0.012), Vector3(0, 18, 0), "PerchCap")
+	var streak := BoxMesh.new()
+	streak.size = Vector3(0.032, 0.003, 0.009)
+	_add_mesh(cap_mi, streak, _mat(GUANO, 0.97), Vector3(0.012, 0.009, 0.002), Vector3(0, 22, 0), "PerchGuano")
 	var splinter := BoxMesh.new()
 	splinter.size = Vector3(0.09, 0.012, 0.016)
-	_add_mesh(holder, splinter, _mat(WOOD, 0.0, 0.96), Vector3(0.05, 0.008, -0.04), Vector3(0, 36, 78), "PerchSplinter")
+	_add_mesh(holder, splinter, _mat(WOOD, 0.98), Vector3(0.05, 0.008, -0.04), Vector3(0, 36, 78), "PerchSplinter")
 	_mark("perch", "perch", holder.global_position)
 
 func _feathers() -> void:
@@ -180,7 +201,7 @@ func _feathers() -> void:
 	add_child(root)
 	var use_mesh: bool = not kit.is_empty()
 	set_meta("feather_source", FEATHER_FILE if use_mesh else "primitive")
-	var ink := _mat(INK, 0.02, 0.94)
+	var ink := _mat(INK, 0.94)
 	for i in FEATHER_AT.size():
 		var spot: Vector2 = FEATHER_AT[i]
 		var y := _floor_delta(spot)
