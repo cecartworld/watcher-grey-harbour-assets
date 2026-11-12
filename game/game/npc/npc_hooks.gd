@@ -127,6 +127,7 @@ static func attach(world: Node3D) -> Array:
 	GHPolyforkExtras.attach(world)     # background walkers + Times boxes; new layer only, stage and landscape untouched
 	GHWildlifeDressing.attach(world)   # CEC 2026-11-10: Polyfork wildlife batch 1, props only, own layer
 	GHLookoutCrowFeeding.attach(world)  # CEC 2026-11-11: Lookout crow-feeding hotspot (layer only; crow optional, PR #12)
+	GHLookoutSeedDressing.attach(world)  # Arthur: tin dish, seed scatter, perch, feathers under ArthurSeedDressingAnchor (art only)
 	GHTroupeCamp.attach(world)    # CEC 22 Oct: forest behind the Troupe coach, fire pit + log seats, band stage (static, MultiMesh)
 	GHFinkmanBeach.attach(world)  # CEC 2026-11-05: Finkman Beach R1.01; after dressing so clearance sees ScreenCol etc.
 	GHOldTobiasBench.attach(world)  # CEC 2026-11-05 2:49 PM: Old Tobias Pier 3 end bench R1.02 (not Tobias Wren)
