@@ -126,6 +126,7 @@ static func attach(world: Node3D) -> Array:
 	GHPolyforkDressing.attach(world)   # CEC 2 Nov t283u: Polyfork placeholders (sloop, Selkie cave facade, band stage, boardwalk extras), original colours
 	GHPolyforkExtras.attach(world)     # background walkers + Times boxes; new layer only, stage and landscape untouched
 	GHWildlifeDressing.attach(world)   # CEC 2026-11-10: Polyfork wildlife batch 1, props only, own layer
+	GHPierShells.attach(world)  # Brautigan: Pier 1-5 shells + Marker3D anchors (idempotent if layout already applied)
 	GHTroupeCamp.attach(world)    # CEC 22 Oct: forest behind the Troupe coach, fire pit + log seats, band stage (static, MultiMesh)
 	GHFinkmanBeach.attach(world)  # CEC 2026-11-05: Finkman Beach R1.01; after dressing so clearance sees ScreenCol etc.
 	GHOldTobiasBench.attach(world)  # CEC 2026-11-05 2:49 PM: Old Tobias Pier 3 end bench R1.02 (not Tobias Wren)

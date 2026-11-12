@@ -1,0 +1,110 @@
+extends SceneTree
+## Headless: godot --headless --path game -s res://tests/test_pier_shells.gd
+## Pier shells for PUZZLES Piers 1-5: reused decks, one new E1 deck, Marker3D anchors, clearance.
+var fails := 0
+func ok(c: bool, m: String) -> void:
+	print(("PASS " if c else "FAIL ") + m)
+	if not c: fails += 1
+
+func _init() -> void: _run.call_deferred()
+
+func _run() -> void:
+	OS.set_environment("GH_SHIP_DEPART", "0")
+	OS.set_environment("GH_PIER_SHELLS", "0")
+	var dummy := Node3D.new()
+	root.add_child(dummy)
+	ok(not GHPierShells.enabled(), "GH_PIER_SHELLS=0 disables the layer")
+	ok(GHPierShells.apply(dummy) == null, "apply is a no-op when disabled")
+	dummy.free()
+	OS.set_environment("GH_PIER_SHELLS", "")
+
+	var w: Node3D = load("res://rooms/demo/demo_world.gd").new()
+	root.add_child(w)
+	for i in 20: await process_frame
+	ok(w.main.has_meta("pier_shells") and w.main.get_meta("pier_shells") == true, "layout_v3 applied GHPierShells")
+	var layer := w.main.get_node_or_null("PierShells") as GHPierShells
+	ok(layer != null, "PierShells node is on main")
+	if layer == null:
+		print("RESULT: FAIL (%d)" % fails); quit(fails); return
+	ok(GHPierShells.attach(w) == layer, "attach is idempotent")
+	ok(w.main.get_node_or_null("PierShells") == layer, "no second PierShells node")
+
+	# Reused / unchanged decks
+	var b1 := w.main.get_node_or_null("BuildingPier") as Node3D
+	var b2 := w.main.get_node_or_null("MiddlePier") as Node3D
+	ok(b1 != null and b1.get_meta("playable") == true, "Pier 1 reuses walkable BuildingPier")
+	ok(b2 != null and b2.get_meta("playable") == true, "Pier 2 reuses walkable MiddlePier (code true, not visible-only)")
+	ok(w.main.get_node_or_null("Pier4") != null and w.main.get_node("Pier4").get_meta("playable") == true, "Pier 4 new walkable deck")
+	ok(w.main.get_node_or_null("CavePier") != null and w.main.get_node("CavePier").get_meta("playable") == false, "Cave pier still look-only")
+	ok(w.main.get_node_or_null("FarSidePier") != null and w.main.get_node("FarSidePier").get_meta("playable") == false, "Far-side pier still look-only")
+	ok(w.main.find_child("UnusedSlot_W1", true, false) != null, "PIER_SLOT_W1 left as unused marker")
+	ok(w.main.get_node_or_null("Pier5") == null and w.main.get_node_or_null("Pier5Jetty") == null, "no Pier 5 jetty (would clip the boardwalk / BuildingPier)")
+	ok(layer.get_meta("pier4_shifted") == false and is_zero_approx(GHPierShells.PIER4_SHIFT_M), "Pier 4 not shifted off E1")
+	ok(layer.get_meta("pier5_jetty_built") == false, "Pier 5 jetty flag is off")
+
+	ok(is_equal_approx(GHPierShells.PIER4_A.x, 15.5) and is_equal_approx(GHPierShells.PIER4_B.z, -4.03), "Pier 4 at PIER_SLOT_E1 15.5, 15.97 to -4.03")
+	# Market clearance: west rail at 15.5-1.45 = 14.05, market ends 13.70
+	ok(GHPierShells.PIER4_A.x - 1.45 > 13.70, "Pier 4 west rail clear of the Market east edge (%.2f > 13.70)" % (GHPierShells.PIER4_A.x - 1.45))
+
+	# Anchors: named Marker3D, no art meshes
+	var expected := {
+		"Pier1_Anchors": ["Booth", "MoonPhone", "FerryStage", "Tender", "CoffeeBench", "SteamRacer", "PlatformBarrow", "HaltHatchProposed", "End", "NewspaperBox", "DockLantern", "MooringBollard", "Lifebuoy", "Pier1_BoatSlot_A", "Pier1_BoatSlot_B", "Pier1_Dockworker_A", "Pier1_Dockworker_B"],
+		"Pier2_Anchors": ["CrateStack", "GoodsShed", "CargoCrane", "NetPiles", "HumanfishBucket", "FinkmanSpectacles", "CellarHatch", "Fishermen", "TourSloop", "NewspaperBox", "DockLantern", "MooringBollard", "Lifebuoy", "Pier2_BoatSlot_A", "Pier2_BoatSlot_B", "Pier2_Dockworker_A", "Pier2_Dockworker_B"],
+		"Pier3_Anchors": ["NewspaperBox", "DockLantern", "MooringBollard", "Lifebuoy", "Pier3_BoatSlot_A", "Pier3_BoatSlot_B", "Pier3_Dockworker_A", "Pier3_Dockworker_B"],
+		"Pier4_Anchors": ["PromenadeShelter", "PromenadeBench", "EvidencePolaroid", "Minstrels", "BarrelOrgan", "NightLanternLine", "NellMotor", "StorkLanding", "FerrisSlot", "TicketBooth", "Fishermen", "NewspaperBox", "DockLantern", "MooringBollard", "Lifebuoy", "Pier4_BoatSlot_A", "Pier4_BoatSlot_B", "Pier4_Dockworker_A", "Pier4_Dockworker_B"],
+		"Pier5_Anchors": ["Slipway", "CanoeLaunch", "Rowboat", "Dinghy", "BoatShed", "BarnacledBeams", "TideLineBottle", "KelpPiles", "Fishermen", "NewspaperBox", "DockLantern", "MooringBollard", "Lifebuoy", "Pier5_BoatSlot_A", "Pier5_BoatSlot_B", "Pier5_Dockworker_A", "Pier5_Dockworker_B"],
+	}
+	var lh_min := GHPierShells.closest_existing_to_lighthouse()
+	var pen_min := GHPierShells.closest_existing_to_peninsula()
+	var rig_min := GHPierShells.closest_existing_to_rig()
+	ok(lh_min > 160.0 and rig_min > 420.0, "existing closest ends: LH %.1f m, peninsula %.1f m, rig %.1f m" % [lh_min, pen_min, rig_min])
+
+	var new_ends: Array[Vector3] = [GHPierShells.PIER4_B, GHPierShells.PIER5_SLIP]
+	for p in new_ends:
+		ok(GHPierShells.dist_to_lighthouse(p) + 0.05 >= lh_min, "new end %s not closer to the lighthouse than existing (%.1f >= %.1f)" % [p, GHPierShells.dist_to_lighthouse(p), lh_min])
+		ok(GHPierShells.dist_to_peninsula(p) + 0.05 >= pen_min, "new end %s not closer to the peninsula than existing (%.1f >= %.1f)" % [p, GHPierShells.dist_to_peninsula(p), pen_min])
+		ok(GHPierShells.dist_to_rig(p) + 0.05 >= rig_min, "new end %s not closer to the Sealab rig than existing (%.1f >= %.1f)" % [p, GHPierShells.dist_to_rig(p), rig_min])
+		ok(not GHPierShells.in_stage_keepout(p), "new end %s is outside the Eighth Channel keep-out" % p)
+
+	for grp in expected:
+		var g: Node3D = layer.get_node_or_null(grp)
+		ok(g != null, "%s is present" % grp)
+		if g == null: continue
+		ok(g.find_children("*", "MeshInstance3D", true, false).is_empty(), "%s has no art meshes (Arthur dresses)" % grp)
+		for nm in expected[grp]:
+			var m: Node = g.get_node_or_null(nm)
+			ok(m is Marker3D, "%s/%s is a Marker3D" % [grp, nm])
+			if m is Marker3D:
+				var gp: Vector3 = (m as Marker3D).global_position
+				ok(not GHPierShells.in_stage_keepout(gp), "%s/%s is outside the Eighth Channel keep-out" % [grp, nm])
+				if String(nm).contains("BoatSlot"):
+					ok(GHPierShells.dist_to_lighthouse(gp) + 0.05 >= lh_min, "%s not closer to the lighthouse than existing (%.1f)" % [nm, GHPierShells.dist_to_lighthouse(gp)])
+					ok(GHPierShells.dist_to_peninsula(gp) + 0.05 >= pen_min, "%s not closer to the peninsula than existing (%.1f)" % [nm, GHPierShells.dist_to_peninsula(gp)])
+					ok(GHPierShells.dist_to_rig(gp) + 0.05 >= rig_min, "%s not closer to the Sealab rig than existing (%.1f)" % [nm, GHPierShells.dist_to_rig(gp)])
+
+	# Signs
+	for i in range(1, 6):
+		var s: Node = layer.get_node_or_null("Sign_Pier%d" % i)
+		ok(s != null, "PIER %d sign is present" % i)
+		if s:
+			var lab := s.find_child("Text", true, false) as Label3D
+			ok(lab != null and lab.text == "PIER %d" % i, "sign reads PIER %d" % i)
+
+	# Walkability: stand on reused decks and the new Pier 4, including the boardwalk crossing
+	for tp in [
+		Vector3(-42.5, 0.6, -16.8),   # BuildingPier / Pier 1
+		Vector3(-12.0, 0.6, -20.0),   # MiddlePier / Pier 2
+		Vector3(0.0, 0.6, 0.8),       # Pier 3 / boardwalk crossing
+		Vector3(15.5, 0.6, 0.8),      # Pier 4 x boardwalk
+		Vector3(15.5, 0.6, 6.0),      # Pier 4 landward of the boardwalk
+		Vector3(15.5, 0.6, -2.0),     # Pier 4 seaward end
+	]:
+		w.place_player(tp)
+		for i in 40: await physics_frame
+		ok(w.player.global_position.y > -0.3, "stands on deck at %s (y %.2f)" % [tp, w.player.global_position.y])
+
+	# Carnival / Ferris not spawned by this layer; Act 3 stays hidden
+	ok(layer.find_child("FerrisWheel", true, false) == null, "no Ferris wheel mesh in the shell layer")
+
+	print("RESULT: %s" % ("PASS" if fails == 0 else "FAIL (%d)" % fails))
+	quit(fails)
