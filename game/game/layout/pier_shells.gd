@@ -213,6 +213,7 @@ func _build(main: Node3D) -> void:
 	set_meta("pier5_jetty_built", PIER5_JETTY_BUILT)
 	set_meta("pier4_ferris", ferris_enabled())
 	set_meta("playable", ["Pier 1 BuildingPier (reused)", "Pier 2 MiddlePier (reused, already walkable)", "Pier 3 PierMain+Market (unchanged)", "Pier 4 new E1 deck", "Pier 5 boathouse slipway (anchors only)"])
+	GHPierDressing.apply(main)
 
 
 func _pier4_deck(main: Node3D) -> void:
