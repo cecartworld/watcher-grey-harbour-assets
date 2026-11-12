@@ -60,8 +60,8 @@ Numbers follow `game/PUZZLES.md` (canon v7), not the older west→east labels in
 | **Pier 1** | Arrival and messages | Existing runtime **BuildingPier**, landward (−35.0, −0.6) to seaward (−50.0, −33.0), near reserved `PIER_SLOT_W2` (x −33.5, 9 m, unused as a deck). Large ship moored off the end (`SHIP_HOME` −62, −48). | **Reused.** No new W2 deck (it would duplicate). `Pier1_Anchors` + `PIER 1` sign. | Yes (already `playable` in `GHLayoutV4`) |
 | **Pier 2** | Work | Existing runtime **MiddlePier**, x −12, z −0.6 to −26. Barrel ship / Sea Scorpions stay at (−21.39, −10), CEC-locked. `PIER_SLOT_W1` (x −18, 24 m) is left as marker `UnusedSlot_W1` only. | **Reused.** Header comments on layout v4 still say "visible only", but the `PIERS` row and `test_layout_v4` already have `walk = true`. No walkability fix needed. `Pier2_Anchors` + `PIER 2` sign. | Yes (confirmed in code and by standing the player at (−12, −20)) |
 | **Pier 3** | Civic hub | **PierMain** (0, 16) to (0, −46) + Market (x 1.39–13.7, z 2.7–9.3, raised +0.35) + shack + library. Unchanged. | **No deck work.** `Pier3_Anchors` holds only approach / mooring markers + a `PIER 3` sign. | Yes (already) |
-| **Pier 4** | Leisure by day, eerie at night | **New** runtime deck at reserved **`PIER_SLOT_E1`**: root (15.5, 15.97) on the sea wall / quay, end (15.5, −4.03), 20 m, tying into the boardwalk east end (z 0.8, x to +16). Same `GH_PierDeck` / `GH_PierPosts` clone as Building/Middle (`GHLayoutV4.build_pier`). | **The one new deck**, walk colliders, boardwalk rail gap at x 14.05–16.95 (east end cap opened), `Pier4_Anchors` + `PIER 4` sign. **No E1 shift** (see clearance below). Copper Ferris is a hidden/PROPOSED marker only; `carnival_pier.gd` still builds on Middle and stays Act 3 hidden. | Yes (new) |
-| **Pier 5** | Craft and departure | Existing **boathouse slipway** (−42.0, −0.38, 13.59), zone 16 (x −46.1..−37.8, z 3..17.7). | **Anchors only.** A short jetty off the slipway end would clip the boardwalk (z 0.8, west end x −44) and crowd BuildingPier (x −35..−50). `Pier5_Anchors` + `PIER 5` sign. Canoe launch aims into the harbour short of the boardwalk, not at the Sealab or the lighthouse peninsula. | Slipway already in the baked town; no new deck |
+| **Pier 4** | Leisure by day, eerie at night | **New** runtime deck at reserved **`PIER_SLOT_E1`**: root (15.5, 15.97) on the sea wall / quay, end (15.5, −4.03), 20 m, tying into the boardwalk east end (z 0.8, x to +16). Same `GH_PierDeck` / `GH_PierPosts` clone as Building/Middle (`GHLayoutV4.build_pier`). The landward span is a **raised bridge** at y +0.80 over the library shore path, with short ramps at both ends; the seaward deck stays at y 0 (see headroom below). | **The one new deck**, walk colliders, boardwalk rail gap at x 14.05–16.95 (east end cap opened), `Pier4_Anchors` + `PIER 4` sign. **No E1 shift** (see clearance below). **No built geometry moved.** Copper Ferris is a hidden/PROPOSED marker only; `carnival_pier.gd` still builds on Middle and stays Act 3 hidden. | Yes (new) |
+| **Pier 5** | Craft and departure | Existing **boathouse slipway** (−42.0, −0.38, 13.59), zone 16 (x −46.1..−37.8, z 3..17.7). | **Anchors only.** A short jetty off the slipway end would clip the boardwalk (z 0.8, west end x −44) and crowd BuildingPier (x −35..−50). `Pier5_Anchors` + `PIER 5` sign. Canoe launch aims into the harbour short of the boardwalk, not at the Sealab or the lighthouse peninsula. `Pier5_BoatSlot_A` is an empty marker (no `PF_Rowboat_Boathouse` live node — see anchors). | Slipway already in the baked town; no new deck |
 | — | Look-only scenery | CavePier (−44, 0.8) → (−76, 0.8); FarSidePier (−88, 0.0) → (−108, −10) | **Untouched**, not numbered. | No |
 
 ### Pier 4 clearance vs neighbours (no shift)
@@ -73,16 +73,35 @@ Numbers follow `game/PUZZLES.md` (canon v7), not the older west→east labels in
 | Times porch / door | door AABB x 14.52–15.84, z 26.05–26.52 | Landward of the sea wall root (z 15.97) by ~10 m. Clear. |
 | Coal shed (`GH_COL_CoalShed`) | ~16.9, 38.17 (Vane's stilt house) | Far inland. Clear. |
 
+### Library shore headroom (Pier 4)
+
+`test_library_shore` requires ≥ 1.52 m (5 ft) upward headroom at every `GHLayoutV4.SHORE` sample, including `[15.2, -1.6, 8.6, 2.3]`, which sits on the spit under the E1 alignment. A single flat y=0 deck (collider underside y=−0.30) left only **1.30 m** clear and blocked the beach-to-library walk (four fails, even with Arthur's dressing off).
+
+Smallest layered fix (no built geometry moved, no `layout_v4` edit, no E1 horizontal shift, boardwalk tie kept):
+
+- A short ramp up from the quay root (z 15.97, y 0) to z 12.77, y 0.80. The raise is higher than the Market's +0.35 so a standing player (capsule 1.72 m) can walk the spit; the 3.2 m run keeps the slope close to the Market ramp.
+- A raised landward span (`Pier4Landward`) at y 0.80 from z 12.77 to 6.0, covering the spit (8.6 ± 2.3). Underside y 0.50 → **2.10 m** headroom over sand at y −1.6.
+- A short ramp down from z 6.0, y 0.80 to z 2.80, y 0.
+- The seaward deck (`Pier4`) stays at y 0 from z 2.80 to −4.03 and still ties into the boardwalk (z 0.8, rail gap x 14.05–16.95).
+
+On-deck Pier 4 anchors and the `PIER 4` sign follow `GHPierShells.pier4_deck_y(z)`. Boat slots stay at water / deck y 0.
+
 ---
 
-## Open clashes (not resolved on this branch)
+## Decided placements (CEC, 1:52 AM PT, 12 Nov 2026, America/Los_Angeles)
 
-Inspira flags these for a CEC pick before props are locked to a deck:
+CEC, his own words, via Inspira: *"Yes leave all three piers you built, as they are. And add the new piers if it's easy to. Is there room next to Grey Harbour Arcade building, to build the Ferris wheel?"*
 
-- The live dial-out booth (`pier_booth.gd`) is still on **PierMain** (~−0.9, −1.6), not on Pier 1. `Pier1_Anchors/Booth` is a **PROPOSED** second-booth (or move) marker only.
-- The live Halt hatch (`GHHaltDepot`, `HATCH_POS` 0.2, −4.6) is still on **PierMain**. `HaltHatchProposed` on Pier 1 is a marker only; the hatch is not moved.
-- The live copper Ferris (`carnival_pier.gd`) is still coded on **MiddlePier** and stays hidden until Act 3. `FerrisSlot` / `TicketBooth` on Pier 4 are markers only.
-- Pier 1 in this mapping is the **BuildingPier** (ship dock) used as the arrival/messages stand-in. Inspira notes a new arrival pier, distinct from the ship dock, as an alternate pick.
+The three open clashes are now **decided**. Nothing already built is moved:
+
+- The live dial-out booth (`pier_booth.gd`) **stays on PierMain** (~−0.9, −1.6). `Pier1_Anchors/Booth` is a dressing marker only — not a second live booth, and not a move of the built booth.
+- The live Halt hatch (`GHHaltDepot`, `HATCH_POS` 0.2, −4.6) **stays on PierMain**. `HaltHatchProposed` on Pier 1 is a marker only; the hatch is not moved.
+- The live copper Ferris (`carnival_pier.gd`) **stays on MiddlePier** and stays hidden until Act 3. `FerrisSlot` / `TicketBooth` on Pier 4 are markers only; the carnival is not moved in code.
+- **BuildingPier stays as Pier 1** (the arrival / messages stand-in). No new arrival deck, distinct from the ship dock, is added.
+
+"Add the new piers if it's easy to": Pier 4 at `PIER_SLOT_E1` is already the one new deck on this branch; Pier 5 stays anchors-only, because a jetty would clip the boardwalk / BuildingPier. No further decks are added in this update.
+
+The Arcade Ferris question is **measure-only** and is not built here. Findings: `/workspace/watcher-grey-harbour/savepoints/brautigan_ferris_arcade_fit_PROPOSED_20261112.md`.
 
 ---
 
@@ -111,12 +130,12 @@ Shared at each approach (already in the shortlists / on main): `NewspaperBox`, `
 
 | Anchor | XZ | Role |
 |---|---|---|
-| `Booth` | −36.20, −3.19 | PROPOSED dial-out booth (R2.01). Live booth stays on Pier 3 until CEC picks. |
+| `Booth` | −36.20, −3.19 | Dressing marker only. Live dial-out booth **stays on PierMain** (CEC, 1:52 AM PT, 12 Nov 2026). |
 | `MoonPhone` | −37.38, −3.83 | P2.191–192 Moon telephone, beside the booth approach. |
 | `FerryStage` | −37.70, −6.43 | P2.131 ferry arrival planks. |
 | `Tender` | −35.03, −9.24 | Look-only tender, harbour side, not aimed at the Sealab. |
 | `CoffeeBench` | −39.20, −9.67 | Coffee-Headed Man / Rookbys. |
-| `HaltHatchProposed` | −37.10, −5.14 | PROPOSED only. Live hatch stays on PierMain. |
+| `HaltHatchProposed` | −37.10, −5.14 | Dressing marker only. Live Halt hatch **stays on PierMain** (CEC, 1:52 AM PT, 12 Nov 2026). |
 | `PlatformBarrow` | −40.25, −11.94 | Approach barrow. |
 | `SteamRacer` | −41.30, −14.21 | Rope-off slot; wave-gated. |
 | `End` | −47.90, −28.46 | Seaward stand, short of the moored large ship. |
@@ -166,27 +185,29 @@ Shared at each approach (already in the shortlists / on main): `NewspaperBox`, `
 
 ### Pier 4 — `Pier4_Anchors` (new E1 deck)
 
-| Anchor | XZ | Role |
+On-deck Y follows `pier4_deck_y(z)` (0.80 on the raised span, sloped on the ramps, 0 seaward of z 2.80). Boat slots stay at y 0.
+
+| Anchor | XZ (Y if not 0) | Role |
 |---|---|---|
-| `StorkLanding` | 15.50, 12.37 | Stork mailman lands on a non-crowded pier (CEC). |
-| `PromenadeShelter` | 15.50, 11.57 | Leisure shelter. |
-| `PromenadeBench` | 15.50, 9.97 | Promenade bench. |
-| `Minstrels` | 15.50, 8.77 | **P2.120** usual pitch. |
-| `BarrelOrgan` | 16.20, 8.37 | Minstrel cart, muted palette later. |
-| `NightLanternLine` | 15.50, 4.97 | P2.129 unicyclist (night). |
-| `TicketBooth` | 15.50, 1.17 | PROPOSED carnival ticket booth. Act 3, hidden. |
-| `FerrisSlot` | 15.50, −0.43 | PROPOSED copper Ferris (P2.137). Not built; code still on Middle. Act 3, hidden. |
+| `StorkLanding` | 15.50, 12.37 (y 0.80) | Stork mailman lands on a non-crowded pier (CEC). On the raised span. |
+| `PromenadeShelter` | 15.50, 11.57 (y 0.80) | Leisure shelter. Raised span. |
+| `PromenadeBench` | 15.50, 9.97 (y 0.80) | Promenade bench. Raised span, over the spit. |
+| `Minstrels` | 15.50, 8.77 (y 0.80) | **P2.120** usual pitch. Raised span, over the spit. |
+| `BarrelOrgan` | 16.20, 8.37 (y 0.80) | Minstrel cart, muted palette later. Raised span. |
+| `NightLanternLine` | 15.50, 4.97 (y 0.54) | P2.129 unicyclist (night). On the seaward ramp. |
+| `TicketBooth` | 15.50, 1.17 | Dressing marker only, with `FerrisSlot`. Carnival code stays on MiddlePier. Seaward deck, y 0. |
+| `FerrisSlot` | 15.50, −0.43 | Dressing marker only. Live copper Ferris **stays on MiddlePier**, Act 3 hidden (CEC, 1:52 AM PT, 12 Nov 2026). |
 | `EvidencePolaroid` | 16.70, −1.63 | **P2.45** seaward rail. |
 | `NellMotor` | 15.50, −2.03 | P2.144 night motor. |
 | `Fishermen` | 15.50, −2.43 | End of the short deck. |
-| `NewspaperBox` | 14.35, 14.37 | Shared approach by the quay. |
-| `DockLantern` | 16.65, 14.37 | Shared approach. |
-| `MooringBollard` | 16.70, 12.77 | Shared. |
-| `Lifebuoy` | 16.70, 11.97 | Shared. |
-| `Pier4_BoatSlot_A` | 19.10, 10.97 | East mooring, landward of the boardwalk. |
-| `Pier4_Dockworker_A` | 16.35, 10.97 | On deck by slot A. |
-| `Pier4_BoatSlot_B` | 19.10, −1.03 | East mooring, seaward, short of the Sealab. |
-| `Pier4_Dockworker_B` | 16.35, −1.03 | On deck by slot B. |
+| `NewspaperBox` | 14.35, 14.37 (y 0.40) | Shared approach by the quay, on the landward ramp. |
+| `DockLantern` | 16.65, 14.37 (y 0.40) | Shared approach, landward ramp. |
+| `MooringBollard` | 16.70, 12.77 (y 0.80) | Shared. Raised span. |
+| `Lifebuoy` | 16.70, 11.97 (y 0.80) | Shared. Raised span. |
+| `Pier4_BoatSlot_A` | 19.10, 10.97 (y 0) | East mooring, landward of the boardwalk. Water height, not the raised deck. |
+| `Pier4_Dockworker_A` | 16.35, 10.97 (y 0.80) | On the raised deck by slot A. |
+| `Pier4_BoatSlot_B` | 19.10, −1.03 (y 0) | East mooring, seaward, short of the Sealab. |
+| `Pier4_Dockworker_B` | 16.35, −1.03 | On the seaward deck by slot B. |
 
 ### Pier 5 — `Pier5_Anchors` (boathouse slipway)
 
@@ -205,7 +226,7 @@ Shared at each approach (already in the shortlists / on main): `NewspaperBox`, `
 | `DockLantern` | −40.85, 15.52 | Shared approach. |
 | `MooringBollard` | −40.80, 15.33 | Shared. |
 | `Lifebuoy` | −40.80, 15.23 | Shared. |
-| `Pier5_BoatSlot_A` | −45.60, 10.23 | West mooring, north of the boardwalk. |
+| `Pier5_BoatSlot_A` | −45.60, 10.23 | West mooring, north of the boardwalk. **Empty Marker3D only.** It does not look up or require `PF_Rowboat_Boathouse` — that name appears in `piers_berths.json` / old kit lists, but it is not a live node. The only live rowboat collider found is `GH_COL_Rowboat_Beached` on the east beach (AABB x 26.97–30.02, z 17.18–21.01), not at the boathouse slipway. |
 | `Pier5_Dockworker_A` | −42.85, 10.23 | On the slip / walk by slot A. |
 | `Pier5_BoatSlot_B` | −45.60, 6.40 | West mooring, still north of the boardwalk (z 0.8). |
 | `Pier5_Dockworker_B` | −42.85, 6.40 | On the walk by slot B. |
@@ -221,5 +242,5 @@ Also under `PierShells`: `UnusedSlot_W1` at (−18.0, 15.97), and `Sign_Pier1`�
 - No edits to `main.tscn`, any GLB, the baked landscape, `wildlife_dressing.gd`, or Lookout crow-feeding files from PR #12 / #13.
 - Eighth Channel stage stays locked.
 - Cave pier and Far-side pier stay look-only and un-numbered.
-- The copper Ferris / carnival is not shown and is not moved in code.
+- The copper Ferris / carnival is not shown and is not moved in code (CEC, 1:52 AM PT, 12 Nov 2026: it stays on MiddlePier).
 - Inspira's savepoint is not edited; `PUZZLES.md` is not edited.

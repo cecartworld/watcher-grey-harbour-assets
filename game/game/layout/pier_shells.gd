@@ -44,6 +44,14 @@ const PIER4_B := Vector3(15.5, 0.0, -4.03)
 const PIER4_SHIFTED := false
 const PIER4_SHIFT_M := 0.0
 const PIER4_GAP_X := Vector2(14.05, 16.95)
+# Landward span is raised over the library shore path (SHORE sample 15.2, -1.6, 8.6,
+# radius 2.3). Higher than the Market raise so a standing player (capsule 1.72 m) can
+# walk the spit: underside y = 0.50 → 2.10 m headroom over sand at y -1.6 (need ≥ 1.52 m
+# for the test, and ≥ ~1.72 m for the walk). Seaward deck stays at y 0 and still ties
+# into the boardwalk. Ramps are 3.2 m so the slope stays close to the Market ramp.
+const PIER4_RAISE := 0.80
+const PIER4_RAMP_RUN := 3.2
+const PIER4_BRIDGE_SEA_Z := 6.0
 
 # Pier 5: existing boathouse slipway. No short jetty — a seaward landing at x ~-42 would clip
 # the boardwalk (z 0.8, x to -44) and crowd BuildingPier (x -35..-50). Anchors only.
@@ -129,6 +137,24 @@ static func along(a: Vector3, b: Vector3, t: float) -> Vector3:
 	return a.lerp(b, t)
 
 
+## Deck height along Pier 4's centreline. Raised over the spit, ramps at both ends,
+## y 0 at the quay tip of the landward ramp, at the boardwalk, and seaward of it.
+static func pier4_deck_y(z: float) -> float:
+	var z_quay := PIER4_A.z
+	var z_bridge_land := z_quay - PIER4_RAMP_RUN
+	var z_bridge_sea := PIER4_BRIDGE_SEA_Z
+	var z_sea_deck := z_bridge_sea - PIER4_RAMP_RUN
+	if z >= z_quay or z <= z_sea_deck:
+		return DECK
+	if z <= z_bridge_land and z >= z_bridge_sea:
+		return PIER4_RAISE
+	if z > z_bridge_land:
+		var t := (z_quay - z) / PIER4_RAMP_RUN
+		return lerpf(DECK, PIER4_RAISE, clampf(t, 0.0, 1.0))
+	var t2 := (z_bridge_sea - z) / PIER4_RAMP_RUN
+	return lerpf(PIER4_RAISE, DECK, clampf(t2, 0.0, 1.0))
+
+
 ## Perpendicular in XZ, left of the seaward direction (a -> b). For the N/S piers that is +X:
 ## the harbour / beach side, away from the lighthouse peninsula.
 static func harbour_side(a: Vector3, b: Vector3) -> Vector3:
@@ -156,11 +182,90 @@ func _build(main: Node3D) -> void:
 func _pier4_deck(main: Node3D) -> void:
 	if main.get_node_or_null("Pier4") != null:
 		return
-	var root := GHLayoutV4.build_pier(main, "Pier4", PIER4_A, PIER4_B, true)
+	var z_quay := PIER4_A.z
+	var z_bridge_land := z_quay - PIER4_RAMP_RUN
+	var z_bridge_sea := PIER4_BRIDGE_SEA_Z
+	var z_sea_deck := z_bridge_sea - PIER4_RAMP_RUN
+	# Raised landward span over the library shore path. Horizontal E1 slot unchanged.
+	var bridge := GHLayoutV4.build_pier(main, "Pier4Landward", Vector3(PIER4_X, DECK, z_bridge_land), Vector3(PIER4_X, DECK, z_bridge_sea), true)
+	if bridge:
+		bridge.position.y = PIER4_RAISE
+		_disable_seaward_cap(bridge)
+		bridge.set_meta("pier_number", 4)
+		bridge.set_meta("playable", true)
+		bridge.set_meta("shell_layer", true)
+		bridge.set_meta("raised", PIER4_RAISE)
+	_pier4_ramp(main, "Pier4RampLandward", z_quay, DECK, z_bridge_land, PIER4_RAISE)
+	_pier4_ramp(main, "Pier4RampSeaward", z_bridge_sea, PIER4_RAISE, z_sea_deck, DECK)
+	# Seaward deck stays at y 0 and still includes the boardwalk crossing (z 0.8).
+	var root := GHLayoutV4.build_pier(main, "Pier4", Vector3(PIER4_X, DECK, z_sea_deck), PIER4_B, true)
 	if root:
 		root.set_meta("pier_number", 4)
 		root.set_meta("playable", true)
 		root.set_meta("shell_layer", true)
+
+
+func _pier_deck_material(main: Node3D) -> Material:
+	var harbour := main.get_node_or_null("Harbour")
+	var deck := harbour.get_node_or_null("GH_PierDeck") as MeshInstance3D if harbour else null
+	if deck == null:
+		return null
+	return deck.material_override if deck.material_override else deck.get_active_material(0)
+
+
+func _pier4_ramp(main: Node3D, nm: String, z0: float, y0: float, z1: float, y1: float) -> void:
+	# z0 is landward (higher z), z1 seaward. Same box-slab pattern as MarketRamp, along Z.
+	var run := absf(z0 - z1)
+	var rise := y1 - y0
+	var hyp := sqrt(run * run + rise * rise)
+	var mid_z := (z0 + z1) * 0.5
+	var mid_y := (y0 + y1) * 0.5
+	var ang := atan2(rise, z0 - z1)
+	var mat := _pier_deck_material(main)
+	var ramp := MeshInstance3D.new()
+	ramp.name = nm
+	var bm := BoxMesh.new()
+	bm.size = Vector3(2.8, 0.06, hyp)
+	ramp.mesh = bm
+	if mat:
+		ramp.material_override = mat
+	ramp.position = Vector3(PIER4_X, mid_y + 0.03, mid_z)
+	ramp.rotation.x = ang
+	main.add_child(ramp)
+	var body := StaticBody3D.new()
+	body.name = nm + "Colliders"
+	main.add_child(body)
+	var cs := CollisionShape3D.new()
+	var bx := BoxShape3D.new()
+	bx.size = Vector3(2.8, 0.1, hyp)
+	cs.shape = bx
+	cs.position = ramp.position - Vector3(0, 0.02, 0)
+	cs.rotation.x = ang
+	body.add_child(cs)
+	for side in [-1.45, 1.45]:
+		var rail := CollisionShape3D.new()
+		var rs := BoxShape3D.new()
+		rs.size = Vector3(0.1, 1.2, hyp)
+		rail.shape = rs
+		rail.position = Vector3(PIER4_X + side, mid_y + 0.6, mid_z)
+		rail.rotation.x = ang
+		body.add_child(rail)
+
+
+func _disable_seaward_cap(root: Node3D) -> void:
+	if root == null:
+		return
+	var body := root.get_node_or_null(String(root.name) + "Colliders") as StaticBody3D
+	if body == null:
+		return
+	for node in body.get_children():
+		if not (node is CollisionShape3D) or not ((node as CollisionShape3D).shape is BoxShape3D):
+			continue
+		var cs := node as CollisionShape3D
+		var bs := (cs.shape as BoxShape3D).size
+		# build_pier seaward end cap is 2.8 × 1.2 × 0.1
+		if bs.z <= 0.15 and bs.x >= 2.0 and bs.y >= 1.0:
+			cs.disabled = true
 
 
 func _open_boardwalk_crossing(main: Node3D) -> void:
@@ -278,10 +383,22 @@ func _anchors_pier4() -> void:
 	_mark(a, "Fishermen", along(A, B, 0.92), 0.0)
 	_shared_approach(a, A, B, 0.08)
 	_moorings(a, 4, A, B, 0.25, 0.85)
+	# On-deck markers follow the raised span / ramps. Boat slots stay at water y 0.
+	for node in a.find_children("*", "Marker3D", true, false):
+		var m := node as Marker3D
+		var p := m.global_position
+		if String(m.name).contains("BoatSlot"):
+			p.y = DECK
+		else:
+			p.y = pier4_deck_y(p.z)
+		m.global_position = p
 
 
 func _anchors_pier5() -> void:
 	# Craft and departure. Existing slipway; no new jetty. Launch must not aim at the Sealab or the spit.
+	# Pier5_BoatSlot_A/B are empty Marker3Ds. They do not look up PF_Rowboat_Boathouse —
+	# that name is a berths-JSON / kit label, not a live node. The only live rowboat
+	# collider is GH_COL_Rowboat_Beached on the east beach, not at this slipway.
 	var a := _anchor_group("Pier5_Anchors")
 	var slip := PIER5_SLIP
 	# A short local axis: seaward is -Z toward the harbour, stopping short of the boardwalk (z 0.8).
@@ -356,7 +473,8 @@ func _sign_at(nm: String, pos: Vector3, yaw_deg: float, text: String) -> void:
 	var n := Node3D.new()
 	n.name = nm
 	add_child(n)
-	n.global_position = Vector3(pos.x, DECK, pos.z)
+	var sign_y := pier4_deck_y(pos.z) if nm == "Sign_Pier4" else DECK
+	n.global_position = Vector3(pos.x, sign_y, pos.z)
 	n.rotation_degrees.y = yaw_deg
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = SIGN_DARK

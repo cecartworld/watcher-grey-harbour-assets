@@ -95,13 +95,33 @@ func _run() -> void:
 		Vector3(-42.5, 0.6, -16.8),   # BuildingPier / Pier 1
 		Vector3(-12.0, 0.6, -20.0),   # MiddlePier / Pier 2
 		Vector3(0.0, 0.6, 0.8),       # Pier 3 / boardwalk crossing
-		Vector3(15.5, 0.6, 0.8),      # Pier 4 x boardwalk
-		Vector3(15.5, 0.6, 6.0),      # Pier 4 landward of the boardwalk
+		Vector3(15.5, 0.6, 0.8),      # Pier 4 x boardwalk (y 0 tie-in)
+		Vector3(15.5, 1.0, 8.6),      # Pier 4 raised span over the library shore path
+		Vector3(15.5, 1.0, 15.1),     # Pier 4 landward ramp
+		Vector3(15.5, 1.0, 5.1),      # Pier 4 seaward ramp
 		Vector3(15.5, 0.6, -2.0),     # Pier 4 seaward end
 	]:
 		w.place_player(tp)
 		for i in 40: await physics_frame
 		ok(w.player.global_position.y > -0.3, "stands on deck at %s (y %.2f)" % [tp, w.player.global_position.y])
+
+	# Pier 4 layered raise: headroom over the spit, boardwalk still at y 0, anchors follow the deck
+	ok(is_equal_approx(GHPierShells.pier4_deck_y(8.6), GHPierShells.PIER4_RAISE), "pier4_deck_y at shore path z 8.6 is the raised span (%.2f)" % GHPierShells.pier4_deck_y(8.6))
+	ok(is_equal_approx(GHPierShells.pier4_deck_y(0.8), GHPierShells.DECK), "pier4_deck_y at the boardwalk is y 0")
+	ok(is_equal_approx(GHPierShells.pier4_deck_y(-4.03), GHPierShells.DECK), "pier4_deck_y at the seaward end is y 0")
+	ok(w.main.get_node_or_null("Pier4Landward") != null, "Pier 4 raised landward span is present")
+	ok(w.main.get_node_or_null("Pier4RampLandward") != null and w.main.get_node_or_null("Pier4RampSeaward") != null, "Pier 4 ramps are present")
+	var dw_a: Node = layer.get_node_or_null("Pier4_Anchors/Pier4_Dockworker_A")
+	ok(dw_a is Marker3D and is_equal_approx((dw_a as Marker3D).global_position.y, GHPierShells.PIER4_RAISE), "Pier4_Dockworker_A sits on the raised span")
+	var boat4: Node = layer.get_node_or_null("Pier4_Anchors/Pier4_BoatSlot_A")
+	ok(boat4 is Marker3D and is_equal_approx((boat4 as Marker3D).global_position.y, GHPierShells.DECK), "Pier4_BoatSlot_A stays at water y 0")
+	var minstrel: Node = layer.get_node_or_null("Pier4_Anchors/Minstrels")
+	ok(minstrel is Marker3D and is_equal_approx((minstrel as Marker3D).global_position.y, GHPierShells.PIER4_RAISE), "Minstrels sit on the raised span")
+
+	# Pier5_BoatSlot_A is an empty marker. PF_Rowboat_Boathouse is not a live node name.
+	var slot5: Node = layer.get_node_or_null("Pier5_Anchors/Pier5_BoatSlot_A")
+	ok(slot5 is Marker3D and (slot5 as Marker3D).get_child_count() == 0, "Pier5_BoatSlot_A is an empty Marker3D (no boat mesh, no lookup)")
+	ok(w.find_child("PF_Rowboat_Boathouse", true, false) == null, "PF_Rowboat_Boathouse is not a live node; the slot does not expect it")
 
 	# Carnival / Ferris not spawned by this layer; Act 3 stays hidden
 	ok(layer.find_child("FerrisWheel", true, false) == null, "no Ferris wheel mesh in the shell layer")
