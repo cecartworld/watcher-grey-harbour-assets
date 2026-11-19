@@ -15,6 +15,12 @@ const PAID_LINE := "I drop a Groten in the slot. Clunk. The shutter opens."
 const REFUSE_LINE := "The slot will not take a promise. One Groten, kindly, and the Bureau of Sand will lend you its eye. Come back when your pockets have opinions."
 const CLOSED_LINE := "The telescope is up on the lookout, and the lookout is chained shut."
 const NOTHING_LINE := "Nothing out there worth a Groten just now."
+## PROPOSED Act 2 tease (CEC 19 Nov). A view id only: canvas on Middle Pier, no ride.
+const COVERED_WHEEL_ID := "covered_wheel"
+const COVERED_WHEEL_NAME := "Along Middle Pier"
+const COVERED_WHEEL_LINE := "Carpenters on Middle Pier, and a wheel under canvas. It does not turn. There is no ticket, and no seat."
+static func offer_covered_wheel(act: int) -> bool:
+	return act == 2
 
 var main: Node3D
 var world: Node3D

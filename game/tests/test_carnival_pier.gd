@@ -68,7 +68,9 @@ func _run() -> void:
 		ok(absf(s.marker.position.x - GHCarnivalPier.PIER_X) < GHCarnivalPier.RAIL, "%s entry marker on the deck" % s.id)
 	var kinds: Array = c.slots.map(func(s): return s.kind)
 	ok(kinds.has("ticket_booth") and kinds.count("game_stall") == 2 and kinds.count("tent") == 2, "booth + 2 stalls + 2 tents")
-	ok(c.find_children("*", "Area3D", true, false).is_empty(), "no interaction areas (no verbs/dialogue)")
+	var areas := c.find_children("*", "Area3D", true, false)
+	ok(areas.size() == 3, "Ferris ride + two stall hotspots (%d)" % areas.size())
+	ok(areas.all(func(a): return (a as CollisionObject3D).collision_layer == 0), "ride and stall hotspots inert before Act 3")
 	ok(not FileAccess.get_file_as_string("res://game/layout/carnival_pier.gd").contains("say("), "no dialogue in the layer")
 	ok(FileAccess.file_exists("res://../../watcher-grey-harbour/reference/CARNIVAL_SLOTS.md") or FileAccess.file_exists("/workspace/watcher-grey-harbour/reference/CARNIVAL_SLOTS.md"), "CARNIVAL_SLOTS.md note exists")
 	# cap + phone-light
@@ -83,6 +85,7 @@ func _run() -> void:
 	w.apply_act(3)
 	for i in 30: await process_frame
 	ok(c.act_now() == 3 and c.visible and c.active, "visible in Act 3")
+	ok(areas.all(func(a): return (a as CollisionObject3D).collision_layer != 0), "ride and stall hotspots live in Act 3")
 	ok(c.body.collision_layer == 1, "collision on in Act 3")
 	ok(c.angle > a0, "wheel turns in Act 3 (%.3f rad)" % c.angle)
 	ok(GHCarnivalPier.ROT_SPEED <= 0.1, "gentle rotation")
