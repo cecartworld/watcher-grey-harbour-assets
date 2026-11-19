@@ -132,6 +132,7 @@ static func attach(world: Node3D) -> Array:
 	GHIngridPlaza.attach(world)   # CEC 2026-11-05 2:49 PM: Ingrid Plaza R2.04 + light pier/business wander
 	if GHWorldDetail.enabled(): GHWorldDetail.attach(world)   # CEC 23 Oct: detail pass 1 (rooftops, pier, sheds/fences, Woods edge; MultiMesh)
 	if GHCarnivalPier.enabled(): GHCarnivalPier.attach(world)   # CEC 23 Oct: Act 3 Ferris wheel + carnival slots on the Middle pier (hidden until Act 3)
+	GHPeninsulaExtension.attach(world)  # Brautigan: lighthouse peninsula extension + saucer clearing (idempotent; GH_PENINSULA_EXT=0 off)
 	if GHAlleyMood.enabled(): GHAlleyMood.attach(world)   # CEC 22 Oct: Grey Harbour Alley + Woods mood (art only: pines, fog, glow, Times scraps)
 	if GHBillboardRadio.enabled(): GHBillboardRadio.attach(world)   # CEC 22 Oct: MEAT Clown billboard + Vane's Aetherphone (art only)
 	if GHBenchCorner.enabled(): GHBenchCorner.attach(world)   # CEC 23 Oct: rough bench corner by the beach booth (reading bench, branch booth + gulls, late-fine crab, mail stork)
