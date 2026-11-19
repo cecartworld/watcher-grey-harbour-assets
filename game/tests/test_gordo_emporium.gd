@@ -43,9 +43,13 @@ func _run() -> void:
 		ok(gordo.position.distance_to(Vector3(0, 0, 3.85)) < 0.01, "GordoSpot local (0, 0, 3.85)")
 		ok(gordo.global_position.distance_to(want) < 0.05, "GordoSpot world (%.2f, %.2f, %.2f)" % [gordo.global_position.x, gordo.global_position.y, gordo.global_position.z])
 
-	var shop_names := ["GordoSpot", "FlabberghastSpot", "Counter", "JarCabinet", "LabDoor", "BackWallDoor", "Cart", "Chalkboard", "SideCounter", "HangingLantern", "Posters"]
+	var shop_names := ["GordoSpot", "FlabberghastSpot", "Counter", "JarCabinet", "LabDoor", "BackWallDoor", "Cart", "Chalkboard", "SideCounter", "HangingLantern", "Posters", "CounterBell", "GordoSlate"]
 	for nm in shop_names:
-		ok(origin.get_node_or_null("Gordo_Anchors/%s" % nm) is Marker3D, "shop anchor %s" % nm)
+		var node := origin.get_node_or_null("Gordo_Anchors/%s" % nm)
+		ok(node is Marker3D, "shop anchor %s" % nm)
+		if node:
+			ok(origin.is_ancestor_of(node), "%s is under Emporium_RoomOrigin" % nm)
+			ok(node.get_script() == null, "%s has no script" % nm)
 	var lab_names := ["CopperCauldrons", "MarbleTable", "TaffyPuller", "BrickWalls", "FlabberghastLab", "HangingLantern", "Posters"]
 	for nm in lab_names:
 		ok(origin.get_node_or_null("Lab_Anchors/%s" % nm) is Marker3D, "lab anchor %s" % nm)
@@ -55,6 +59,34 @@ func _run() -> void:
 	ok(back.get_script() == null, "BackWallDoor has no script")
 	ok(back.get_child_count() == 0, "BackWallDoor has no child areas or hooks")
 	ok(not layer.has_method("unlock") and not layer.has_method("open_door") and not layer.has_method("unlock_back_wall"), "layer has no BackWallDoor unlock code")
+
+	var bell := origin.get_node_or_null("Gordo_Anchors/CounterBell") as Marker3D
+	var slate := origin.get_node_or_null("Gordo_Anchors/GordoSlate") as Marker3D
+	ok(bell != null, "CounterBell marker is present")
+	ok(slate != null, "GordoSlate marker is present")
+	if bell:
+		ok(is_equal_approx(bell.position.y, 0.95), "CounterBell sits on the counter top (y %.2f)" % bell.position.y)
+		ok(bell.position.x > -1.60 and bell.position.x < 1.40 and bell.position.z > 3.35 and bell.position.z < 3.80, "CounterBell is on the counter footprint (%.2f, %.2f)" % [bell.position.x, bell.position.z])
+		var register := Vector3(-1.32, 0.95, 3.57)  # Arthur's cash register, not a marker
+		var bell_reg := Vector2(bell.position.x, bell.position.z).distance_to(Vector2(register.x, register.z))
+		ok(bell_reg >= 0.70, "CounterBell is clear of the register (%.2f m)" % bell_reg)
+		# Gordo's counter reach: Arthur keeps x -0.5..0.4 clear for his hands on the top
+		ok(bell.position.x < -0.50 - 0.20 or bell.position.x > 0.40 + 0.20, "CounterBell is outside Gordo's counter reach (x -0.5..0.4)")
+		var gordo_reach := Vector2(0.0, 3.80)
+		var bell_gordo := Vector2(bell.position.x, bell.position.z).distance_to(gordo_reach)
+		ok(bell_gordo >= 0.70, "CounterBell has free room from Gordo's reach (%.2f m)" % bell_gordo)
+		ok(bell.get_child_count() == 0, "CounterBell has no child areas or hooks")
+	if slate:
+		ok(slate.position.y >= 1.45 and slate.position.y <= 1.70, "GordoSlate is at about eye height (y %.2f)" % slate.position.y)
+		var near_wall: bool = abs(slate.position.z - 4.90) <= 0.15 or abs(slate.position.x) >= 1.95
+		ok(near_wall, "GordoSlate is on a wall")
+		var to_counter := Vector2(slate.position.x, slate.position.z).distance_to(Vector2(-0.1, 3.575))
+		ok(to_counter <= 2.20, "GordoSlate is near the counter (%.2f m)" % to_counter)
+		ok(slate.get_child_count() == 0, "GordoSlate has no child areas or hooks")
+	# Inspira's lab-door puzzle also names Cookie's key, the kettle and the scale — no markers for those.
+	ok(origin.find_child("CookieKey", true, false) == null and origin.find_child("CookiesKey", true, false) == null, "no Cookie key marker")
+	ok(origin.find_child("Kettle", true, false) == null, "no kettle marker")
+	ok(origin.find_child("Scale", true, false) == null, "no scale marker")
 
 	var fp := GHGordoEmporium.footprint_aabb()
 	ok(fp.position.x >= GHGordoEmporium.C1_X.x - 0.01 and fp.position.x + fp.size.x <= GHGordoEmporium.C1_X.y + 0.01, "footprint x inside C1 (%.2f..%.2f)" % [fp.position.x, fp.position.x + fp.size.x])

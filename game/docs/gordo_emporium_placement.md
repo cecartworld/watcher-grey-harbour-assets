@@ -2,7 +2,7 @@
 
 Brautigan shell for west yard **C1** (x −54..−40, z 26..36), north of Pier 5 and west of Warehouse No. 3. Runtime layer `GHGordoEmporium` on `GordoEmporium`, attached like other demo layers (`layout_v3.apply` and `npc_hooks.attach`, idempotent). Toggle `GH_GORDO_EMPORIUM=0` off; default on.
 
-Primitives only, no imported meshes. Arthur dresses from his interior_v2 blockout — this branch does **not** import `shop_v2_assembled.glb`. Walls are 2.2 m with no ceiling so the camera can see in. This PR stays a **draft, on hold until Inspira checks it**.
+Primitives only, no imported meshes. Arthur dresses from his interior_v2 blockout — this branch does **not** import `shop_v2_assembled.glb`. Walls are 2.2 m with no ceiling so the camera can see in. Inspira's puzzle check has passed. The PR stays a **draft**.
 
 ## Room origin, yaw, axes
 
@@ -29,9 +29,11 @@ Anchors under `Gordo_Anchors`, local to RoomOrigin:
 | `GordoSpot` | (0, 0, 3.85) | **required** (Inspira) |
 | `FlabberghastSpot` | (−0.85, 0, 3.85) | |
 | `Counter` | (−0.1, 0.95, 3.575) | top centre |
+| `CounterBell` | (0.85, 0.95, 3.42) | on the counter top; Inspira lab-door puzzle (marker only) |
 | `JarCabinet` | (1.91, 0, 3.95) | east back corner, Arthur y/z 3.45–4.45 |
 | `LabDoor` | (1.50, 0, 4.90) | mid of Arthur's 1.10–1.90 opening |
 | `BackWallDoor` | (1.50, 0, 4.90) | **locked marker, no unlock code** (Inspira) |
+| `GordoSlate` | (−1.40, 1.55, 4.85) | back wall, west of Posters, eye height; Inspira lab-door puzzle (marker only) |
 | `Cart` | (−1.60, 0, 2.50) | front-left |
 | `Chalkboard` | (−0.80, 0, 1.95) | front-left |
 | `SideCounter` | (1.78, 0, 1.75) | front-right |
@@ -62,9 +64,21 @@ Anchors under `Lab_Anchors` (placeholder positions for Arthur to dress):
 
 Pier 5's planned `TideLineBottle` (draft PR #16, not on `main`) sits at world xz **(−43.60, 5.20)**, about 21 m south of this yard. The emporium footprint and a walk path to that anchor (east approach, south to the boardwalk, 3 m ring) stay clear; `test_gordo_emporium.gd` asserts it. This shell does not add a Pier 5 jetty or move that anchor.
 
+
+## Puzzle check (Inspira)
+
+Inspira's puzzle check of this draft has passed.
+
+The lab-door puzzle she has in mind uses a **bell**, a **slate**, **Cookie's key**, a **kettle** and a **scale**. This shell only adds markers for the first two, both under `Emporium_RoomOrigin` / `Gordo_Anchors`, with no puzzle, verb, or inventory code:
+
+- **`CounterBell`** at local **(0.85, 0.95, 3.42)** — on the counter top (y 0.95), on the front-east strip. It sits 0.45 m east of Gordo's counter reach (Arthur keeps x −0.5…0.4 clear for his hands) and **2.17 m** from the cash register at (−1.32, 0.95, 3.57). Arthur's east jar rows start at about z 3.47; the bell is on the front 7 cm of the top so it has free room around it (leave a ~0.25 m keep-clear on the top so the jars do not crowd it).
+- **`GordoSlate`** at local **(−1.40, 1.55, 4.85)** — on the back wall (z 4.85), west of `Posters` (−0.50, 1.50, 4.85) and clear of the west jar shelf, at about eye height, 1.6 m from the counter centre.
+
+Cookie's key, the kettle and the scale do **not** get markers on this shell.
+
 ## What this branch does not do
 
 - No imported shop GLB, no new meshes from Blender, no Computerscape.
 - Does not touch draft PR #16 (Pier shells / Pier 4 Ferris), `carnival_pier.gd`, or the Act 3 MiddlePier copper wheel.
 - Does not wire `BackWallDoor` or any puzzle / dialogue / inventory code.
-- Not marked ready. Hold for Inspira.
+- Not marked ready. Inspira's puzzle check has passed; the PR stays a draft.

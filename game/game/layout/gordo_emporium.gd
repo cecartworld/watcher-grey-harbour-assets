@@ -195,6 +195,11 @@ func _anchors() -> void:
 	_marker(shop, "GordoSpot", Vector3(0.0, 0.0, 3.85), {"required": true})
 	_marker(shop, "FlabberghastSpot", Vector3(-0.85, 0.0, 3.85))
 	_marker(shop, "Counter", Vector3(-0.1, 0.95, 3.575))
+	# Inspira lab-door puzzle: only these two get markers (no code). CounterBell sits on the
+	# front-east counter strip, clear of Gordo's reach (x -0.5..0.4) and the register at x -1.32.
+	# GordoSlate sits on the back wall, west of Posters, at eye height.
+	_marker(shop, "CounterBell", Vector3(0.85, 0.95, 3.42))
+	_marker(shop, "GordoSlate", Vector3(-1.40, 1.55, 4.85))
 	_marker(shop, "JarCabinet", Vector3(1.91, 0.0, 3.95))
 	_marker(shop, "LabDoor", Vector3((LAB_DOOR_X0 + LAB_DOOR_X1) * 0.5, 0.0, ROOM_D))
 	var back := _marker(shop, "BackWallDoor", Vector3((LAB_DOOR_X0 + LAB_DOOR_X1) * 0.5, 0.0, ROOM_D), {"locked": true})
