@@ -25,6 +25,18 @@ const LAB_OPEN_X1 := 2.04
 const STOOP_D := 0.80
 const COUNTER_SIZE := Vector3(3.0, 0.95, 0.45)
 const COUNTER_POS := Vector3(-0.1, 0.475, 3.575)  # front z 3.35, back z 3.80, top y 0.95
+const COUNTER_FRONT_Z := 3.35
+const COUNTER_BACK_Z := 3.80
+## CEC 2026-11-19 t380u (Arthur relayed): Gordo stands IN FRONT of the counter, Flabberghast BEHIND it.
+## Local uses Arthur's Blender x/y: world = (-47 + x, 0, 26.80 + y); our local +Z = his +Y.
+const GORDO_SPOT := Vector3(0.30, 0.0, 2.85)       # world (-46.70, 0, 29.65)
+const FLABBERGHAST_SPOT := Vector3(-0.40, 0.0, 4.10)  # world (-47.40, 0, 30.90)
+## rotation_degrees.y = 0: Godot -Z faces the shop entrance / south.
+const FACE_SOUTH_YAW := 0.0
+const CHAR_RADIUS := 0.4
+## Player walk lane to the counter, east of Gordo (local x).
+const LANE_X0 := 0.75
+const LANE_X1 := 1.48
 
 const C1_X := Vector2(-54.0, -40.0)
 const C1_Z := Vector2(26.0, 36.0)
@@ -192,8 +204,10 @@ func _anchors() -> void:
 	var shop := Node3D.new()
 	shop.name = "Gordo_Anchors"
 	room_origin.add_child(shop)
-	_marker(shop, "GordoSpot", Vector3(0.0, 0.0, 3.85), {"required": true})
-	_marker(shop, "FlabberghastSpot", Vector3(-0.85, 0.0, 3.85))
+	var gordo: Marker3D = _marker(shop, "GordoSpot", GORDO_SPOT, {"required": true})
+	gordo.rotation_degrees.y = FACE_SOUTH_YAW  # faces the shop entrance / south / -Z
+	var flab: Marker3D = _marker(shop, "FlabberghastSpot", FLABBERGHAST_SPOT)
+	flab.rotation_degrees.y = FACE_SOUTH_YAW
 	_marker(shop, "Counter", Vector3(-0.1, 0.95, 3.575))
 	# Inspira lab-door puzzle: only these two get markers (no code). CounterBell sits on the
 	# front-east counter strip, clear of Gordo's reach (x -0.5..0.4) and the register at x -1.32.

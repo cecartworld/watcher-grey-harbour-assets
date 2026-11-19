@@ -26,8 +26,8 @@ Anchors under `Gordo_Anchors`, local to RoomOrigin:
 
 | name | local (x, y, z) | notes |
 | --- | --- | --- |
-| `GordoSpot` | (0, 0, 3.85) | **required** (Inspira) |
-| `FlabberghastSpot` | (−0.85, 0, 3.85) | |
+| `GordoSpot` | (0.30, 0, 2.85) | **required** (Inspira); world (−46.70, 0, 29.65); in front of the counter, faces south |
+| `FlabberghastSpot` | (−0.40, 0, 4.10) | world (−47.40, 0, 30.90); behind the counter, faces south |
 | `Counter` | (−0.1, 0.95, 3.575) | top centre |
 | `CounterBell` | (0.85, 0.95, 3.42) | on the counter top; Inspira lab-door puzzle (marker only) |
 | `JarCabinet` | (1.91, 0, 3.95) | east back corner, Arthur y/z 3.45–4.45 |
@@ -41,6 +41,19 @@ Anchors under `Gordo_Anchors`, local to RoomOrigin:
 | `Posters` | (−0.50, 1.50, 4.85) | back wall, west of the lab door |
 
 The physical lab opening is eased 14 cm east (to the inner east wall at x 2.04) so a 0.28 m player capsule can pass the counter's east end (counter runs to x 1.40). The `LabDoor` / `BackWallDoor` markers stay on Arthur's 1.10–1.90 span.
+
+### Character spots, 19 Nov 2026 (CEC t380u)
+
+CEC moved the character spots on 19 Nov 2026 (t380u): **Gordo stands in front of the counter, Flabberghast stands behind it.** Arthur relayed the exact local metres (Blender x/y, with our local +Z = his +Y; world = (−47 + x, 0, 26.80 + y)):
+
+- `GordoSpot` **(0.30, 0, 2.85)** = world **(−46.70, 0, 29.65)**, 0.50 m in front of the counter face (z 3.35), facing south toward the shop entrance / −Z (marker yaw 0).
+- `FlabberghastSpot` **(−0.40, 0, 4.10)** = world **(−47.40, 0, 30.90)**, 0.30 m behind the counter back (z 3.80), facing south. He is 1.50 m west of the lab-door opening (x 1.10…2.04 at z 4.90) and does not block that path (0.4 m character radius, 0.8 m centre-to-centre keep-out).
+
+The player walk lane to the counter runs **east of Gordo at local x 0.75…1.48**. With a ~0.4 m radius on both Gordo and the player (0.8 m keep-out), the west edge of that published lane (x 0.75, 0.45 m from Gordo) is tight; a clear player-centre strip starts at about **x 1.10** and runs to 1.48, which is enough to reach the counter / `CounterBell` and the lab door without overlapping Gordo's spot. The live player capsule is ~0.28 m, which widens that strip slightly (usable from about x 0.98).
+
+Counter, `LabDoor` / `BackWallDoor`, `JarCabinet`, `CounterBell`, `GordoSlate`, and every other anchor are unchanged.
+
+A preview still of the new spots (stand-in cylinders, not in the game) is at `/workspace/harbour-blueprint/gordo_emporium_shop_spots_20261119.png`.
 
 `BackWallDoor` is a `Marker3D` with `locked=true` and no script, no Area, no hotspot, and no `unlock` / `open_door` method on the layer. The wall is simply open so a smoke test can walk shop → lab. Inspira can hook the lock later; this shell does not.
 
@@ -71,7 +84,7 @@ Inspira's puzzle check of this draft has passed.
 
 The lab-door puzzle she has in mind uses a **bell**, a **slate**, **Cookie's key**, a **kettle** and a **scale**. This shell only adds markers for the first two, both under `Emporium_RoomOrigin` / `Gordo_Anchors`, with no puzzle, verb, or inventory code:
 
-- **`CounterBell`** at local **(0.85, 0.95, 3.42)** — on the counter top (y 0.95), on the front-east strip. It sits 0.45 m east of Gordo's counter reach (Arthur keeps x −0.5…0.4 clear for his hands) and **2.17 m** from the cash register at (−1.32, 0.95, 3.57). Arthur's east jar rows start at about z 3.47; the bell is on the front 7 cm of the top so it has free room around it (leave a ~0.25 m keep-clear on the top so the jars do not crowd it).
+- **`CounterBell`** at local **(0.85, 0.95, 3.42)** — on the counter top (y 0.95), on the front-east strip, unchanged by t380u. It is **2.17 m** from the cash register at (−1.32, 0.95, 3.57) and **0.79 m** from the new `GordoSpot` in front of the counter. Arthur's east jar rows start at about z 3.47; the bell is on the front 7 cm of the top so it has free room around it (leave a ~0.25 m keep-clear on the top so the jars do not crowd it).
 - **`GordoSlate`** at local **(−1.40, 1.55, 4.85)** — on the back wall (z 4.85), west of `Posters` (−0.50, 1.50, 4.85) and clear of the west jar shelf, at about eye height, 1.6 m from the counter centre.
 
 Cookie's key, the kettle and the scale do **not** get markers on this shell.
