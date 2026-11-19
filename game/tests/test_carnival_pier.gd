@@ -68,9 +68,7 @@ func _run() -> void:
 		ok(absf(s.marker.position.x - GHCarnivalPier.PIER_X) < GHCarnivalPier.RAIL, "%s entry marker on the deck" % s.id)
 	var kinds: Array = c.slots.map(func(s): return s.kind)
 	ok(kinds.has("ticket_booth") and kinds.count("game_stall") == 2 and kinds.count("tent") == 2, "booth + 2 stalls + 2 tents")
-	var areas := c.find_children("*", "Area3D", true, false)
-	ok(areas.size() == 3, "Ferris ride + two stall hotspots (%d)" % areas.size())
-	ok(areas.all(func(a): return (a as CollisionObject3D).collision_layer == 0), "ride and stall hotspots inert before Act 3")
+	ok(c.find_children("*", "Area3D", true, false).is_empty(), "no stall or ride areas on the MiddlePier wheel")
 	ok(not FileAccess.get_file_as_string("res://game/layout/carnival_pier.gd").contains("say("), "no dialogue in the layer")
 	ok(FileAccess.file_exists("res://../../watcher-grey-harbour/reference/CARNIVAL_SLOTS.md") or FileAccess.file_exists("/workspace/watcher-grey-harbour/reference/CARNIVAL_SLOTS.md"), "CARNIVAL_SLOTS.md note exists")
 	# cap + phone-light
@@ -84,10 +82,12 @@ func _run() -> void:
 	# ---- Act 3
 	w.apply_act(3)
 	for i in 30: await process_frame
-	ok(c.act_now() == 3 and c.visible and c.active, "visible in Act 3")
-	ok(areas.all(func(a): return (a as CollisionObject3D).collision_layer != 0), "ride and stall hotspots live in Act 3")
-	ok(c.body.collision_layer == 1, "collision on in Act 3")
-	ok(c.angle > a0, "wheel turns in Act 3 (%.3f rad)" % c.angle)
+	ok(c.act_now() == 3 and not c.visible and not c.active, "MiddlePier wheel stays hidden in Act 3")
+	ok(c.body.collision_layer == 0, "MiddlePier collision stays off")
+	ok(c.angle == a0, "MiddlePier wheel does not turn while switched off")
+	OS.set_environment("GH_MIDDLE_FERRIS", "1")
+	c._refresh(true)
+	ok(c.visible and c.active and c.body.collision_layer == 1, "GH_MIDDLE_FERRIS=1 shows the MiddlePier wheel")
 	ok(GHCarnivalPier.ROT_SPEED <= 0.1, "gentle rotation")
 	var up_ok := true
 	for g in c.gondolas:
@@ -100,6 +100,9 @@ func _run() -> void:
 	ok(c.light.visible and c.bulb_mat.emission_energy_multiplier > 2.0, "bulbs glow warm at night")
 	c.set_period("noon")
 	ok(not c.light.visible, "light off by day")
+	OS.set_environment("GH_MIDDLE_FERRIS", "")
+	c._refresh(true)
+	ok(not c.visible and not c.active, "clearing the flag hides the MiddlePier wheel again")
 	print("meshes ", c.meshes, " solids ", c.footprints.size())
 	print("RESULT %s (%d fails)" % ["PASS" if fails == 0 else "FAIL", fails])
 	quit(1 if fails else 0)

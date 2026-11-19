@@ -55,6 +55,11 @@ var _posts: Array = []         # stilt posts: one MultiMesh
 
 static func enabled() -> bool: return OS.get_environment("GH_CARNIVAL") != "0"
 
+## CEC 19 Nov: the ride is the Pier 4 wheel. This MiddlePier node stays attached.
+## It stays hidden unless GH_MIDDLE_FERRIS=1. The file and the node are not removed.
+static func middle_wheel_on() -> bool:
+	return OS.get_environment("GH_MIDDLE_FERRIS") == "1"
+
 static func attach(w: Node3D) -> GHCarnivalPier:
 	var m: Node3D = w.main
 	if m.has_node("CarnivalPier"): return m.get_node("CarnivalPier")
@@ -76,7 +81,7 @@ func _process(dt: float) -> void:
 	_pose()
 
 func _refresh(force := false) -> void:
-	var on := act_now() >= 3
+	var on := act_now() >= 3 and middle_wheel_on()
 	if on == active and not force: return
 	active = on
 	visible = on

@@ -417,17 +417,24 @@ func _scope_look(at: Vector3, fov: float, line: String, id: String, near := 22.0
 	_unpin(saved)
 	return {"inked": [], "line": line, "flags": [saw_flag(id)]}
 
-## PROPOSED Act 2. A canvas over the Middle Pier wheel site, shown only for this look, then removed.
+## PROPOSED Act 2. Canvas over the Pier 4 hub for this look only, then the live wheel is restored.
 func _view_covered_wheel() -> Dictionary:
+	var at := GHCoinTelescope.covered_wheel_at()
+	var ferris := main.find_child("Pier4Ferris", true, false) as Node3D
+	var was_visible := true
+	if ferris:
+		was_visible = ferris.visible
+		ferris.visible = false
 	var canvas := MeshInstance3D.new(); canvas.name = "CoveredWheelCanvas"
-	var box := BoxMesh.new(); box.size = Vector3(3.2, 7.0, 1.4); canvas.mesh = box
+	var box := BoxMesh.new(); box.size = Vector3(4.0, 10.0, 1.6); canvas.mesh = box
 	var mat := StandardMaterial3D.new(); mat.albedo_color = Color("#8a8272"); mat.roughness = 0.95
 	canvas.material_override = mat
 	canvas.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	main.add_child(canvas)
-	canvas.global_position = GHCarnivalPier.WHEEL_C
-	var r := await _scope_look(GHCarnivalPier.WHEEL_C, 28.0, GHCoinTelescope.COVERED_WHEEL_LINE, GHCoinTelescope.COVERED_WHEEL_ID, 18.0, 0.2)
+	canvas.global_position = at
+	var r := await _scope_look(at, 22.0, GHCoinTelescope.COVERED_WHEEL_LINE, GHCoinTelescope.COVERED_WHEEL_ID, 16.0, 0.15)
 	if is_instance_valid(canvas): canvas.free()
+	if ferris: ferris.visible = was_visible
 	return r
 
 func _view_scope_sirena() -> Dictionary:

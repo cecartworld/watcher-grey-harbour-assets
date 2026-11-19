@@ -67,11 +67,11 @@
     {"id": "crate_rose_petal", "page": "Tides", "title": "A dry black-rose petal",
      "code": "", "text": "In the tideline crate: one dry black-rose petal. Not a whole flower.",
      "trigger": "tideline:rose_petal", "puzzle": "P3.02", "gates": [], "status": "PROPOSED"},
-    {"id": "yard_roof", "page": "Light", "title": "A yard the roads do not mention",
-     "code": "", "text": "From the wheel, a fenced yard on the lighthouse side of the Woods, and a pale flash that is not a roof.",
-     "trigger": "ferris:yard_roof", "puzzle": "P3 Ferris", "gates": [], "status": "PROPOSED"},
-    {"id": "yard_disc", "page": "Light", "title": "A disc under the branches",
-     "code": "", "text": "The seat beside took a weight. Under the branches: a round, too-smooth disc. Unnamed.",
-     "trigger": "ferris:yard_disc", "puzzle": "P3 Ferris", "gates": [], "status": "PROPOSED"}
+    {"id": "ferris_b1_forest", "page": "Light", "title": "The forest west of the Lookout",
+     "code": "", "text": "From the Pier 4 wheel, the forest west of the Lookout. The pines there do not read the same from the ground.",
+     "trigger": "ferris:b1_forest", "puzzle": "P3 Ferris", "gates": [], "status": "PROPOSED"},
+    {"id": "ferris_unseen_seat", "page": "Light", "title": "The next seat",
+     "code": "", "text": "The next seat on the Pier 4 wheel takes a weight. He does not name the trees.",
+     "trigger": "ferris:unseen_seat", "puzzle": "P3 Ferris", "gates": [], "status": "PROPOSED"}
   ]
 }
