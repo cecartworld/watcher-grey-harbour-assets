@@ -17,6 +17,10 @@ func _run() -> void:
 	ok(GHPierShells.apply(dummy) == null, "apply is a no-op when disabled")
 	dummy.free()
 	OS.set_environment("GH_PIER_SHELLS", "")
+	OS.set_environment("GH_PIER4_FERRIS", "0")
+	ok(not GHPierShells.ferris_enabled(), "GH_PIER4_FERRIS=0 disables the Pier 4 wheel")
+	OS.set_environment("GH_PIER4_FERRIS", "")
+	ok(GHPierShells.ferris_enabled(), "Pier 4 wheel is on when the toggle is unset")
 
 	var w: Node3D = load("res://rooms/demo/demo_world.gd").new()
 	root.add_child(w)
@@ -123,8 +127,50 @@ func _run() -> void:
 	ok(slot5 is Marker3D and (slot5 as Marker3D).get_child_count() == 0, "Pier5_BoatSlot_A is an empty Marker3D (no boat mesh, no lookup)")
 	ok(w.find_child("PF_Rowboat_Boathouse", true, false) == null, "PF_Rowboat_Boathouse is not a live node; the slot does not expect it")
 
-	# Carnival / Ferris not spawned by this layer; Act 3 stays hidden
-	ok(layer.find_child("FerrisWheel", true, false) == null, "no Ferris wheel mesh in the shell layer")
+	# Walk the 18 x 12 m T-head (tied at z -4.03)
+	for tp in [
+		Vector3(15.5, 0.6, -8.0),    # mid T-head
+		Vector3(15.5, 0.6, -15.0),   # seaward, just landward of the hub
+		Vector3(8.5, 0.6, -10.0),    # west apron
+		Vector3(22.5, 0.6, -10.0),   # east apron
+	]:
+		w.place_player(tp)
+		for i in 40: await physics_frame
+		ok(w.player.global_position.y > -0.3, "stands on Pier 4 T-head at %s (y %.2f)" % [tp, w.player.global_position.y])
+
+	# Wheel-only T-head and 18 m Ferris (GH_PIER4_FERRIS on by default)
+	ok(layer.get_meta("pier4_ferris") == true, "Pier 4 ferris meta is on")
+	ok(w.main.get_node_or_null("Pier4FerrisDeck") != null, "Pier 4 T-head deck is present")
+	ok(w.main.get_node("Pier4FerrisDeck").get_meta("playable") == true, "Pier 4 T-head is walkable")
+	var ferris: Node = layer.get_node_or_null("Pier4Ferris")
+	ok(ferris != null, "Pier4Ferris is on the shell layer")
+	ok(layer.find_child("FerrisWheel", true, false) != null, "18 m Ferris wheel exists when the toggle is on")
+	var top_cam: Node = layer.find_child("Pier4_FerrisTop_Camera", true, false)
+	ok(top_cam is Marker3D, "Pier4_FerrisTop_Camera is a Marker3D")
+	if top_cam is Marker3D:
+		var tc: Vector3 = (top_cam as Marker3D).global_position
+		ok(is_equal_approx(tc.x, GHPierShells.PIER4_WHEEL_C.x) and is_equal_approx(tc.z, GHPierShells.PIER4_WHEEL_C.z), "camera marker is over the hub xz")
+		ok(absf(tc.y - (GHPierShells.PIER4_WHEEL_C.y + GHPierShells.PIER4_WHEEL_R)) < 0.05, "camera marker is at the wheel top (y %.2f)" % tc.y)
+	ok(is_equal_approx(GHPierShells.PIER4_WHEEL_C.x, 15.5) and is_equal_approx(GHPierShells.PIER4_WHEEL_C.z, -16.0), "hub is at (15.5, 11, -16)")
+	ok(is_equal_approx(GHPierShells.PIER4_WHEEL_R, 9.0), "wheel radius is 9 m (18 m across)")
+	ok(is_equal_approx(GHPierShells.PIER4_THEAD_Z1, -4.03), "T-head is tied to the current seaward end at z -4.03")
+	ok(is_equal_approx(GHPierShells.PIER4_THEAD_X1 - GHPierShells.PIER4_THEAD_X0, 18.0), "T-head is 18 m wide")
+	ok(is_equal_approx(GHPierShells.PIER4_THEAD_Z1 - GHPierShells.PIER4_THEAD_Z0, 12.0), "T-head is 12 m deep")
+	# South of Sloop A (z -11.80) and north of the scenic galleon bowsprit (z -25.77)
+	ok(GHPierShells.PIER4_WHEEL_C.z < -11.80 and GHPierShells.PIER4_THEAD_Z0 > -25.77, "T-head / hub sit south of Sloop A and north of the scenic galleon")
+	# Existing seaward anchors and boat slots stay put
+	var slot_b: Node = layer.get_node_or_null("Pier4_Anchors/Pier4_BoatSlot_B")
+	ok(slot_b is Marker3D and absf((slot_b as Marker3D).global_position.x - 19.10) < 0.05 and absf((slot_b as Marker3D).global_position.z - -1.03) < 0.05, "Pier4_BoatSlot_B stays at 19.10, -1.03")
+	var fslot: Node = layer.get_node_or_null("Pier4_Anchors/FerrisSlot")
+	ok(fslot is Marker3D and absf((fslot as Marker3D).global_position.z - -0.43) < 0.05, "FerrisSlot marker stays on the existing seaward deck")
+	# CEC clearance rules for every T-head corner and the hub
+	for p in GHPierShells.pier4_ferris_clearance_points():
+		ok(GHPierShells.dist_to_lighthouse(p) + 0.05 >= lh_min, "T-head point %s not closer to the lighthouse than existing (%.1f >= %.1f)" % [p, GHPierShells.dist_to_lighthouse(p), lh_min])
+		ok(GHPierShells.dist_to_peninsula(p) + 0.05 >= pen_min, "T-head point %s not closer to the peninsula than existing (%.1f >= %.1f)" % [p, GHPierShells.dist_to_peninsula(p), pen_min])
+		ok(GHPierShells.dist_to_rig(p) + 0.05 >= rig_min, "T-head point %s not closer to the Sealab rig than existing (%.1f >= %.1f)" % [p, GHPierShells.dist_to_rig(p), rig_min])
+		ok(not GHPierShells.in_stage_keepout(p), "T-head point %s is outside the Eighth Channel keep-out" % p)
+	# Hidden Act 3 carnival on MiddlePier is not spawned or moved by this layer
+	ok(w.main.get_node_or_null("CarnivalPier") == null, "Act 3 CarnivalPier on MiddlePier is not spawned by the shell layer")
 
 	print("RESULT: %s" % ("PASS" if fails == 0 else "FAIL (%d)" % fails))
 	quit(fails)

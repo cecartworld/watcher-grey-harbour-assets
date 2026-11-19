@@ -2,7 +2,7 @@ class_name GHPierShells
 extends Node3D
 ## Runtime pier SHELLS for PUZZLES Piers 1-5 (Brautigan). Walkable decks, posts, ramps/gangways,
 ## colliders, and empty Marker3D anchors for Arthur's later dressing. No new mesh imports, no
-## edits to main.tscn / GLBs / the baked landscape. Disable with env GH_PIER_SHELLS=0.
+## edits to main.tscn / GLBs / the baked landscape. Disable with env GH_PIER_SHELLS=0. The Pier 4 wheel is off with GH_PIER4_FERRIS=0.
 ## Mapping and anchors are PROPOSED until CEC confirms. Needs CEC's own yes to merge.
 ## Puzzle split and per-pier prop list: Inspira's
 ## /workspace/watcher-grey-harbour/savepoints/inspira_pier_rebalance_PROPOSED_20261112.md
@@ -53,6 +53,21 @@ const PIER4_RAISE := 0.80
 const PIER4_RAMP_RUN := 3.2
 const PIER4_BRIDGE_SEA_Z := 6.0
 
+# Wheel-only T-head at the seaward end (CEC 5:47 and 5:54 AM PT, 19 Nov 2026,
+# America/Los_Angeles): "Instead of the idea of carnival games over there, we
+# could just have the ferris wheel by itself, to cut down on code." Then:
+# "Yes please draw it." About 18 x 12 m, tied to the current end at z -4.03.
+# No booths, no game logic. Off: GH_PIER4_FERRIS=0. The hidden Act 3 copper
+# Ferris on MiddlePier is not moved or changed.
+const PIER4_THEAD_W := 18.0
+const PIER4_THEAD_D := 12.0
+const PIER4_THEAD_X0 := 6.5
+const PIER4_THEAD_X1 := 24.5
+const PIER4_THEAD_Z0 := -16.03
+const PIER4_THEAD_Z1 := -4.03
+const PIER4_WHEEL_C := Vector3(15.5, 11.0, -16.0)
+const PIER4_WHEEL_R := 9.0
+
 # Pier 5: existing boathouse slipway. No short jetty — a seaward landing at x ~-42 would clip
 # the boardwalk (z 0.8, x to -44) and crowd BuildingPier (x -35..-50). Anchors only.
 const PIER5_SLIP := Vector3(-42.0, -0.38, 13.59)
@@ -64,8 +79,15 @@ const STAGE_KEEP_X := Vector2(39.0, 51.0)
 const STAGE_KEEP_Z := Vector2(26.5, 37.0)
 
 
+const _Pier4Ferris := preload("res://game/layout/pier4_ferris.gd")
+
+
 static func enabled() -> bool:
 	return OS.get_environment("GH_PIER_SHELLS") != "0"
+
+
+static func ferris_enabled() -> bool:
+	return enabled() and OS.get_environment("GH_PIER4_FERRIS") != "0"
 
 
 static func apply(main: Node3D) -> Node3D:
@@ -133,6 +155,18 @@ static func in_stage_keepout(p: Vector3) -> bool:
 	return p.x >= STAGE_KEEP_X.x and p.x <= STAGE_KEEP_X.y and p.z >= STAGE_KEEP_Z.x and p.z <= STAGE_KEEP_Z.y
 
 
+## Four corners and the seaward midpoint of the Pier 4 T-head (and the wheel hub xz).
+static func pier4_ferris_clearance_points() -> Array[Vector3]:
+	return [
+		Vector3(PIER4_THEAD_X0, DECK, PIER4_THEAD_Z0),
+		Vector3(PIER4_THEAD_X1, DECK, PIER4_THEAD_Z0),
+		Vector3(PIER4_THEAD_X0, DECK, PIER4_THEAD_Z1),
+		Vector3(PIER4_THEAD_X1, DECK, PIER4_THEAD_Z1),
+		Vector3(PIER4_X, DECK, PIER4_THEAD_Z0),
+		Vector3(PIER4_WHEEL_C.x, DECK, PIER4_WHEEL_C.z),
+	]
+
+
 static func along(a: Vector3, b: Vector3, t: float) -> Vector3:
 	return a.lerp(b, t)
 
@@ -174,8 +208,10 @@ func _build(main: Node3D) -> void:
 	_anchors_pier5()
 	_unused_w1()
 	_signs()
+	_pier4_ferris(main)
 	set_meta("pier4_shifted", PIER4_SHIFTED)
 	set_meta("pier5_jetty_built", PIER5_JETTY_BUILT)
+	set_meta("pier4_ferris", ferris_enabled())
 	set_meta("playable", ["Pier 1 BuildingPier (reused)", "Pier 2 MiddlePier (reused, already walkable)", "Pier 3 PierMain+Market (unchanged)", "Pier 4 new E1 deck", "Pier 5 boathouse slipway (anchors only)"])
 
 
@@ -266,6 +302,88 @@ func _disable_seaward_cap(root: Node3D) -> void:
 		# build_pier seaward end cap is 2.8 × 1.2 × 0.1
 		if bs.z <= 0.15 and bs.x >= 2.0 and bs.y >= 1.0:
 			cs.disabled = true
+
+
+func _pier4_ferris(main: Node3D) -> void:
+	if not ferris_enabled():
+		return
+	# Open the existing Pier 4 seaward cap so the T-head is a continuous walk.
+	_disable_seaward_cap(main.get_node_or_null("Pier4") as Node3D)
+	_pier4_thead(main)
+	var ferris := _Pier4Ferris.new()
+	ferris.name = "Pier4Ferris"
+	add_child(ferris)
+	ferris.build(main)
+
+
+func _pier4_thead(main: Node3D) -> void:
+	# About 18 x 12 m walkable apron, tied to the current seaward end at z -4.03.
+	# Visuals are GH_PierDeck / GH_PierPosts clones, same as GHLayoutV4.build_pier,
+	# tiled in 2.8 m strips so the texture is not stretched. One 18 x 12 floor
+	# collider; only the outer west, east and seaward rails, so the player can
+	# walk on from the existing shaft.
+	if main.get_node_or_null("Pier4FerrisDeck") != null:
+		return
+	var root := Node3D.new()
+	root.name = "Pier4FerrisDeck"
+	main.add_child(root)
+	root.set_meta("playable", true)
+	root.set_meta("pier_number", 4)
+	root.set_meta("shell_layer", true)
+	root.set_meta("thead", true)
+	var z1 := PIER4_THEAD_Z1
+	var z0 := PIER4_THEAD_Z0
+	# Six 2.8 m strips, slightly overlapping, covering x 6.5..24.5.
+	for k in 6:
+		var cx := PIER4_THEAD_X0 + 1.4 + float(k) * ((PIER4_THEAD_W - 2.8) / 5.0)
+		_clone_pier_visual(root, "Strip%d" % k, Vector3(cx, DECK, z1), Vector3(cx, DECK, z0))
+	var body := StaticBody3D.new()
+	body.name = "Pier4FerrisDeckColliders"
+	root.add_child(body)
+	var mid := Vector3(PIER4_X, DECK, (z0 + z1) * 0.5)
+	# Overlap the shaft by 0.15 m so there is no seam to fall through.
+	var floor := CollisionShape3D.new()
+	var fs := BoxShape3D.new()
+	fs.size = Vector3(PIER4_THEAD_W, 0.3, PIER4_THEAD_D + 0.15)
+	floor.shape = fs
+	floor.position = mid + Vector3(0, -0.15, 0.075)
+	body.add_child(floor)
+	# Outer rails: west, east, seaward. No landward rail (join with Pier 4).
+	for rail in [
+		[Vector3(PIER4_THEAD_X0, DECK + 0.6, mid.z), Vector3(0.1, 1.2, PIER4_THEAD_D)],
+		[Vector3(PIER4_THEAD_X1, DECK + 0.6, mid.z), Vector3(0.1, 1.2, PIER4_THEAD_D)],
+		[Vector3(PIER4_X, DECK + 0.6, z0), Vector3(PIER4_THEAD_W, 1.2, 0.1)],
+	]:
+		var cs := CollisionShape3D.new()
+		var bx := BoxShape3D.new()
+		bx.size = rail[1]
+		cs.shape = bx
+		cs.position = rail[0]
+		body.add_child(cs)
+
+
+func _clone_pier_visual(parent: Node3D, nm: String, a: Vector3, b: Vector3) -> void:
+	# Same mesh clone as GHLayoutV4.build_pier, parented under the T-head.
+	var harbour := parent.get_parent().get_node_or_null("Harbour") if parent.get_parent() else null
+	var v := b - a
+	var plen := v.length()
+	var s := plen / 62.0
+	var yaw := atan2(-v.x, -v.z)
+	var mid := (a + b) * 0.5
+	for src_nm in ["GH_PierDeck", "GH_PierPosts"]:
+		var src := harbour.get_node_or_null(src_nm) as MeshInstance3D if harbour else null
+		if src == null:
+			continue
+		var mi := MeshInstance3D.new()
+		mi.name = nm + "_" + src_nm.trim_prefix("GH_")
+		mi.mesh = src.mesh
+		for i in src.get_surface_override_material_count():
+			mi.set_surface_override_material(i, src.get_surface_override_material(i))
+		mi.material_override = src.material_override
+		parent.add_child(mi)
+		var xf := Transform3D(Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3(1, 1, s)), Vector3(mid.x, DECK, mid.z)) \
+				* Transform3D(Basis.IDENTITY, Vector3(0, 0, 15.0))
+		mi.global_transform = xf * src.global_transform
 
 
 func _open_boardwalk_crossing(main: Node3D) -> void:
@@ -366,7 +484,9 @@ func _anchors_pier3() -> void:
 
 
 func _anchors_pier4() -> void:
-	# Leisure by day, eerie at night. New E1 deck. Ferris stays a hidden/PROPOSED marker (Act 3).
+	# Leisure by day, eerie at night. New E1 deck. FerrisSlot / TicketBooth stay
+	# as dressing markers on this deck; the live 18 m wheel sits on the T-head
+	# when GH_PIER4_FERRIS is on. The Act 3 MiddlePier carnival is unchanged.
 	var a := _anchor_group("Pier4_Anchors")
 	var A := PIER4_A
 	var B := PIER4_B
@@ -378,7 +498,7 @@ func _anchors_pier4() -> void:
 	_mark(a, "NightLanternLine", along(A, B, 0.55), 0.0)        # P2.129 unicyclist
 	_mark(a, "NellMotor", along(A, B, 0.90), 0.0)               # P2.144
 	_mark(a, "StorkLanding", along(A, B, 0.18), 0.0)
-	_mark(a, "FerrisSlot", along(A, B, 0.82), 0.0)              # PROPOSED; carnival_pier.gd still on Middle; Act 3, stays hidden
+	_mark(a, "FerrisSlot", along(A, B, 0.82), 0.0)              # dressing marker; live 18 m wheel is on the T-head (toggle)
 	_mark(a, "TicketBooth", along(A, B, 0.74), 0.0)
 	_mark(a, "Fishermen", along(A, B, 0.92), 0.0)
 	_shared_approach(a, A, B, 0.08)
