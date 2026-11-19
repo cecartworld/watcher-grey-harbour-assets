@@ -116,12 +116,18 @@ A new layered T-head is tied to Pier 4's current seaward end at z **−4.03**:
 |---|---|---|
 | Platform | 18 × 12 m, x **6.50…24.50**, z **−16.03…−4.03**, y 0 | `Pier4FerrisDeck`. Same `GH_PierDeck` / `GH_PierPosts` clone as `GHLayoutV4.build_pier`, tiled in 2.8 m strips. One walkable 18 × 12 floor collider; rails on the west, east and seaward edges only, so the walk continues off the existing shaft. The existing Pier 4 seaward cap is opened. |
 | Wheel | 18 m across, hub **(15.5, 11.0, −16.0)**, radius 9 m | `Pier4Ferris` / `FerrisWheel`. Same copper look as `carnival_pier.gd` (iron A-frame, 12 spokes, double rim, 8 wooden gondolas, rim bulbs), scaled 18 / 10.8. Disk in the XY plane so it reads from the town. Slow turn (`ROT_SPEED` 0.06). No booths, no game stalls, no slots, no puzzle code. |
-| Top camera | `Pier4_FerrisTop_Camera` at **(15.5, 20.0, −16.0)** | Empty `Marker3D` for a later view puzzle only. |
+| Top camera | `Pier4_FerrisTop_Camera` at **(15.5, 20.0, −16.0)** | Empty `Marker3D` only. Not wired to a ride, a stall, the coin telescope, or any PUZZLES row. |
 | Toggle | Off: `GH_PIER4_FERRIS=0` | Lives inside `GHPierShells`. Default on. |
 
-The T-head sits **south of** `GH_PF_Sloop_A` (AABB z −11.80…−5.34) and **north of** the scenic galleon bowsprit (z −25.77). All current Pier 4 anchors and boat slots stay where they were; `FerrisSlot` / `TicketBooth` remain dressing markers on the existing seaward deck. The hidden Act 3 copper Ferris on MiddlePier is not moved or changed.
+The T-head sits **south of** `GH_PF_Sloop_A` (AABB z −11.80…−5.34) and **north of** the scenic galleon bowsprit (z −25.77). All current Pier 4 anchors and boat slots stay where they were; `FerrisSlot` / `TicketBooth` remain dressing markers on the existing seaward deck.
+
+**Two wheels.** This branch adds a visible 18 m wheel on Pier 4. The hidden Act 3 copper Ferris on MiddlePier is not moved or changed (`carnival_pier.gd` is untouched). Watcher's draft PR #18 hooks the Act 3 *ride* to that MiddlePier wheel. The Pier 4 wheel has no ride, no stall, no telescope hook, and no PUZZLES row. **CEC picks which wheel the ride uses.** Both this PR and the ride hook stay drafts, on hold for Inspira.
+
+`StorkLanding`, `Minstrels` / `BarrelOrgan` (P2.120) and `EvidencePolaroid` (P2.45) stay on the existing deck, landward of the T-head. `test_pier_shells` asserts the player can stand at each one. The T-head does not cover those anchors.
 
 Nearest T-head corner (6.5, −16.03): lighthouse **219.5 m**, peninsula **196.1 m**, Sealab rig **454.3 m**, all farther than the closest existing ends (165.4 / 144.9 / 424.1). Off the locked Eighth Channel stage.
+
+Views from `Pier4_FerrisTop_Camera` (live measure, 19 Nov 2026, with the wheel in the scene) are in `/workspace/watcher-grey-harbour/savepoints/brautigan_ferris_arcade_fit_PROPOSED_20261112.md` Part 4. Short form: the camera can see the west Lookout forest (B1) in a way the ground and the Lookout cannot; B2 (west yard) and B3 (west cliff shelf) are also in view but are already visible from the ground or the Lookout; there is no hidden yard in the lighthouse woods.
 
 ---
 

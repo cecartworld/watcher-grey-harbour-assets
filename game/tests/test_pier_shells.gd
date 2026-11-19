@@ -172,5 +172,20 @@ func _run() -> void:
 	# Hidden Act 3 carnival on MiddlePier is not spawned or moved by this layer
 	ok(w.main.get_node_or_null("CarnivalPier") == null, "Act 3 CarnivalPier on MiddlePier is not spawned by the shell layer")
 
+	# Inspira: StorkLanding, P2.120 (Minstrels / BarrelOrgan) and P2.45 (EvidencePolaroid)
+	# stay reachable. The T-head must not cover or block those anchors.
+	for nm in ["StorkLanding", "Minstrels", "BarrelOrgan", "EvidencePolaroid"]:
+		var mk: Node = layer.get_node_or_null("Pier4_Anchors/%s" % nm)
+		ok(mk is Marker3D, "%s anchor is present" % nm)
+		if not (mk is Marker3D):
+			continue
+		var ap: Vector3 = (mk as Marker3D).global_position
+		ok(ap.z > GHPierShells.PIER4_THEAD_Z1 - 0.01, "%s stays landward of the T-head (z %.2f > %.2f)" % [nm, ap.z, GHPierShells.PIER4_THEAD_Z1])
+		w.place_player(ap + Vector3(0, 0.6, 0))
+		for i in 40: await physics_frame
+		ok(w.player.global_position.y > -0.3, "player can stand at %s (y %.2f)" % [nm, w.player.global_position.y])
+		var dxz := Vector2(w.player.global_position.x, w.player.global_position.z).distance_to(Vector2(ap.x, ap.z))
+		ok(dxz < 1.5, "player stays at %s xz (drift %.2f m)" % [nm, dxz])
+
 	print("RESULT: %s" % ("PASS" if fails == 0 else "FAIL (%d)" % fails))
 	quit(fails)
