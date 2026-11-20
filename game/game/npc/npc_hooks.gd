@@ -137,6 +137,8 @@ static func attach(world: Node3D) -> Array:
 	GHCarnivalPlay.attach(world)   # PROPOSED 19 Nov: Act 3 look from Pier4_FerrisTop_Camera; no stall prizes
 	GHAct3Tideline.attach(world)   # PROPOSED 19 Nov: P3.02 captions + Act 3 Return When Ready crate
 	GHBureauTax.attach(world)      # PROPOSED 19 Nov: Bureau apron loiter tax (warning, then 1 Groten)
+	GHGordoEmporium.attach(world)  # Brautigan: Great Gordo's Sweet Emporium + back-room lab (idempotent; GH_GORDO_EMPORIUM=0 off)
+	GHPeninsulaExtension.attach(world)  # Brautigan: lighthouse peninsula extension + saucer clearing (idempotent; GH_PENINSULA_EXT=0 off)
 	if GHAlleyMood.enabled(): GHAlleyMood.attach(world)   # CEC 22 Oct: Grey Harbour Alley + Woods mood (art only: pines, fog, glow, Times scraps)
 	if GHBillboardRadio.enabled(): GHBillboardRadio.attach(world)   # CEC 22 Oct: MEAT Clown billboard + Vane's Aetherphone (art only)
 	if GHBenchCorner.enabled(): GHBenchCorner.attach(world)   # CEC 23 Oct: rough bench corner by the beach booth (reading bench, branch booth + gulls, late-fine crab, mail stork)
