@@ -52,6 +52,7 @@ static func apply(main: Node3D) -> void:
 	main.set_meta("layout_buoy", buoy)
 	GHLayoutV4.apply(main)   # CEC 16 Oct t124u: five-pier map (NW spit lighthouse, far PSY-CORP, ship leaving)
 	GHGordoEmporium.apply(main)  # Brautigan: Great Gordo's Sweet Emporium + back-room lab (GH_GORDO_EMPORIUM=0 off)
+	GHPeninsulaExtension.apply(main)  # Brautigan: lighthouse peninsula extension + saucer clearing (GH_PENINSULA_EXT=0 off)
 
 # ------------------------------------------------------------ 1. lighthouse
 static func move_lighthouse(main: Node3D) -> void:
