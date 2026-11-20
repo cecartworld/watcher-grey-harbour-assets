@@ -26,10 +26,11 @@ const VIEWS := ["blimp", "lighthouse"]
 const VIEW_NAMES := {"blimp": "The airship", "lighthouse": "The lighthouse"}
 ## Vane's coin telescope (top of the cliff stairs, beside GHLookout.KEEPER_POS); eye just past the rail.
 const TELESCOPE_EYE := Vector3(-9.0, 14.8, 48.2)   # coin telescope at the lookout rail, leaning out over the stairs
-const TELESCOPE_VIEWS := ["selkie_cave", "pages_stand", "blimp", "moon", "lighthouse_details", "sealab_rig", "bureau_shells", "sirena_buoy"]
+const TELESCOPE_VIEWS := ["selkie_cave", "pages_stand", "blimp", "moon", "lighthouse_details", "sealab_rig", "bureau_shells", "sirena_buoy", GHCoinTelescope.COVERED_WHEEL_ID]
 const TELESCOPE_NAMES := {"selkie_cave": "Down, below the stairs", "pages_stand": "Out over the Market pier", "blimp": "The airship, close",
 	"moon": "Up, at the moon", "lighthouse_details": "The lighthouse gallery", "sealab_rig": "Out to the PSY-CORP rig",
-	"bureau_shells": "Down on the Bureau sands", "sirena_buoy": "The buoy off the Library pier"}
+	"bureau_shells": "Down on the Bureau sands", "sirena_buoy": "The buoy off the Library pier",
+	GHCoinTelescope.COVERED_WHEEL_ID: GHCoinTelescope.COVERED_WHEEL_NAME}
 ## Telescope-stairs pass (CEC canon 17 Oct, t153u/t154u): flavour views, each sets telescope_saw_<id> only (no gate
 ## depends on them yet). Availability: moon only after dark; lighthouse gallery + Sirena only by day (Sirena only
 ## while she is actually on the buoy); rig / Bureau sands only if their nodes exist.
@@ -297,6 +298,7 @@ func view(id: String) -> Dictionary:
 	elif id == "sealab_rig": r = await _scope_look(_rig_pos() + Vector3(0, 6.0, 0), 40.0, SCOPE_RIG, id, 60.0)
 	elif id == "bureau_shells": r = await _scope_look(_node_pos("BureauBeach", Vector3.ZERO) + Vector3(0, 0.3, 0), 40.0, SCOPE_SHELLS, id, 2.2, 1.3)
 	elif id == "sirena_buoy": r = await _view_scope_sirena()
+	elif id == GHCoinTelescope.COVERED_WHEEL_ID: r = await _view_covered_wheel()
 	else: r = await _view_lighthouse()
 	viewing = ""
 	lens_lowered.emit()
@@ -318,7 +320,13 @@ func _eye(target := LAMP_FALLBACK) -> Vector3:
 	var d := (target - base) * Vector3(1, 0, 1)
 	return base + (d.normalized() * 0.9 if d.length() > 0.1 else Vector3.ZERO)
 
+func story_act() -> int:
+	if world != null and bool(world.get("act3")): return 3
+	var g := get_tree().root.get_node_or_null("Globals") if is_inside_tree() else null
+	return int(g.act) if g and g.get("act") != null else 1
+
 ## Telescope views on offer right now: the airship only while it is crossing.
+## The covered wheel is an Act 2 tease only (coin telescope); it is not a ride.
 func telescope_views() -> Array:
 	var out := []
 	for id in TELESCOPE_VIEWS:
@@ -328,6 +336,7 @@ func telescope_views() -> Array:
 		if id == "sirena_buoy" and not _sirena_here(): continue
 		if id == "sealab_rig" and main.find_child("PsyCorpRig", true, false) == null: continue
 		if id == "bureau_shells" and main.find_child("BureauBeach", true, false) == null: continue
+		if id == GHCoinTelescope.COVERED_WHEEL_ID and not GHCoinTelescope.offer_covered_wheel(story_act()): continue
 		out.append(id)
 	return out
 
@@ -407,6 +416,26 @@ func _scope_look(at: Vector3, fov: float, line: String, id: String, near := 22.0
 	cl.queue_free(); overlay = null
 	_unpin(saved)
 	return {"inked": [], "line": line, "flags": [saw_flag(id)]}
+
+## PROPOSED Act 2. Canvas over the Pier 4 hub for this look only, then the live wheel is restored.
+func _view_covered_wheel() -> Dictionary:
+	var at := GHCoinTelescope.covered_wheel_at()
+	var ferris := main.find_child("Pier4Ferris", true, false) as Node3D
+	var was_visible := true
+	if ferris:
+		was_visible = ferris.visible
+		ferris.visible = false
+	var canvas := MeshInstance3D.new(); canvas.name = "CoveredWheelCanvas"
+	var box := BoxMesh.new(); box.size = Vector3(4.0, 10.0, 1.6); canvas.mesh = box
+	var mat := StandardMaterial3D.new(); mat.albedo_color = Color("#8a8272"); mat.roughness = 0.95
+	canvas.material_override = mat
+	canvas.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	main.add_child(canvas)
+	canvas.global_position = at
+	var r := await _scope_look(at, 22.0, GHCoinTelescope.COVERED_WHEEL_LINE, GHCoinTelescope.COVERED_WHEEL_ID, 16.0, 0.15)
+	if is_instance_valid(canvas): canvas.free()
+	if ferris: ferris.visible = was_visible
+	return r
 
 func _view_scope_sirena() -> Dictionary:
 	var at := _node_pos("SirenaBuoy", Vector3.ZERO) + Vector3(0, 2.2, 0)
