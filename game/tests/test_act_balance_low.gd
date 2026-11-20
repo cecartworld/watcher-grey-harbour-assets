@@ -21,7 +21,7 @@ func _run() -> void:
 	var tax_node: Node = w.main.get_node_or_null("BureauTax")
 	if tax_node: tax_node.set_process(false)
 	var hooks_src := FileAccess.get_file_as_string("res://game/npc/npc_hooks.gd")
-	for layer in ["GHBoothHelpline.attach", "GHLookout.attach", "GHLookoutForest.attach", "GHStairRepair.attach", "GHHaltDepot.attach", "GHCaveFoliage.attach", "GHLens.attach", "GHCoinTelescope.attach", "GHCrate.attach", "GHLiefStand.attach", "GHLibraryLoop.attach", "GHOldManCover.attach", "GHCliffFoliage.attach", "GHThicketIvy.attach", "GHCliffWindows.attach", "GHPropDressing.attach", "GHPolyforkDressing.attach", "GHPolyforkExtras.attach", "GHWildlifeDressing.attach", "GHPierShells.attach", "GHTroupeCamp.attach", "GHFinkmanBeach.attach", "GHOldTobiasBench.attach", "GHIngridPlaza.attach", "GHWorldDetail.attach", "GHCarnivalPier.attach", "GHAlleyMood.attach", "GHBillboardRadio.attach", "GHBenchCorner.attach"]:
+	for layer in ["GHBoothHelpline.attach", "GHLookout.attach", "GHLookoutForest.attach", "GHStairRepair.attach", "GHHaltDepot.attach", "GHCaveFoliage.attach", "GHLens.attach", "GHCoinTelescope.attach", "GHCrate.attach", "GHLiefStand.attach", "GHLibraryLoop.attach", "GHOldManCover.attach", "GHCliffFoliage.attach", "GHThicketIvy.attach", "GHCliffWindows.attach", "GHPropDressing.attach", "GHPolyforkDressing.attach", "GHPolyforkExtras.attach", "GHWildlifeDressing.attach", "GHPierShells.attach", "GHGordoEmporium.attach", "GHPeninsulaExtension.attach", "GHTroupeCamp.attach", "GHFinkmanBeach.attach", "GHOldTobiasBench.attach", "GHIngridPlaza.attach", "GHWorldDetail.attach", "GHCarnivalPier.attach", "GHAlleyMood.attach", "GHBillboardRadio.attach", "GHBenchCorner.attach"]:
 		ok(hooks_src.contains(layer), "npc_hooks still attaches " + layer)
 	ok(hooks_src.find("GHWorldDetail.attach") < hooks_src.find("GHCarnivalPier.attach") and hooks_src.find("GHCarnivalPier.attach") < hooks_src.find("GHAlleyMood.attach"), "carnival hook order unchanged")
 	ok(GHHaltDepot.LOOKS["halt_board"].contains("Later"), "Halt board still chalks Later")
@@ -120,11 +120,16 @@ func _run() -> void:
 	ok(free_ride.ok and free_ride.free and free_ride.took == 0 and LS.groten() == 0, "first Ferris look is free")
 	ok(free_ride.lines.has(GHCarnivalPlay.WHEELMAN), "wheelman line kept")
 	ok((free_ride.eye as Vector3).distance_to(top.global_position) < 0.05, "the look is taken from the top camera")
-	ok((free_ride.target as Vector3).is_equal_approx(GHCarnivalPlay.B1_FOREST) and (free_ride.target as Vector3).x < -9.0, "the look aims at B1, west of the Lookout")
+	var spot := w.main.find_child("SaucerSpot", true, false) as Node3D
+	ok(spot != null and spot.global_position.distance_to(Vector3(-176.0, 1.55, -210.4)) < 0.05, "SaucerSpot is at (-176, 1.55, -210.4)")
+	var aim: Vector3 = free_ride.target
+	ok(aim.is_equal_approx(play.look_target()), "the ride uses look_target()")
+	ok(is_equal_approx(aim.x, spot.global_position.x) and is_equal_approx(aim.z, spot.global_position.z), "aim keeps the SaucerSpot xz")
+	ok(aim.y > 3.0 and aim.y < 5.0 and is_equal_approx(aim.y, spot.global_position.y + GHCarnivalPlay.DOME_CROWN_DY), "dome crown y is SaucerSpot plus DOME_CROWN_DY (%.2f)" % aim.y)
 	var ride_text := " ".join(free_ride.lines).to_lower()
 	ok(not ride_text.contains("saucer") and not ride_text.contains("disc"), "no saucer is built into the ride")
-	ok(GHJournal.has_entry("ferris_b1_forest") and GHJournal.has_entry("ferris_unseen_seat"), "top of the wheel inks the forest and the unseen seat")
-	ok(String(GHJournal.def("ferris_b1_forest").status).contains("PROPOSED") and String(GHJournal.def("ferris_unseen_seat").status).contains("PROPOSED"), "Pier 4 lines PROPOSED")
+	ok(GHJournal.has_entry("ferris_saucer_spot") and GHJournal.has_entry("ferris_unseen_seat"), "top of the wheel inks the hollow and the unseen seat")
+	ok(String(GHJournal.def("ferris_saucer_spot").status).contains("PROPOSED") and String(GHJournal.def("ferris_unseen_seat").status).contains("PROPOSED"), "Pier 4 lines PROPOSED")
 	var pay_ride: Dictionary = await play.ride()
 	ok(not pay_ride.ok and pay_ride.took == 0 and LS.groten() == 0, "second ride refuses at 0 Groten")
 	LS.S().groten = 2

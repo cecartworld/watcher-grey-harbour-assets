@@ -67,11 +67,11 @@
     {"id": "crate_rose_petal", "page": "Tides", "title": "A dry black-rose petal",
      "code": "", "text": "In the tideline crate: one dry black-rose petal. Not a whole flower.",
      "trigger": "tideline:rose_petal", "puzzle": "P3.02", "gates": [], "status": "PROPOSED"},
-    {"id": "ferris_b1_forest", "page": "Light", "title": "The forest west of the Lookout",
-     "code": "", "text": "From the Pier 4 wheel, the forest west of the Lookout. The pines there do not read the same from the ground.",
-     "trigger": "ferris:b1_forest", "puzzle": "P3 Ferris", "gates": [], "status": "PROPOSED"},
+    {"id": "ferris_saucer_spot", "page": "Light", "title": "A hollow on the far headland",
+     "code": "", "text": "From the Pier 4 wheel, past the lighthouse: a wooded hollow on the far headland.",
+     "trigger": "ferris:saucer_spot", "puzzle": "P3 Ferris", "gates": [], "status": "PROPOSED"},
     {"id": "ferris_unseen_seat", "page": "Light", "title": "The next seat",
-     "code": "", "text": "The next seat on the Pier 4 wheel takes a weight. He does not name the trees.",
+     "code": "", "text": "The next seat on the Pier 4 wheel takes a weight. He does not name the hollow.",
      "trigger": "ferris:unseen_seat", "puzzle": "P3 Ferris", "gates": [], "status": "PROPOSED"}
   ]
 }

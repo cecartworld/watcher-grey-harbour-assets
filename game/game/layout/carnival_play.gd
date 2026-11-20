@@ -2,19 +2,19 @@ class_name GHCarnivalPlay
 extends Node
 ## PROPOSED (CEC 19 Nov). The Act 3 ride is the Pier 4 wheel, not the MiddlePier one.
 ## First look from Pier4_FerrisTop_Camera is free; later looks cost 1 Groten.
-## The camera looks at B1, the forest west of the Lookout. No saucer. No stall prizes.
-## The Revenant is a weight in the next seat, not a second playable character.
+## The look aims at SaucerSpot plus DOME_CROWN_DY (the dome crown, y about 4).
+## No saucer mesh is built here. The Revenant is a weight in the next seat.
 const LS := preload("res://game/library/library_state.gd")
 const COST := 1
 const FLAG_FREE := "ferris_first_look_used"
-## West of the Lookout telescope (x -9), inside GHLookoutForest's belt (x -22..16, z 53.8..64.5).
-const B1_FOREST := Vector3(-18.0, 14.0, 59.0)
+## Lift from the SaucerSpot floor (y 1.55) to the dome crown. One knob: y stays in 3..5.
+const DOME_CROWN_DY := 2.45
 ## Existing canon (P2.137 / DIALOGUE_LORE). Not a new line.
 const WHEELMAN := "Hold your hats, ladies. Hold your ladies, gents."
 ## PROPOSED spoken lines.
 const SQUEAK := "The seat squeaks at the top."
-const B1_LINE := "From the top: the forest west of the Lookout. The pines there do not read the same from the ground."
-const UNSEEN := "The next seat takes a weight I cannot see. He does not name the trees."
+const B1_LINE := "From the top, past the lighthouse: a wooded hollow on the far headland."
+const UNSEEN := "The next seat takes a weight I cannot see. He does not name the hollow."
 const FREE_LINE := "The first look from the top is on the house. One Groten would have covered the pair."
 const PAID_LINE := "One Groten covers the pair. The wheelman takes it."
 const REFUSE := "The wheelman smiles. One Groten, kindly, when your pockets have opinions."
@@ -55,15 +55,17 @@ func ride() -> Dictionary:
 	var free := not bool(LS.flags().get(FLAG_FREE, false))
 	if free:
 		LS.flags()[FLAG_FREE] = true
-		GHJournal.trigger("ferris:b1_forest", false)
+		GHJournal.trigger("ferris:saucer_spot", false)
 		GHJournal.trigger("ferris:unseen_seat", false)
-		await _show_top(cam)
-		return {"ok": true, "free": true, "took": 0, "lines": [FREE_LINE, WHEELMAN, SQUEAK, B1_LINE, UNSEEN], "eye": cam.global_position, "target": B1_FOREST}
+		var at := look_target()
+		await _show_top(cam, at)
+		return {"ok": true, "free": true, "took": 0, "lines": [FREE_LINE, WHEELMAN, SQUEAK, B1_LINE, UNSEEN], "eye": cam.global_position, "target": at}
 	if LS.groten() < COST:
-		return {"ok": false, "free": false, "took": 0, "lines": [REFUSE], "eye": cam.global_position, "target": B1_FOREST}
+		return {"ok": false, "free": false, "took": 0, "lines": [REFUSE], "eye": cam.global_position, "target": look_target()}
 	LS.add_groten(-COST)
-	await _show_top(cam)
-	return {"ok": true, "free": false, "took": COST, "lines": [PAID_LINE, WHEELMAN, SQUEAK], "eye": cam.global_position, "target": B1_FOREST}
+	var paid_at := look_target()
+	await _show_top(cam, paid_at)
+	return {"ok": true, "free": false, "took": COST, "lines": [PAID_LINE, WHEELMAN, SQUEAK], "eye": cam.global_position, "target": paid_at}
 
 func interact(kind: String, verb: String) -> Array:
 	if kind != "ferris_ride": return []
@@ -81,12 +83,24 @@ func sync_hotspots() -> void:
 func _process(_d: float) -> void:
 	sync_hotspots()
 
-func _show_top(cam: Node3D) -> void:
+## SaucerSpot floor, plus DOME_CROWN_DY. Falls back to the marker's published coordinates.
+func look_target() -> Vector3:
+	var spot := _saucer_spot()
+	return Vector3(spot.x, spot.y + DOME_CROWN_DY, spot.z)
+
+func _saucer_spot() -> Vector3:
+	var n := world.main.find_child("SaucerSpot", true, false) as Node3D if world and world.main else null
+	if n: return n.global_position
+	return GHPeninsulaExtension.saucer_spot()
+
+func _show_top(cam: Node3D, at: Vector3) -> void:
 	if world == null or not world.has_method("set_camera"): return
 	var world_cam: Camera3D = world.get("cam")
 	if world_cam == null: return
 	var saved := [world_cam.global_transform, world_cam.fov, world.get("_pinned"), world.get("_cam_xf")]
-	world.set_camera(cam.global_position, B1_FOREST, 28.0)
+	# The marker sits in the rim tube. Step along the aim so the view is not inside the iron.
+	var dir := (at - cam.global_position).normalized()
+	world.set_camera(cam.global_position + dir * 3.0, at, 28.0)
 	var limit := 0.45 / maxf(GHLens.time_scale, 0.01)
 	var t := 0.0
 	while t < limit:
