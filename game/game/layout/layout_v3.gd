@@ -54,6 +54,7 @@ static func apply(main: Node3D) -> void:
 	GHPierShells.apply(main)  # Brautigan: Pier 1-5 shells + anchors (GH_PIER_SHELLS=0 off)
 	GHGordoEmporium.apply(main)  # Brautigan: Great Gordo's Sweet Emporium + back-room lab (GH_GORDO_EMPORIUM=0 off)
 	GHPeninsulaExtension.apply(main)  # Brautigan: lighthouse peninsula extension + saucer clearing (GH_PENINSULA_EXT=0 off)
+	GHLighthouseInterior.apply(main)  # CEC t361u: keeper interior, bigger on the inside (GH_LIGHTHOUSE_INTERIOR=0 off)
 
 # ------------------------------------------------------------ 1. lighthouse
 static func move_lighthouse(main: Node3D) -> void:

@@ -16,6 +16,7 @@ signal arrived
 var main: Node3D
 var player: CharacterBody3D
 var cam: Camera3D
+var _view: Node3D
 var target := Vector3.INF
 var _cam_xf: Transform3D
 var _pinned := false
@@ -28,10 +29,10 @@ func _ready() -> void:
 	# CEC 16 Oct: nobody walks through anybody. Townsfolk (layer 6) already collide with each other and the world
 	# and steer around the player; the player now collides with them too (it only masked the world, layer 1).
 	player.collision_mask |= 1 << 5
-	var view: Node3D = main.get_node("View")
-	view.set_physics_process(false)
-	view.set_process_unhandled_input(false)
-	cam = view.get_node("Camera")
+	_view = main.get_node("View")
+	_view.set_physics_process(false)
+	_view.set_process_unhandled_input(false)
+	cam = _view.get_node("Camera")
 	var w := main.get_node_or_null("Watcher") as Node3D
 	if w: GHWatcherLook.apply(w)
 	GHBeachTan.apply(main)                # CEC 23 Oct: whole beach in the Bureau of Sand's light tan (vertex colours, runtime)
@@ -182,7 +183,16 @@ func head_screen() -> Vector2:
 	return cam.unproject_position(player.global_position + Vector3.UP * 1.9)
 
 func _physics_process(_dt: float) -> void:
-	if _pinned: cam.global_transform = _cam_xf
+	# Shop interiors move the pier View. Outdoors the room keeps its pinned camera.
+	var indoors := main != null and bool(main.get("indoors_lock"))
+	if indoors:
+		if _view and not _view.is_physics_processing():
+			_view.set_physics_process(true)
+	else:
+		if _view and _view.is_physics_processing():
+			_view.set_physics_process(false)
+		if _pinned:
+			cam.global_transform = _cam_xf
 	if act3: _drive_walk()
 	if player == null: return
 	if target == Vector3.INF:
