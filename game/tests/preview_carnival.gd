@@ -1,6 +1,7 @@
 extends SceneTree
 ## xvfb: godot --path game -s res://tests/preview_carnival.gd -- OUTDIR
-## CEC 23 Oct: roofs after the fit pass + the Act 3 carnival pier (day, night, wide).
+## CEC 23 Oct: roofs after the fit pass + MiddlePier carnival views (day, night, wide).
+## The MiddlePier wheel was removed (CEC 2 Dec 2026); carnival-aimed shots now show the empty MiddlePier deck.
 const ROOFS := {
 	"14_roofs_after": [Vector3(-14.0, 14.0, 10.0), Vector3(-18.0, 6.0, 28.0), 55.0],
 	"14_roofs_after_times": [Vector3(4.0, 10.5, 16.0), Vector3(8.0, 6.5, 29.0), 55.0],

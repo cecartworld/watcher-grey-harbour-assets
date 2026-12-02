@@ -92,6 +92,6 @@ Cookie's key, the kettle and the scale do **not** get markers on this shell.
 ## What this branch does not do
 
 - No imported shop GLB, no new meshes from Blender, no Computerscape.
-- Does not touch draft PR #16 (Pier shells / Pier 4 Ferris), `carnival_pier.gd`, or the Act 3 MiddlePier copper wheel.
+- Did not touch Pier shells / the Pier 4 Ferris while this shop layer was drafted. The MiddlePier copper wheel (`carnival_pier.gd`) was later removed, CEC 2 Dec 2026.
 - Does not wire `BackWallDoor` or any puzzle / dialogue / inventory code.
 - Not marked ready. Inspira's puzzle check has passed; the PR stays a draft.

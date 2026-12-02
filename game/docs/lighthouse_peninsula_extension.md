@@ -7,7 +7,7 @@ Follow-ups on the same draft PR #21 (20 Nov 2026):
 - **CEC t319u:** the SilverSliver must be tall enough for Valiant standing or seated inside with hull and dome — roughly **2.8–3.5 m tall** and **10–12 m wide**. The first landing's berm (top 5.20 m, floor 4.20 m) hid a grounded disk but leaked 25–34% of a 1.5 m body to Lookout, apron, boardwalk and plaza.
 - **CEC t34u:** *"The land behind the light house should be connected to the same land as the light house."* The 19 Nov overview read as two blobs joined by a pinched dark-rock waist, with the saucer perched on a raised cake-like cylinder.
 
-This replaces the B1 saucer options. CEC has picked the Pier 4 wheel only; the MiddlePier wheel is to be switched off on Watcher's rework of PR #18. **Draft PR #16 is not touched.**
+This replaces the B1 saucer options. CEC picked the Pier 4 wheel only. The MiddlePier wheel, earlier switched off in merged PRs #16 / #18, was removed on 2 Dec 2026 (CEC, 7:54 AM PT).
 
 Layer `GHPeninsulaExtension` on `PeninsulaExtension`, attached from `layout_v3.apply` and `npc_hooks.attach` (idempotent). Toggle `GH_PENINSULA_EXT=0` off; default on. This PR stays a **draft** and is not marked ready.
 
@@ -120,6 +120,6 @@ The 19 Nov stills (`lighthouse_peninsula_*_20261119.png`) show the earlier pinch
 ## What this branch does not do
 
 - Does not edit or move `NorthPeninsula`, the lighthouse, the spit, or any baked mesh.
-- Does not touch draft PR #16, Pier 4, `carnival_pier.gd`, or `wildlife_dressing.gd`.
+- Did not touch Pier 4 or `wildlife_dressing.gd` while this layer was drafted. `carnival_pier.gd` (the MiddlePier wheel) was later removed, CEC 2 Dec 2026.
 - No new imports, no Blender, nothing deleted.
 - Not marked ready.
