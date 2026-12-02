@@ -1,7 +1,7 @@
 extends SceneTree
 ## Headless: godot --headless --path game -s res://tests/test_pier_dressing.gd
 ## Pier dressing: layer attaches, every placed holder sits under a real anchor,
-## clutter has no colliders, FerrisSlot stays empty, wildlife_dressing.gd is unchanged.
+## clutter has no colliders, the Pier 4 wheel and its ride stay clear, wildlife hash matches.
 const WILDLIFE_SHA := "577349a457f79fbcb7c6d6fc144c19988f798ea77abe094825dcf71ba737d2bd"
 
 var fails := 0
@@ -43,12 +43,6 @@ func _run() -> void:
 	var shells := w.main.get_node_or_null("PierShells") as GHPierShells
 	ok(shells != null, "PierShells still present")
 
-	var ferris := shells.get_node_or_null("Pier4_Anchors/FerrisSlot") as Marker3D
-	ok(ferris != null and ferris.get_child_count() == 0, "FerrisSlot has no children")
-	ok(ferris.find_children("*", "MeshInstance3D", true, false).is_empty(), "FerrisSlot has no meshes")
-	ok(ferris.find_children("*", "MultiMeshInstance3D", true, false).is_empty(), "FerrisSlot has no multimesh")
-	ok(bool(layer.get_meta("ferris_empty")), "layer records the Ferris slot as empty")
-
 	var pier3 := shells.get_node_or_null("Pier3_Anchors")
 	ok(pier3 != null, "Pier 3 anchors still exist")
 	ok(pier3.find_children("*", "MeshInstance3D", true, false).is_empty(), "Pier 3 anchors have no dressing meshes")
@@ -65,7 +59,9 @@ func _run() -> void:
 				continue
 			var key := "%d:%s" % [pier, child.name]
 			var dress := child.get_node_or_null("Dress")
-			if layer.empty.has(key):
+			if layer.ride_keep.has(String(child.name)):
+				ok(dress == null, "%s is not a dressing parent" % key)
+			elif layer.empty.has(key):
 				ok(dress == null, "%s left empty (%s)" % [key, layer.empty[key]])
 			else:
 				ok(dress != null and dress.get_parent() == child, "%s is dressed under its anchor" % key)
@@ -82,7 +78,32 @@ func _run() -> void:
 			ok(String(holder.get_meta("anchor")) == String(parent.name), "holder names its anchor")
 
 	ok(layer.skipped.is_empty(), "no missing meshes or undecided anchors " + str(layer.skipped))
-	ok(layer.intrusions.is_empty(), "walk paths and launch lane stay clear " + str(layer.intrusions))
+	ok(layer.intrusions.is_empty(), "walk paths, launch lane and the Pier 4 ride stay clear " + str(layer.intrusions))
+	var wheel := w.main.find_child("Pier4Ferris", true, false) as Node3D
+	ok(wheel != null and wheel.get_node_or_null("FerrisWheel") != null, "Pier 4 wheel is the live ride")
+	var on_wheel := false
+	if wheel:
+		for n in wheel.find_children("*", "", true, false):
+			if n.has_meta("pier_dressing"):
+				on_wheel = true
+	ok(not on_wheel, "dressing is not parented onto the Pier 4 wheel")
+	for holder2 in layer.holders:
+		ok(String(holder2.get_parent().name) != "FerrisSlot", "nothing is parented under FerrisSlot")
+		ok(String(holder2.get_parent().name) != "TicketBooth", "nothing is parented under TicketBooth")
+		var walker := holder2.get_node_or_null("Walker") as Node3D
+		if walker:
+			ok(not GHPierDressing.in_pier4_ride(walker.global_position), "walker stays off the Pier 4 ride")
+		for bob in holder2.find_children("Bob", "Node3D", true, false):
+			ok(not GHPierDressing.in_pier4_ride((bob as Node3D).global_position), "boat stays off the Pier 4 ride")
+	var batches := layer.get_node_or_null("Batches")
+	if batches:
+		for mmi in batches.find_children("*", "MultiMeshInstance3D", true, false):
+			var mm := (mmi as MultiMeshInstance3D).multimesh
+			if mm == null:
+				continue
+			for ii in mm.instance_count:
+				var at: Vector3 = (mmi as Node3D).global_transform * mm.get_instance_transform(ii).origin
+				ok(not GHPierDressing.in_pier4_ride(at), "batched prop stays off the Pier 4 ride (%s)" % at)
 	ok("q_small_ship.glb" not in layer.used_files and "q_small_ship_sailed.glb" not in layer.used_files, "did not instance q_small_ship")
 	ok("k_mast-ropes.glb" not in layer.used_files, "rowboats have no mast cross")
 	var lamps := shells.find_children("OilLight_*", "OmniLight3D", true, false)

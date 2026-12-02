@@ -28,6 +28,7 @@ const WALKER_FILES := {
 
 var holders: Array[Node3D] = []
 var empty := {}          # "pier:Anchor" -> why it was left empty
+var ride_keep := {}      # Pier 4 marker names the dressing must not cover
 var skipped: Array = []
 var intrusions: Array = []
 var used_files: Array = []
@@ -91,7 +92,6 @@ func _build() -> void:
 	if _walk_helper:
 		_walk_helper.free()
 		_walk_helper = null
-	set_meta("ferris_empty", true)
 	set_meta("draw_calls", draw_calls)
 	_tag_existing(_main)
 
@@ -176,8 +176,9 @@ func _pier2() -> void:
 
 func _pier4() -> void:
 	# Leisure by day, a thin lantern line for the night. Lighter than Pier 2. No Ferris.
-	_empty(4, "FerrisSlot", "Act 3; the wheel stays in carnival_pier.gd on Middle and stays hidden")
-	_empty(4, "TicketBooth", "Act 3 carnival booth; not shown while the Ferris slot is empty")
+	# The live wheel is the Pier 4 T-head. These markers stay clear; nothing is parented onto them.
+	_ride_keep("FerrisSlot")
+	_ride_keep("TicketBooth")
 	_empty(4, "PromenadeShelter", "MISSING promenade-shelter; no in-game stand-in")
 	_empty(4, "BarrelOrgan", "MISSING barrel-organ-cart; no in-game stand-in")
 	_empty(4, "Minstrels", "no minstrel mesh; the organ cart is missing")
@@ -279,6 +280,8 @@ func _oil_lights(pier: int, anchor: String, height: float, o: Dictionary = {}) -
 	for shift in shifts:
 		var world := _world_at(pier, marker, mode, float(shift), 0.0)
 		world.y = height
+		if _blocks_ride(pier, anchor, world):
+			continue
 		var lamp := OmniLight3D.new()
 		lamp.name = "OilLight_%d_%d" % [pier, holder.get_child_count()]
 		lamp.position = world - marker.global_position
@@ -292,6 +295,19 @@ func _oil_lights(pier: int, anchor: String, height: float, o: Dictionary = {}) -
 
 func _empty(pier: int, anchor: String, why: String) -> void:
 	empty["%d:%s" % [pier, anchor]] = why
+
+
+func _ride_keep(anchor: String) -> void:
+	ride_keep[anchor] = true
+
+
+## T-head apron plus the stem centreline that walks onto it. The wheel stands on that apron.
+static func in_pier4_ride(p: Vector3) -> bool:
+	var on_apron := p.x >= GHPierShells.PIER4_THEAD_X0 - 0.2 and p.x <= GHPierShells.PIER4_THEAD_X1 + 0.2
+	on_apron = on_apron and p.z <= GHPierShells.PIER4_THEAD_Z1 + 0.15 and p.z >= GHPierShells.PIER4_THEAD_Z0 - 0.5
+	if on_apron:
+		return true
+	return absf(p.x - GHPierShells.PIER4_X) < 0.75 and p.z <= -0.2 and p.z >= GHPierShells.PIER4_THEAD_Z1
 
 
 func _prop(pier: int, anchor: String, path: String, o: Dictionary = {}) -> void:
@@ -326,6 +342,8 @@ func _prop(pier: int, anchor: String, path: String, o: Dictionary = {}) -> void:
 			var world := _world_at(pier, marker, mode, float(shift), side_m)
 			world.y = _surface_y(world, kind) + lift + float(si) * stack_h
 			_note_clearance(pier, anchor, world, kind)
+			if _blocks_ride(pier, anchor, world):
+				continue
 			var local := world - marker.global_position
 			xfs.append(_fit(info, hgt, yaw, tilt, local, longest))
 			bi += 1
@@ -339,6 +357,8 @@ func _boat(pier: int, anchor: String, parts: Array, o: Dictionary = {}) -> void:
 		return
 	var world := _world_at(pier, marker, String(o.get("mode", "stay")), float(o.get("along", 0.0)), float(o.get("side", 0.0)))
 	world.y = WATER_Y + float(o.get("sink", 0.0))
+	if _blocks_ride(pier, anchor, world):
+		return
 	_note_clearance(pier, anchor, world, "boat")
 	var holder := _holder(pier, anchor, marker)
 	var bob := Node3D.new()
@@ -410,6 +430,7 @@ func _walker(pier: int, anchor: String, id: String) -> void:
 	for p in [p0, p1]:
 		if absf(_signed_dist(pier, p)) < 0.85:
 			intrusions.append("walker %d:%s" % [pier, anchor])
+		_blocks_ride(pier, anchor, p)
 	# Empty murmur: no talk bubble, no new dialogue. See the TODO on this script.
 	follower.setup(PackedVector3Array([p0, p1]), -1, "", 0, 1, "", 0.36)
 	_remember(path)
@@ -661,6 +682,13 @@ func _note_clearance(pier: int, anchor: String, world: Vector3, kind: String) ->
 		intrusions.append("%s %d:%s dist %.2f" % [kind, pier, anchor, dist])
 
 
+func _blocks_ride(pier: int, anchor: String, world: Vector3) -> bool:
+	if pier != 4 or not in_pier4_ride(world):
+		return false
+	intrusions.append("ride %d:%s" % [pier, anchor])
+	return true
+
+
 func _resolve_yaw(pier: int, yaw) -> float:
 	if yaw is String:
 		if String(yaw) == "along":
@@ -698,9 +726,10 @@ func _audit() -> void:
 				continue
 			var key := "%d:%s" % [pier, child.name]
 			var has := child.get_node_or_null("Dress") != null
-			if has and empty.has(key):
-				skipped.append({"anchor": key, "why": "dressed and listed empty"})
-			elif not has and not empty.has(key):
+			var kept: bool = ride_keep.has(String(child.name))
+			if has and (empty.has(key) or kept):
+				skipped.append({"anchor": key, "why": "dressed and listed clear"})
+			elif not has and not empty.has(key) and not kept:
 				skipped.append({"anchor": key, "why": "undecided"})
 
 

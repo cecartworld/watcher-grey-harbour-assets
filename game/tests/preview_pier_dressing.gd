@@ -22,34 +22,24 @@ func _run() -> void:
 	if world.main and world.main.get("bureau"):
 		world.main.bureau.lunch_in = 9999.0
 	world.place_player(Vector3(48.0, 0.2, 42.0))
-	var slip := GHPierShells.PIER5_SLIP
-	var shots := [
-		["pier1", GHPierShells.PIER1_A, GHPierShells.PIER1_B, 0.14, 0.46],
-		["pier2", GHPierShells.PIER2_A, GHPierShells.PIER2_B, 0.14, 0.48],
-		["pier4", GHPierShells.PIER4_A, GHPierShells.PIER4_B, 0.16, 0.50],
-	]
-	for shot in shots:
-		var a: Vector3 = shot[1]
-		var b: Vector3 = shot[2]
-		var side := GHPierShells.harbour_side(a, b)
-		var cam: Vector3 = GHPierShells.along(a, b, shot[3]) + Vector3(0.0, 3.4, 0.0)
-		# Pier 4 looks down the deck. A wider aim east picks up the library-shore bread crust.
-		var aim := 1.15 if shot[0] == "pier4" else 3.2
-		var look: Vector3 = GHPierShells.along(a, b, shot[4]) + Vector3(0.0, 0.35, 0.0) + side * aim
-		world.set_camera(cam, look, 46.0)
-		for i in 14:
-			await process_frame
-		await RenderingServer.frame_post_draw
-		var path := "%s/pier_dressing_%s.png" % [outdir, shot[0]]
-		root.get_texture().get_image().save_png(path)
-		print("WROTE ", path)
-	# Seaward of the slip mouth, on the boardwalk approach, looking up the launch
-	# so the shed walls are the far end and the boats and nets sit in the opening.
-	world.set_camera(Vector3(slip.x + 1.6, 5.8, -1.2), Vector3(slip.x - 1.6, 0.3, 8.2), 48.0)
+	# Pier 2, three-quarter from the walk, toward the sloop.
+	var a2 := GHPierShells.PIER2_A
+	var b2 := GHPierShells.PIER2_B
+	var side2 := GHPierShells.harbour_side(a2, b2)
+	world.set_camera(GHPierShells.along(a2, b2, 0.14) + Vector3(0.0, 3.4, 0.0), GHPierShells.along(a2, b2, 0.48) + Vector3(0.0, 0.35, 0.0) + side2 * 3.2, 46.0)
 	for i in 14:
 		await process_frame
 	await RenderingServer.frame_post_draw
-	var pier5 := "%s/pier_dressing_pier5.png" % outdir
-	root.get_texture().get_image().save_png(pier5)
-	print("WROTE ", pier5)
+	var pier2 := "%s/pier_dressing_pier2.png" % outdir
+	root.get_texture().get_image().save_png(pier2)
+	print("WROTE ", pier2)
+	# Pier 4 walk, looking seaward at the T-head wheel. Deck is y 0 past the sea ramp.
+	var deck_y := GHPierShells.pier4_deck_y(1.0)
+	world.set_camera(Vector3(GHPierShells.PIER4_X - 1.6, deck_y + 3.8, 1.4), Vector3(GHPierShells.PIER4_WHEEL_C.x, 6.5, GHPierShells.PIER4_WHEEL_C.z + 2.0), 42.0)
+	for i in 14:
+		await process_frame
+	await RenderingServer.frame_post_draw
+	var pier4 := "%s/pier_dressing_pier4.png" % outdir
+	root.get_texture().get_image().save_png(pier4)
+	print("WROTE ", pier4)
 	quit()
