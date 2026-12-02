@@ -4,10 +4,10 @@ extends Node3D
 ## CEC 19 Nov 2026, 5:47 AM PT: "Instead of the idea of carnival games over there,
 ## we could just have the ferris wheel by itself, to cut down on code."
 ## 5:54 AM PT: "Yes please draw it."
-## Same look as carnival_pier.gd (iron A-frame, 12 spokes, double rim, 8 wooden
-## gondolas, rim bulbs, slow turn), scaled 18 / 10.8. No booths, no game stalls,
-## no slots, no puzzle code. The hidden Act 3 wheel on MiddlePier is not moved
-## or changed. Toggle lives on GHPierShells (off: GH_PIER4_FERRIS=0).
+## Copper look: iron A-frame, 12 spokes, double rim, 8 wooden gondolas, rim
+## bulbs, slow turn, scaled 18 / 10.8. No booths, no game stalls, no slots, no
+## puzzle code. Pier 4 is the only wheel (CEC 2 Dec 2026, 7:54 AM PT). Toggle
+## lives on GHPierShells (off: GH_PIER4_FERRIS=0).
 
 const HUB := Vector3(15.5, 11.0, -16.0)
 const RADIUS := 9.0

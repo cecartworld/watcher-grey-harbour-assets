@@ -57,8 +57,8 @@ const PIER4_BRIDGE_SEA_Z := 6.0
 # America/Los_Angeles): "Instead of the idea of carnival games over there, we
 # could just have the ferris wheel by itself, to cut down on code." Then:
 # "Yes please draw it." About 18 x 12 m, tied to the current end at z -4.03.
-# No booths, no game logic. Off: GH_PIER4_FERRIS=0. The hidden Act 3 copper
-# Ferris on MiddlePier is not moved or changed.
+# No booths, no game logic. Off: GH_PIER4_FERRIS=0. Pier 4 is the only
+# Ferris (CEC 2 Dec 2026, 7:54 AM PT).
 const PIER4_THEAD_W := 18.0
 const PIER4_THEAD_D := 12.0
 const PIER4_THEAD_X0 := 6.5
@@ -486,7 +486,7 @@ func _anchors_pier3() -> void:
 func _anchors_pier4() -> void:
 	# Leisure by day, eerie at night. New E1 deck. FerrisSlot / TicketBooth stay
 	# as dressing markers on this deck; the live 18 m wheel sits on the T-head
-	# when GH_PIER4_FERRIS is on. The Act 3 MiddlePier carnival is unchanged.
+	# when GH_PIER4_FERRIS is on. Pier 4 is the only wheel (CEC 2 Dec 2026).
 	var a := _anchor_group("Pier4_Anchors")
 	var A := PIER4_A
 	var B := PIER4_B

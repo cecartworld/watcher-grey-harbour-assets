@@ -21,9 +21,10 @@ func _run() -> void:
 	var tax_node: Node = w.main.get_node_or_null("BureauTax")
 	if tax_node: tax_node.set_process(false)
 	var hooks_src := FileAccess.get_file_as_string("res://game/npc/npc_hooks.gd")
-	for layer in ["GHBoothHelpline.attach", "GHLookout.attach", "GHLookoutForest.attach", "GHStairRepair.attach", "GHHaltDepot.attach", "GHCaveFoliage.attach", "GHLens.attach", "GHCoinTelescope.attach", "GHCrate.attach", "GHLiefStand.attach", "GHLibraryLoop.attach", "GHOldManCover.attach", "GHCliffFoliage.attach", "GHThicketIvy.attach", "GHCliffWindows.attach", "GHPropDressing.attach", "GHPolyforkDressing.attach", "GHPolyforkExtras.attach", "GHWildlifeDressing.attach", "GHPierShells.attach", "GHGordoEmporium.attach", "GHPeninsulaExtension.attach", "GHTroupeCamp.attach", "GHFinkmanBeach.attach", "GHOldTobiasBench.attach", "GHIngridPlaza.attach", "GHWorldDetail.attach", "GHCarnivalPier.attach", "GHAlleyMood.attach", "GHBillboardRadio.attach", "GHBenchCorner.attach"]:
+	for layer in ["GHBoothHelpline.attach", "GHLookout.attach", "GHLookoutForest.attach", "GHStairRepair.attach", "GHHaltDepot.attach", "GHCaveFoliage.attach", "GHLens.attach", "GHCoinTelescope.attach", "GHCrate.attach", "GHLiefStand.attach", "GHLibraryLoop.attach", "GHOldManCover.attach", "GHCliffFoliage.attach", "GHThicketIvy.attach", "GHCliffWindows.attach", "GHPropDressing.attach", "GHPolyforkDressing.attach", "GHPolyforkExtras.attach", "GHWildlifeDressing.attach", "GHPierShells.attach", "GHGordoEmporium.attach", "GHPeninsulaExtension.attach", "GHTroupeCamp.attach", "GHFinkmanBeach.attach", "GHOldTobiasBench.attach", "GHIngridPlaza.attach", "GHWorldDetail.attach", "GHCarnivalPlay.attach", "GHAlleyMood.attach", "GHBillboardRadio.attach", "GHBenchCorner.attach"]:
 		ok(hooks_src.contains(layer), "npc_hooks still attaches " + layer)
-	ok(hooks_src.find("GHWorldDetail.attach") < hooks_src.find("GHCarnivalPier.attach") and hooks_src.find("GHCarnivalPier.attach") < hooks_src.find("GHAlleyMood.attach"), "carnival hook order unchanged")
+	ok(not hooks_src.contains("GHCarnivalPier"), "npc_hooks no longer mentions GHCarnivalPier")
+	ok(hooks_src.find("GHWorldDetail.attach") < hooks_src.find("GHCarnivalPlay.attach") and hooks_src.find("GHCarnivalPlay.attach") < hooks_src.find("GHAlleyMood.attach"), "CarnivalPlay still sits between WorldDetail and AlleyMood")
 	ok(GHHaltDepot.LOOKS["halt_board"].contains("Later"), "Halt board still chalks Later")
 	ok(not FileAccess.get_file_as_string("res://game/layout/halt_depot.gd").contains("RETURN WHEN READY"), "Halt source left alone")
 	# ---- photos + crate (hidden until Act 3)
@@ -103,15 +104,22 @@ func _run() -> void:
 	w.place_player(centre)
 	var live := tax.step(GHBureauTax.WARN_S)
 	ok(live.kind == "warn" and live.took == 0, "live apron step warns the Watcher once")
-	# ---- Pier 4 ride; MiddlePier wheel switched off; no stall prizes
-	var pier := w.main.get_node_or_null("CarnivalPier") as GHCarnivalPier
+	# ---- Pier 4 is the only wheel; MiddlePier CarnivalPier is gone (CEC 2 Dec 2026, 7:54 AM PT)
+	ok(w.main.get_node_or_null("CarnivalPier") == null, "no CarnivalPier / MiddlePier wheel node after layout + GHNpcHooks.attach")
 	var play := w.main.get_node_or_null("CarnivalPlay") as GHCarnivalPlay
 	var ferris := w.main.find_child("Pier4Ferris", true, false) as Node3D
 	var top := ferris.get_node_or_null("Pier4_FerrisTop_Camera") as Marker3D if ferris else null
-	ok(pier != null and not pier.visible and not pier.active, "MiddlePier wheel node stays, switched off")
-	ok(pier.find_children("Hook_*", "Area3D", true, false).is_empty(), "no prize hotspots on the MiddlePier stalls")
+	var wheels: Array = w.main.find_children("Pier4Ferris", "Node3D", true, false)
+	var named_wheels: Array = w.main.find_children("FerrisWheel", "Node3D", true, false)
+	ok(wheels.size() == 1 and named_wheels.size() == 1, "exactly one Ferris wheel exists (Pier4Ferris=%d FerrisWheel=%d)" % [wheels.size(), named_wheels.size()])
 	ok(play != null and ferris != null and top != null, "Pier 4 wheel and top camera are present")
 	ok(GHPier4Ferris.HUB.is_equal_approx(Vector3(15.5, 11.0, -16.0)), "hub is (15.5, 11, -16)")
+	ok(is_equal_approx(GHPier4Ferris.RADIUS, 9.0), "radius is 9")
+	# The builder parents the wheel at the hub; accept either the node origin or a child at the hub.
+	var hub_ok := ferris.global_position.distance_to(GHPier4Ferris.HUB) < 0.25
+	if not hub_ok and named_wheels.size() == 1:
+		hub_ok = (named_wheels[0] as Node3D).global_position.distance_to(GHPier4Ferris.HUB) < 0.25
+	ok(hub_ok, "the one wheel sits on the Pier 4 T-head hub")
 	ok(top.global_position.distance_to(GHPier4Ferris.HUB + Vector3(0, GHPier4Ferris.RADIUS, 0)) < 0.05, "view is Pier4_FerrisTop_Camera")
 	play.set_process(false)
 	GHLens.time_scale = 50.0
@@ -126,6 +134,20 @@ func _run() -> void:
 	ok(aim.is_equal_approx(play.look_target()), "the ride uses look_target()")
 	ok(is_equal_approx(aim.x, spot.global_position.x) and is_equal_approx(aim.z, spot.global_position.z), "aim keeps the SaucerSpot xz")
 	ok(aim.y > 3.0 and aim.y < 5.0 and is_equal_approx(aim.y, spot.global_position.y + GHCarnivalPlay.DOME_CROWN_DY), "dome crown y is SaucerSpot plus DOME_CROWN_DY (%.2f)" % aim.y)
+	var dir: Vector3 = (aim - top.global_position).normalized()
+	var live_eye: Vector3 = top.global_position + dir * 3.0
+	var expect_eye := Vector3(13.40, 19.82, -18.13)
+	ok(live_eye.distance_to(expect_eye) < 0.05, "live look eye is ~ (13.40, 19.82, -18.13) (got %.2f, %.2f, %.2f)" % [live_eye.x, live_eye.y, live_eye.z])
+	var mid_body: Vector3 = Vector3(spot.global_position.x, spot.global_position.y + 0.38 * GHPeninsulaExtension.SAUCER_H, spot.global_position.z)
+	var crown: Vector3 = aim
+	var space: PhysicsDirectSpaceState3D = w.main.get_world_3d().direct_space_state
+	var mid_hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(live_eye, mid_body, 1))
+	var crown_hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(live_eye, crown, 1))
+	var mid_clear: bool = mid_hit.is_empty() or live_eye.distance_to(mid_hit.position) > live_eye.distance_to(mid_body) - 0.6
+	var crown_clear: bool = crown_hit.is_empty() or live_eye.distance_to(crown_hit.position) > live_eye.distance_to(crown) - 0.6
+	ok(mid_clear, "centre mid-body ray from live eye is clear (hit=%s)" % [mid_hit.get("position", "none")])
+	ok(crown_clear, "centre crown ray from live eye is clear (hit=%s)" % [crown_hit.get("position", "none")])
+	print("LIVE_EYE ", live_eye, " AIM ", crown, " MID_BODY ", mid_body, " mid_hit=", mid_hit, " crown_hit=", crown_hit)
 	var ride_text := " ".join(free_ride.lines).to_lower()
 	ok(not ride_text.contains("saucer") and not ride_text.contains("disc"), "no saucer is built into the ride")
 	ok(GHJournal.has_entry("ferris_saucer_spot") and GHJournal.has_entry("ferris_unseen_seat"), "top of the wheel inks the hollow and the unseen seat")

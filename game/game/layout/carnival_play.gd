@@ -1,6 +1,7 @@
 class_name GHCarnivalPlay
 extends Node
-## PROPOSED (CEC 19 Nov). The Act 3 ride is the Pier 4 wheel, not the MiddlePier one.
+## PROPOSED (CEC 19 Nov). The Act 3 ride is the Pier 4 wheel, the only Ferris
+## (MiddlePier wheel removed, CEC 2 Dec 2026, 7:54 AM PT).
 ## First look from Pier4_FerrisTop_Camera is free; later looks cost 1 Groten.
 ## The look aims at SaucerSpot plus DOME_CROWN_DY (the dome crown, y about 4).
 ## No saucer mesh is built here. The Revenant is a weight in the next seat.

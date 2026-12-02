@@ -169,8 +169,8 @@ func _run() -> void:
 		ok(GHPierShells.dist_to_peninsula(p) + 0.05 >= pen_min, "T-head point %s not closer to the peninsula than existing (%.1f >= %.1f)" % [p, GHPierShells.dist_to_peninsula(p), pen_min])
 		ok(GHPierShells.dist_to_rig(p) + 0.05 >= rig_min, "T-head point %s not closer to the Sealab rig than existing (%.1f >= %.1f)" % [p, GHPierShells.dist_to_rig(p), rig_min])
 		ok(not GHPierShells.in_stage_keepout(p), "T-head point %s is outside the Eighth Channel keep-out" % p)
-	# Hidden Act 3 carnival on MiddlePier is not spawned or moved by this layer
-	ok(w.main.get_node_or_null("CarnivalPier") == null, "Act 3 CarnivalPier on MiddlePier is not spawned by the shell layer")
+	# MiddlePier CarnivalPier / wheel is not spawned or moved by this layer
+	ok(w.main.get_node_or_null("CarnivalPier") == null, "no MiddlePier CarnivalPier is spawned by the shell layer")
 
 	# Inspira: StorkLanding, P2.120 (Minstrels / BarrelOrgan) and P2.45 (EvidencePolaroid)
 	# stay reachable. The T-head must not cover or block those anchors.
