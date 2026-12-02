@@ -32,7 +32,11 @@ func _run() -> void:
 	for i in 20: await physics_frame
 	world.main.day_night.set_period("noon", true)
 	for i in 12: await process_frame
-	var ship := world.main.get_node("PropDressing/Prop_small_ship") as Node3D
+	var ship := world.main.get_node_or_null("PropDressing/Prop_small_ship") as Node3D
+	if ship == null:
+		print("SMALL_SHIP retired; the canoe is preview_sea_scorpions_fisherman.gd")
+		quit()
+		return
 	var ab := _aabb(ship)
 	var c := ab.get_center()
 	var gap := -13.5 - (ab.position.x + ab.size.x)

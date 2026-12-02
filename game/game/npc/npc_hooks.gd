@@ -123,7 +123,7 @@ static func attach(world: Node3D) -> Array:
 	GHThicketIvy.attach(world)    # CEC 22 Oct: dense wood behind the stilt house + ivy up the cliff face (MultiMesh)
 	GHCliffWindows.attach(world)  # CEC 22 Oct: windows on cliff-facing backs/sides, dim lamplight at night (MultiMesh decals)
 	GHPropDressing.attach(world)  # CEC 22 Oct: the 39 free shortlist props (MultiMesh, no shadows, keep-out zones; typewriters hidden)
-	GHSeaScorpionsFisherman.attach(world)  # CEC 20 Nov: Sea Scorpions fisherman on the barrel ship (visual only, no puzzle)
+	GHSeaScorpionsFisherman.attach(world)  # CEC 2 Dec: Sea Scorpions fisherman seated in the canoe (visual only, no puzzle)
 	GHPolyforkDressing.attach(world)   # CEC 2 Nov t283u: Polyfork placeholders (sloop, Selkie cave facade, band stage, boardwalk extras), original colours
 	GHPolyforkExtras.attach(world)     # background walkers + Times boxes; new layer only, stage and landscape untouched
 	GHWildlifeDressing.attach(world)   # CEC 2026-11-10: Polyfork wildlife batch 1, props only, own layer
