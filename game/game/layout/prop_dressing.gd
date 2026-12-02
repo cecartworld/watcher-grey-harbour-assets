@@ -27,12 +27,9 @@ const PROPS := {
 	"rowboat_small": ["k_boat-row-small.glb", [[3.6, -9.0, 0.0], [36.2, 21.4, 120.0]], 0.8, "pier", {"y": WATER - 0.15}],
 	"rowboat_large": ["k_boat-row-large.glb", [[-3.8, -18.0, 180.0]], 1.0, "pier", {"y": WATER - 0.2}],
 	"mast_ropes": ["k_mast-ropes.glb", [[-3.8, -18.0, 180.0]], 4.0, "pier", {"y": WATER + 0.1}],
-	# CEC t226u slid it off MiddlePier (the hull at (-16, -6) cut the deck). CEC t232u pulls it back
-	# toward that pier: nearest point stays ~0.7 m west of the rail (outer face x -13.5) and the north
-	# end stays seaward of the boardwalk (z -0.6). q_small_ship_sailed.glb is the same Quaternius hull
-	# with the under-keel cable lifted level (that low point was the mesh bottom, so the bow sat in the
-	# water) and two Kenney sails hung side-on on the mast. Height keeps the old horizontal scale.
-	"small_ship": ["q_small_ship_sailed.glb", [[-21.39, -10.0, 60.0]], 3.95, "pier", {"y": WATER - 0.15}],
+	# CEC 2 Dec 2026: the barrel ship is no longer dressed. The Sea Scorpions canoe
+	# (GHSeaScorpionsFisherman) sits on the old small_ship anchor (-21.39, -10, yaw 60).
+	# q_small_ship_sailed.glb stays in this folder; it is not spawned.
 	"ocean_buoy": ["ph_ocean_buoy.glb", [[9.0, -22.0, 0.0], [-12.0, -36.0, 0.0]], 1.6, "pier", {"y": WATER - 0.5}],
 	"nav_beacon": ["polyfork/nav-beacon-1211c9.glb", [[7.0, -46.0, 0.0]], 3.2, "pier", {"y": WATER - 0.6}],
 	# ---- market / plaza / Bureau / Times
