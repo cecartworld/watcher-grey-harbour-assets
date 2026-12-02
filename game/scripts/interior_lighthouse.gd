@@ -2,8 +2,10 @@ extends "res://scripts/interior_room.gd"
 ## Keeper's quarters inside the lighthouse (CEC t361u). The GLB is the existing concept model
 ## (godot-pier/assets/lighthouse/lighthouse_interior.glb): door gap on Godot +Z, 64-tread spiral,
 ## glazed lamp room. This script only adds walk collision, a light, and a stair look spot.
-## Known concept gaps are left as built: no hatch in the lamp-room floor, the bed stays tucked
-## behind the stair foot, the logbook stays where the build script put it.
+## Known concept gaps left as built: no hatch in the lamp-room floor, the bed stays tucked
+## behind the stair foot. CEC t362u places the desk chair and the logbook at runtime
+## (the GLB is not edited): the chair's back faces the +Z door and its seat faces the desk,
+## and the logbook sits on the desktop.
 ## The spiral is not a walk. Each tread is a 0.36 m board on a turning run; the shop step-up
 ## (0.42 m, straight probes) cannot climb that without a new stair rig. StairLook is the spot.
 
@@ -42,6 +44,104 @@ func _room_ready() -> void:
 	_collision()
 	_light()
 	_stair_look()
+	_place_keeper_furniture()
+
+
+## Runtime only. The imported GLB keeps the build-script transforms.
+func _place_keeper_furniture() -> void:
+	var room := get_node_or_null("Room") as Node3D
+	if room == null:
+		return
+	var desks: Array[MeshInstance3D] = []
+	for n in room.find_children("*", "MeshInstance3D", true, false):
+		var low := String(n.name).to_lower()
+		if low.contains("desk") and not low.contains("chair"):
+			desks.append(n)
+	var back_mi := room.find_child("LH_Int_chairDesk", true, false) as MeshInstance3D
+	if back_mi != null:
+		var chair_root := back_mi.get_parent() as Node3D
+		if chair_root == null:
+			chair_root = back_mi
+		var facing := _back_dir(back_mi)
+		var yaw := atan2(facing.x, facing.z)
+		chair_root.rotate_y(-yaw)
+		var desk_ab := _union_aabb(desks)
+		var chair_parts: Array[MeshInstance3D] = []
+		if chair_root is MeshInstance3D:
+			chair_parts.append(chair_root)
+		for c in chair_root.find_children("*", "MeshInstance3D", true, false):
+			chair_parts.append(c)
+		var chair_ab := _union_aabb(chair_parts)
+		if desk_ab.size.length() > 0.01 and chair_ab.size.length() > 0.01:
+			var dx := desk_ab.get_center().x - chair_ab.get_center().x
+			var dz := (desk_ab.position.z + desk_ab.size.z + 0.05) - chair_ab.position.z
+			chair_root.global_position += Vector3(dx, 0.0, dz)
+	var top := _desktop(desks)
+	var log := room.find_child("LH_Int_Logbook", true, false) as MeshInstance3D
+	var pages := room.find_child("LH_Int_LogbookPages", true, false) as MeshInstance3D
+	if log != null and top.y > 0.05:
+		var log_ab := log.global_transform * log.get_aabb()
+		var delta := Vector3(top.x - log_ab.get_center().x, (top.y + 0.006) - log_ab.position.y, top.z - log_ab.get_center().z)
+		log.global_position += delta
+		if pages != null:
+			pages.global_position += delta
+
+
+func _back_dir(mi: MeshInstance3D) -> Vector3:
+	var xf := mi.global_transform
+	var verts: PackedVector3Array = mi.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var ymin := INF
+	var ymax := -INF
+	for v in verts:
+		var p: Vector3 = xf * v
+		ymin = minf(ymin, p.y)
+		ymax = maxf(ymax, p.y)
+	var mid := (ymin + ymax) * 0.5
+	var seat := Vector3.ZERO
+	var back := Vector3.ZERO
+	var ns := 0
+	var nb := 0
+	for v in verts:
+		var p: Vector3 = xf * v
+		if p.y >= mid:
+			back += p
+			nb += 1
+		else:
+			seat += p
+			ns += 1
+	if ns == 0 or nb == 0:
+		return Vector3(0, 0, -1)
+	var d := back / float(nb) - seat / float(ns)
+	d.y = 0.0
+	if d.length() < 0.001:
+		return Vector3(0, 0, -1)
+	return d.normalized()
+
+
+func _union_aabb(nodes: Array) -> AABB:
+	var u := AABB()
+	var any := false
+	for n in nodes:
+		if not (n is MeshInstance3D):
+			continue
+		var mi := n as MeshInstance3D
+		var ab: AABB = mi.global_transform * mi.get_aabb()
+		if not any:
+			u = ab
+			any = true
+		else:
+			u = u.merge(ab)
+	return u
+
+
+## y is the desk's highest surface. xz stays on that top, toward the door side so the
+## entered camera can see it past the chair.
+func _desktop(desks: Array[MeshInstance3D]) -> Vector3:
+	var foot := _union_aabb(desks)
+	if foot.size.y < 0.05:
+		return Vector3.ZERO
+	var top_y := foot.position.y + foot.size.y
+	return Vector3(lerpf(foot.position.x, foot.position.x + foot.size.x, 0.62), top_y, lerpf(foot.position.z, foot.position.z + foot.size.z, 0.62))
 
 
 func set_exterior_spawn(p: Vector3) -> void:

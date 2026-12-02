@@ -58,7 +58,24 @@ func _run() -> void:
 	var cut := layer.get_node_or_null("LighthouseDoorCut") as MeshInstance3D
 	ok(cut != null and cut.visible and cut.mesh != null and cut.mesh != kept_mesh, "door opening is a separate mesh")
 	ok(int(layer.get_meta("door_tris_removed", 0)) > 0, "door opening cuts the tower skin (%d tris)" % int(layer.get_meta("door_tris_removed", 0)))
-	ok(layer.get_node_or_null("LighthouseDoorFrame") != null, "door frame added on the tower")
+	ok(layer.get_node_or_null("LighthouseDoorFrame") != null, "timber door casing on the tower")
+	if cut == null or cut.mesh == null:
+		_finish()
+		return
+	var cut_arr: Array = cut.mesh.surface_get_arrays(0)
+	var cut_v: PackedVector3Array = cut_arr[Mesh.ARRAY_VERTEX]
+	var cut_c: PackedColorArray = cut_arr[Mesh.ARRAY_COLOR]
+	var cut_t: PackedFloat32Array = cut_arr[Mesh.ARRAY_TANGENT]
+	ok(cut_c.size() == cut_v.size() and cut_c.size() > 0, "cut keeps the stone vertex colours")
+	ok(cut_t.size() == cut_v.size() * 4, "cut keeps tangents")
+	if cut_c.size() > 0:
+		ok(absf(cut_c[0].r - 0.349) < 0.02 and absf(cut_c[0].g - 0.349) < 0.02 and absf(cut_c[0].b - 0.341) < 0.02, "cut stone colour matches GH_LHTower (%.3f, %.3f, %.3f)" % [cut_c[0].r, cut_c[0].g, cut_c[0].b])
+	var stone := cut.get_active_material(0) as StandardMaterial3D
+	ok(stone != null and stone.vertex_color_use_as_albedo and stone.albedo_texture == null, "cut uses the vertex-colour stone material")
+	var opening: Vector2 = layer.get_meta("door_opening_m", Vector2.ZERO)
+	ok(opening.x > 0.7 and opening.x < 1.15 and opening.y > 1.85 and opening.y < 2.25, "opening is a person-sized door (%.2f x %.2f)" % [opening.x, opening.y])
+	ok(layer.find_child("LighthouseDoorLeaf", true, false) != null, "timber door leaf")
+	ok(layer.find_child("LighthouseDoorMouth", true, false) == null, "no black void panel")
 
 	var spot := w.main.find_child("SaucerSpot", true, false) as Node3D
 	ok(spot != null and spot.global_position.distance_to(Vector3(-176.0, 1.55, -210.4)) < 0.05, "SaucerSpot stayed at (-176, 1.55, -210.4)")
@@ -106,6 +123,26 @@ func _run() -> void:
 	var stair := room.find_child("StairLook", true, false) as GHHotspot
 	ok(stair != null and stair.look_text.length() > 8, "spiral stair is a look hotspot")
 	ok(room.find_child("StairWalk", true, false) == null, "stair is not a new walk system")
+	var desk_ab := _furn_aabb(room, "desk")
+	var chair_mi := room.find_child("LH_Int_chairDesk", true, false) as MeshInstance3D
+	ok(chair_mi != null, "desk chair mesh is present")
+	if chair_mi != null and desk_ab.size.length() > 0.1:
+		var back_dir := _chair_back(chair_mi)
+		ok(back_dir.dot(Vector3(0, 0, 1)) > 0.8, "chair back faces the +Z door (%.2f, %.2f, %.2f)" % [back_dir.x, back_dir.y, back_dir.z])
+		var chair_ab := _node_aabb(chair_mi.get_parent() if chair_mi.get_parent() != room else chair_mi)
+		var to_desk := desk_ab.get_center() - chair_ab.get_center()
+		to_desk.y = 0.0
+		var seat := -back_dir
+		ok(to_desk.length() > 0.05 and seat.dot(to_desk.normalized()) > 0.5, "chair seat faces the desk")
+		ok(chair_ab.get_center().z > desk_ab.get_center().z, "chair stands on the door side of the desk")
+	var log_mi := room.find_child("LH_Int_Logbook", true, false) as MeshInstance3D
+	ok(log_mi != null, "logbook mesh is present")
+	if log_mi != null and desk_ab.size.length() > 0.1:
+		var log_ab: AABB = log_mi.global_transform * log_mi.get_aabb()
+		var desk_top := desk_ab.position.y + desk_ab.size.y
+		ok(log_ab.position.y > 0.60 and log_ab.position.y <= desk_top + 0.03, "logbook sits on the desk top (bottom %.3f, desk %.3f)" % [log_ab.position.y, desk_top])
+		ok(log_ab.get_center().x > desk_ab.position.x + 0.05 and log_ab.get_center().x < desk_ab.position.x + desk_ab.size.x - 0.05, "logbook is on the desktop, not beside it (x)")
+		ok(log_ab.get_center().z > desk_ab.position.z + 0.05 and log_ab.get_center().z < desk_ab.position.z + desk_ab.size.z - 0.05, "logbook is on the desktop, not beside it (z)")
 
 	# Ground floor: the demo walks by target, the same path a click uses. -Z is into the room.
 	var y0: float = (w.player as Node3D).global_position.y
@@ -135,6 +172,68 @@ func _run() -> void:
 		ok(back.y > 1.0 and back.y < 12.0, "exit stands on the mound (y %.2f)" % back.y)
 		ok(w.main.get("indoors_lock") == false, "town unlocked after exit")
 	_finish()
+
+func _furn_aabb(room: Node, key: String) -> AABB:
+	var u := AABB()
+	var any := false
+	for n in room.find_children("*", "MeshInstance3D", true, false):
+		var low := String(n.name).to_lower()
+		if not low.contains(key) or low.contains("chair"):
+			continue
+		var mi := n as MeshInstance3D
+		var ab: AABB = mi.global_transform * mi.get_aabb()
+		if not any:
+			u = ab
+			any = true
+		else:
+			u = u.merge(ab)
+	return u
+
+func _node_aabb(n: Node) -> AABB:
+	var u := AABB()
+	var any := false
+	var nodes: Array = [n]
+	if n is Node:
+		nodes.append_array(n.find_children("*", "MeshInstance3D", true, false))
+	for c in nodes:
+		if not (c is MeshInstance3D):
+			continue
+		var mi := c as MeshInstance3D
+		var ab: AABB = mi.global_transform * mi.get_aabb()
+		if not any:
+			u = ab
+			any = true
+		else:
+			u = u.merge(ab)
+	return u
+
+func _chair_back(mi: MeshInstance3D) -> Vector3:
+	var xf := mi.global_transform
+	var verts: PackedVector3Array = mi.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var ymin := INF
+	var ymax := -INF
+	for v in verts:
+		var p: Vector3 = xf * v
+		ymin = minf(ymin, p.y)
+		ymax = maxf(ymax, p.y)
+	var mid := (ymin + ymax) * 0.5
+	var seat := Vector3.ZERO
+	var back := Vector3.ZERO
+	var ns := 0
+	var nb := 0
+	for v in verts:
+		var p: Vector3 = xf * v
+		if p.y >= mid:
+			back += p
+			nb += 1
+		else:
+			seat += p
+			ns += 1
+	if ns == 0 or nb == 0:
+		return Vector3.ZERO
+	var d := back / float(nb) - seat / float(ns)
+	d.y = 0.0
+	return d.normalized() if d.length() > 0.001 else Vector3.ZERO
 
 func _finish() -> void:
 	print("RESULT: %s" % ("PASS" if fails == 0 else "FAIL (%d)" % fails))

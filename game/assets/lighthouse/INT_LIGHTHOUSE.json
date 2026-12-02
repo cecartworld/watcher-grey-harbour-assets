@@ -6,7 +6,7 @@
   "known_gaps": [
     "No hatch cut in the lamp-room floor.",
     "The bed is tucked behind the stair foot.",
-    "The logbook may sit below the scaled desk top.",
+    "The logbook is moved onto the desktop at runtime (t362u). The GLB is unchanged.",
     "The spiral stair is a look hotspot. It is not a walk."
   ],
   "empties": {
