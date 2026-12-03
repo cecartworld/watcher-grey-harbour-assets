@@ -352,7 +352,8 @@ func _pier4_thead(main: Node3D) -> void:
 	floor.shape = fs
 	floor.position = mid + Vector3(0, -0.15, 0.075)
 	body.add_child(floor)
-	# Outer rails: west, east, seaward. No landward rail (join with Pier 4).
+	# Outer collision rails: west, east, seaward. The landward side stays open at the
+	# stem; the two flanks beside that opening get their own rail below.
 	for rail in [
 		[Vector3(PIER4_THEAD_X0, DECK + 0.6, mid.z), Vector3(0.1, 1.2, PIER4_THEAD_D)],
 		[Vector3(PIER4_THEAD_X1, DECK + 0.6, mid.z), Vector3(0.1, 1.2, PIER4_THEAD_D)],
@@ -364,6 +365,8 @@ func _pier4_thead(main: Node3D) -> void:
 		cs.shape = bx
 		cs.position = rail[0]
 		body.add_child(cs)
+	_clip_thead_piles(root)
+	_pier4_thead_rail(root, body)
 
 
 func _clone_pier_visual(parent: Node3D, nm: String, a: Vector3, b: Vector3) -> void:
@@ -388,6 +391,204 @@ func _clone_pier_visual(parent: Node3D, nm: String, a: Vector3, b: Vector3) -> v
 		var xf := Transform3D(Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3(1, 1, s)), Vector3(mid.x, DECK, mid.z)) \
 				* Transform3D(Basis.IDENTITY, Vector3(0, 0, 15.0))
 		mi.global_transform = xf * src.global_transform
+
+
+## Cut every T-head GH_PierPosts clone off at the deck. The above-deck uprights go;
+## the piles from the water up to y 0 stay. The shared harbour mesh is not edited.
+func _clip_thead_piles(root: Node3D) -> void:
+	for child in root.get_children():
+		if child is MeshInstance3D and String(child.name).ends_with("PierPosts"):
+			_clip_post_tops(child as MeshInstance3D)
+
+
+func _clip_post_tops(mi: MeshInstance3D) -> void:
+	var mesh := mi.mesh
+	if mesh == null or mesh.get_surface_count() == 0:
+		return
+	var arrays: Array = mesh.surface_get_arrays(0)
+	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	if verts.is_empty():
+		return
+	var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	var indexed := not idx.is_empty()
+	var n := idx.size() if indexed else verts.size()
+	var clipped := PackedVector3Array()
+	clipped.resize(verts.size())
+	for i in verts.size():
+		var v := verts[i]
+		if v.y > 0.0:
+			v.y = 0.0
+		clipped[i] = v
+	var keep := PackedInt32Array()
+	var t := 0
+	while t + 2 < n:
+		var ia: int = idx[t] if indexed else t
+		var ib: int = idx[t + 1] if indexed else t + 1
+		var ic: int = idx[t + 2] if indexed else t + 2
+		# Drop the cap that sat on top of each upright. Sides now end at the deck.
+		if verts[ia].y > 0.15 and verts[ib].y > 0.15 and verts[ic].y > 0.15:
+			t += 3
+			continue
+		keep.append(ia)
+		keep.append(ib)
+		keep.append(ic)
+		t += 3
+	arrays[Mesh.ARRAY_VERTEX] = clipped
+	arrays[Mesh.ARRAY_INDEX] = keep
+	var rebuilt := ArrayMesh.new()
+	rebuilt.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var mat := mesh.surface_get_material(0)
+	if mat:
+		rebuilt.surface_set_material(0, mat)
+	mi.mesh = rebuilt
+
+
+## Weathered timber in the same dark ink family as GH_PierPosts vertex colour,
+## and a murky tan-grey hemp for the rope.
+const RAIL_POST_H := 1.05
+const RAIL_POST_T := 0.16
+const RAIL_SPACING := 1.75
+const RAIL_WOOD := Color(0.055, 0.048, 0.042)
+const RAIL_ROPE := Color(0.34, 0.30, 0.24)
+const RAIL_SAG := 0.18
+const RAIL_TIE := 0.88
+
+
+## Posts around the T-head rim, rope between neighbours, and an opening where the
+## Pier 4 stem comes aboard. Anything the wheel would hit is left out.
+func _pier4_thead_rail(root: Node3D, body: StaticBody3D) -> void:
+	var rail := Node3D.new()
+	rail.name = "Pier4TheadRail"
+	root.add_child(rail)
+	var wood := StandardMaterial3D.new()
+	wood.albedo_color = RAIL_WOOD
+	wood.roughness = 0.9
+	var rope_mat := StandardMaterial3D.new()
+	rope_mat.albedo_color = RAIL_ROPE
+	rope_mat.roughness = 0.96
+	var gap0 := PIER4_GAP_X.x
+	var gap1 := PIER4_GAP_X.y
+	var x0 := PIER4_THEAD_X0
+	var x1 := PIER4_THEAD_X1
+	var z0 := PIER4_THEAD_Z0
+	var z1 := PIER4_THEAD_Z1
+	var edges: Array = [
+		[Vector3(x0, DECK, z0), Vector3(x0, DECK, z1)],
+		[Vector3(x0, DECK, z0), Vector3(x1, DECK, z0)],
+		[Vector3(x1, DECK, z0), Vector3(x1, DECK, z1)],
+		[Vector3(x0, DECK, z1), Vector3(gap0, DECK, z1)],
+		[Vector3(gap1, DECK, z1), Vector3(x1, DECK, z1)],
+	]
+	var placed: Array[Vector3] = []
+	var spans: Array = []
+	var post_mesh := BoxMesh.new()
+	post_mesh.size = Vector3(RAIL_POST_T, RAIL_POST_H, RAIL_POST_T)
+	for edge in edges:
+		var pts: Array = _rail_points(edge[0], edge[1], RAIL_SPACING)
+		var kept: Array[Vector3] = []
+		for p in pts:
+			var at: Vector3 = p
+			if _rail_near(placed, at):
+				kept.append(at)
+				continue
+			var box := AABB(at + Vector3(-RAIL_POST_T * 0.5, 0.0, -RAIL_POST_T * 0.5), Vector3(RAIL_POST_T, RAIL_POST_H, RAIL_POST_T))
+			if GHPier4Ferris.post_conflict(box) != "":
+				continue
+			var mi := MeshInstance3D.new()
+			mi.name = "RailPost"
+			mi.mesh = post_mesh
+			mi.material_override = wood
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			rail.add_child(mi)
+			mi.position = at + Vector3(0.0, RAIL_POST_H * 0.5, 0.0)
+			placed.append(at)
+			kept.append(at)
+		for i in range(kept.size() - 1):
+			var a: Vector3 = kept[i]
+			var b: Vector3 = kept[i + 1]
+			if a.distance_to(b) < 0.2 or a.distance_to(b) > 2.15:
+				continue
+			var rope_box := AABB(
+				Vector3(minf(a.x, b.x) - 0.05, RAIL_POST_H * RAIL_TIE - RAIL_SAG - 0.04, minf(a.z, b.z) - 0.05),
+				Vector3(absf(a.x - b.x) + 0.1, RAIL_SAG + 0.12, absf(a.z - b.z) + 0.1))
+			if GHPier4Ferris.post_conflict(rope_box) != "":
+				continue
+			_rail_rope(rail, a, b, rope_mat)
+			spans.append([a, b])
+	# Landward flanks only. West, east and seaward already have collision rails.
+	for flank in [[x0, gap0], [gap1, x1]]:
+		var cs := CollisionShape3D.new()
+		var bx := BoxShape3D.new()
+		bx.size = Vector3(flank[1] - flank[0], 1.05, 0.12)
+		cs.shape = bx
+		cs.position = Vector3((flank[0] + flank[1]) * 0.5, DECK + 0.52, z1)
+		body.add_child(cs)
+	rail.set_meta("posts", placed)
+	rail.set_meta("spans", spans)
+	rail.set_meta("gap_x", PIER4_GAP_X)
+
+
+func _rail_near(placed: Array[Vector3], p: Vector3) -> bool:
+	for q in placed:
+		if q.distance_to(p) < 0.25:
+			return true
+	return false
+
+
+func _rail_points(a: Vector3, b: Vector3, target: float) -> Array:
+	var length := a.distance_to(b)
+	if length < 0.4:
+		return [a, b]
+	var intervals := maxi(1, int(round(length / target)))
+	var step := length / float(intervals)
+	while step > 2.0:
+		intervals += 1
+		step = length / float(intervals)
+	while step < 1.5 and intervals > 1:
+		intervals -= 1
+		step = length / float(intervals)
+	var pts: Array = []
+	for i in intervals + 1:
+		pts.append(a.lerp(b, float(i) / float(intervals)))
+	return pts
+
+
+func _rail_rope(parent: Node3D, a: Vector3, b: Vector3, mat: Material) -> void:
+	var tie_y := RAIL_POST_H * RAIL_TIE
+	var from := a + Vector3(0.0, tie_y, 0.0)
+	var to := b + Vector3(0.0, tie_y, 0.0)
+	var segs := 4
+	var prev := from
+	for i in segs:
+		var t := float(i + 1) / float(segs)
+		var p := from.lerp(to, t)
+		# Parabola, zero at the posts and deepest at mid-span.
+		p.y -= RAIL_SAG * 4.0 * t * (1.0 - t)
+		_rail_segment(parent, prev, p, mat)
+		prev = p
+
+
+func _rail_segment(parent: Node3D, a: Vector3, b: Vector3, mat: Material) -> void:
+	var d := b - a
+	var length := d.length()
+	if length < 0.02:
+		return
+	var mi := MeshInstance3D.new()
+	mi.name = "RailRope"
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 0.018
+	cyl.bottom_radius = 0.018
+	cyl.height = length
+	cyl.radial_segments = 5
+	mi.mesh = cyl
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(mi)
+	mi.position = (a + b) * 0.5
+	var up := d / length
+	var side := up.cross(Vector3.FORWARD if absf(up.z) < 0.9 else Vector3.RIGHT).normalized()
+	var fwd := side.cross(up).normalized()
+	mi.transform = Transform3D(Basis(side, up, fwd), mi.position)
 
 
 func _open_boardwalk_crossing(main: Node3D) -> void:

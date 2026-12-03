@@ -187,16 +187,40 @@ func _run() -> void:
 	var harbour := w.main.get_node("Harbour") as Node
 	var src_posts := harbour.find_child("GH_PierPosts", true, false) as MeshInstance3D
 	var src_deck := harbour.find_child("GH_PierDeck", true, false) as MeshInstance3D
-	var strip0 := deck.get_node("Strip0_PierPosts") as MeshInstance3D
-	var strip2 := deck.get_node("Strip2_PierPosts") as MeshInstance3D
 	ok((deck.get_node("Strip0_PierDeck") as MeshInstance3D).mesh == src_deck.mesh, "T-head deck planks are the shared pier mesh")
-	ok(strip0.mesh == src_posts.mesh, "posts outside the wheel stay on the shared pier mesh")
-	ok(strip2.mesh != src_posts.mesh, "posts under the wheel are a filtered copy")
-	ok(GHPier4Ferris.remaining_conflicts(deck) == 0, "no remaining post meets a foot, the step, or the gondola sweep")
-	var hidden: PackedStringArray = (ferris as Node).get_meta("hidden_posts")
-	ok(hidden.size() > 0, "hid %d post instances inside the wheel footprint" % hidden.size())
-	for line in hidden:
-		print("HIDDEN_POST ", line)
+	var src_top := src_posts.get_aabb().position.y + src_posts.get_aabb().size.y
+	ok(src_top > 0.8, "shared pier post mesh still has its uprights (top y %.2f)" % src_top)
+	for strip in deck.get_children():
+		if not (strip is MeshInstance3D) or not String(strip.name).ends_with("PierPosts"):
+			continue
+		var pile := strip as MeshInstance3D
+		ok(pile.mesh != src_posts.mesh, "%s is a clipped copy, not the shared mesh" % pile.name)
+		var ab := pile.get_aabb()
+		ok(ab.position.y < -2.0, "%s piles still run down into the water (y %.2f)" % [pile.name, ab.position.y])
+		ok(ab.position.y + ab.size.y <= 0.05, "%s has no upright above the deck (top y %.2f)" % [pile.name, ab.position.y + ab.size.y])
+	var rail := deck.get_node("Pier4TheadRail") as Node3D
+	ok(rail != null, "perimeter rail is on the T-head")
+	var posts: Array = rail.get_meta("posts")
+	var spans: Array = rail.get_meta("spans")
+	var gap: Vector2 = rail.get_meta("gap_x")
+	ok(posts.size() >= 28 and spans.size() == posts.size() - 1, "rail posts %d, ropes %d (one opening)" % [posts.size(), spans.size()])
+	var in_gap := 0
+	for p in posts:
+		var at: Vector3 = p
+		if absf(at.z - GHPierShells.PIER4_THEAD_Z1) < 0.3 and at.x > gap.x + 0.15 and at.x < gap.y - 0.15:
+			in_gap += 1
+		var box := AABB(at + Vector3(-0.1, 0.0, -0.1), Vector3(0.2, GHPierShells.RAIL_POST_H, 0.2))
+		ok(GHPier4Ferris.post_conflict(box) == "", "rail post %s clears the wheel" % at)
+	ok(in_gap == 0, "stem opening has no rail post")
+	for span in spans:
+		var a: Vector3 = span[0]
+		var b: Vector3 = span[1]
+		var dist := Vector2(a.x, a.z).distance_to(Vector2(b.x, b.z))
+		ok(dist >= 1.5 and dist <= 2.05, "rope span %.2f m is between 1.5 and 2 m" % dist)
+		var crosses := (a.x < gap.x and b.x > gap.y) or (b.x < gap.x and a.x > gap.y)
+		ok(not crosses, "rope does not cross the stem opening")
+		var rope_box := AABB(Vector3(minf(a.x, b.x), 0.4, minf(a.z, b.z)), Vector3(absf(b.x - a.x) + 0.05, 0.7, absf(b.z - a.z) + 0.05))
+		ok(GHPier4Ferris.post_conflict(rope_box) == "", "rope %s -> %s clears the wheel" % [a, b])
 	# Existing seaward anchors and boat slots stay put
 	var slot_b: Node = layer.get_node_or_null("Pier4_Anchors/Pier4_BoatSlot_B")
 	ok(slot_b is Marker3D and absf((slot_b as Marker3D).global_position.x - 19.10) < 0.05 and absf((slot_b as Marker3D).global_position.z - -1.03) < 0.05, "Pier4_BoatSlot_B stays at 19.10, -1.03")

@@ -44,7 +44,6 @@ func build(main: Node3D) -> void:
 	_main = main
 	_frame()
 	_wheel()
-	_clear_thead_posts(main)
 	var cam := Marker3D.new()
 	cam.name = "Pier4_FerrisTop_Camera"
 	add_child(cam)
@@ -232,33 +231,10 @@ func _pose() -> void:
 const POST_CLEAR := 0.20
 
 
-## Drop T-head GH_PierPosts clones whose columns meet a leg, the loading step,
-## or the gondola sweep. The deck mesh and every other pier stay as they are.
-## Each clone shares the harbour mesh until a post on that strip is removed.
-func _clear_thead_posts(main: Node3D) -> void:
-	var hidden: PackedStringArray = PackedStringArray()
-	var deck := main.get_node_or_null("Pier4FerrisDeck") as Node3D
-	if deck != null:
-		for child in deck.get_children():
-			if child is MeshInstance3D and String(child.name).ends_with("PierPosts"):
-				hidden.append_array(_filter_post_mesh(child as MeshInstance3D))
-	hidden.sort()
-	set_meta("hidden_posts", hidden)
-
-
-static func remaining_conflicts(deck: Node3D) -> int:
-	if deck == null:
-		return 0
-	var n := 0
-	for child in deck.get_children():
-		if child is MeshInstance3D and String(child.name).ends_with("PierPosts"):
-			for box in _post_boxes(child as MeshInstance3D):
-				if post_conflict(box) != "":
-					n += 1
-	return n
-
-
+## Above-deck uprights only. A pile that stops at the deck (y <= 0.05) is clear.
 static func post_conflict(box: AABB) -> String:
+	if box.position.y + box.size.y <= 0.05:
+		return ""
 	var why: PackedStringArray = PackedStringArray()
 	if _hits_gondolas(box):
 		why.append("gondola")
@@ -267,111 +243,6 @@ static func post_conflict(box: AABB) -> String:
 	if _hits_step(box):
 		why.append("step")
 	return "+".join(why)
-
-
-func _filter_post_mesh(mi: MeshInstance3D) -> PackedStringArray:
-	var dropped := PackedStringArray()
-	var groups := _post_groups(mi)
-	if groups.is_empty():
-		return dropped
-	var mesh := mi.mesh
-	var arrays: Array = mesh.surface_get_arrays(0)
-	var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
-	var indexed := not idx.is_empty()
-	var keep := PackedInt32Array()
-	var any := false
-	for g in groups:
-		var box: AABB = g["box"]
-		var why := post_conflict(box)
-		var starts: Array = g["starts"]
-		if why == "":
-			for s in starts:
-				for k in 3:
-					keep.append(idx[s + k] if indexed else int(s + k))
-		else:
-			any = true
-			var c := box.get_center()
-			dropped.append("%s (%.2f, %.2f) %s" % [mi.name, c.x, c.z, why])
-	if not any:
-		return dropped
-	if keep.is_empty():
-		mi.visible = false
-		return dropped
-	arrays[Mesh.ARRAY_INDEX] = keep
-	var rebuilt := ArrayMesh.new()
-	rebuilt.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	var mat := mesh.surface_get_material(0)
-	if mat:
-		rebuilt.surface_set_material(0, mat)
-	mi.mesh = rebuilt
-	return dropped
-
-
-static func _post_boxes(mi: MeshInstance3D) -> Array:
-	var boxes: Array = []
-	for g in _post_groups(mi):
-		boxes.append(g["box"])
-	return boxes
-
-
-## One entry per upright: world AABB plus the triangle-start indices in the
-## source surface. Posts sit on a 3 m grid in the unscaled pier mesh.
-static func _post_groups(mi: MeshInstance3D) -> Array:
-	var mesh := mi.mesh
-	if mesh == null or mesh.get_surface_count() == 0:
-		return []
-	var arrays: Array = mesh.surface_get_arrays(0)
-	var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-	if verts.is_empty():
-		return []
-	var idx: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
-	var indexed := not idx.is_empty()
-	var n := idx.size() if indexed else verts.size()
-	var groups := {}
-	var t := 0
-	while t + 2 < n:
-		var ia := idx[t] if indexed else t
-		var ib := idx[t + 1] if indexed else t + 1
-		var ic := idx[t + 2] if indexed else t + 2
-		var cen: Vector3 = (verts[ia] + verts[ib] + verts[ic]) / 3.0
-		var key := Vector2i(1 if cen.x >= 0.0 else -1, int(round(cen.z / 3.0)))
-		if not groups.has(key):
-			groups[key] = []
-		var bucket: Array = groups[key]
-		bucket.append(t)
-		t += 3
-	var out: Array = []
-	for key in groups:
-		var starts: Array = groups[key]
-		var local := AABB()
-		var first := true
-		for s in starts:
-			for k in 3:
-				var vi: int = idx[s + k] if indexed else int(s + k)
-				var v: Vector3 = verts[vi]
-				if first:
-					local = AABB(v, Vector3.ZERO)
-					first = false
-				else:
-					local = local.expand(v)
-		out.append({"box": _world_aabb(mi.global_transform, local), "starts": starts})
-	return out
-
-
-static func _world_aabb(xf: Transform3D, local: AABB) -> AABB:
-	var p := local.position
-	var s := local.size
-	var out := AABB()
-	var first := true
-	for i in 8:
-		var corner := p + Vector3(s.x if (i & 1) != 0 else 0.0, s.y if (i & 2) != 0 else 0.0, s.z if (i & 4) != 0 else 0.0)
-		var w: Vector3 = xf * corner
-		if first:
-			out = AABB(w, Vector3.ZERO)
-			first = false
-		else:
-			out = out.expand(w)
-	return out
 
 
 static func _hits_gondolas(box: AABB) -> bool:
