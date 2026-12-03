@@ -113,7 +113,7 @@ func _run() -> void:
 	var named_wheels: Array = w.main.find_children("FerrisWheel", "Node3D", true, false)
 	ok(wheels.size() == 1 and named_wheels.size() == 1, "exactly one Ferris wheel exists (Pier4Ferris=%d FerrisWheel=%d)" % [wheels.size(), named_wheels.size()])
 	ok(play != null and ferris != null and top != null, "Pier 4 wheel and top camera are present")
-	ok(GHPier4Ferris.HUB.is_equal_approx(Vector3(15.5, 11.0, -16.0)), "hub is (15.5, 11, -16)")
+	ok(GHPier4Ferris.HUB.is_equal_approx(Vector3(15.5, 11.0, -10.03)), "hub is the T-head centre (15.5, 11, -10.03)")
 	ok(is_equal_approx(GHPier4Ferris.RADIUS, 9.0), "radius is 9")
 	# The builder parents the wheel at the hub; accept either the node origin or a child at the hub.
 	var hub_ok := ferris.global_position.distance_to(GHPier4Ferris.HUB) < 0.25
@@ -136,8 +136,8 @@ func _run() -> void:
 	ok(aim.y > 3.0 and aim.y < 5.0 and is_equal_approx(aim.y, spot.global_position.y + GHCarnivalPlay.DOME_CROWN_DY), "dome crown y is SaucerSpot plus DOME_CROWN_DY (%.2f)" % aim.y)
 	var dir: Vector3 = (aim - top.global_position).normalized()
 	var live_eye: Vector3 = top.global_position + dir * 3.0
-	var expect_eye := Vector3(13.40, 19.82, -18.13)
-	ok(live_eye.distance_to(expect_eye) < 0.05, "live look eye is ~ (13.40, 19.82, -18.13) (got %.2f, %.2f, %.2f)" % [live_eye.x, live_eye.y, live_eye.z])
+	var expect_eye := Vector3(13.43, 19.83, -12.20)
+	ok(live_eye.distance_to(expect_eye) < 0.05, "live look eye is ~ (13.43, 19.83, -12.20) (got %.2f, %.2f, %.2f)" % [live_eye.x, live_eye.y, live_eye.z])
 	var mid_body: Vector3 = Vector3(spot.global_position.x, spot.global_position.y + 0.38 * GHPeninsulaExtension.SAUCER_H, spot.global_position.z)
 	var crown: Vector3 = aim
 	var space: PhysicsDirectSpaceState3D = w.main.get_world_3d().direct_space_state

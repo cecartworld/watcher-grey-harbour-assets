@@ -151,13 +151,52 @@ func _run() -> void:
 		var tc: Vector3 = (top_cam as Marker3D).global_position
 		ok(is_equal_approx(tc.x, GHPierShells.PIER4_WHEEL_C.x) and is_equal_approx(tc.z, GHPierShells.PIER4_WHEEL_C.z), "camera marker is over the hub xz")
 		ok(absf(tc.y - (GHPierShells.PIER4_WHEEL_C.y + GHPierShells.PIER4_WHEEL_R)) < 0.05, "camera marker is at the wheel top (y %.2f)" % tc.y)
-	ok(is_equal_approx(GHPierShells.PIER4_WHEEL_C.x, 15.5) and is_equal_approx(GHPierShells.PIER4_WHEEL_C.z, -16.0), "hub is at (15.5, 11, -16)")
+	var hub_c := Vector3(15.5, 11.0, -10.03)
+	ok(GHPierShells.PIER4_WHEEL_C.is_equal_approx(hub_c), "hub is the T-head centre (15.5, 11, -10.03)")
+	ok(GHPier4Ferris.HUB.is_equal_approx(GHPierShells.PIER4_WHEEL_C), "wheel hub matches the shell hub")
 	ok(is_equal_approx(GHPierShells.PIER4_WHEEL_R, 9.0), "wheel radius is 9 m (18 m across)")
+	ok(is_equal_approx(GHPier4Ferris.RADIUS, 9.0), "wheel was not scaled down")
 	ok(is_equal_approx(GHPierShells.PIER4_THEAD_Z1, -4.03), "T-head is tied to the current seaward end at z -4.03")
 	ok(is_equal_approx(GHPierShells.PIER4_THEAD_X1 - GHPierShells.PIER4_THEAD_X0, 18.0), "T-head is 18 m wide")
 	ok(is_equal_approx(GHPierShells.PIER4_THEAD_Z1 - GHPierShells.PIER4_THEAD_Z0, 12.0), "T-head is 12 m deep")
-	# South of Sloop A (z -11.80) and north of the scenic galleon bowsprit (z -25.77)
-	ok(GHPierShells.PIER4_WHEEL_C.z < -11.80 and GHPierShells.PIER4_THEAD_Z0 > -25.77, "T-head / hub sit south of Sloop A and north of the scenic galleon")
+	# The platform still reaches south of Sloop A (mesh z -11.80) and stays north of the
+	# scenic galleon bowsprit (z -25.77). The centred hub shares the sloop's z, but the
+	# wheel's west rim (x 6.5) stays east of Sloop A's berth (x 4.9).
+	ok(GHPierShells.PIER4_THEAD_Z0 < -11.80 and GHPierShells.PIER4_THEAD_Z0 > -25.77, "T-head stays south of Sloop A and north of the scenic galleon")
+	ok(GHPierShells.PIER4_WHEEL_C.x - GHPierShells.PIER4_WHEEL_R > 4.9, "centred wheel stays east of Sloop A")
+	var fx0 := 1.0e9
+	var fx1 := -1.0e9
+	var fz0 := 1.0e9
+	var fz1 := -1.0e9
+	var foot_list := GHPier4Ferris.feet()
+	ok(foot_list.size() == 4, "four A-frame feet")
+	for f in foot_list:
+		fx0 = minf(fx0, f.x); fx1 = maxf(fx1, f.x)
+		fz0 = minf(fz0, f.z); fz1 = maxf(fz1, f.z)
+		ok(is_zero_approx(f.y), "foot %s rests on the deck top" % f)
+		ok(f.x > GHPierShells.PIER4_THEAD_X0 and f.x < GHPierShells.PIER4_THEAD_X1, "foot %s is inside the T-head in x" % f)
+		ok(f.z > GHPierShells.PIER4_THEAD_Z0 and f.z < GHPierShells.PIER4_THEAD_Z1, "foot %s is on the deck, not over the water" % f)
+	ok(fx1 - fx0 < GHPierShells.PIER4_THEAD_W and fz1 - fz0 < GHPierShells.PIER4_THEAD_D, "A-frame footprint (%.2f x %.2f m) fits the 18 x 12 deck" % [fx1 - fx0, fz1 - fz0])
+	var stilts := 0
+	for mi in (ferris as Node).find_children("*", "MeshInstance3D", true, false):
+		var mesh := (mi as MeshInstance3D).mesh
+		if mesh is CylinderMesh and (mesh as CylinderMesh).height > 2.0 and (mi as Node3D).global_position.y < 0.0:
+			stilts += 1
+	ok(stilts == 0, "no seaward water stilts under the wheel")
+	var deck := w.main.get_node("Pier4FerrisDeck") as Node3D
+	var harbour := w.main.get_node("Harbour") as Node
+	var src_posts := harbour.find_child("GH_PierPosts", true, false) as MeshInstance3D
+	var src_deck := harbour.find_child("GH_PierDeck", true, false) as MeshInstance3D
+	var strip0 := deck.get_node("Strip0_PierPosts") as MeshInstance3D
+	var strip2 := deck.get_node("Strip2_PierPosts") as MeshInstance3D
+	ok((deck.get_node("Strip0_PierDeck") as MeshInstance3D).mesh == src_deck.mesh, "T-head deck planks are the shared pier mesh")
+	ok(strip0.mesh == src_posts.mesh, "posts outside the wheel stay on the shared pier mesh")
+	ok(strip2.mesh != src_posts.mesh, "posts under the wheel are a filtered copy")
+	ok(GHPier4Ferris.remaining_conflicts(deck) == 0, "no remaining post meets a foot, the step, or the gondola sweep")
+	var hidden: PackedStringArray = (ferris as Node).get_meta("hidden_posts")
+	ok(hidden.size() > 0, "hid %d post instances inside the wheel footprint" % hidden.size())
+	for line in hidden:
+		print("HIDDEN_POST ", line)
 	# Existing seaward anchors and boat slots stay put
 	var slot_b: Node = layer.get_node_or_null("Pier4_Anchors/Pier4_BoatSlot_B")
 	ok(slot_b is Marker3D and absf((slot_b as Marker3D).global_position.x - 19.10) < 0.05 and absf((slot_b as Marker3D).global_position.z - -1.03) < 0.05, "Pier4_BoatSlot_B stays at 19.10, -1.03")

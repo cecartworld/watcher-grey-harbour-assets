@@ -65,7 +65,11 @@ const PIER4_THEAD_X0 := 6.5
 const PIER4_THEAD_X1 := 24.5
 const PIER4_THEAD_Z0 := -16.03
 const PIER4_THEAD_Z1 := -4.03
-const PIER4_WHEEL_C := Vector3(15.5, 11.0, -16.0)
+## Hub at the T-head centre. Same numbers as GHPier4Ferris.HUB.
+const PIER4_WHEEL_C := Vector3(
+	(PIER4_THEAD_X0 + PIER4_THEAD_X1) * 0.5,
+	11.0,
+	(PIER4_THEAD_Z0 + PIER4_THEAD_Z1) * 0.5)
 const PIER4_WHEEL_R := 9.0
 
 # Pier 5: existing boathouse slipway. No short jetty — a seaward landing at x ~-42 would clip
