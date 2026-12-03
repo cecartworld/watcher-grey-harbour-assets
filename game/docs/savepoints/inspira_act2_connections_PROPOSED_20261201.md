@@ -171,7 +171,7 @@ KEYS A + B + C → **P2.20** canoe at dawn (whale surfaces) → **P2.21** Rummag
 - **R2.03 Market (Pier 3):** 7 merchants incl. the Curio City seller and the blanket/slops seller (P2.33 folded); **Thistle Mallow**, witches' charms (PZ §9, DL §2 #11); **Alistair Brackett**, lantern booth (P2.34, P2.42; DL §1.6); **Finkman** on Market Day (P2.34, P2.43; DL §1.4); MEAT Clown with his sign on Market Day (P2.31 folded); **Professor Pages** and a silent **Hooded Echo** at the Liquid Lief table (P2.77–P2.78; DL §1.18); **three Atlanteans** after `W_ATLANTEANS` (P2.39; CS.08); Ezra Quill, chandler (DL §1.21 note).
 - **R2.04 Old Quay / Plaza:** crows at the fountain and Old Hoodie's flock (P2.197, P2.228); **Ingrid**'s flower cart by the Arcade (P2.198, optional); the Times hawker **Pip Doyle** (WJ `w_greet_times_002`; T1); Hooded Echoes passing at night; on the Carrion Row steps **Abel Kaye ("Old Kaye")** with **Old Hoodie** (P2.262, optional; renamed from Abel Chough, v40).
 - **R2.05 Arcade:** the unnamed **change-booth cashier** (P2.05 folded; the Watcher's skee-ball partner in frog rain, P2.48 / CS.07); **Miss Dorcas Pica**, ticket counter (P2.240, optional; "change-booth cashier stays unnamed"); **Salvoltar** (machine; P2.07, arrives P2.132); **Mordecai Crowley** at the machine (P2.52 → P2.274, optional); MEAT Clown food counter and pinball face (P2.08 folded, P2.51).
-- **R2.06 Tavern:** **Vespera Thoms** (owner) and **Brandy** (DL §1.11, §1.11b); **Terrific Lynn** (daily hint stories; PZ "Terrific Lynn"); 5 patrons, 2 of them the canoe fishermen **Hiram Skiff and Morwenna Tide** (P2.09; DL §1.12). The same two give the frog-rain Tavern clue (P2.49 folded), so "Hiram and Morwenna" and "the canoe fishermen" are **one pair**, not two casts. Also **Clementine Pike** and **Gideon** (pier fishermen, DL §2 #15); T0 regulars Ned Barrow, Barnaby, Peg (DL §1.48); Harold (DL §2 #12); later **Mortimer Gorm** (P2.76, optional; DL §1.17); **Magdalene Corvus** arriving (CS.13, P2.53 optional); **Professor Pages** being thrown out (P2.65, optional).
+- **R2.06 Tavern:** **Vespera Thoms** (owner) and **Brandy** (DL §1.11, §1.11b); **Terrific Lynn** (daily hint stories; PZ "Terrific Lynn"); 5 patrons, 2 of them the canoe fishermen **Hiram Skiff and Morwenna Tide** (P2.09; DL §1.12). The same two give the frog-rain Tavern clue (P2.49 folded), so "Hiram and Morwenna" and "the canoe fishermen" are **one pair**, not two casts. Also **Clementine Pike** and **Gideon** (pier fishermen, DL §2 #15); T0 regulars Ned Barrow, Barnaby, Andria (pot-girl, voice only; formerly Peg; DL §1.48 / line 1263); Harold (DL §2 #12); later **Mortimer Gorm** (P2.76, optional; DL §1.17); **Magdalene Corvus** arriving (CS.13, P2.53 optional); **Professor Pages** being thrown out (P2.65, optional).
   - **R2.06k kitchen:** **Bartholomew "Cookie" Grout** (P2.197 seed trade; P2.140 Humanfish feedings; P2.153 **Old Tobias the Humanfish**'s chowder).
 - **R2.01 Pier 1:** the dial-out booth (P2.14, P2.18; Plume's wrong number); pier fishermen; the Coffee-Headed Man (P2.194, optional); ferry stage (P2.131, optional).
 - **R2.13 Pier 2 / R2.13b Pier 4:** loaders, pirates, fishermen; the Humanfish bucket (P2.140); the lobster unicyclist (P2.129); minstrels (P2.120); a covered-wheel tease only (BAL §2.1).
@@ -198,7 +198,7 @@ KEYS A + B + C → **P2.20** canoe at dawn (whale surfaces) → **P2.21** Rummag
   The other Ambrose is Dr. Ambrose Fennimore (Eighth Passengers, v31b). Text cleanup only, not done here.
 - **Nell → Dolly Winkle** (v40 rename, memory), but PZ P2.144 / P2.149 / `I.eel_nell`, TRIM §6a and BAL §1 still say Nell. Text only.
 - **Pip:** Pip, one of the Humanfish twins (v28b), and Pip Doyle the newsboy (T1, v34; WJ). Under the rule the newer one (Pip Doyle) would be renamed. A 2026-10-24 memory says a Pip Doyle rename was *dropped* because the name wasn't in the docs then; it is now. Not decided here.
-- **Marlow / Marlowe:** Ishmael Marlow (T0) vs Archivist Marlowe (LED; BAL §2.7). Near-duplicate, flagged only.
+- **Marlowe:** CEC t356u: "Marlowe" is the proper spelling. **Ishmael Klimson** (T0; formerly Ishmael Marlow / Marlowe) and **Archivist Marlowe** (LED; BAL §2.7) are two people with different surnames (CEC t357u).
 - **Balthazar** (WJ `w_arcade_005`) reads as a second purple fortune machine. Flagged only.
 - Already settled by CEC: the two Neds, Barnaby, Silas, Tobias Wren / Jenny Wren (DL §1.52).
 
@@ -395,3 +395,30 @@ Does not change CORE 8 / 39 / 18, the Pier 4 Ferris, the saucer locks, or Valian
 
 *Paper only. No `PUZZLES.md`, repo, or game edits. Lock file, TRIM, BAL and the Act 1 note not edited. No state-changing git.*
 
+## Addendum, CEC t356u (PROPOSED, paper only)
+
+CEC t356u (2 Dec 2026, 11:44 AM PT; authorizing id pt356u). Interaction model, verb audit, crow rapport and Bureau forms are in `inspira_interaction_audit_PROPOSED_20261202.md`; canon answers, plaque and epilogue options are in `inspira_t356u_canon_answers_PROPOSED_20261202.md`. Where this note's body still says Eye / Mouth / Hand / Anchor, read it as: **Eye = right-click (examine / thought); Mouth = left-click an NPC (talk / topic menu); Hand = left-click a hotspot (take / use) or drag an item onto it; Anchor = left-click a rest-spot hotspot ("sit and wait")**. Nothing in the 65 CORE rows needs a redesign; six rows change how they wait.
+
+- **Form 12 (P2.04) rewritten, crab-sized.** The widower's closure: drag `I.shell_anklet` onto the widower crab; a clerk crab brings out a **notecard-sized** Form 12; right-click reads (*"Form 12: Widowed, Regrettably."*), left-click the "X" line signs, the clerk climbs up and takes it, the stamp falls, `I.canoe_permit` (KEY A) is left on the counter.
+- **Crows (P2.197 / P2.228):** feeding works on **any crow in sight, anywhere, including the Lookout**. One rapport counter: `corvid_kin` 0-5 (once per Day) plus an uncapped `crow_feeds`; crows near the player = `corvid_kin`, in whichever room he is in. No CORE row breaks. Draft PRs #13 / #14 stay valid (Lookout is one spot among many).
+- **Anchor rows in this note:** P2.12, P2.20, P2.36, P2.77 / P2.78 become rest-spot hotspots or dwell timers (audit §4); the Tavern hearth and Lookout bench are rest spots.
+- **Giles:** one man (blimp-window scientist in CS.02 and the crab-eater); no rename (answers §3c). **Pip / Pip Doyle:** two characters, keep both (answers §3d). **Andria** replaces Peg; bartenders stay Vespera and Brandy. **Baudelaire** is the Widow's late husband.
+- **Tobias:** Old Tobias is in a pail beside the Pier 3 end bench, not on it; Tobias the bench man (P2.201 / P2.208) is optional and can stay (answers §2).
+- **P2.12 slang word:** proposed "pipe down" (seed in P2.11); alternates "peach", "dead reckoning" (answers §3b).
+
+## Addendum, CEC t357u (PROPOSED, paper only)
+
+CEC t357u (2 Dec 2026; authorizing ids pt357u, pt358u). Paper only. Detail: `inspira_t357u_rulings_PROPOSED_20261202.md`. Directive-vs-build audit: `inspira_directive_vs_build_PROPOSED_20261202.md`. Act 3 two-character vs Watcher-only is still open; not decided here.
+
+- **Form 12 (P2.04)** uses the same lunch-table flow as Form 8: the widower is at this table (P2.01); drag `I.shell_anklet` onto him; a clerk leaves Form 12 on the table; sign it; `I.canoe_permit` (KEY A) is left on the table. No Bureau interior.
+- **One Humanfish pail, at Pier 3 beside the bench.** P2.140 / CS.22 retarget from the Pier 2 crate stacks to R1.02. Feeding (P2.141–P2.144, P2.153–P2.154) is unchanged. **Chauncy** replaces Brother Felix. Pip the eel and **Pip Doyle** both stay. Seven smaller heads around Old Tobias (rulings §2).
+- **Andria** is voice-only, behind the kitchen door. The built "Peg" bartender body should be **Vespera Thoms** (recommended); Brandy is the fallback (rulings §4).
+- **Ishmael Klimson** (was Ishmael Marlowe). Archivist Marlowe unchanged.
+- **Baudelaire Ravensworth** is confirmed: no one else has the surname (rulings §6).
+
+## Addendum, CEC t359u (PROPOSED, paper only)
+
+CEC t359u (3 Dec 2026, 12:59 AM PT; authorizing id pt359u). Paper only. Detail: `inspira_t359u_rulings_PROPOSED_20261203.md`. Act 3 two-character vs Watcher-only is still open; not decided here.
+
+- **Form 12 (P2.04)** still uses the lunch-table notecard flow. A **Bureau-crab receptionist** (Thomasina Pâris; reuse an existing clerk rig — no unique mesh is built) comes out through the front door and leaves the card on `BUREAU_LunchSpot`. The player never goes inside. The clerks at their desks (typing, filing, cabinets) stay visible from outside through the already-built open roof, arched doorway, and `BUREAU_Interior` mesh. Do not add an interior room, and do not retarget Nipper / Pinchley's lunch loop for the delivery.
+- **Humanfish pail:** all eight stay. Old Tobias is full size in front; the other seven (including Chauncy) are half his size. The pail is a little bigger: **1.26 m outer / 1.18 m inner / 0.82 m water** (`PAIL_SCALE` 4.0, 2.55, 4.0), still beside the Pier 3 bench, landward of it so it clears the lantern and Watcher post on the 2.78 m deck.

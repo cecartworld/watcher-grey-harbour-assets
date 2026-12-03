@@ -174,7 +174,7 @@ Severity: **HIGH** = a CORE row can be unreachable or contradicts a lock; **MED*
    - **Act 3 flags:** the night state is **`A3_NIGHT`** (set at P3.01). The act index is the existing **`Globals.act >= 3`** / `world.act3`. `ACT_3` is retired as a separate name and read as `act >= 3`. `A3` stays a short label in STR's act table only.
    - **P3.17 label:** "The choice at the lamp (rest or stay)." **P3.01 / CS.23:** lamp room, then CS.23 transitions into P3.02 on the beach.
    - **Three Tobiases, kept separate:** Tobias, the bench man with Nimbus (P2.201); Old Tobias, the Humanfish; Tobias Wren, the young pier fisherman (DL §1.52). Wren of the coach troupe is no kin to Tobias Wren. **Mister** (Coffee-Headed Man / "Coffman"), Mister Tuxford and Mister Bones stay three Misters. Old Magpie Moss is not Old Mossback.
-   - **Leftovers, unchanged:** Nell → Dolly Winkle; Ambrose → Mordecai Crowley; Pip / Pip Doyle; Marlow / Marlowe. The Widow's late husband remains an open slot; *Captain Elias Ravensworth* is still only a suggestion. `I.dream_helmet` is the item; "dreamcatcher" is the lore nickname.
+   - **Leftovers, unchanged:** Nell → Dolly Winkle; Ambrose → Mordecai Crowley; Pip / Pip Doyle (CEC t356u: two characters, keep both). "Marlowe" is the proper spelling (CEC t356u). The Widow's late husband is **Baudelaire Ravensworth** (CEC t357u; surname confirmed, no one else has it). The earlier *Captain Elias Ravensworth* suggestion is retired. `I.dream_helmet` is the item; "dreamcatcher" is the lore nickname.
 
 ---
 
@@ -438,3 +438,33 @@ Paper checklist for the later build pass. Nothing here is built or removed in th
 14. Keep 8 / 39 / 18 = 65 CORE. No moon-logic gates.
 
 **Not in this handoff (still CEC slots or earlier unpicked optionals, not reopened here):** unwritten walker lines and the epilogue CEC SLOT; the Widow's late husband's name; the ice-cube option; the band's Act 3 payoff; ending scripts.
+
+## Addendum, CEC t356u (PROPOSED, paper only)
+
+CEC t356u (2 Dec 2026, 11:44 AM PT; authorizing id pt356u). Interaction model, verb audit, crow rapport and Bureau forms are in `inspira_interaction_audit_PROPOSED_20261202.md`; canon answers, plaque and epilogue options are in `inspira_t356u_canon_answers_PROPOSED_20261202.md`. Where this note's body still says Eye / Mouth / Hand / Anchor, read it as: **Eye = right-click (examine / thought); Mouth = left-click an NPC (talk / topic menu); Hand = left-click a hotspot (take / use) or drag an item onto it; Anchor = left-click a rest-spot hotspot ("sit and wait")**. Nothing in the 65 CORE rows needs a redesign; six rows change how they wait.
+
+- **Act 3 stays Watcher-only.** The relayed directive mentions Act 3 dual-character play; that conflicts with CEC t345u / t407u / Q4. Left as is; CEC's call (audit §8).
+- **Anchor rows:** P3.08 becomes a timed left-click "Hold still and listen" on the grating (about 20 s, cancelable, progress kept); P3.15 becomes a left-click "Stand and hear him out" hold (about 20 s, cancelable, progress kept).
+- **Third procession walker (P3.11 / P3.14):** proposed **Baudelaire** (piano-husband ghost); alternates Michael, Kaye with Old Hoodie (answers §3a). Needs CEC's go-ahead on the piano / Eighth Channel stage.
+- **Crow rapport and Kaye (P3.20):** `corvid_kin` >= 4 still lets Kaye stand down; no CORE row depends on it.
+- **Epilogue card for the [CEC SLOT] characters:** three options in answers §5.
+
+## Addendum, CEC t357u (PROPOSED, paper only)
+
+CEC t357u (2 Dec 2026; authorizing ids pt357u, pt358u). Paper only. Detail: `inspira_t357u_rulings_PROPOSED_20261202.md`. Directive-vs-build audit: `inspira_directive_vs_build_PROPOSED_20261202.md`. Act 3 two-character vs Watcher-only is still open; not decided here.
+
+- **Baudelaire Ravensworth** confirmed (rulings §6). He remains the proposed third walker; the piano / Eighth Channel stage still needs CEC's go-ahead.
+- **Ishmael Klimson**; Archivist Marlowe unchanged.
+- **Chauncy** is a Humanfish (was Brother Felix); Pip Doyle is unchanged.
+- Act 3 remains Watcher-only in these notes until CEC answers the directive's dual-character wording.
+
+## Addendum, CEC t359u (PROPOSED, paper only)
+
+CEC t359u (3 Dec 2026, 12:59 AM PT; authorizing id pt359u). Paper only. Detail: `inspira_t359u_rulings_PROPOSED_20261203.md`.
+
+- The Humanfish pail (Chauncy among the half-size seven; slightly larger pail at Pier 3) and the Bureau receptionist (Thomasina, door to lunch table, no interior room) are Act 1–2 build notes; they do not change the Act 3 CORE rows.
+- Act 3 two-character vs Watcher-only is still open; not decided here.
+
+
+## Addendum t360u (2026-12-03)
+Act 3 stays **Watcher-only** (CEC left the choice to Inspira: "I don't want to break the game"). No Act 3 character switching. Reason: all 18 Act 3 CORE puzzles, the Ferris reveal, the procession and Endings 1-6 were designed for The Watcher alone, and the Act 2 swap is not built yet. Re-adding the Revenant would mean redesigning those puzzles and re-auditing them for dead ends. The Revenant may still appear in cutscenes and as a hint voice. The directive's two-character hover labels apply to Act 2 only.

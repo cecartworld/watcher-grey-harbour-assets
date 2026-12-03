@@ -264,3 +264,26 @@ This fits the contained Act 1. It does **not** open the Tavern, the Arcade, or t
 - No new lines written here.
 
 Does not change Q1–Q3 closures, CORE, or the saucer lock. Paper only. No repo or game edit.
+
+## Addendum, CEC t356u (PROPOSED, paper only)
+
+CEC t356u (2 Dec 2026, 11:44 AM PT; authorizing id pt356u). Interaction model, verb audit, crow rapport and Bureau forms are in `inspira_interaction_audit_PROPOSED_20261202.md`; canon answers, plaque and epilogue options are in `inspira_t356u_canon_answers_PROPOSED_20261202.md`. Where this note's body still says Eye / Mouth / Hand / Anchor, read it as: **Eye = right-click (examine / thought); Mouth = left-click an NPC (talk / topic menu); Hand = left-click a hotspot (take / use) or drag an item onto it; Anchor = left-click a rest-spot hotspot ("sit and wait")**. Nothing in the 65 CORE rows needs a redesign; six rows change how they wait.
+
+- **Form 8 (P1.06) rewritten, crab-sized.** The Bureau is crab scale. Left-click Thomasina Pâris; drag `I.tide_table` onto her (then the journal when she asks); a clerk crab (Nipper or Pinchley) brings out a **notecard-sized** Form 8 on a tray; right-click reads it, left-click the "X" line signs it; the clerk climbs up the counter, takes the card, stamps it, and `I.harbour_pass` appears. Same beat as the crab who hands the Watcher his library late notice (`library_loop.gd`). Open canon call: the Bureau must see the Revenant for this (shell note: "the Bureau counts the people the sand forgets"); see audit §6.
+- **Anchor shortcut (t335u) stays,** but as the beach bench's rest-spot hotspot ("Sit and wait"), offered only after `F_LENSES`. Same for the Anchor lines at 34, 90, 109, 117, 123, 159 and 213.
+- **Tobias block (rows 60-62 and the t333u closure):** CEC says Old Tobias the Humanfish is in a **pail of water on the pier beside a bench, not on it**. All three Tobiases stay separate and out of Act 1; the built figure is hidden until `act >= 2`. See answers §2.
+- **Peg:** the Tavern regular Peg is now **Andria** (not an Act 1 figure).
+
+## Addendum, CEC t357u (PROPOSED, paper only)
+
+CEC t357u (2 Dec 2026; authorizing ids pt357u, pt358u). Paper only. Detail: `inspira_t357u_rulings_PROPOSED_20261202.md`. Directive-vs-build audit: `inspira_directive_vs_build_PROPOSED_20261202.md`. Act 3 two-character vs Watcher-only is still open; not decided here.
+
+- **Form 8 (P1.06) rewritten again.** Bureau-Crabs can see the Revenant. Nobody goes inside the sandcastle. A clerk leaves the notecard on the **lunch table outside, in front of the Bureau**. Drag `I.tide_table` onto the clerk (then the journal when asked); right-click the card to read, left-click the "X" to sign; the clerk takes it, stamps it, and `I.harbour_pass` is left on the table. Thomasina Pâris as receptionist, the counter, and any walk-in interior are dropped. Nipper or Pinchley does the hand-off (same idea as the late-notice crab).
+- **Old Tobias / the pail:** there is only one silver pail. It stays at Pier 3, **beside** the bench (not on it), hidden until Act 2. P2.140 / CS.22 retarget here. Eight named Humanfish stay; **Brother Felix is renamed Chauncy**. Recommendation: keep eight, make the other seven smaller than Old Tobias (rulings §2). Do not show the pail in Act 1 (t333u).
+
+## Addendum, CEC t359u (PROPOSED, paper only)
+
+CEC t359u (3 Dec 2026, 12:59 AM PT; authorizing id pt359u). Paper only. Detail: `inspira_t359u_rulings_PROPOSED_20261203.md`. Act 3 two-character vs Watcher-only is still open; not decided here.
+
+- **Form 8 (P1.06):** the lunch-table flow stands, but a **receptionist** is kept. Thomasina Pâris (name already in PZ / DL / STR; reuse an existing clerk rig) exits the front door and leaves the notecard on the lunch table. Drag `I.tide_table` onto her (then the journal when asked); right-click reads, left-click the "X" signs; she takes it, stamps it, and `I.harbour_pass` is left on the table. Nobody goes inside. The office clerks remain visible from outside through the already-built open roof, doorway, and `BUREAU_Interior` mesh.
+- **Old Tobias / the pail:** CEC kept all eight and the half-size seven, and asked for a slightly bigger pail. Final size: **1.26 m outer / 1.18 m inner / 0.82 m water**, still beside the Pier 3 bench, hidden until Act 2.
