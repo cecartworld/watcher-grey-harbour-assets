@@ -121,19 +121,47 @@ static func reveal_soundtrack() -> Dictionary:
 	GHTideClock.set_flag("troupe_soundtrack_reveal")
 	return {"ok": true, "band_id": BAND_ID, "lines": ["The tune was theirs all along. The credit stays a placeholder."]}
 
+const VORTICES := {
+	"juniper_hollow": "vortex_1_found",
+	"weeping_cleft": "vortex_2_found",
+	"keepers_ledge": "vortex_3_found",
+}
+
+## P2.145–147. Any one grants P2.148. There is no vortex under Pier 2.
+static func vortex_found(id: String) -> Dictionary:
+	if not enabled():
+		return _off()
+	if not VORTICES.has(id):
+		return {"ok": false, "lines": ["That place has no vortex."]}
+	var first := not GHTideClock.reached("F_SPIRIT_SIGHT")
+	GHTideClock.set_flag(String(VORTICES[id]))
+	if first:
+		grant_spirit_sight()
+	return {"ok": true, "first": first, "id": id, "lines": ["A vortex. The sight comes with the first one."]}
+
 static func grant_spirit_sight() -> Dictionary:
 	if not enabled():
 		return _off()
 	GHTideClock.set_flag("F_SPIRIT_SIGHT")
 	return {"ok": true, "lines": ["The edges of things go grey."]}
 
+## P2.177. Enricher. The tour and the keys do not call this.
 static func talk_bones() -> Dictionary:
 	if not enabled():
 		return _off()
 	if not GHTideClock.reached("F_SPIRIT_SIGHT"):
 		return {"ok": false, "lines": ["The saw is quiet. He isn't there for me to see."]}
 	GHTideClock.set_flag("bones_seen")
-	return {"ok": true, "lines": ["He keeps the beat. The rest of that story is not told here."]}
+	return {"ok": true, "enricher": true, "lines": ["He keeps the beat. The rest of that story is not told here."]}
+
+## P3.09. Enricher. Not a vortex, and not under Pier 2. Nothing required waits on it.
+static func hold_p309() -> Dictionary:
+	if not enabled():
+		return _off()
+	if not GHTideClock.reached("F_SPIRIT_SIGHT"):
+		return {"ok": false, "enricher": true, "lines": ["The hold waits for the sight. The way through does not."]}
+	GHTideClock.set_flag("p309_held")
+	return {"ok": true, "enricher": true, "lines": ["The sight holds it. The main path does not wait here."]}
 
 # --- crows ---
 static func grant_birdseed() -> Dictionary:

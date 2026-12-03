@@ -27,7 +27,7 @@ static func hover_for(hs) -> String:
 	if GHAct1Chain.enabled():
 		if String(hs.name) == "Watchers_Journal": return GHAct1Chain.hover_journal()
 		if String(hs.name) == "The_Watcher": return GHAct1Chain.hover_watcher()
-	if GHAct2Chain.enabled() and GHAreaGate.story_act() == 2:
+	if GHAct2Chain.enabled() and GHAreaGate.story_act() >= 2:
 		return GHAct2Chain.hover_for(hs)
 	return ""
 

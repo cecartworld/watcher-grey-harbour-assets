@@ -40,7 +40,10 @@ static func action_label(action: String, who: String, watcher: bool) -> String:
 	return String(table.get(action, "%s")) % who
 
 static func hover_for(hs) -> String:
-	if hs == null or not enabled() or GHAreaGate.story_act() != 2:
+	if hs == null or not enabled():
+		return ""
+	var act := GHAreaGate.story_act()
+	if act < 2:
 		return ""
 	var who := String(hs.get("display_name"))
 	if who == "":
@@ -53,7 +56,8 @@ static func hover_for(hs) -> String:
 		action = "use"
 	elif hs.get("look_only") == false:
 		action = "use"
-	return action_label(action, who, watcher_playing())
+	# Act 3 is the Watcher. His labels stay. The Revenant set does not.
+	return action_label(action, who, act >= 3 or watcher_playing())
 
 # --- Thread A (A2-TH1) ---
 static func hear_widower() -> Dictionary:
