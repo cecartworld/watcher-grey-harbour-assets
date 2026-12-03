@@ -224,6 +224,8 @@ static func meet_rummage() -> Dictionary:
 static func barter(item: String) -> Dictionary:
 	if not GHTideClock.reached("p221"):
 		return {"ok": false, "lines": ["There's no one in the whale to trade with."]}
+	if watcher_playing():
+		return {"ok": false, "lines": ["He looks at me kindly, and past me. \"That bargain is for the one I already see. Not today.\""]}
 	if item == "JellyJoy" or item == "Groten":
 		return {"ok": false, "lines": ["He won't trade for that. \"I have nine hundred of those,\" he says, if it's sweet. The Groten is for the ship fund. Nothing leaves my pocket."]}
 	if item != "NeonJar" and item != "PolaroidWhale":
@@ -236,8 +238,16 @@ static func barter(item: String) -> Dictionary:
 		return {"ok": true, "already": true, "lines": ["The key is already mine."]}
 	GHTideClock.set_flag("F_RUMMAGE_TRADE")
 	GHTideClock.set_flag("I.lighthouse_key")
+	if item == "NeonJar":
+		GHTideClock.set_flag("rummage_jar_given")
 	GHAct1Chain.queue_pocket("LighthouseKey")
-	return {"ok": true, "lines": ["He takes the one-of-a-kind and leaves me the lighthouse key. I keep a jar back, for later."]}
+	var shelf := " He sets the neon jar on the shelf. Given." if item == "NeonJar" else ""
+	return {"ok": true, "lines": ["He takes the one-of-a-kind and leaves me the lighthouse key. I keep a jar back, for later." + shelf]}
+
+static func office_look() -> Dictionary:
+	if GHTideClock.reached("rummage_jar_given"):
+		return {"ok": true, "given": true, "lines": ["The neon jar is on his shelf. Given. It still glows."]}
+	return {"ok": true, "given": false, "lines": ["His shelf. Nothing of mine is up there."]}
 
 static func _holds_unique_jar() -> bool:
 	if GHTideClock.reached("I.neon_jar"):
@@ -258,8 +268,13 @@ static func ask_rummage(question: String) -> Dictionary:
 		return {"ok": false, "lines": ["\"Specific, please.\""]}
 	GHTideClock.set_flag("rummage_asked_" + q.replace(" ", "_"))
 	if q.contains("light"):
-		return {"ok": true, "lines": ["He heard the question. What the light is for waits until the lamp is lit. That answer is not for this shore."]}
+		GHTideClock.set_flag("F_RUMMAGE_LIGHT_FOR")
+		return {"ok": true, "hook": light_answer_hook(), "lines": ["He heard the question. What the light is for is kept for the lamp and the ending. Not spoken on this shore."]}
 	return {"ok": true, "lines": ["He answers that one, no more than I asked, and the journal keeps it."]}
+
+## Flag only. P3.03 and Ending 1 read this hook. No Act 3 answer is written here.
+static func light_answer_hook() -> String:
+	return "p3_03_ending_1" if GHTideClock.reached("F_RUMMAGE_LIGHT_FOR") else ""
 
 # --- Hawthorne (TH17) and the tour (TH18) ---
 static func read_note() -> Dictionary:
@@ -271,6 +286,33 @@ static func found_clue(slot: String) -> Dictionary:
 		return {"ok": false, "lines": ["That isn't one of the three marks."]}
 	GHTideClock.set_flag("clue_" + slot)
 	return {"ok": true, "lines": ["A piece of his number, from the %s. The other marks can wait their turn." % slot]}
+
+## One T1 and one T2 per P2.24 slot. A found slot stops hinting.
+static func clue_hint(slot: String) -> Dictionary:
+	if slot not in ["bush", "print", "worm"]:
+		return {"tier": 0, "slot": slot, "text": "", "found": false}
+	if GHTideClock.reached("clue_" + slot):
+		return {"tier": 0, "slot": slot, "text": "", "found": true}
+	var flags: Dictionary = GHTideClock.S().flags
+	var key := "clue_hint_" + slot
+	var tier := mini(int(flags.get(key, 0)) + 1, 2)
+	flags[key] = tier
+	var text := "Something of his number is still on the lighthouse beach." if tier == 1 else "Look at the %s on the lighthouse beach." % slot
+	if slot == "print" and tier == 2:
+		text = "Look at the footprint on the lighthouse beach."
+	elif slot == "worm" and tier == 2:
+		text = "Look under the worm spot on the lighthouse beach."
+	elif slot == "bush" and tier == 2:
+		text = "Look in the bush on the lighthouse beach."
+	return {"tier": tier, "slot": slot, "text": text, "found": false}
+
+static func revenant_labels_active() -> bool:
+	return enabled() and GHAreaGate.story_act() == 2 and not watcher_playing()
+
+static func allow_swap() -> Dictionary:
+	if GHAreaGate.story_act() >= 3:
+		return {"ok": false, "lines": ["The night is his alone. There is no swapping back."]}
+	return {"ok": true, "lines": []}
 
 static func number_complete() -> bool:
 	return GHTideClock.reached("clue_bush") and GHTideClock.reached("clue_print") and GHTideClock.reached("clue_worm")
