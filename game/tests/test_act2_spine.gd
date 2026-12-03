@@ -1,0 +1,85 @@
+extends SceneTree
+## Headless: godot --headless --path game -s res://tests/test_act2_spine.gd
+## Act 2 keys A, B, C, the canoe, Rummage, Hawthorne, and the tour into set_act(3).
+var fails := 0
+func ok(c: bool, m: String) -> void:
+	print(("PASS " if c else "FAIL ") + m)
+	if not c: fails += 1
+
+func _init() -> void: _run.call_deferred()
+
+func _run() -> void:
+	GHTideClock.reset()
+	GHJournal.reset()
+	GHAct1Chain.set_holding_jelly(true)
+	ok(not GHAct2Chain.doze_scientist().ok and GHAct1Chain.holding_jelly(), "no anklet yet, and the candy stays")
+	ok(not GHAct2Chain.hire_fishermen().ok and not GHTideClock.reached("F_FISHERMEN_HIRED"), "hire before the ticket takes nothing")
+	ok(not GHAct2Chain.launch_canoe().ok and not GHTideClock.reached("W_WHALE"), "the canoe waits for all three keys")
+	ok(not GHAct2Chain.dial_lamp("43").ok, "the lamp number is not dialled before it is known")
+	GHJournal.add_entry("lamp_number", false)
+	ok(not GHAct2Chain.dial_lamp("00").ok and String(GHAct2Chain.dial_lamp("43").lines[0]).contains("cut"), "wrong tide, then the cut beach line, and the fog stays")
+	ok(not GHTideClock.reached("W_FOG_LIFT"), "KEY C is not set early")
+	# Thread A
+	ok(not GHAct2Chain.hear_widower().ok, "the widower waits for Act 2")
+	GHTideClock.fire("T_DAY1_DUSK")
+	ok(GHAct2Chain.hear_widower().ok and GHAct2Chain.see_anklet().ok, "Juniper, then the shells on the plate")
+	var doze: Dictionary = GHAct2Chain.doze_scientist()
+	ok(doze.ok and GHTideClock.has_item("I.shell_anklet") and GHTideClock.has_item("I.psycorp_badge") and GHAct1Chain.holding_jelly(), "anklet and badge, candy kept for later")
+	ok(GHAct2Chain.begin_form12().ok and GHAct2Chain.sign_form12().ok and GHTideClock.has_item("I.canoe_permit"), "Form 12 stamps KEY A")
+	# Nuggets and fishermen
+	ok(not GHAct2Chain.buy_fortune().ok and GHAct2Chain.purse() == 0, "two Groten are not taken when he is short")
+	ok(GHAct2Chain.cash_bookmark().ok == false, "no bookmark yet")
+	GHTideClock.set_flag("I.groten_bookmark")
+	ok(GHAct2Chain.cash_bookmark().ok and GHAct2Chain.beachcomb().ok and GHAct2Chain.purse() == 2, "bookmark and the tide line make two Groten")
+	ok(GHAct2Chain.buy_fortune().ok and GHTideClock.has_item("I.fortune_ticket") and GHAct2Chain.purse() == 0, "the fortune ticket costs two")
+	ok(GHAct2Chain.beachcomb().already, "the tide line pays once a day")
+	GHTideClock.fire("T_DAY")
+	ok(GHAct2Chain.beachcomb().ok and GHAct2Chain.buy_nuggets().ok and GHTideClock.has_item("I.meat_nuggets"), "a new day buys the nuggets")
+	ok(GHAct2Chain.hire_fishermen().ok and GHTideClock.reached("F_FISHERMEN_HIRED") and GHTideClock.has_item("I.meat_nuggets"), "KEY B, and the tin is still in the pocket")
+	# KEY C
+	GHTideClock.fire("T_NIGHT")
+	ok(not GHAct2Chain.calm_caller().ok or GHTideClock.reached("p211"), "night booth")
+	ok(GHAct2Chain.calm_caller().ok and GHAct1Chain.holding_jelly(), "the caller is calmed and the candy remains")
+	ok(not GHAct2Chain.join_dig().ok, "the dig waits for deep night")
+	GHTideClock.fire("T_DEEP_NIGHT")
+	ok(GHAct2Chain.join_dig().ok, "they find the cut wire")
+	ok(not GHAct2Chain.scene_b().ok, "the group comes back the next night")
+	GHTideClock.fire("T_NIGHT")
+	ok(GHAct2Chain.scene_b().ok, "the beach line is dead")
+	var dial: Dictionary = GHAct2Chain.dial_lamp(GHLens.code_of("lamp_number"))
+	ok(dial.ok and GHTideClock.reached("W_FOG_LIFT"), "the lamp number sets KEY C")
+	# Canoe and Rummage
+	var launch: Dictionary = GHAct2Chain.launch_canoe()
+	ok(launch.ok and GHTideClock.reached("W_WHALE") and GHAreaGate.open("pier5") and GHTideClock.has_item("I.polaroid_whale"), "KEYS A+B+C launch the canoe")
+	ok(GHAct2Chain.meet_rummage().ok, "Rummage can see the Revenant")
+	ok(not GHAct2Chain.barter("JellyJoy").ok and GHAct1Chain.holding_jelly() and not GHTideClock.has_item("I.lighthouse_key"), "a sweet is not a trade, and it stays")
+	GHTideClock.set_flag("I.neon_jar")
+	ok(GHAct2Chain.barter("NeonJar").ok and GHTideClock.reached("F_RUMMAGE_TRADE") and GHTideClock.has_item("I.lighthouse_key"), "the jar trades for the lighthouse key")
+	ok(String(GHAct2Chain.ask_rummage("meaning").lines[0]).contains("Specific"), "a vague question stays vague")
+	ok(GHAct2Chain.ask_rummage("the light").ok and String(GHAct2Chain.ask_rummage("the light").lines[0]).to_lower().contains("waits"), "what the light is for waits for Act 3")
+	# Hawthorne and the tour
+	ok(GHAct2Chain.read_note().ok and GHTideClock.reached("F_NOTE_READ"), "the door note is read")
+	ok(not GHAct2Chain.phone_hawthorne().ok, "his number is still in pieces")
+	for slot in ["worm", "bush", "print"]:
+		ok(GHAct2Chain.found_clue(slot).ok, "clue %s" % slot)
+	ok(GHAct2Chain.phone_hawthorne().ok and GHTideClock.reached("p218"), "Hawthorne asks to meet")
+	ok(not GHAct2Chain.row_to_light().ok and GHAct2Chain.ask_knot().ok, "the boat wants the knot-book, then he lends it")
+	ok(GHAct2Chain.row_to_light().ok, "the Watcher rows")
+	ok(not GHTideClock.reached("toured"), "no tour yet")
+	var done: Dictionary = GHAct2Chain.tour()
+	ok(done.ok and int(root.get_node("Globals").act) == 3, "the tour calls set_act(3)")
+	# Hover, Act 2 only, and the off switch
+	root.get_node("Globals").set("act", 2)
+	ok(GHAct2Chain.action_label("talk", "the clerk", false) == "Overhear the clerk", "Revenant hover is ghostly")
+	ok(GHAct2Chain.action_label("talk", "the clerk", true) == "Question the clerk", "Watcher hover is investigative")
+	var hs := GHHotspot.new()
+	hs.setup("the clerk", Vector3.ZERO, Vector3(1, 1, 1), "A clerk.", "", false)
+	hs.set_meta("npc_kind", "clerk")
+	hs.set_meta("talkable", true)
+	var want := GHAct2Chain.action_label("talk", "the clerk", GHAct2Chain.watcher_playing())
+	ok(GHAct2Chain.hover_for(hs) == want and want != "", "Act 2 hover names the action")
+	OS.set_environment("GH_ACT2_SPINE", "0")
+	ok(GHAct2Chain.give_item("JellyJoy", "scientist") == null and GHAct2Chain.hover_for(hs) == "", "GH_ACT2_SPINE=0 leaves clicks and hover alone")
+	OS.set_environment("GH_ACT2_SPINE", "")
+	print("RESULT %s (%d fails)" % ["OK" if fails == 0 else "FAIL", fails])
+	quit(fails)

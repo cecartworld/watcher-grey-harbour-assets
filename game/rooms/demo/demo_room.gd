@@ -24,9 +24,11 @@ static func hover_for(hs) -> String:
 	if hs == null: return ""
 	if hs.has_meta("rest_spot") and GHRestSpot.offered(String(hs.get_meta("rest_spot", ""))):
 		return GHRestSpot.HOVER
-	if not GHAct1Chain.enabled(): return ""
-	if String(hs.name) == "Watchers_Journal": return GHAct1Chain.hover_journal()
-	if String(hs.name) == "The_Watcher": return GHAct1Chain.hover_watcher()
+	if GHAct1Chain.enabled():
+		if String(hs.name) == "Watchers_Journal": return GHAct1Chain.hover_journal()
+		if String(hs.name) == "The_Watcher": return GHAct1Chain.hover_watcher()
+	if GHAct2Chain.enabled() and GHAreaGate.story_act() == 2:
+		return GHAct2Chain.hover_for(hs)
 	return ""
 
 static func default_command(hs) -> int:
@@ -130,7 +132,12 @@ func _chain_use(hs) -> Variant:
 	if inv == null: return null
 	var active = inv.get("active")
 	if active == null: return null
-	return GHAct1Chain.give_item(String(active.script_name), String(hs.get_meta("npc_kind", "")))
+	var kind := String(hs.get_meta("npc_kind", ""))
+	var item := String(active.script_name)
+	var used = GHAct1Chain.give_item(item, kind)
+	if used == null:
+		used = GHAct2Chain.give_item(item, kind)
+	return used
 
 func _on_bg_input(ev: InputEvent) -> void:
 	if world == null: return

@@ -192,7 +192,15 @@ static func hint_for_progress(has: Callable) -> Dictionary:
 	return line("all_done")
 
 func hint() -> Dictionary:
-	return hint_for_progress(func(id): return GHJournal.has_entry(id))
+	var row := hint_for_progress(func(id): return GHJournal.has_entry(id))
+	# The crab-lunch row is the high-tide gate. T1/T2 name whichever of lenses, the lunch look, or a Jelly Joy is still missing.
+	if String(row.get("id", "")) == "helpline_crab_lunch" and GHAct1Chain.enabled():
+		var h := GHAct1Chain.tide_hint()
+		if String(h.get("text", "")) != "":
+			row = row.duplicate()
+			row.text = h.text
+			row.tier = h.tier
+	return row
 
 ## Answer the ringing booth. {answered, lines: Array[String], ids: Array[String]} - the voice on the line, in order
 ## (ids name the voice clips).

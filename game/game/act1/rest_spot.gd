@@ -27,6 +27,8 @@ static func register_waiter(id: String, pending: Callable, on_use: Callable) -> 
 	_on_use[id] = on_use
 
 static func offered(id: String) -> bool:
+	if id == "tavern_hearth":
+		return GHAct2Chain.enabled() and GHAct2Chain.night_pending()
 	if not GHAct1Chain.enabled():
 		return false
 	if id == "beach_bench":
@@ -38,6 +40,8 @@ static func offered(id: String) -> bool:
 static func use(id: String) -> Array:
 	if not offered(id):
 		return [NOTHING]
+	if id == "tavern_hearth":
+		return GHAct2Chain.sit_night()
 	if id == "beach_bench":
 		GHTideClock.fire("T_DAY1_HIGH")
 		return [SIT_HIGH]

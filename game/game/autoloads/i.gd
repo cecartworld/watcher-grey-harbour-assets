@@ -20,6 +20,13 @@ const PIISouvenirShell := preload("res://game/inventory_items/souvenir_shell/inv
 const PIITideTable := preload("res://game/inventory_items/tide_table/inventory_item_tide_table.gd")
 const PIIGrotenBookmark := preload("res://game/inventory_items/groten_bookmark/inventory_item_groten_bookmark.gd")
 const PIIHarbourPass := preload("res://game/inventory_items/harbour_pass/inventory_item_harbour_pass.gd")
+const PIIShellAnklet := preload("res://game/inventory_items/shell_anklet/inventory_item_shell_anklet.gd")
+const PIIPsycorpBadge := preload("res://game/inventory_items/psycorp_badge/inventory_item_psycorp_badge.gd")
+const PIICanoePermit := preload("res://game/inventory_items/canoe_permit/inventory_item_canoe_permit.gd")
+const PIIMeatNuggets := preload("res://game/inventory_items/meat_nuggets/inventory_item_meat_nuggets.gd")
+const PIIFortuneTicket := preload("res://game/inventory_items/fortune_ticket/inventory_item_fortune_ticket.gd")
+const PIIPolaroidWhale := preload("res://game/inventory_items/polaroid_whale/inventory_item_polaroid_whale.gd")
+const PIILighthouseKey := preload("res://game/inventory_items/lighthouse_key/inventory_item_lighthouse_key.gd")
 # ---- classes
 
 # nodes ----
@@ -41,6 +48,13 @@ var SouvenirShell: PIISouvenirShell : get = get_SouvenirShell
 var TideTable: PIITideTable : get = get_TideTable
 var GrotenBookmark: PIIGrotenBookmark : get = get_GrotenBookmark
 var HarbourPass: PIIHarbourPass : get = get_HarbourPass
+var ShellAnklet: PIIShellAnklet : get = get_ShellAnklet
+var PsycorpBadge: PIIPsycorpBadge : get = get_PsycorpBadge
+var CanoePermit: PIICanoePermit : get = get_CanoePermit
+var MeatNuggets: PIIMeatNuggets : get = get_MeatNuggets
+var FortuneTicket: PIIFortuneTicket : get = get_FortuneTicket
+var PolaroidWhale: PIIPolaroidWhale : get = get_PolaroidWhale
+var LighthouseKey: PIILighthouseKey : get = get_LighthouseKey
 # ---- nodes
 
 # functions ----
@@ -62,5 +76,12 @@ func get_SouvenirShell() -> PIISouvenirShell: return get_item_instance("Souvenir
 func get_TideTable() -> PIITideTable: return get_item_instance("TideTable")
 func get_GrotenBookmark() -> PIIGrotenBookmark: return get_item_instance("GrotenBookmark")
 func get_HarbourPass() -> PIIHarbourPass: return get_item_instance("HarbourPass")
+func get_ShellAnklet() -> PIIShellAnklet: return get_item_instance("ShellAnklet")
+func get_PsycorpBadge() -> PIIPsycorpBadge: return get_item_instance("PsycorpBadge")
+func get_CanoePermit() -> PIICanoePermit: return get_item_instance("CanoePermit")
+func get_MeatNuggets() -> PIIMeatNuggets: return get_item_instance("MeatNuggets")
+func get_FortuneTicket() -> PIIFortuneTicket: return get_item_instance("FortuneTicket")
+func get_PolaroidWhale() -> PIIPolaroidWhale: return get_item_instance("PolaroidWhale")
+func get_LighthouseKey() -> PIILighthouseKey: return get_item_instance("LighthouseKey")
 # ---- functions
 

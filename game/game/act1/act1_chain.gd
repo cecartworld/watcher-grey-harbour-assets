@@ -164,9 +164,72 @@ static func holding_jelly() -> bool:
 		return bool(inv.is_item_in_inventory("JellyJoy"))
 	return false
 
+## Which of the three high-tide conditions is still missing. "" when the gate can be tried or is already open.
+static func high_tide_gap() -> String:
+	if GHTideClock.reached("p104_done") or GHTideClock.reached("T_DAY1_HIGH"):
+		return ""
+	if not lenses_ready():
+		return "lenses"
+	if not GHTideClock.reached("lunch_seen"):
+		return "lunch"
+	if not holding_jelly():
+		return "jelly"
+	return ""
+
+## T1 is the nudge. T2 names the action. A new missing piece starts again at T1.
+static func tide_hint() -> Dictionary:
+	var gap := high_tide_gap()
+	if gap == "":
+		return {"tier": 0, "gap": "", "text": ""}
+	var flags: Dictionary = GHTideClock.S().flags
+	if String(flags.get("tide_hint_gap", "")) != gap:
+		flags["tide_hint_gap"] = gap
+		flags["tide_hint_tier"] = 0
+	var tier := mini(int(flags.get("tide_hint_tier", 0)) + 1, 2)
+	flags["tide_hint_tier"] = tier
+	var text := _tide_line(gap, tier)
+	flags["tide_hint_text"] = text
+	return {"tier": tier, "gap": gap, "text": text}
+
+static func _tide_line(gap: String, tier: int) -> String:
+	if gap == "lenses":
+		return "The man at the pier end sees farther than I do. I should ask him." if tier == 1 else "Say to the Watcher: May I see what you see?"
+	if gap == "lunch":
+		return "The clerks eat somewhere a longer eye could find." if tier == 1 else "Raise the Watcher's lenses and look at the Bureau lunch table."
+	if gap == "jelly":
+		return "Sweets fall on the beach. The crowd never takes all of them." if tier == 1 else "Pick up a Jelly Joy on the sand. Three fall each day, and one is always left."
+	return ""
+
+## Three drops a day. Missing the rush still leaves one. A new day refills the three. The candy is never lost.
+static func claim_jelly() -> Dictionary:
+	_jelly_day()
+	if holding_jelly():
+		return {"ok": true, "already": true, "left": jelly_drops_left(), "lines": ["I already have a Jelly Joy. The sky will drop more."]}
+	var n := int(GHTideClock.S().flags.get("jelly_drops", 0))
+	GHTideClock.S().flags["jelly_drops"] = mini(n + 1, 3)
+	set_holding_jelly(true)
+	var line := "A Jelly Joy on the sand. The crowd left it." if n >= 3 else "A Jelly Joy, before the crowd finishes."
+	return {"ok": true, "already": false, "left": jelly_drops_left(), "lines": [line]}
+
+static func jelly_drops_left() -> int:
+	_jelly_day()
+	return 3 - int(GHTideClock.S().flags.get("jelly_drops", 0))
+
+static func _jelly_day() -> void:
+	var d := GHTideClock.day()
+	if int(GHTideClock.S().get("jelly_day", -1)) == d:
+		return
+	GHTideClock.S()["jelly_day"] = d
+	GHTideClock.S().flags["jelly_drops"] = 0
+
 static func offer_jelly() -> Dictionary:
-	if not (lenses_ready() and GHTideClock.reached("lunch_seen") and holding_jelly()):
-		return {"ok": false, "lines": [NO_NUMBER]}
+	var gap := high_tide_gap()
+	if gap != "":
+		var h := tide_hint()
+		var lines := [NO_NUMBER]
+		if String(h.get("text", "")) != "":
+			lines.append(h.text)
+		return {"ok": false, "gap": gap, "lines": lines}
 	if GHTideClock.reached("p104_done"):
 		return {"ok": true, "already": true, "lines": ["They are still talking. The tide has made up its mind."]}
 	GHTideClock.set_flag("p104_done")

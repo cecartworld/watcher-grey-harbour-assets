@@ -13,6 +13,7 @@ func _run() -> void:
 	_clock_and_gate()
 	_rest_and_watcher()
 	_chain()
+	_jelly_and_hints()
 	_off_switch()
 	await _world_hooks()
 	print("RESULT %s (%d fails)" % ["OK" if fails == 0 else "FAIL", fails])
@@ -102,6 +103,28 @@ func _chain() -> void:
 	ok(signed.ok and GHTideClock.has_item("I.harbour_pass") and GHTideClock.current() == "T_DAY1_DUSK" and not GHAreaGate.emporium_locked(), "signing stamps the pass, dusk, Act 2, Emporium unlock")
 	ok(signed.lines[0].contains("Pending"), "the stamp line keeps the pending gag")
 	GHAct1Chain.receptionist_play = Callable()
+
+func _jelly_and_hints() -> void:
+	GHTideClock.reset()
+	GHJournal.reset()
+	var t1: Dictionary = GHAct1Chain.tide_hint()
+	var t2: Dictionary = GHAct1Chain.tide_hint()
+	ok(t1.gap == "lenses" and t1.tier == 1 and t2.tier == 2 and String(t2.text).contains("May I see what you see?"), "T1 then T2 point at the lenses")
+	GHTideClock.set_flag("F_LENSES")
+	var lunch: Dictionary = GHAct1Chain.tide_hint()
+	ok(lunch.gap == "lunch" and lunch.tier == 1 and String(lunch.text).to_lower().contains("clerk"), "the next hint switches to the lunch look")
+	GHAct1Chain.note_lunch_seen()
+	var sweet: Dictionary = GHAct1Chain.tide_hint()
+	ok(sweet.gap == "jelly" and String(GHAct1Chain.tide_hint().text).contains("Jelly Joy"), "T2 names the Jelly Joy when that is what's missing")
+	GHAct1Chain.set_holding_jelly(false)
+	for i in 4:
+		GHAct1Chain.set_holding_jelly(false)
+		var got: Dictionary = GHAct1Chain.claim_jelly()
+		ok(got.ok and GHAct1Chain.holding_jelly(), "drop %d can be taken" % (i + 1))
+	ok(GHAct1Chain.jelly_drops_left() == 0, "three counted drops, and the leftover still counts as held")
+	GHTideClock.fire("T_DAY1_DUSK")
+	GHTideClock.fire("T_DAY")
+	ok(GHAct1Chain.jelly_drops_left() == 3 and GHAct1Chain.holding_jelly(), "a new day refills the drops and keeps the candy")
 
 func _off_switch() -> void:
 	GHTideClock.reset()

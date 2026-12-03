@@ -142,6 +142,7 @@ static func attach(world: Node3D) -> Array:
 	if GHBillboardRadio.enabled(): GHBillboardRadio.attach(world)   # CEC 22 Oct: MEAT Clown billboard + Vane's Aetherphone (art only)
 	if GHBenchCorner.enabled(): GHBenchCorner.attach(world)   # CEC 23 Oct: rough bench corner by the beach booth (reading bench, branch booth + gulls, late-fine crab, mail stork)
 	GHAct1Chain.attach(world)   # Act 1 spine: rest spot, lunch table, card drawer (GH_ACT1_SPINE=0 off)
+	GHAct2Chain.attach(world)   # Act 2 spine: night rest at the hearth (GH_ACT2_SPINE=0 off)
 	var buoy = main.get_meta("layout_buoy") if main.has_meta("layout_buoy") else null
 	if buoy and buoy.get("sirena"):
 		made.append(sirena_hook(world, buoy))
