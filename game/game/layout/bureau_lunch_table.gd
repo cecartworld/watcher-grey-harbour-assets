@@ -15,11 +15,19 @@ extends Node3D
 ##    are A1-TH9 (Watcher): this layer only exposes the hotspot, the walk and the signals. No puzzle code here.
 ##  * No dead end: if nobody signs, she goes back in after WAIT_S and the card stays on the table; collect() later
 ##    walks her out again.
+## Watcher's flow (PR #28, GHAct1Chain) owns every puzzle decision. When that class exists we plug into the two hooks he
+## published: GHAct1Chain.receptionist_play (a static Callable he calls with "8" / "12") is pointed at receptionist_play()
+## here, and GHAct1Chain.card_delivered() is called when she has put the card down. When it does not exist (main today)
+## the same two names are a stub for him to connect: the method receptionist_play(code), the signals card_placed /
+## summoned, and the static hook GHHarbourPass.chain() resolving to his class once it lands. No flags, items or puzzle
+## state are touched here.
+## Clicking the lunch table or the Bureau door always brings her out: summon() (see there).
 ## Off: GH_BUREAU_LUNCH_TABLE=0.
 
 signal card_placed(form: String)
 signal card_stamped(form: String)
 signal returned
+signal summoned(source: String)   # a click on the table / Bureau door ("table" | "door"); a connection point for Watcher
 signal card_used(form: String)   # left-click on the card on the table (A1-TH15 hooks its close-up here)
 
 const ROUTE := "res://assets/bureau/crab_lunch_route.json"
@@ -42,6 +50,11 @@ const LOOK_TABLE := "The clerks' lunch table on the sand outside the Bureau of S
 const LOOK_CARD := "A notecard on the lunch table: %s. A line at the bottom is marked X."
 const LOOK_STAMPED := "The notecard on the lunch table, stamped by the Bureau."
 const USE_EMPTY := "Nothing on the table but the Out To Lunch card."
+const LOOK_DOOR := "The Bureau of Sand's front door: a low arch in the sandcastle. Nobody goes in; the clerks come out."
+const LOOK_DOOR_OUT := "Thomasina Pâris is out at the table."
+const USE_DOOR := "I knock on the sand. Thomasina Pâris looks up from her permits."
+const USE_TABLE := "Thomasina Pâris looks up from her permits and sets out for the table."
+const USE_DOOR_BUSY := "Thomasina Pâris is already on her way."
 const LOOK_THOMASINA := "Thomasina Pâris, the Bureau's receptionist: a low-level bureaucrat buried under damp maritime permits."
 const TALK_THOMASINA := "(Thomasina Pâris does not look up from her permits.)"
 
@@ -51,11 +64,14 @@ var crab: Node3D
 var anim: AnimationPlayer
 var hook: GHHotspot
 var crab_hook: GHHotspot
+var door_hook: GHHotspot
 var card: Node3D
 var path: Array[Vector3] = []     # station -> table side, castle-local
 var state := "inside"             # inside | out | at_table | stamping | back
 var form := ""
 var stamped := false
+var trip_form := ""               # the form this trip carries ("" = bare walk)
+var last_form := ""               # the form code Watcher's flow (or a deliver()) last asked for: what a re-summon replays
 var queued := ""                  # "deliver" / "collect" waiting for the lunch pair to finish
 var _i := 0
 var _t := 0.0
@@ -75,6 +91,7 @@ static func attach(w: Node3D) -> GHBureauLunchTable:
 	n.bureau = b
 	(b as Node3D).add_child(n)   # castle-local space, scaled with the 2.5 ft Bureau
 	n._build()
+	n._wire_watcher()
 	return n
 
 ## Pinchley's baked door -> ramp keys (Blender local (x, y, z) -> Godot local (x, z, -y)), then our table side.
@@ -134,10 +151,25 @@ func _hotspot(label: String, size_world: Vector3, look: String, kind: String, pa
 func _build_hooks() -> void:
 	hook = _hotspot("Lunch table", Vector3(0.34, 0.26, 0.34), LOOK_TABLE, "lunch_table", self, TABLE_TOP + Vector3(0, 0.02, 0))
 	hook.walk_to = bureau.global_transform * (TABLE_TOP + Vector3(0.0, 0.0, 1.6))
+	door_hook = _hotspot("Bureau door", Vector3(0.40, 0.36, 0.30), LOOK_DOOR, "bureau_door", self, Vector3(0.0, 0.13, 0.30))
+	door_hook.walk_to = bureau.global_transform * (Vector3(0.0, 0.0, 0.2775) + Vector3(0.0, 0.0, 1.9))
 	if crab:
 		crab_hook = _hotspot("Thomasina Pâris", Vector3(0.2, 0.18, 0.2), LOOK_THOMASINA, "receptionist", crab, Vector3(0, 0.08, 0))
 		crab_hook.set_meta("talkable", true)
 		crab_hook.set_meta("npc_id", "BureauCrab_Thomasina")
+
+## A click on the lunch table or the Bureau door (the hands-free ask). Always brings her out, again and again:
+## inside -> she sets out with the last form asked for (a bare walk, no card, if none yet); on her way back -> she turns
+## round; already out -> a line. Watcher's flow can listen to `summoned` or call receptionist_play() itself.
+func summon(source: String) -> Array:
+	summoned.emit(source)
+	if crab == null: return []
+	match state:
+		"inside", "back":
+			deliver(last_form)   # last_form is "" until a form was asked for: a bare walk, never an invented card
+			return [USE_DOOR if source == "door" else USE_TABLE]
+		_:
+			return [USE_DOOR_BUSY] if state == "out" else [LOOK_DOOR_OUT]
 
 func table_world() -> Vector3:
 	return bureau.global_transform * TABLE_TOP
@@ -153,12 +185,21 @@ func _hold_lunch() -> void:
 	if bureau != null and bureau.get("lunch_in") != null:
 		bureau.set("lunch_in", maxf(float(bureau.get("lunch_in")), 8.0))
 
-## Bring a notecard out to the table. false if she is already out (or the form is unknown).
+## Bring a notecard out to the table. "" = a bare walk (she comes out and waits, no card, nothing announced: what a
+## click does before Watcher's flow has asked for a form). false if the form is unknown or she is already out.
+## Re-summon: on her way back in she turns round and comes out again once she is home.
 func deliver(form_id := "form8") -> bool:
-	if not FORMS.has(form_id) or crab == null: return false
+	if crab == null or (form_id != "" and not FORMS.has(form_id)): return false
+	if form_id != "": last_form = form_id
+	if state == "back":
+		trip_form = form_id
+		queued = "deliver"
+		return true
 	if state != "inside": return false
-	form = form_id
-	stamped = false
+	trip_form = form_id
+	if form_id != "":
+		form = form_id
+		stamped = false
 	if _lunch_busy():
 		queued = "deliver"
 		return true
@@ -215,7 +256,10 @@ func _process(dt: float) -> void:
 				_t = 0.0
 				crab.rotation.y = _face_yaw(crab.position, TABLE_TOP)
 				_play(CLIP_IDLE)
-				if card == null: _place_card()
+				if trip_form != "":
+					if card == null: _place_card()
+					else: card_placed.emit(form)   # re-summoned with the card still on the table: say so again
+					_card_delivered()
 				if queued == "collect_now" or queued == "collect":
 					queued = ""
 					_start_stamp()
@@ -225,6 +269,8 @@ func _process(dt: float) -> void:
 			if queued == "collect":
 				queued = ""
 				_start_stamp()
+			elif card != null and not stamped and form != "" and GHHarbourPass.chain() != null and GHHarbourPass.spine_pass_given():
+				_start_stamp()   # Watcher's flow gave the pass (I.harbour_pass): the stamp is only the visual
 			elif _t >= WAIT_S:
 				_start_back()   # no dead end: the card stays on the table
 		"stamping":
@@ -279,6 +325,38 @@ func _play(clip: String) -> void:
 		anim.play(clip, 0.25)
 
 # ------------------------------------------------------------ the notecard
+## Watcher's hooks (see the header). receptionist_play("8" / "12") is his call; we map the code to our form id.
+func receptionist_play(code: Variant = "8") -> bool:
+	var c := String(code)
+	var id := "form" + c if not c.begins_with("form") else c
+	if not FORMS.has(id) or crab == null: return false
+	if state == "at_table" or state == "stamping":   # she is already out (re-summon / bare walk): hand it over now
+		last_form = id
+		trip_form = id
+		form = id
+		stamped = false
+		if card == null: _place_card()
+		else: card_placed.emit(form)
+		_card_delivered()
+		if state == "at_table": _t = 0.0   # a fresh 120 s
+		return true
+	if state == "out":   # on her way (bare walk): the card goes down on arrival
+		last_form = id
+		trip_form = id
+		form = id
+		stamped = false
+		return true
+	return deliver(id)
+
+func _wire_watcher() -> void:
+	var ch := GHHarbourPass.chain()
+	if ch != null:
+		ch.set("receptionist_play", Callable(self, "receptionist_play"))
+
+func _card_delivered() -> void:
+	var ch := GHHarbourPass.chain()
+	if ch != null: ch.call("card_delivered")
+
 func _place_card() -> void:
 	card = Node3D.new()
 	card.name = "FormCard_" + form
@@ -330,10 +408,16 @@ func interact(kind: String, verb: String) -> Array:
 	if kind == "lunch_table":
 		if verb == "look": return [String(hook.look_text)]
 		if verb == "use":
+			if state == "inside" or state == "back":
+				return summon("table")
 			if card != null:
 				card_used.emit(form)
 				return [String(hook.look_text)]
 			return [USE_EMPTY]
+		return []
+	if kind == "bureau_door":
+		if verb == "look": return [LOOK_DOOR]
+		if verb == "use": return summon("door")
 		return []
 	if kind == "receptionist":
 		if verb == "look": return [LOOK_THOMASINA]

@@ -3,7 +3,7 @@ extends Node3D
 ## A1-PL5 (Brautigan sets Round 1, 3 Dec 2026): Great Gordo's Sweet Emporium front door, locked until P1.06.
 ## The Emporium shell (GHGordoEmporium) has a 1.8 m door gap with no door. This layer adds a pair of plain timber
 ## leaves in that gap (hinged at the jambs, swing inward), a solid collider while locked, and one door hotspot with a
-## plain Eye line. No glow: unlit-free materials, no emissive, no light. When GHHarbourPass.granted() the leaves swing
+## plain Eye line. No glow: unlit-free materials, no emissive, no light. When GHHarbourPass.emporium_locked() is false the leaves swing
 ## open, the collider goes, and a left-click walks you in. The shell, its walls, trim, sign and anchors are untouched.
 ## Off: GH_EMPORIUM_DOOR=0 (the old open gap). Follows GH_GORDO_EMPORIUM (no shell, no door).
 
@@ -116,7 +116,7 @@ func _build() -> void:
 	hook.set_meta("talkable", false)
 
 func sync() -> void:
-	var want_locked := not GHHarbourPass.granted(world)
+	var want_locked := GHHarbourPass.emporium_locked(world)   # Watcher's GHAreaGate.emporium_locked() when present
 	if want_locked == locked and _built_once: return
 	_built_once = true
 	locked = want_locked

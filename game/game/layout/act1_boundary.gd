@@ -13,21 +13,31 @@ extends Node3D
 ## autopilot target is cleared, and the Revenant says the P1.06 H1 line now and then. Scripted moves (> TELEPORT_M in
 ## one frame: interiors, cutscenes) are not fought; the next in-area spot re-anchors it. Not armed until the player
 ## has stood inside once, so a spawn outside the area can never trap anyone.
-## Off: GH_ACT1_BOUNDARY=0. Gating which NPCs / hotspots exist per act stays S4 (Watcher).
+## Off: GH_ACT1_BOUNDARY=0. Gating which NPCs / hotspots exist per act stays S4 (Watcher): the Halt hatch and Finkman
+## are NOT touched here (GHAreaGate / their own layers decide). WHEN each area opens is Watcher's GHAreaGate when it is
+## present (see GHHarbourPass); this file is geometry, the soft clamp and the bump line (P1.06 H1, unchanged).
 
 const LINE := "Nobody leaves the beach without a form. The sand insists."   # P1.06 H1 (PUZZLES.md), reused as the bump line
 const SAY_EVERY_S := 6.0
 const TELEPORT_M := 3.0
 ## Allowed area: union of xz boxes, each with an optional floor-height band (y of the player origin).
-## name, x0, x1, z0, z1, ymin, ymax
+## name, x0, x1, z0, z1, ymin, ymax, GHAreaGate area name (Watcher's gate says whether that area is open right now)
 const AREAS := [
-	["beach", 22.5, 70.0, 3.0, 60.0, -9.0, 9.0],             # the east bowl, north shore to the south cliffs
-	["beach_south", 20.5, 22.5, 34.5, 60.0, -9.0, 9.0],      # east of the Coal Shed / Times block
-	["beach_link", 16.6, 22.5, 18.6, 34.5, -9.0, 9.0],       # beach ramps + step bridge up to the quay, east of the Times door
-	["quay_lane", -1.45, 22.5, 15.8, 23.4, -0.6, 1.2],       # waterfront quay to the Pier 3 root (south of the plaza)
-	["pier3", -1.45, 1.45, -47.0, 16.6, -0.5, 1.6],          # Pier 3 deck, Market side deck excluded (x > 1.45)
-	["library_sand", 1.45, 22.5, 3.0, 16.0, -9.0, -0.35],    # sand under the Market deck down to the Pier Library
+	["beach", 22.5, 70.0, 3.0, 60.0, -9.0, 9.0, "beach"],             # the east bowl, north shore to the south cliffs
+	["beach_south", 20.5, 22.5, 34.5, 60.0, -9.0, 9.0, "beach"],      # east of the Coal Shed / Times block
+	["beach_link", 16.6, 22.5, 18.6, 34.5, -9.0, 9.0, "beach"],       # beach ramps + step bridge up to the quay, east of the Times door
+	["quay_lane", -1.45, 22.5, 15.8, 23.4, -0.6, 1.2, "pier3_end"],   # waterfront quay to the Pier 3 root (south of the plaza)
+	["pier3", -1.45, 1.45, -47.0, 16.6, -0.5, 1.6, "pier3_end"],      # Pier 3 deck, Market side deck excluded (x > 1.45)
+	["library_sand", 1.45, 22.5, 3.0, 16.0, -9.0, -0.35, "library"],  # sand under the Market deck down to the Pier Library
 ]
+## Hooks for Watcher's GHAreaGate (geometry only, no gating here): named volumes he may query or hang a gate on.
+## world-space AABBs (x0, y0, z0 / size). The boundary itself never gates these.
+const HOOK_VOLUMES := {
+	"halt_hatch": [Vector3(-0.8, -0.5, -5.8), Vector3(2.0, 2.0, 2.4)],     # GHHaltDepot.HATCH_POS (0.2, 0, -4.6), Pier 3 deck
+	"pier3_end": [Vector3(-1.45, -0.5, -47.0), Vector3(2.9, 2.1, 10.0)],   # Pier 3 end: Watcher's post, bench, pail
+	"finkman_pitch": [Vector3(32.0, -1.0, 19.0), Vector3(4.0, 3.0, 4.0)],  # GHFinkmanBeach.PITCH_HINT (34, 0, 21); his cast gate is GHAreaGate.cast_visible
+	"bureau_lunch": [Vector3(36.5, -1.0, 29.0), Vector3(4.0, 3.0, 4.0)],   # the lunch table apron
+}
 const DOORS := ["InteriorDoor", "InteriorDoorTimes", "InteriorDoorArcade"]
 
 var world: Node3D
@@ -65,7 +75,21 @@ static func allowed(p: Vector3) -> bool:
 const STALL_FRAMES := 20
 var _stall := 0
 
+static func gate_name(area: String) -> String:
+	for a in AREAS:
+		if String(a[0]) == area: return String(a[7])
+	return ""
+
+## Geometry says yes AND the gate says that area is open now (Watcher's GHAreaGate; beach/Pier 3 stay open in Act 1).
+static func allowed_now(p: Vector3, world: Node = null) -> bool:
+	var a := area_of(p)
+	return a != "" and GHHarbourPass.area_open(gate_name(a), world)
+
+## Act 1 containment is on while the town is shut. With Watcher's gate that is GHAreaGate.open("plaza") (dusk / the pass);
+## without it, the Act 1 story with no pass. All the "when" logic is his; this layer only holds the geometry.
 func active() -> bool:
+	if GHHarbourPass.has_gate():
+		return not GHHarbourPass.area_open("plaza", world)
 	return GHHarbourPass.story_act(world) == 1 and not GHHarbourPass.granted(world)
 
 func _player() -> Node3D:
@@ -82,7 +106,7 @@ func _physics_process(dt: float) -> void:
 	if not on:
 		last_ok = p
 		return
-	if allowed(p):
+	if allowed_now(p, world):
 		_stall = 0
 		armed = true
 		last_ok = p
@@ -99,16 +123,21 @@ func _physics_process(dt: float) -> void:
 	# Drop the walk if it points out of bounds, or if an in-bounds walk keeps grazing the edge
 	# (straight-line autopilot): the player just clicks again, never stuck (no dead end).
 	var tg = world.get("target")
-	if tg is Vector3 and tg != Vector3.INF and (not allowed(tg) or _stall > STALL_FRAMES):
+	if tg is Vector3 and tg != Vector3.INF and (not allowed_now(tg, world) or _stall > STALL_FRAMES):
 		world.set("target", Vector3.INF)
 		_stall = 0
-	if _say_cd <= 0.0 and (not (tg is Vector3) or tg == Vector3.INF or not allowed(tg)):
+	if _say_cd <= 0.0 and (not (tg is Vector3) or tg == Vector3.INF or not allowed_now(tg, world)):
 		_say_cd = SAY_EVERY_S
+		var line := LINE   # P1.06 H1, always; except a shut named area (library at dry tide) uses the gate's own line
+		var shut := area_of(p)
+		if shut != "":
+			var gl := GHHarbourPass.deny_line(gate_name(shut))
+			if gl != "": line = gl
 		var c := get_tree().root.get_node_or_null("C") if is_inside_tree() else null
 		if DisplayServer.get_name() == "headless":
-			print("[act1_boundary] ", LINE)
+			print("[act1_boundary] ", line)
 		elif c and c.get("player") and c.player.has_method("say"):
-			c.player.say(LINE)
+			c.player.say(line)
 
 func _hold_doors(on: bool) -> void:
 	for nm in DOORS:

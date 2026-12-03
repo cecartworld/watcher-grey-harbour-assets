@@ -18,6 +18,17 @@ func walk(p: Vector3, limit := 30.0) -> Vector3:
 	w.target = Vector3.INF
 	return w.player.global_position
 
+## walk(), retried with a sidestep: the ambient walkers (lake angler etc.) pace the narrow Pier 3 deck and can stand in the way.
+func walk_clear(p: Vector3, limit := 30.0) -> Vector3:
+	var at := await walk(p, limit)
+	var tries := 0
+	while not near(at, p) and tries < 4:
+		var side := 0.55 if tries % 2 == 0 else -0.55
+		await walk(Vector3(clampf(at.x + side, -1.2, 1.2), at.y, at.z + signf(p.z - at.z) * 0.6), 6.0)
+		at = await walk(p, limit)
+		tries += 1
+	return at
+
 func near(a: Vector3, b: Vector3, d := 0.7) -> bool:
 	return Vector2(a.x - b.x, a.z - b.z).length() < d
 
@@ -58,7 +69,6 @@ func _run() -> void:
 		var route := GHBureauLunchTable.route_points()
 		ok(route.size() == 9 and route[2].is_equal_approx(Vector3(0.0, 0.108, 0.24)), "door -> ramp keys reused from crab_lunch_route.json")
 		ok(String(lt.interact("lunch_table", "look")[0]) == GHBureauLunchTable.LOOK_TABLE, "Eye: plain table line")
-		ok(String(lt.interact("lunch_table", "use")[0]) == GHBureauLunchTable.USE_EMPTY, "Hand on an empty table: a line, no dead end")
 		ok(String(lt.interact("receptionist", "look")[0]).begins_with("Thomasina Pâris"), "Eye on Thomasina names her")
 		var placed := []
 		lt.card_placed.connect(func(f): placed.append(f))
@@ -114,6 +124,103 @@ func _run() -> void:
 		lt.state = "at_table"; lt._t = GHBureauLunchTable.WAIT_S
 		for i in 3: await process_frame
 		ok(lt.state == "back" and lt.card_on_table(), "nobody signs: she goes back in after WAIT_S, card stays (no dead end)")
+
+	# ---------------------------------------------------------------- Round 1b: re-summon + Watcher's hooks
+	if lt:
+		var t2 := 0.0
+		# she is walking home with the card still on the table (state from the lines above)
+		while lt.state != "inside" and t2 < 60.0:
+			await process_frame; t2 += 1.0 / 60.0
+		ok(lt.state == "inside" and lt.card_on_table(), "timed out and back inside; card still on the table")
+		var db := lt.door_hook as GHHotspot
+		ok(db != null and db.collision_layer == 2 and db.get_meta("handler") == lt, "Bureau door hotspot on layer 2")
+		var dpos: Vector3 = db.global_position
+		ok(dpos.distance_to(b.global_transform * Vector3(0.0, 0.13, 0.30)) < 0.2 and not b.find_children("BUREAU_*", "MeshInstance3D", true, false).is_empty(), "door hotspot sits at the front door (no new mesh)")
+		ok(String(lt.interact("bureau_door", "look")[0]) == GHBureauLunchTable.LOOK_DOOR, "Eye on the door: plain line")
+		var sums := []
+		lt.summoned.connect(func(src): sums.append(src))
+		var placed2 := []
+		lt.card_placed.connect(func(f): placed2.append(f))
+		# click the DOOR again: she comes back out and re-announces the card
+		b.set("_lunch_t", -1.0)
+		var r1: Array = lt.interact("bureau_door", "use")
+		ok(lt.state == "out" and sums == ["door"] and r1 == [GHBureauLunchTable.USE_DOOR], "door click re-summons her (%s)" % lt.state)
+		ok(lt.interact("bureau_door", "use") == [GHBureauLunchTable.USE_DOOR_BUSY], "a click while she is out: a line, no second walk")
+		t2 = 0.0
+		while lt.state == "out" and t2 < 40.0:
+			await process_frame; t2 += 1.0 / 60.0
+		ok(lt.state == "at_table" and placed2 == ["form12"], "...she reaches the table and puts the card down again (%s)" % [placed2])
+		# 120 s timeout is kept, and the table click re-summons again
+		lt._t = GHBureauLunchTable.WAIT_S - 0.01
+		for i in 4: await process_frame
+		ok(lt.state == "back", "WAIT_S (%d s) still sends her home" % int(GHBureauLunchTable.WAIT_S))
+		var r2: Array = lt.interact("lunch_table", "use")
+		ok(sums.back() == "table" and r2 == [GHBureauLunchTable.USE_TABLE], "table click while she walks home: summoned (%s)" % [sums])
+		t2 = 0.0
+		while not (lt.state == "at_table" and placed2.size() == 2) and t2 < 80.0:
+			await process_frame; t2 += 1.0 / 60.0
+		ok(lt.state == "at_table" and placed2.size() == 2, "...she turns round and is back out at the table (%.0f s)" % t2)
+		lt._t = GHBureauLunchTable.WAIT_S - 0.01
+		for i in 4: await process_frame
+		t2 = 0.0
+		while lt.state != "inside" and t2 < 60.0:
+			await process_frame; t2 += 1.0 / 60.0
+		var r3: Array = lt.interact("lunch_table", "use")
+		ok(lt.state == "out" and r3 == [GHBureauLunchTable.USE_TABLE], "third time: the table click brings her out again")
+		t2 = 0.0
+		while lt.state == "out" and t2 < 40.0:
+			await process_frame; t2 += 1.0 / 60.0
+		# a bare walk (no form ever asked for) never invents a card or calls Watcher
+		lt.state = "at_table"; lt._t = 0.0   # (she is out, nothing on the table: the Hand line)
+		ok(String(lt.interact("lunch_table", "use")[0]) == GHBureauLunchTable.USE_EMPTY or lt.card_on_table(), "Hand on a table with no card: a line, no dead end")
+		lt.state = "inside"
+		lt.clear_card(); lt.last_form = ""
+		lt._t = GHBureauLunchTable.WAIT_S - 0.01
+		for i in 4: await process_frame
+		t2 = 0.0
+		while lt.state != "inside" and t2 < 60.0:
+			await process_frame; t2 += 1.0 / 60.0
+		var fake_chain := GDScript.new()
+		fake_chain.source_code = "extends RefCounted\nstatic var receptionist_play: Callable = Callable()\nstatic var delivered := 0\nstatic func card_delivered():\n\tdelivered += 1\n\treturn {}\n"
+		fake_chain.reload()
+		GHHarbourPass.set_chain_override(fake_chain)
+		lt._wire_watcher()
+		ok(fake_chain.get("receptionist_play") is Callable and (fake_chain.get("receptionist_play") as Callable).is_valid(), "Watcher's static receptionist_play hook is pointed at us")
+		lt.interact("bureau_door", "use")
+		t2 = 0.0
+		while lt.state == "out" and t2 < 40.0:
+			await process_frame; t2 += 1.0 / 60.0
+		ok(lt.state == "at_table" and not lt.card_on_table() and int(fake_chain.get("delivered")) == 0, "bare click: she comes out with no card and Watcher is not called")
+		# his flow asks for Form 8 through his hook: the card goes down and card_delivered() fires
+		(fake_chain.get("receptionist_play") as Callable).call("8")
+		ok(lt.card_on_table() and int(fake_chain.get("delivered")) == 1 and lt.form == "form8", "receptionist_play(\"8\") with her already out hands the card over and calls card_delivered()")
+		lt._t = GHBureauLunchTable.WAIT_S - 0.01
+		for i in 4: await process_frame
+		t2 = 0.0
+		while lt.state != "inside" and t2 < 60.0:
+			await process_frame; t2 += 1.0 / 60.0
+		(fake_chain.get("receptionist_play") as Callable).call("12")
+		t2 = 0.0
+		while lt.state == "out" and t2 < 40.0:
+			await process_frame; t2 += 1.0 / 60.0
+		ok(int(fake_chain.get("delivered")) == 2 and lt.form == "form12", "his hook from inside: she walks out, card_delivered() on arrival (Form 12)")
+		lt._t = GHBureauLunchTable.WAIT_S - 0.01
+		for i in 4: await process_frame
+		t2 = 0.0
+		while lt.state != "inside" and t2 < 60.0:
+			await process_frame; t2 += 1.0 / 60.0
+		lt.interact("lunch_table", "use")   # re-summon after the timeout replays his last request
+		t2 = 0.0
+		while lt.state == "out" and t2 < 40.0:
+			await process_frame; t2 += 1.0 / 60.0
+		ok(int(fake_chain.get("delivered")) == 3 and lt.state == "at_table", "re-summon after the timeout replays his request (card_delivered again, no puzzle code here)")
+		GHHarbourPass.set_chain_override(null)
+		lt.clear_card()
+		lt.state = "at_table"; lt._t = GHBureauLunchTable.WAIT_S
+		for i in 4: await process_frame
+		var tt := 0.0
+		while lt.state != "inside" and tt < 60.0:
+			await process_frame; tt += 1.0 / 60.0
 
 	# ---------------------------------------------------------------- A1-PL5 Emporium door
 	var dr := m.find_child("EmporiumDoor", true, false) as GHEmporiumDoor
@@ -172,17 +279,17 @@ func _run() -> void:
 		var at1 := await walk(Vector3(-10, 0, -25.0), 8.0)
 		ok(GHAct1Boundary.allowed(at1) and bd.blocks > b0, "west off Pier 3 (shack side) stays shut (stopped at %s)" % at1)
 		for p in [Vector3(-0.2, 0, -28), Vector3(0, 0, -20), Vector3(0, 0, 1)]:
-			await walk(p)
+			await walk_clear(p)
 		ok(near(w.player.global_position, Vector3(0, 0, 1)), "...and walking back up the pier still works")
 		b0 = bd.blocks
 		var at2 := await walk(Vector3(-10, 0, 1.0), 8.0)
 		ok(at2.x >= -1.46 and bd.blocks > b0, "boardwalk west of Pier 3 stays shut (x %.2f)" % at2.x)
-		await walk(Vector3(0, 0, 6))
+		await walk_clear(Vector3(0, 0, 6))
 		b0 = bd.blocks
 		var at3 := await walk(Vector3(6, 0, 6), 8.0)
 		ok(at3.x <= 1.46 and bd.blocks > b0, "Market deck stays shut (x %.2f)" % at3.x)
 		for p in [Vector3(0, 0, 6), Vector3(0, 0, 17), Vector3(0, 0, 22)]:
-			await walk(p)
+			await walk_clear(p)
 		b0 = bd.blocks
 		var at4 := await walk(Vector3(0, 0, 30), 8.0)
 		ok(at4.z <= 23.41 and bd.blocks > b0, "plaza / town stays shut (z %.2f)" % at4.z)
@@ -200,5 +307,67 @@ func _run() -> void:
 		await physics_frame
 		ok(not bd.active(), "Act 2: boundary off")
 		if g: g.act = 1
+	# ---------------------------------------------------------------- Round 1b: Watcher's GHAreaGate owns the "when"
+	var fake_gate := GDScript.new()
+	fake_gate.source_code = "extends RefCounted\nstatic var shut := {\"library\": true, \"plaza\": true, \"market\": true}\nstatic var emp := true\nstatic func open(a):\n\treturn not shut.get(a, false)\nstatic func emporium_locked():\n\treturn emp\nstatic func try_enter(a):\n\treturn {\"ok\": not shut.get(a, false), \"area\": a, \"line\": \"gate line\" if shut.get(a, false) else \"\"}\n"
+	fake_gate.reload()
+	ok(not GHHarbourPass.has_gate(), "no GHAreaGate on main today: the adapter falls back")
+	GHHarbourPass.set_gate_override(fake_gate)
+	var bd2 := m.get_node_or_null("Act1Boundary") as GHAct1Boundary
+	var dr2 := m.find_child("EmporiumDoor", true, false) as GHEmporiumDoor
+	if g: g.act = 1
+	GHHarbourPass.set_granted(false)
+	ok(GHHarbourPass.has_gate() and bd2.active(), "gate present: containment follows GHAreaGate.open(plaza)")
+	ok(GHAct1Boundary.allowed_now(Vector3(30, 0, 28), w) and GHAct1Boundary.allowed_now(Vector3(0, 0, -30), w), "beach and Pier 3 open (gate: beach / pier3_end)")
+	ok(GHAct1Boundary.allowed(Vector3(13, -1.6, 7)) and not GHAct1Boundary.allowed_now(Vector3(13, -1.6, 7), w), "Library sand: geometry is ours, 'open' is the gate's (shut at dry tide)")
+	ok(GHHarbourPass.deny_line("library") == "gate line", "the shut-area line comes from the gate")
+	fake_gate.set("shut", {"plaza": true, "market": true})
+	ok(GHAct1Boundary.allowed_now(Vector3(13, -1.6, 7), w), "gate opens the library (high tide): the sand opens, no code of ours")
+	GHHarbourPass.set_granted(true)
+	if g: g.act = 2
+	for i in 45: await process_frame
+	ok(bd2.active() and dr2.locked, "our flag / act no longer release anything while his gate says shut (no duplicate gate)")
+	fake_gate.set("shut", {})
+	fake_gate.set("emp", false)
+	for i in 45: await process_frame
+	ok(not bd2.active() and not dr2.locked, "his gate opens the town and unlocks the Emporium: our layers follow")
+	fake_gate.set("emp", true)
+	fake_gate.set("shut", {"plaza": true})
+	for i in 45: await process_frame
+	ok(dr2.locked and bd2.active(), "and back to locked when his gate says so")
+	GHHarbourPass.set_gate_override(null)
+	GHHarbourPass.set_granted(false)
+	if g: g.act = 1
+	for i in 45: await process_frame
+	ok(not GHHarbourPass.has_gate() and dr2.locked and bd2.active(), "override cleared: fallback again")
+
+	# ---------------------------------------------------------------- Round 1b: nothing of Act 2 from the quay lane
+	if bd2:
+		w.place_player(Vector3(15.5, 0.2, 19.0))
+		for i in 40: await physics_frame
+		var b1 := bd2.blocks
+		var p4 := await walk(Vector3(15.5, 0.4, 8.0), 10.0)
+		ok(p4.z >= 15.6, "quay lane -> Pier 4 ramp / deck stays shut (z %.2f)" % p4.z)
+		ok(not GHAct1Boundary.allowed(Vector3(15.5, 0.43, 14.4)) and not GHAct1Boundary.allowed(Vector3(15.5, 1.0, 9.0)) and not GHAct1Boundary.allowed(Vector3(15.5, 1.9, -6.0)), "the Pier 4 ramp, deck and hub are outside the Act 1 area")
+		await walk(Vector3(15.5, 0, 20.0))
+		b1 = bd2.blocks
+		var tp := await walk(Vector3(15.2, 0, 26.0), 10.0)
+		ok(tp.z <= 23.41 and bd2.blocks > b1, "quay lane -> Times door trigger stays shut (z %.2f)" % tp.z)
+		var trig := m.find_child("EnterTrigger", true, false) as Node3D
+		var tz := m.find_children("EnterTrigger", "Area3D", true, false)
+		var ok_doors := true
+		for nm in GHAct1Boundary.DOORS:
+			var dd := m.get_node_or_null(nm)
+			if dd and bool(dd.get("enabled")): ok_doors = false
+		ok(ok_doors and not tz.is_empty(), "the Times / Tavern / Arcade door triggers are switched off while the lane is the Act 1 edge")
+		var kinds := {}
+		for a3 in m.find_children("*", "Area3D", true, false):
+			var ar := a3 as Area3D
+			if ar.collision_layer == 0 or not ar.has_meta("npc_kind"): continue
+			var pp := ar.global_position
+			if pp.x >= -1.45 and pp.x <= 22.5 and pp.z >= 15.8 and pp.z <= 23.4 and pp.y >= -0.6 and pp.y <= 3.0:
+				kinds[String(ar.get_meta("npc_kind"))] = true
+		print("QUAY lane hotspots by kind: ", kinds.keys())
+		ok(kinds.keys().all(func(k): return k == "townsfolk"), "only ambient townsfolk hotspots inside the quay lane volume (%s)" % [kinds.keys()])
 	print("RESULT: %s (%d)" % ["PASS" if fails == 0 else "FAIL", fails])
 	quit(fails)

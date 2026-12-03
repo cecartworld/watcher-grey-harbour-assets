@@ -41,6 +41,25 @@ func _run() -> void:
 	# Round 1 (t359u): beside the bench spot, landward of it, toward the east rail; 1.26 m outer, height unchanged.
 	ok(ot.global_position.z > GHOldTobiasBench.BENCH_HINT.z + 0.9, "landward of the bench spot (z %.2f vs bench %.2f)" % [ot.global_position.z, GHOldTobiasBench.BENCH_HINT.z])
 	ok(ot.pail.scale.is_equal_approx(Vector3(4.0, 2.55, 4.0)), "pail widened, height kept (scale %s)" % ot.pail.scale)
+	# Round 1b (Inspira, 3 Dec): bench ON, the repo's own bench mesh; pail landward of it and toward the east rail.
+	var bn: Node3D = ot.end_bench
+	ok(GHOldTobiasBench.end_bench_on() and bn != null and bn.name == "Pier3EndBench", "end bench ON by default")
+	ok(GHLibraryLoop.BENCH_GLB.ends_with("wooden-bench-02e2c8.glb") and bn.scene_file_path == GHLibraryLoop.BENCH_GLB, "bench reuses the existing wooden-bench-02e2c8.glb (no new model)")
+	if bn:
+		ok(bn.global_position.is_equal_approx(GHOldTobiasBench.END_BENCH_SPOT), "bench at the Pier 3 end bench spot %s" % bn.global_position)
+		ok(ot.global_position.z > bn.global_position.z + 0.9, "pail landward of the bench (z %.2f vs %.2f)" % [ot.global_position.z, bn.global_position.z])
+		var bb := AABB()
+		var first := true
+		for mi in bn.find_children("*", "MeshInstance3D", true, false):
+			var ab: AABB = (mi as MeshInstance3D).global_transform * (mi as MeshInstance3D).get_aabb()
+			bb = ab if first else bb.merge(ab)
+			first = false
+		var cx := clampf(ot.global_position.x, bb.position.x, bb.end.x)
+		var cz := clampf(ot.global_position.z, bb.position.z, bb.end.z)
+		var gap := Vector2(ot.global_position.x - cx, ot.global_position.z - cz).length()
+		ok(gap >= 0.63, "pail clear of the bench (%.2f m from the bench box, pail radius 0.63)" % gap)
+		ok(bb.end.x <= 1.40 and bb.position.x > ot.global_position.x - 0.7, "bench on the east rail side (x %.2f .. %.2f)" % [bb.position.x, bb.end.x])
+		ok(bb.position.x > -0.2, "bench leaves the west walk clear (bench starts x %.2f)" % bb.position.x)
 	var pab: AABB = ot.pail.get_node("Prop_TobiasPail").get_aabb() if ot.pail.has_node("Prop_TobiasPail") else AABB()
 	var outer: float = 0.316 * ot.pail.scale.x
 	ok(absf(outer - GHOldTobiasBench.PAIL_OUTER_M) < 0.02, "outer diameter ~1.26 m (%.3f)" % outer)

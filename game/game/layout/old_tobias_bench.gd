@@ -27,14 +27,15 @@ const BEND_LEAN := 0.45           # rad: the player bends down to Old Tobias in 
 const BEND_DROP := 0.22           # m
 const BEND_S := 2.4               # s held while he answers
 const SHOW_FROM_ACT := 2
-## There is no bench mesh at the Pier 3 end on origin/main (only the BENCH_HINT spot in this script). PROPOSED, off by
-## default (question for Inspira): GH_PIER3_END_BENCH=1 places the repo's own wooden-bench-02e2c8.glb (the Pier 3
-## mid-pier reading bench, GHLibraryLoop) on the east rail at the bench spot, so the pail reads as "beside the bench".
+## There is no bench mesh at the Pier 3 end on origin/main (only the BENCH_HINT spot in this script). Inspira's Round 1
+## ruling (3 Dec 2026): bench ON. The repo's own wooden-bench-02e2c8.glb (the Pier 3 mid-pier reading bench,
+## GHLibraryLoop; no new model) sits on the east rail at the bench spot, the pail landward of it and toward the east
+## rail, the walk on the west. GH_PIER3_END_BENCH=0 leaves the end bare (the pre-ruling state).
 const END_BENCH_SPOT := Vector3(1.12, 0.0, -40.5)   # spans z -41.4 .. -39.6, x ~0.86 .. 1.38 (east rail)
 var end_bench: Node3D
 
 static func end_bench_on() -> bool:
-	return OS.get_environment("GH_PIER3_END_BENCH") == "1"
+	return OS.get_environment("GH_PIER3_END_BENCH") != "0"
 const YAW_DEG := 180.0  # face back toward harbour / approaching pier traffic
 const LOOK := "Old Tobias: only his head and ear trumpets poke from a water-filled silver pail beside the Pier 3 end bench — the rest of him is the herring-aid bath. Not Tobias Wren of Pier 1. He watches the tide the way other men watch a clock."
 ## Pre-Round-1 line (the pail stood on the bench). Kept for GH_TOBIAS_PAIL_MOVE=0.
@@ -145,7 +146,7 @@ func _build() -> void:
 	rotation_degrees.y = YAW_DEG
 	if end_bench_on() and ResourceLoader.exists(GHLibraryLoop.BENCH_GLB):
 		end_bench = (load(GHLibraryLoop.BENCH_GLB) as PackedScene).instantiate() as Node3D
-		end_bench.name = "Pier3EndBench_PROPOSED"
+		end_bench.name = "Pier3EndBench"
 		main.add_child(end_bench)
 		end_bench.global_position = END_BENCH_SPOT
 		end_bench.rotation_degrees.y = GHLibraryLoop.PIER_BENCH_YAW

@@ -2,7 +2,7 @@ extends SceneTree
 ## xvfb-run -a -s "-screen 0 1600x1200x24" godot --path game -s res://tests/preview_sets_round1.gd -- OUTDIR [--bench]
 ## Brautigan sets Round 1 stills: Old Tobias's pail landward of the Pier 3 end bench spot (Act 2, he is hidden in Act 1),
 ## the Bureau lunch table with Thomasina and a Form 8 card, the Emporium door locked / open.
-## --bench also turns on the PROPOSED reused bench (GH_PIER3_END_BENCH=1) for the pail shot.
+## Round 1b: the reused Pier 3 end bench is ON (Inspira's ruling); --bare shows the old bench-less end (GH_PIER3_END_BENCH=0).
 func _init() -> void: _run.call_deferred()
 func _shot(world: Node3D, path: String, pos: Vector3, at: Vector3, fov: float) -> void:
 	world.set_camera(pos, at, fov)
@@ -13,10 +13,10 @@ func _shot(world: Node3D, path: String, pos: Vector3, at: Vector3, fov: float) -
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var o: String = args[0]
-	var bench := args.has("--bench")
+	var bare := args.has("--bare")
 	DirAccess.make_dir_recursive_absolute(o)
 	OS.set_environment("GH_SHIP_DEPART", "0")
-	if bench: OS.set_environment("GH_PIER3_END_BENCH", "1")
+	if bare: OS.set_environment("GH_PIER3_END_BENCH", "0")
 	root.size = Vector2i(1280, 720)
 	var g := root.get_node_or_null("Globals")
 	if g: g.act = 2   # Old Tobias shows from Act 2
@@ -28,10 +28,10 @@ func _run() -> void:
 	# 1. the pail
 	var ot := world.main.find_child("OldTobiasBench", true, false) as Node3D
 	var p := ot.global_position if ot else Vector3(0.64, 0, -38.8)
-	world.place_player(p + Vector3(-0.6, 0.3, 2.6))
+	world.place_player(p + Vector3(-0.6, 0.3, 9.0))   # well back, out of the stills
 	for i in 30: await physics_frame
-	await _shot(world, o + ("/r1_pail_bench_proposed.png" if bench else "/r1_pail_by_bench.png"), p + Vector3(2.2, 2.3, 4.6), p + Vector3(0.1, 0.5, -1.2), 50.0)
-	if bench:
+	await _shot(world, o + ("/r1_pail_no_bench.png" if bare else "/r1_pail_by_bench.png"), Vector3(-1.0, 1.9, p.z + 3.4), Vector3(0.9, 0.55, p.z - 1.3), 48.0)   # from the west walk: pail, then the bench at the east rail
+	if bare:
 		quit()
 		return
 	await _shot(world, o + "/r1_pail_closeup.png", p + Vector3(-0.9, 1.6, 2.2), p + Vector3(0, 0.75, 0), 40.0)
