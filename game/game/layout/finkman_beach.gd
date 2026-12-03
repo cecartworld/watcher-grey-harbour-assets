@@ -68,6 +68,20 @@ func _build() -> void:
 			placed.position, placed.floor, placed.nudged, PITCH_HINT])
 	rotation_degrees.y = YAW_DEG
 	_hook()
+	_apply_cast()
+
+func _process(_dt: float) -> void:
+	_apply_cast()
+
+## A1-PE8: not on the Act 1 beach. The rig stays attached so Act 2 can show him; the hotspot can't be clicked until then.
+func _apply_cast() -> void:
+	var on := GHAreaGate.cast_visible("Finkman", world)
+	visible = on
+	if hook == null:
+		return
+	if not hook.has_meta("_cast_layer"):
+		hook.set_meta("_cast_layer", hook.collision_layer)
+	hook.collision_layer = int(hook.get_meta("_cast_layer")) if on else 0
 
 func _hook() -> void:
 	hook = GHHotspot.new()

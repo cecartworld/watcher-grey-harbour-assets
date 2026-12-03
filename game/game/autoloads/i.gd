@@ -17,6 +17,9 @@ const PIIRubberSquid := preload("res://game/inventory_items/rubber_squid/invento
 const PIIClownWhistle := preload("res://game/inventory_items/clown_whistle/inventory_item_clown_whistle.gd")
 const PIITidePouch := preload("res://game/inventory_items/tide_pouch/inventory_item_tide_pouch.gd")
 const PIISouvenirShell := preload("res://game/inventory_items/souvenir_shell/inventory_item_souvenir_shell.gd")
+const PIITideTable := preload("res://game/inventory_items/tide_table/inventory_item_tide_table.gd")
+const PIIGrotenBookmark := preload("res://game/inventory_items/groten_bookmark/inventory_item_groten_bookmark.gd")
+const PIIHarbourPass := preload("res://game/inventory_items/harbour_pass/inventory_item_harbour_pass.gd")
 # ---- classes
 
 # nodes ----
@@ -35,6 +38,9 @@ var RubberSquid: PIIRubberSquid : get = get_RubberSquid
 var ClownWhistle: PIIClownWhistle : get = get_ClownWhistle
 var TidePouch: PIITidePouch : get = get_TidePouch
 var SouvenirShell: PIISouvenirShell : get = get_SouvenirShell
+var TideTable: PIITideTable : get = get_TideTable
+var GrotenBookmark: PIIGrotenBookmark : get = get_GrotenBookmark
+var HarbourPass: PIIHarbourPass : get = get_HarbourPass
 # ---- nodes
 
 # functions ----
@@ -53,5 +59,8 @@ func get_RubberSquid() -> PIIRubberSquid: return get_item_instance("RubberSquid"
 func get_ClownWhistle() -> PIIClownWhistle: return get_item_instance("ClownWhistle")
 func get_TidePouch() -> PIITidePouch: return get_item_instance("TidePouch")
 func get_SouvenirShell() -> PIISouvenirShell: return get_item_instance("SouvenirShell")
+func get_TideTable() -> PIITideTable: return get_item_instance("TideTable")
+func get_GrotenBookmark() -> PIIGrotenBookmark: return get_item_instance("GrotenBookmark")
+func get_HarbourPass() -> PIIHarbourPass: return get_item_instance("HarbourPass")
 # ---- functions
 

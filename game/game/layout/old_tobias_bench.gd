@@ -92,7 +92,18 @@ func _build() -> void:
 			placed.position, placed.floor, placed.nudged, BENCH_HINT])
 	rotation_degrees.y = YAW_DEG
 	_hook()
+	_apply_cast()
 	call_deferred("_pose")
+
+## A1-PE8: the pail is an Act 2 figure. Hidden in Act 1, including as a silent extra. Placement is unchanged.
+func _apply_cast() -> void:
+	var on := GHAreaGate.cast_visible("OldTobias", world)
+	visible = on
+	if hook == null:
+		return
+	if not hook.has_meta("_cast_layer"):
+		hook.set_meta("_cast_layer", hook.collision_layer)
+	hook.collision_layer = int(hook.get_meta("_cast_layer")) if on else 0
 
 
 func _seat_in_pail() -> void:
@@ -174,6 +185,7 @@ func player_xz_distance() -> float:
 	return Vector2(d.x, d.z).length()
 
 func _process(dt: float) -> void:
+	_apply_cast()
 	if pail == null: return
 	var want := 1.0 if player_xz_distance() < NEAR_R else 0.0
 	player_near = want > 0.5

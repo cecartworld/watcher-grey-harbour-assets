@@ -6,7 +6,7 @@ extends "9_verb_inventory_grid.gd"
 ## Here a slot is empty when it holds no inventory item, whatever its name. MIN_SLOTS covers every item a player can
 ## hold at once (tests/test_inventory_capacity.gd).
 
-const MIN_SLOTS := 16
+const MIN_SLOTS := 20
 
 func _ready() -> void:
 	if number_of_slots < MIN_SLOTS: number_of_slots = MIN_SLOTS

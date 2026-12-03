@@ -141,6 +141,7 @@ static func attach(world: Node3D) -> Array:
 	if GHAlleyMood.enabled(): GHAlleyMood.attach(world)   # CEC 22 Oct: Grey Harbour Alley + Woods mood (art only: pines, fog, glow, Times scraps)
 	if GHBillboardRadio.enabled(): GHBillboardRadio.attach(world)   # CEC 22 Oct: MEAT Clown billboard + Vane's Aetherphone (art only)
 	if GHBenchCorner.enabled(): GHBenchCorner.attach(world)   # CEC 23 Oct: rough bench corner by the beach booth (reading bench, branch booth + gulls, late-fine crab, mail stork)
+	GHAct1Chain.attach(world)   # Act 1 spine: rest spot, lunch table, card drawer (GH_ACT1_SPINE=0 off)
 	var buoy = main.get_meta("layout_buoy") if main.has_meta("layout_buoy") else null
 	if buoy and buoy.get("sirena"):
 		made.append(sirena_hook(world, buoy))
@@ -191,6 +192,7 @@ static func handle(room: Node, hs: Node, cmd: int) -> bool:
 		var lines: Array = hs.get_meta("handler").interact(kind, verb)
 		if lines.is_empty(): return false
 		for l in lines: await _psay(room, String(l))
+		await GHAct1Chain.flush_pockets()
 		return true
 	if kind == "phone_booth":   # CEC 16 Oct: GHBoothHelpline
 		var hl = hs.get_meta("helpline")
@@ -230,6 +232,11 @@ static func handle(room: Node, hs: Node, cmd: int) -> bool:
 			while world.get("target") != Vector3.INF and t < 20.0:
 				await room.get_tree().process_frame; t += room.get_process_delta_time()
 			world.set("target", Vector3.INF)
+		if GHAct1Chain.enabled():
+			var blocked := GHAct1Chain.binoculars_blocked()
+			if blocked != "":
+				await _psay(room, blocked)
+				return true
 		var no: String = lens.refuse()
 		if no != "":
 			await _psay(room, no)
