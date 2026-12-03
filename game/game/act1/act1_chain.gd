@@ -51,8 +51,8 @@ func bind(w: Node3D) -> void:
 		bench.set_meta("npc_id", "BeachBench")
 		bench.set_meta("npc_kind", "beach_bench")
 		bench.set_meta("handler", self)
-	_hotspot(w, "Hook_LunchTable", "Bureau lunch table", "lunch_table", _lunch_pos(w), Vector3(1.4, 0.8, 0.9), LUNCH_LOOK)
 	_hotspot(w, "Hook_CardDrawer", "Card drawer", "card_drawer", GHLayoutV4.LIBRARY + Vector3(0.4, 0.6, 0.2), Vector3(0.5, 0.35, 0.3), DRAWER_LOOK)
+	_bind_brautigan(w)
 
 func _lunch_pos(w: Node3D) -> Vector3:
 	var spot: Node3D = w.main.find_child("BUREAU_LunchSpot", true, false) as Node3D
@@ -253,6 +253,9 @@ static func forgive_salvoltar() -> Dictionary:
 static func give_item(item: String, kind: String) -> Variant:
 	if not enabled() or item == "":
 		return null
+	if kind in ["lunch_table", "thomasina", "form_card"]:
+		if _find(null, LUNCH_HOOK) == null:
+			_warn(LUNCH_HOOK)
 	if item == "JellyJoy" and kind == "crab":
 		return offer_jelly()
 	if item == "TideTable" and kind in ["lunch_table", "thomasina", "crab", "form_card"]:
@@ -273,6 +276,12 @@ static func _with_journal_then_form() -> Dictionary:
 static func _begin_form() -> Dictionary:
 	if GHTideClock.has_item("I.harbour_pass"):
 		return {"ok": true, "waiting": false, "lines": ["The pass is already on the table."]}
+	var table := _find(null, "BureauOfSand/LunchTable")
+	if table and table.has_method("receptionist_play"):
+		table.call("receptionist_play", "8")
+		return {"ok": true, "waiting": true, "lines": [ON_HER_WAY]}
+	if table == null:
+		_warn("BureauOfSand/LunchTable")
 	if receptionist_play.is_valid():
 		receptionist_play.call("8")
 		return {"ok": true, "waiting": true, "lines": [ON_HER_WAY]}
@@ -280,9 +289,7 @@ static func _begin_form() -> Dictionary:
 
 static func card_delivered() -> Dictionary:
 	GHTideClock.set_flag("form8_card")
-	var spine := _spine()
-	if spine:
-		spine._ensure_card()
+	_bind_card()
 	return {"ok": true, "waiting": false, "lines": [CARD_LEFT], "card": {"form": "8", "text": FORM, "sign": "X"}}
 
 static func _spine() -> GHAct1Chain:
@@ -291,12 +298,60 @@ static func _spine() -> GHAct1Chain:
 		return null
 	return ml.root.find_child("Act1Spine", true, false) as GHAct1Chain
 
-func _ensure_card() -> void:
-	if world == null:
+## PR #29 node paths. On main these are absent: warn once and leave the flag step running.
+const LUNCH_HOOK := "BureauOfSand/LunchTable/Hook_lunch_table"
+const CARD_HOOKS := ["BureauOfSand/LunchTable/FormCard_form8", "BureauOfSand/LunchTable/FormCard_form12"]
+static var _missing_warned := {}
+
+func _bind_brautigan(w: Node3D) -> void:
+	var table := GHAct1Chain._find(w, LUNCH_HOOK)
+	if table == null:
+		GHAct1Chain._warn(LUNCH_HOOK)
+	else:
+		table.set_meta("handler", self)
+		table.set_meta("npc_kind", "lunch_table")
+		table.set_meta("npc_id", "lunch_table")
+	GHAct1Chain._bind_card(w)
+
+static func _bind_card(w = null) -> void:
+	var found := false
+	for path in CARD_HOOKS:
+		var card := _find(w, path)
+		if card == null:
+			continue
+		found = true
+		card.set_meta("npc_kind", "form_card")
+		card.set_meta("npc_id", path)
+		var spine := _spine()
+		if spine:
+			card.set_meta("handler", spine)
+	if not found:
+		_warn(CARD_HOOKS[0])
+
+static func _find(w, path: String) -> Node:
+	var main: Node = null
+	if w != null and w.get("main") != null:
+		main = w.main
+	if main == null:
+		var spine := _spine()
+		if spine and spine.world:
+			main = spine.world.main
+	if main == null:
+		var ml := Engine.get_main_loop()
+		if ml is SceneTree:
+			main = (ml as SceneTree).root.find_child("Main", true, false)
+	if main == null:
+		return null
+	return main.get_node_or_null(path)
+
+static func _warn(path: String) -> void:
+	if _missing_warned.has(path):
 		return
-	_hotspot(world, "Hook_FormCard", "Form 8", "form_card", _lunch_pos(world) + Vector3(0, 0.2, 0), Vector3(0.4, 0.1, 0.28), FORM)
+	_missing_warned[path] = true
+	push_warning("GHAct1Chain: %s is not in the tree. Hotspot bind is a no-op; the flag step still runs." % path)
 
 static func sign_form() -> Dictionary:
+	_bind_card()
 	if not GHTideClock.reached("form8_card"):
 		return {"ok": false, "lines": ["There's no card on the table."]}
 	if not GHTideClock.has_item("I.harbour_pass"):

@@ -92,6 +92,12 @@ static func begin_form12() -> Dictionary:
 		return {"ok": false, "waiting": false, "lines": ["Grief is a form. I don't have what she wore."]}
 	if GHTideClock.has_item("I.canoe_permit"):
 		return {"ok": true, "waiting": false, "lines": ["The permit is already stamped."]}
+	var table := GHAct1Chain._find(null, "BureauOfSand/LunchTable")
+	if table and table.has_method("receptionist_play"):
+		table.call("receptionist_play", "12")
+		return {"ok": true, "waiting": true, "lines": ["Thomasina Pâris is coming out with another notecard."]}
+	if table == null:
+		GHAct1Chain._warn("BureauOfSand/LunchTable")
 	if GHAct1Chain.receptionist_play.is_valid():
 		GHAct1Chain.receptionist_play.call("12")
 		return {"ok": true, "waiting": true, "lines": ["Thomasina Pâris is coming out with another notecard."]}
