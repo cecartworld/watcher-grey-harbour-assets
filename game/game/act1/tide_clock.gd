@@ -53,7 +53,7 @@ static func has_item(id: String) -> bool:
 
 static func fire(id: String) -> Dictionary:
 	if id == "A3_NIGHT" or id.begins_with("A3_"):
-		return {"ok": false, "already": false, "id": id}
+		return _a3(id)
 	if id == "T_DAY1_HIGH":
 		return _high()
 	if id == "T_DAY1_DUSK":
@@ -152,3 +152,28 @@ static func _day() -> Dictionary:
 		set_flag("W_FERRY_%d" % d)
 	_whale()
 	return {"ok": true, "already": false, "id": "T_DAY_%d" % d}
+
+const A3_MARKS := ["A3_2100", "A3_2200", "A3_2300", "A3_0000", "A3_0100", "A3_0130", "A3_0200"]
+
+static func a3_on() -> bool:
+	return OS.get_environment("GH_ACT3_SPINE") != "0"
+
+static func _a3(id: String) -> Dictionary:
+	if not a3_on():
+		return {"ok": false, "already": false, "id": id}
+	if id == "A3_NIGHT":
+		var already := reached("A3_NIGHT")
+		set_flag("A3_NIGHT")
+		_a3_to(0)
+		return {"ok": true, "already": already, "id": id}
+	var at := A3_MARKS.find(id)
+	if at < 0 or not reached("A3_NIGHT"):
+		return {"ok": false, "already": false, "id": id}
+	var had := reached(id)
+	_a3_to(at)
+	return {"ok": true, "already": had, "id": id}
+
+static func _a3_to(at: int) -> void:
+	for i in range(at + 1):
+		set_flag(A3_MARKS[i])
+	S()["a3_at"] = at

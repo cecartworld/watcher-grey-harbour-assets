@@ -27,6 +27,8 @@ static func register_waiter(id: String, pending: Callable, on_use: Callable) -> 
 	_on_use[id] = on_use
 
 static func offered(id: String) -> bool:
+	if id in ["beach_bench", "lighthouse_beach", "act3_wait", "p3_15"] and _act3_wait():
+		return true
 	if id == "tavern_hearth":
 		return GHAct2Chain.enabled() and GHAct2Chain.night_pending()
 	if not GHAct1Chain.enabled():
@@ -40,6 +42,9 @@ static func offered(id: String) -> bool:
 static func use(id: String) -> Array:
 	if not offered(id):
 		return [NOTHING]
+	if id in ["beach_bench", "lighthouse_beach", "act3_wait", "p3_15"] and _act3_wait():
+		load("res://game/act1/act3_chain.gd").sit_and_wait()
+		return [HOVER]
 	if id == "tavern_hearth":
 		return GHAct2Chain.sit_night()
 	if id == "beach_bench":
@@ -49,3 +54,8 @@ static func use(id: String) -> Array:
 		var lines = (_on_use[id] as Callable).call()
 		return lines if lines is Array else [String(lines)]
 	return [NOTHING]
+
+static func _act3_wait() -> bool:
+	if GHAreaGate.story_act() < 3:
+		return false
+	return bool(load("res://game/act1/act3_chain.gd").call("wait_ready"))
