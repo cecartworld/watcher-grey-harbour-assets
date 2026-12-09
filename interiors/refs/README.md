@@ -7,7 +7,7 @@ Each folder has a labelled `_CONTACT-SHEET.jpg`.
 
 | Folder | Episodes used | What they show |
 |---|---|---|
-| `salvoltar/` | 61, 82, 85, 90 (+52 Balthazar) | the machine itself: bell jar, figure, orb, plaque, coin slot, ticket slot, booth cabinet, alcove. **`SALVOLTAR_PLACEHOLDER_CONCEPT_SHEET.jpg`** = the labelled placeholder sheet for Ops |
+| `salvoltar/` | 61, 82, 85, 90 (+52, the 1 Groten cabinet) | the machine itself: bell jar, figure, orb, plaque, coin slot, ticket slot, booth cabinet, alcove. Ep52 is Salvoltar. **`SALVOLTAR_PLACEHOLDER_CONCEPT_SHEET.jpg`** = the labelled placeholder sheet for Ops |
 | `arcade/` | 5, 18, 52, 61, 82, 85, 87, 90, 94, 97, 103, 107, 148 + CEC Drive `Arcade_front.jpeg` | interior (queue, skee-ball, claw machine, cabinets, floors, lights), exteriors (brick Ep18, stone pavilion over water Ep94, teal timber Ep97/103/107, CEC's wooden boardwalk front), shell slot (Ep148, on the beach), seagull carousel (Ep107) |
 | `times/` | 135 (+65 Bureau of Sand typewriter look) | GREY HARBOUR TIMES masthead, hawker, readers on the quay. **No episode shows the Times office interior.** |
 | `tavern/` | 201, 64, 154, 136, 2 | GREY HARBOUR TAVERNA interior (Ep201: ship's wheel, barrel + round tables, framed ship, lanterns, porthole doors), MEAT Clown Convention hall (Ep64), bouncer + warm interior glow (Ep154), MEAT Clown signs (Ep2, Ep136) |

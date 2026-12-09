@@ -6,6 +6,12 @@
   "glb": "glb/INT_ARCADE.glb (room; cabinet and figure NOT included)",
   "cabinet_glb": "glb/INT_ARCADE_Salvoltar_Cabinet.glb (cabinet, glass, bell jar, plaque, slots, orb stand, orb, FigureMount; local space, front = +Z)",
   "figure_glb": "glb/Salvoltar_Figure_PLACEHOLDER.glb (figure only, root = mount/waist, 19-bone rig, 7 clips)",
+  "salvoltar_1groten_cabinet_glb": "glb/INT_ARCADE_Salvoltar_1Groten_Cabinet.glb (Ep52 Salvoltar, crest SALVOLTAR, 1 GROTEN plate; local space, front = +Z; NOT inside INT_ARCADE.glb)",
+  "salvoltar_1groten_figure_glb": "glb/Salvoltar_1Groten_Figure_PLACEHOLDER.glb (teal suit, bowler, Dali moustache, 19-bone rig, 7 Salvoltar_* clips)",
+  "salvoltar_1groten_plaque": "glb/Salvoltar_1Groten_plaque.png",
+  "salvoltar_1groten_preview": "glb/Salvoltar_1Groten_preview.png",
+  "salvoltar_1groten_ink": "dialogue/salvoltar_1groten_fortune.ink",
+  "salvoltar_1groten_report": "glb/Salvoltar_1Groten_godot_report.json",
   "atlas": "glb/INT_ARCADE_atlas.png (2048x1024; embedded in both GLBs too)",
   "blend": [
    "blend/INT_ARCADE.blend (room + cabinet in place + figure on the mount, for previews)",
@@ -320,6 +326,7 @@
   "*_Glass: transparency alpha, cull disabled, no depth write (or depth prepass) so the bell jar and the cases do not hide what is inside.",
   "Instance glb/INT_ARCADE_Salvoltar_Cabinet.glb as a child of INT_ARCADE_Salvoltar_CabinetMount with an identity transform: its front (local +Z) then faces world -Z, toward the door (verified in Godot: FigureMount at (-15.215, 1.18, 34.0), orb at (-15.215, 1.2, 33.76)).",
   "Instance glb/Salvoltar_Figure_PLACEHOLDER.glb as a child of INT_ARCADE_Salvoltar_FigureMount with identity. Replacing the figure later = swap this one GLB; mount, orb and clip names stay.",
+  "The Ep52 cabinet is also Salvoltar (1 Groten), not in INT_ARCADE.glb. Add an empty at Godot (-14.10, 0, 33.60) yaw 180 and instance glb/INT_ARCADE_Salvoltar_1Groten_Cabinet.glb on it (local +Z then faces world -Z). Instance glb/Salvoltar_1Groten_Figure_PLACEHOLDER.glb on INT_ARCADE_Salvoltar_1Groten_FigureMount with identity. Interaction INT_ARCADE_IA_Salvoltar_1Groten at (-14.10, 0, 32.55). Collider box x -14.66..-13.54, y 0..2.6, z 33.14..34.06. Fortune text: dialogue/salvoltar_1groten_fortune.ink (1 Groten).",
   "Add one purple OmniLight3D (no shadow, colour ~(0.62, 0.30, 0.95), range ~3 m, low energy) at INT_ARCADE_Salvoltar_Light_Orb (child of the cabinet) and pulse it with the orb emission; the purple pool on the floor is already baked.",
   "Optional: 2 low warm omni lights at INT_ARCADE_Light_Bulbs_W / _E for moving NPCs only (the room light is baked).",
   "Animated nodes: INT_ARCADE_Crane_Claw (origin at the trolley, move along X -17.9..-17.45 / Z 32.4..33.0 and drop ~0.35 m), INT_ARCADE_Mutoscope_Crank_0..2 (rotate about the Godot Z axis through the node origin = hub when the player cranks)."
@@ -1022,6 +1029,7 @@
  },
  "interactions": {
   "IA_Salvoltar": "pay 2 Groten at INSERT GROTEN -> Wake -> Gaze (pulse the orb brighter) -> Speak (voice line) -> Dispense (ticket card UI) -> Idle; Sleep when nobody is near",
+  "IA_Salvoltar_1Groten": "pay 1 Groten at the 1 GROTEN plate -> Salvoltar_Wake -> Gaze -> Speak (dialogue/salvoltar_1groten_fortune.ink) -> Dispense -> Idle",
   "IA_GrotenExchange": "buy Groten tokens",
   "IA_SkeeBall_A/B": "skee-ball mini-game (score box glow)",
   "IA_Crane": "CLAWS R US crane (claw node animates)",
@@ -1111,7 +1119,7 @@
   "shell slot": "done",
   "grip tester (TEST YOUR NERVE)": "done",
   "prize counter": "done (ships-in-bottles, tickets, PRIZES - TICKETS sign)",
-  "BALTHAZAR": "not done (the cabinet GLB can be reused with another figure)",
+  "Salvoltar 1 Groten cabinet (Ep52)": "done (separate cabinet + figure GLBs, purple suit and top hat, crest SALVOLTAR, 1 GROTEN plate; instance at (-14.10, 0, 33.60) yaw 180; not baked into INT_ARCADE.glb)",
   "ghost orchestrion": "not done",
   "seagull carousel": "not done (cut, as DESIGN.md says for the fallback room)",
   "FARMER CORN popcorn": "not done",
@@ -1565,7 +1573,7 @@
  },
  "not_done": [
   "NPC models / animations (roles and spots only)",
-  "BALTHAZAR, orchestrion, carousel, popcorn cart, hanging whale, third skee-ball lane",
+  "orchestrion, carousel, popcorn cart, hanging whale, third skee-ball lane",
   "no door trigger in godot-pier yet: put it at x -15.215 (not -15.5)",
   "ink pass is the game's shader, not baked",
   "magic-lantern / mutoscope flip-book animation and skee-ball / crane / pinball mini-games are game-side",

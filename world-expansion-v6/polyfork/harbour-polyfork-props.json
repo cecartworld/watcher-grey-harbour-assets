@@ -1,0 +1,532 @@
+{
+ "coordinates": "Godot (x, y, z), y up, metres. Instance the GLB at the world origin.",
+ "not_merged_into": "harbour-world-v6.glb",
+ "instance": "polyfork/harbour-polyfork-props.glb",
+ "license": "Source meshes are Polyfork free assets (https://polyfork.dev). Commercial use is allowed, attribution is not required, and the raw meshes must not be resold. Colours were shifted toward the Grey Harbour mauve and slate palette. The harbour fish is the free Royal Gramma mesh scaled up and retinted silver-grey so it reads as a harbour fish.",
+ "already_in_world": [
+  "gulls/seagull_v6.glb",
+  "whale/whale_v6.glb",
+  "bureau crabs",
+  "townsfolk (eight)"
+ ],
+ "skipped": [
+  "No free pelican, cormorant, seal, octopus, lobster, lighthouse, rowboat, or sailor.",
+  "Paid Polyfork animals were not downloaded.",
+  "sailboat-3ee283 is free but a 0.24 m miniature, so it was left out.",
+  "gangplank, pier-rope-railing, boardwalk, and dock-platform duplicate PierMain and the shack gangway.",
+  "jolly-roger and the treasure chest are the wrong tone for Grey Harbour."
+ ],
+ "water_y": -1.7,
+ "deck_y": 0.0,
+ "sand_y": -1.55,
+ "tris": 10737,
+ "placements": [
+  {
+   "name": "PF_Barrel",
+   "polyfork_id": "barrel-8d63c4",
+   "retint": "wood",
+   "godot": [
+    0.96,
+    0.0,
+    13.4
+   ],
+   "yaw_deg": 4,
+   "scale": 1.0,
+   "aabb_godot": [
+    0.563,
+    1.28,
+    0.0,
+    1.247,
+    13.041,
+    13.759
+   ],
+   "tris": 552,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_HoodedLantern",
+   "polyfork_id": "hooded-lantern-b60021",
+   "retint": "lantern",
+   "godot": [
+    0.92,
+    0.9,
+    13.4
+   ],
+   "yaw_deg": -12,
+   "scale": 1.0,
+   "aabb_godot": [
+    0.782,
+    0.981,
+    0.9,
+    1.247,
+    13.3,
+    13.528
+   ],
+   "tris": 597,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Crate",
+   "polyfork_id": "wooden-crate-e46521",
+   "retint": "wood",
+   "godot": [
+    0.98,
+    0.0,
+    12.3
+   ],
+   "yaw_deg": 8,
+   "scale": 1.0,
+   "aabb_godot": [
+    0.602,
+    1.28,
+    0.0,
+    0.6,
+    11.961,
+    12.639
+   ],
+   "tris": 308,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Sack",
+   "polyfork_id": "cargo-sack-3cd3ab",
+   "retint": "wood",
+   "godot": [
+    0.88,
+    0.0,
+    11.4
+   ],
+   "yaw_deg": -28,
+   "scale": 1.0,
+   "aabb_godot": [
+    0.621,
+    1.139,
+    0.0,
+    0.7,
+    11.139,
+    11.66
+   ],
+   "tris": 444,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Bucket",
+   "polyfork_id": "wooden-teoke-bucket-e65f35",
+   "retint": "wood",
+   "godot": [
+    1.0,
+    0.0,
+    10.4
+   ],
+   "yaw_deg": 35,
+   "scale": 1.0,
+   "aabb_godot": [
+    0.747,
+    1.253,
+    0.0,
+    0.473,
+    10.157,
+    10.643
+   ],
+   "tris": 526,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_MooringPost",
+   "polyfork_id": "mooring-post-2b83a4",
+   "retint": "wood",
+   "godot": [
+    -1.05,
+    0.0,
+    13.1
+   ],
+   "yaw_deg": 0,
+   "scale": 1.0,
+   "aabb_godot": [
+    -1.28,
+    -0.62,
+    0.0,
+    1.1,
+    12.786,
+    13.414
+   ],
+   "tris": 508,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_DockLantern",
+   "polyfork_id": "dock-lantern-post-5e58a4",
+   "retint": "lantern",
+   "godot": [
+    -1.02,
+    0.0,
+    10.15
+   ],
+   "yaw_deg": 0,
+   "scale": 1.0,
+   "aabb_godot": [
+    -1.275,
+    -0.765,
+    0.0,
+    2.6,
+    9.682,
+    10.618
+   ],
+   "tris": 246,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Anchor",
+   "polyfork_id": "admiralty-anchor-bd6882",
+   "retint": "iron",
+   "godot": [
+    17.2,
+    -1.55,
+    15.4
+   ],
+   "yaw_deg": 24,
+   "scale": 1.0,
+   "aabb_godot": [
+    16.124,
+    18.276,
+    -1.55,
+    0.808,
+    14.662,
+    16.138
+   ],
+   "tris": 560,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_NetRack",
+   "polyfork_id": "drying-net-rack-93ec3b",
+   "retint": "wood",
+   "godot": [
+    30.2,
+    -1.55,
+    17.6
+   ],
+   "yaw_deg": -18,
+   "scale": 1.0,
+   "aabb_godot": [
+    29.027,
+    31.373,
+    -1.55,
+    0.105,
+    16.869,
+    18.331
+   ],
+   "tris": 576,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_NavBeacon",
+   "polyfork_id": "nav-beacon-1211c9",
+   "retint": "beacon",
+   "godot": [
+    33.4,
+    -1.55,
+    15.4
+   ],
+   "yaw_deg": 12,
+   "scale": 1.0,
+   "aabb_godot": [
+    32.673,
+    34.127,
+    -1.55,
+    1.503,
+    14.748,
+    16.052
+   ],
+   "tris": 556,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Shells",
+   "polyfork_id": "shell-scatter-6d36b7",
+   "retint": "shell",
+   "godot": [
+    19.8,
+    -1.55,
+    20.6
+   ],
+   "yaw_deg": 15,
+   "scale": 1.0,
+   "aabb_godot": [
+    19.136,
+    20.463,
+    -1.55,
+    -1.472,
+    19.938,
+    21.27
+   ],
+   "tris": 560,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Starfish",
+   "polyfork_id": "blue-linckia-starfish-e07dd3",
+   "retint": "star",
+   "godot": [
+    24.6,
+    -1.55,
+    18.2
+   ],
+   "yaw_deg": 40,
+   "scale": 2.5,
+   "aabb_godot": [
+    24.28,
+    24.92,
+    -1.55,
+    -1.428,
+    17.88,
+    18.52
+   ],
+   "tris": 575,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Seaweed",
+   "polyfork_id": "seaweed-drift-line-6566c3",
+   "retint": "weed",
+   "godot": [
+    25.2,
+    -1.54,
+    16.0
+   ],
+   "yaw_deg": 20,
+   "scale": 1.0,
+   "aabb_godot": [
+    24.213,
+    26.215,
+    -1.539,
+    -1.44,
+    15.475,
+    16.604
+   ],
+   "tris": 369,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Buoy",
+   "polyfork_id": "dive-marker-buoy-21beb7",
+   "retint": "buoy",
+   "godot": [
+    5.4,
+    -2.45,
+    2.5
+   ],
+   "yaw_deg": 8,
+   "scale": 0.62,
+   "aabb_godot": [
+    5.279,
+    5.521,
+    -2.45,
+    -0.59,
+    2.369,
+    2.631
+   ],
+   "tris": 514,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_HarbourFish",
+   "polyfork_id": "royal-gramma-6c21fe",
+   "retint": "fish",
+   "godot": [
+    3.8,
+    -2.05,
+    5.5
+   ],
+   "yaw_deg": 180,
+   "scale": 6.0,
+   "aabb_godot": [
+    3.743,
+    3.857,
+    -2.05,
+    -1.842,
+    5.275,
+    5.725
+   ],
+   "tris": 560,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Driftwood",
+   "polyfork_id": "driftwood-log-90340b",
+   "retint": "wood",
+   "godot": [
+    22.2,
+    -1.55,
+    16.0
+   ],
+   "yaw_deg": 40,
+   "scale": 1.0,
+   "aabb_godot": [
+    21.167,
+    23.233,
+    -1.55,
+    -0.735,
+    15.042,
+    16.958
+   ],
+   "tris": 522,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_BeachGrass",
+   "polyfork_id": "beach-grass-tuft-0e699f",
+   "retint": "weed",
+   "godot": [
+    21.8,
+    -1.55,
+    22.2
+   ],
+   "yaw_deg": 12,
+   "scale": 1.0,
+   "aabb_godot": [
+    21.534,
+    22.066,
+    -1.55,
+    -1.05,
+    21.946,
+    22.454
+   ],
+   "tris": 494,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Cattails",
+   "polyfork_id": "cattail-reed-6abbb3",
+   "retint": "weed",
+   "godot": [
+    14.6,
+    -1.58,
+    14.2
+   ],
+   "yaw_deg": -20,
+   "scale": 1.0,
+   "aabb_godot": [
+    14.37,
+    14.83,
+    -1.58,
+    -0.38,
+    13.999,
+    14.401
+   ],
+   "tris": 388,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Bottle",
+   "polyfork_id": "bottle-ca0f79",
+   "retint": "shell",
+   "godot": [
+    26.9,
+    -1.53,
+    18.8
+   ],
+   "yaw_deg": 25,
+   "scale": 1.0,
+   "aabb_godot": [
+    26.844,
+    26.956,
+    -1.53,
+    -1.248,
+    18.743,
+    18.857
+   ],
+   "tris": 180,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Wheelbarrow",
+   "polyfork_id": "wheelbarrow-0f8406",
+   "retint": "wood",
+   "godot": [
+    27.8,
+    -1.55,
+    19.6
+   ],
+   "yaw_deg": 80,
+   "scale": 1.0,
+   "aabb_godot": [
+    27.226,
+    28.562,
+    -1.55,
+    -0.801,
+    19.242,
+    19.985
+   ],
+   "tris": 556,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Firewood",
+   "polyfork_id": "firewood-stack-810f49",
+   "retint": "wood",
+   "godot": [
+    36.4,
+    -1.55,
+    16.8
+   ],
+   "yaw_deg": 18,
+   "scale": 1.0,
+   "aabb_godot": [
+    35.296,
+    37.504,
+    -1.55,
+    -0.449,
+    16.024,
+    17.576
+   ],
+   "tris": 580,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Boulder",
+   "polyfork_id": "large-coastal-boulder-a2cab1",
+   "retint": "stone",
+   "godot": [
+    12.4,
+    -1.55,
+    13.2
+   ],
+   "yaw_deg": 20,
+   "scale": 1.0,
+   "aabb_godot": [
+    10.974,
+    13.826,
+    -1.55,
+    -0.008,
+    11.975,
+    14.425
+   ],
+   "tris": 190,
+   "clearance_flags": []
+  },
+  {
+   "name": "PF_Trough",
+   "polyfork_id": "water-trough-df3ced",
+   "retint": "wood",
+   "godot": [
+    29.4,
+    -1.55,
+    15.0
+   ],
+   "yaw_deg": -8,
+   "scale": 1.0,
+   "aabb_godot": [
+    28.566,
+    30.234,
+    -1.55,
+    -1.05,
+    14.592,
+    15.408
+   ],
+   "tris": 376,
+   "clearance_flags": []
+  }
+ ],
+ "clear": true
+}

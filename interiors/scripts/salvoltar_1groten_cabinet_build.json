@@ -1,0 +1,57 @@
+{
+ "tris": {
+  "INT_ARCADE_Salvoltar_1Groten_Cabinet_Body": 1202,
+  "INT_ARCADE_Salvoltar_1Groten_Cabinet_Signs": 6,
+  "INT_ARCADE_Salvoltar_1Groten_Murals": 6,
+  "INT_ARCADE_Salvoltar_1Groten_Cabinet_Glass": 226,
+  "INT_ARCADE_Salvoltar_1Groten_Backlight_Glow": 2,
+  "INT_ARCADE_Salvoltar_1Groten_Orb_Glow": 288
+ },
+ "total": 1730,
+ "mount_local": [
+  0.0,
+  1.18,
+  0.0
+ ],
+ "orb_local": [
+  0.0,
+  1.2,
+  0.24
+ ],
+ "orb_radius": 0.11,
+ "placement": {
+  "name": "INT_ARCADE_Salvoltar_1Groten_CabinetMount",
+  "godot": [
+   -14.1,
+   0.0,
+   33.6
+  ],
+  "yaw_deg": 180,
+  "note": "instance INT_ARCADE_Salvoltar_1Groten_Cabinet.glb here with identity after a 180 degree yaw: local +Z then faces world -Z",
+  "ia": {
+   "name": "INT_ARCADE_IA_Salvoltar_1Groten",
+   "godot": [
+    -14.1,
+    0.0,
+    32.55
+   ],
+   "facing": "+Z toward the machine"
+  },
+  "collider": "COL_INT_ARCADE_Salvoltar_1Groten-convcolonly box x -14.66..-13.54, y 0..2.6, z 33.14..34.06. Not baked into INT_ARCADE.glb, so the existing 26/26 walker is unchanged.",
+  "clear_of": "Salvoltar collider ends x -14.655; prize counter starts x -13.6; pilaster front is z 34.15; prize-to-Salvoltar walk leg is around z 33.0"
+ },
+ "nodes": [
+  "INT_ARCADE_Salvoltar_1Groten_Cabinet",
+  "INT_ARCADE_Salvoltar_1Groten_Cabinet_Body",
+  "INT_ARCADE_Salvoltar_1Groten_Cabinet_Signs",
+  "INT_ARCADE_Salvoltar_1Groten_Murals",
+  "INT_ARCADE_Salvoltar_1Groten_Cabinet_Glass",
+  "INT_ARCADE_Salvoltar_1Groten_Backlight_Glow",
+  "INT_ARCADE_Salvoltar_1Groten_Orb_Glow",
+  "INT_ARCADE_Salvoltar_1Groten_FigureMount",
+  "INT_ARCADE_Salvoltar_1Groten_Light_Orb",
+  "INT_ARCADE_Salvoltar_1Groten_Speaker",
+  "INT_ARCADE_Salvoltar_1Groten_TicketSlot",
+  "INT_ARCADE_Salvoltar_1Groten_CoinSlot"
+ ]
+}
