@@ -18,3 +18,6 @@ Planned staging: the lamprey is latched onto Gordo's side while he rolls in the 
 - **Corselet poke-through:** the corselet is rigid on spine_03 and the belt copies the suit weights, so at big twists during a roll they can poke through or clip the canvas suit. Check the roll range, or blend the corselet between spine_02 and spine_03.
 - **Sand contact:** in a roll the belly, corselet rim, helmet and lead boot soles will intersect the sand; the back air hose will sweep through it. Needs a ground offset or sand-dent decal.
 - **Rigs:** the eel has its own 23-bone rig, separate from Gordo's 53-bone rig. Its Idle/Swim clips can be reused for wriggling while latched.
+
+## Attached scene
+- gordo_diver_lamprey.tscn: instances gordo_diver.glb, with a BoneAttachment3D on **spine_02** (the belly bone, between the belt and the corselet) holding an instance of ../../creature/lamprey/lamprey.glb. The two GLBs stay separate meshes and separate rigs. The sucker disc is pressed to the left side of the belly, and the body trails down and back. The lamprey instance is scaled to 0.45 so its curled Idle pose stays clear of the suit, belt and corselet. Its AnimationPlayer autoplays **Idle**, so it squiggles. Not placed in a level.

@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/great-gordo-diver/gordo_diver.glb" id="1_diver"]
+[ext_resource type="PackedScene" path="res://assets/creature/lamprey/lamprey.glb" id="2_lamprey"]
+
+[node name="GordoDiverLamprey" type="Node3D"]
+
+[node name="gordo_diver" parent="." instance=ExtResource("1_diver")]
+
+[node name="LampreyAttach" type="BoneAttachment3D" parent="gordo_diver/Human_rig_export/Skeleton3D"]
+bone_name = "spine_02"
+
+[node name="lamprey" parent="gordo_diver/Human_rig_export/Skeleton3D/LampreyAttach" instance=ExtResource("2_lamprey")]
+transform = Transform3D(0, 0, -0.45, -0.43281, 0.1232, 0, 0.1232, 0.43281, 0, 0.48962, -0.01337, -0.24896)
+
+[node name="AnimationPlayer" parent="gordo_diver/Human_rig_export/Skeleton3D/LampreyAttach/lamprey" index="0"]
+autoplay = "Idle"
