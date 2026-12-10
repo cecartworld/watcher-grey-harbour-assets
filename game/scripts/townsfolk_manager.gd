@@ -331,11 +331,13 @@ func _line(id: String, kind: String) -> String:
 
 
 func _say(n, text: String, partner_id := "") -> void:
-	if text != "":
+	# These eight murmur. The syllable line is not shown over their heads.
+	var murmured := text != "" and GHAmbientLife.is_gibberish(text)
+	if text != "" and not murmured:
 		npc_line.emit(n.npc_id, n.display_name, text, partner_id)
-		if GHAmbientLife.is_gibberish(text):
-			GHAmbientLife.play(n, n.npc_id)
+	if murmured:
+		GHAmbientLife.play(n, n.npc_id)
 	var lb: Label3D = _subs.get(n.npc_id)
 	if lb:
-		lb.text = text
-		lb.visible = text != ""
+		lb.text = "" if murmured else text
+		lb.visible = text != "" and not murmured

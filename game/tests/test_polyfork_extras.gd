@@ -100,7 +100,9 @@ func _run() -> void:
 	var a := extras.get_node("fisherman_waders") as GHPolyforkPathFollow
 	var b := extras.get_node("hanga_roa") as GHPolyforkPathFollow
 	ok(a.did_chat and b.did_chat, "boardwalk pair stops to talk")
-	ok(GHAmbientLife.is_gibberish(a.murmur) and a.murmur != "the tide" and a.murmur != GHPolyforkPathFollow.reversed_line("the tide"), "murmur is gibberish, not the English line")
+	ok(a.label.text == "" and not a.label.visible and b.label.text == "" and not b.label.visible, "pair chat shows no subtitle")
+	var voice := a.get_node_or_null("MurmurVoice") as AudioStreamPlayer3D
+	ok(voice != null and voice.stream != null, "pair chat plays the murmur")
 	var paper_node := extras.get_node_or_null("Prop_newspaper")
 	ok(paper_node != null and paper_node.get_child_count() >= 1, "newspaper MultiMesh holder")
 	print("RESULT %s" % ("OK" if fails == 0 else "FAIL %d" % fails))

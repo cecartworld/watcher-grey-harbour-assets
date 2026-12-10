@@ -127,7 +127,11 @@ func _world(act: int) -> void:
 			if n.points.size() == orig.size():
 				ok(n.points[0].distance_to(Vector3(float(orig[0][0]), float(orig[0][1]), float(orig[0][2]))) < 0.05, "%s Act %d starts on the original route" % [id, act])
 		var spoken: String = folk._line(String(id), "talk")
-		ok(GHAmbientLife.is_gibberish(spoken), "%s pair line is gibberish (%s)" % [id, spoken])
+		folk._say(n, spoken)
+		var lb: Label3D = folk._subs[id]
+		ok(lb.text == "" and not lb.visible, "%s pair chat shows no subtitle" % id)
+		var voice := n.get_node_or_null("MurmurVoice") as AudioStreamPlayer3D
+		ok(voice != null and voice.stream != null, "%s pair chat plays the murmur" % id)
 	var reroute_wk := []
 	for spec in GHPolyforkExtras.WALKERS:
 		var walker := extras.get_node(String(spec.id)) as GHPolyforkPathFollow
@@ -141,7 +145,10 @@ func _world(act: int) -> void:
 			ok(_all_inside(walker.points), "%s Act 1 points on Beach/Pier 3" % spec.id)
 			for p in walker.points:
 				ok(_xz_known(p, cat), "%s (%.2f, %.2f) reuses a waypoint" % [spec.id, p.x, p.z])
-			ok(GHAmbientLife.is_gibberish(walker.murmur), "%s murmur is gibberish (%s)" % [spec.id, walker.murmur])
+			walker._start_chat()
+			ok(walker.label.text == "" and not walker.label.visible, "%s shows no subtitle" % spec.id)
+			var wvoice := walker.get_node_or_null("MurmurVoice") as AudioStreamPlayer3D
+			ok(wvoice != null and wvoice.stream != null, "%s murmur plays" % spec.id)
 			if file_out:
 				reroute_wk.append(String(spec.id))
 		else:

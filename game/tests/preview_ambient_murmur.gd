@@ -1,6 +1,6 @@
 extends SceneTree
 ## xvfb-run -a -s "-screen 0 1280x720x24" godot --rendering-driver opengl3 --path game -s res://tests/preview_ambient_murmur.gd -- OUTDIR
-## A townsfolk pair and a Polyfork pair on the beach, with a gibberish subtitle.
+## One beach pair, voices only: no syllable text over their heads.
 func _init() -> void: _run.call_deferred()
 
 func _shot(world: Node3D, path: String, pos: Vector3, at: Vector3, fov: float) -> void:
@@ -38,29 +38,13 @@ func _run() -> void:
 	a.start_chat(b.global_position)
 	b.start_chat(a.global_position)
 	b.set_talking(true)
-	var said: String = GHAmbientLife.line("GirlPinafore", 1)
-	folk._say(b, said)
+	folk._say(b, GHAmbientLife.line("GirlPinafore", 1))
 	folk.set_physics_process(false)
 	for id in folk.npcs:
 		folk.npcs[id].set_physics_process(false)
-		if id != "GirlPinafore" and folk._subs.has(id):
-			folk._subs[id].visible = false
-	print("SUBTITLE ", said, " at ", b.global_position, " a ", a.global_position)
+	var lb: Label3D = folk._subs["GirlPinafore"]
+	print("LABEL ", lb.text, " visible ", lb.visible, " voice ", b.get_node_or_null("MurmurVoice") != null)
 	for i in 4: await physics_frame
 	var mid: Vector3 = (a.global_position + b.global_position) * 0.5
-	await _shot(world, o + "/ambient_beach_townsfolk.png", mid + Vector3(-3.1, 1.7, 2.4), mid + Vector3(0, 1.05, 0), 38.0)
-	await _shot(world, o + "/ambient_beach_townsfolk_close.png", mid + Vector3(-1.7, 1.25, 1.15), mid + Vector3(0, 1.15, 0), 34.0)
-	folk.visible = false
-	for walker in extras.walkers:
-		walker.visible = true
-		walker.set_process(false)
-	extras.scrub(6.0)
-	var wa := extras.get_node("fisherman_waders") as GHPolyforkPathFollow
-	var wb := extras.get_node("hanga_roa") as GHPolyforkPathFollow
-	if wa.state != GHPolyforkPathFollow.CHAT:
-		wa._start_chat()
-		wb._start_chat()
-	print("WALKER ", wa.murmur, " ", wa.global_position, " ", wb.global_position, " chat ", wa.state)
-	var wm: Vector3 = (wa.global_position + wb.global_position) * 0.5
-	await _shot(world, o + "/ambient_beach_walkers.png", wm + Vector3(-2.6, 1.55, 2.2), wm + Vector3(0, 1.2, 0), 40.0)
+	await _shot(world, o + "/ambient_beach_voices.png", mid + Vector3(-1.7, 1.25, 1.15), mid + Vector3(0, 1.15, 0), 34.0)
 	quit()
