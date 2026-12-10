@@ -20,4 +20,12 @@ Planned staging: the lamprey is latched onto Gordo's side while he rolls in the 
 - **Rigs:** the eel has its own 23-bone rig, separate from Gordo's 53-bone rig. Its Idle/Swim clips can be reused for wriggling while latched.
 
 ## Attached scene
-- gordo_diver_lamprey.tscn: instances gordo_diver.glb, with a BoneAttachment3D on **spine_02** (the belly bone, between the belt and the corselet) holding an instance of ../../creature/lamprey/lamprey.glb. The two GLBs stay separate meshes and separate rigs. The sucker disc is pressed to the left side of the belly, and the body trails down and back. The lamprey instance is scaled to 0.45 so its curled Idle pose stays clear of the suit, belt and corselet. Its AnimationPlayer autoplays **Idle**, so it squiggles. Not placed in a level.
+- gordo_diver_lamprey.tscn: instances gordo_diver.glb, with a BoneAttachment3D on **spine_02** (the belly bone, between the belt and the corselet) holding an instance of ../../creature/lamprey/lamprey.glb. The two GLBs stay separate meshes and separate rigs. Its AnimationPlayer autoplays **Idle**, so it squiggles. Not placed in a level.
+
+## v4 (CEC, 10 Dec 2026, 1:14 PM PT)
+CEC: "Give him a tank on his back, so the hose connected to his head, is connected to the air tank on his back. Attach the lamprey to his side, but in the front, near his belly, in front of his arm. Also, erase the blocks beneath his feet."
+- **Air tank:** new separate mesh `air_tank`, brass with verdigris, on his back, weighted 100% to spine_03. 600 tris.
+- **Hose:** rebuilt as a short hose from the helmet's rear fitting up and over to the tank valve. Still its own mesh, weighted along head, neck_01 and spine_03.
+- **Boot soles:** the blocks under his feet were the thick rectangular lead soles in the boots mesh (not render plinths). They are now slim, rounded boot soles in leather colour.
+- **Lamprey:** moved to the front-left of the belly, in front of his left arm, sucker pressed to the front-side of the belly, body curling down and forward. Instance scale 0.55 (was 0.45), still on spine_02.
+- Source file: `/workspace/harbour-finish/act1-gordo-diver/gordo_diver_v4.glb` (v2 kept).

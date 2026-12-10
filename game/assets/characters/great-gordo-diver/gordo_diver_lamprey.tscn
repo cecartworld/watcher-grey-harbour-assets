@@ -11,7 +11,7 @@
 bone_name = "spine_02"
 
 [node name="lamprey" parent="gordo_diver/Human_rig_export/Skeleton3D/LampreyAttach" instance=ExtResource("2_lamprey")]
-transform = Transform3D(0, 0, -0.45, -0.43281, 0.1232, 0, 0.1232, 0.43281, 0, 0.48962, -0.01337, -0.24896)
+transform = Transform3D(-0.51683, 0.18811, 0, 0.18243, 0.50123, 0.13409, 0.04586, 0.126, -0.5334, 0.02673, -0.30229, 0.52154)
 
 [node name="AnimationPlayer" parent="gordo_diver/Human_rig_export/Skeleton3D/LampreyAttach/lamprey" index="0"]
 autoplay = "Idle"
