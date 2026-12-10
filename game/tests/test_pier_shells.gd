@@ -50,7 +50,7 @@ func _run() -> void:
 	# Market clearance: west rail at 15.5-1.45 = 14.05, market ends 13.70
 	ok(GHPierShells.PIER4_A.x - 1.45 > 13.70, "Pier 4 west rail clear of the Market east edge (%.2f > 13.70)" % (GHPierShells.PIER4_A.x - 1.45))
 
-	# Anchors: named Marker3D, no art meshes
+	# Anchors: named Marker3D. Art under them belongs to GHPierDressing, not the shell.
 	var expected := {
 		"Pier1_Anchors": ["Booth", "MoonPhone", "FerryStage", "Tender", "CoffeeBench", "SteamRacer", "PlatformBarrow", "HaltHatchProposed", "End", "NewspaperBox", "DockLantern", "MooringBollard", "Lifebuoy", "Pier1_BoatSlot_A", "Pier1_BoatSlot_B", "Pier1_Dockworker_A", "Pier1_Dockworker_B"],
 		"Pier2_Anchors": ["CrateStack", "GoodsShed", "CargoCrane", "NetPiles", "HumanfishBucket", "FinkmanSpectacles", "CellarHatch", "Fishermen", "TourSloop", "NewspaperBox", "DockLantern", "MooringBollard", "Lifebuoy", "Pier2_BoatSlot_A", "Pier2_BoatSlot_B", "Pier2_Dockworker_A", "Pier2_Dockworker_B"],
@@ -74,7 +74,18 @@ func _run() -> void:
 		var g: Node3D = layer.get_node_or_null(grp)
 		ok(g != null, "%s is present" % grp)
 		if g == null: continue
-		ok(g.find_children("*", "MeshInstance3D", true, false).is_empty(), "%s has no art meshes (Arthur dresses)" % grp)
+		var stray: Array = []
+		for mi in g.find_children("*", "MeshInstance3D", true, false):
+			var owned := false
+			var n: Node = mi
+			while n and n != g:
+				if n.has_meta("pier_dressing"):
+					owned = true
+					break
+				n = n.get_parent()
+			if not owned:
+				stray.append(String(mi.name))
+		ok(stray.is_empty(), "%s art meshes belong to pier dressing only (%s)" % [grp, stray])
 		for nm in expected[grp]:
 			var m: Node = g.get_node_or_null(nm)
 			ok(m is Marker3D, "%s/%s is a Marker3D" % [grp, nm])
