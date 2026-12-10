@@ -138,6 +138,7 @@ func _donor_walk() -> Animation:
 	return anim
 
 func _add_walker(spec: Dictionary) -> void:
+	spec = GHAmbientLife.walker_spec(spec)
 	var id := String(spec.id)
 	var pts := PackedVector3Array()
 	for xz in spec.xz:
@@ -179,7 +180,7 @@ func _add_walker(spec: Dictionary) -> void:
 	walker.walk_tracks = _enabled_tracks(walker.anim)
 	walker.label = _murmur_label()
 	walker.add_child(walker.label)
-	walker.setup(pts, int(spec.meet), String(spec.partner), int(spec.start), int(spec.dir), String(spec.say), SPEED)
+	walker.setup(pts, int(spec.meet), String(spec.partner), int(spec.start), int(spec.dir), GHAmbientLife.line(id, 0), SPEED)
 	walker.set_meta("area", spec.area)
 	if did_remix:
 		walker.set_meta("palette_remix", true)
