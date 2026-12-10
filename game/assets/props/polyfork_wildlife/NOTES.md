@@ -32,13 +32,22 @@ Match sheet status was STAGED (2026-11-05). This pass imports that staged set an
 
 Anything the floor ray, a water hit, a keep-out, the stage rectangle, or an overlap rejects is listed in `skipped` and is not spawned.
 
+## Paths
+
+Mobile creatures (crabs, hermits, frogs, worms, jellyfish, the duck, the octopus, the pigeons, the lookout crow) are individual nodes. Each ping-pongs a short polyline centred on the staged spot: a transform plus a bob (scuttle, hop, wriggle, drift, glide, waddle). No skeletal walk, no speech, no feeding or friendship. Giant clam, sea anemone, sea urchin, and fallen feathers stay on the MultiMesh layer and do not move.
+
+Loops stay off the Eighth Channel stage (x 39–51, z 26.5–37), off prop keep-outs, and clear of Vane (lookout scope and apron), Pages' table, Ingrid's wander, Old Tobias's pail, and the ocean buoys for the jellyfish.
+
+The lookout crow mover is named `LookoutCrow` and is in the group `lookout_crow`.
+
 ## Check
 
 ```
+godot --headless --path game -s res://tests/test_wildlife_path.gd
 godot --headless --path game -s res://tests/test_wildlife_dressing.gd
 ```
 
-Stills:
+Stills (the preview scrubs the loops, then freezes them). Look at `09_lookout_crow`, `01_bureau_crabs` / `04_frog_rain`, `08_jelly_fog` / `06_waterline_duck`, and `03_mail_pigeons`:
 
 ```
 xvfb-run -a -s "-screen 0 1280x720x24" godot --rendering-driver opengl3 --path game -s res://tests/preview_wildlife_dressing.gd -- /tmp/wildlife

@@ -1,6 +1,6 @@
 extends SceneTree
 ## xvfb: godot --path game -s res://tests/preview_wildlife_dressing.gd -- OUTDIR
-## Noon stills of the wildlife prop layer. Static, so no scrub.
+## Noon stills. Scrubs the short loops, then freezes them so a still shows the creatures off home.
 func _init() -> void: _run.call_deferred()
 
 func _shot(world: Node3D, path: String, pos: Vector3, at: Vector3, fov: float) -> void:
@@ -30,6 +30,9 @@ func _run() -> void:
 	world.main.day_night.set_period("noon", true)
 	for i in 8: await process_frame
 	var wild := world.main.get_node("WildlifeDressing_v1") as GHWildlifeDressing
+	for m in wild.movers:
+		m.set_process(false)
+	wild.scrub(2.0)
 	print("WILDLIFE placed=", wild.placed)
 	print("WILDLIFE skipped=", wild.skipped)
 	var shore := _focus(wild, "shore_crab", "crawl_w")

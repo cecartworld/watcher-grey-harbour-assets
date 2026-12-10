@@ -38,8 +38,36 @@ func _run() -> void:
 	ok(wild.skipped.is_empty(), "no skipped spots %s" % wild.skipped)
 	ok(wild.placed.size() == expect, "every staged spot placed (%d / %d)" % [wild.placed.size(), expect])
 	ok(wild.find_children("*", "CollisionObject3D", true, false).is_empty(), "wildlife adds no colliders")
-	ok(wild.find_children("*", "MeshInstance3D", true, false).is_empty(), "MultiMesh only")
-	ok(wild.mm_count >= GHWildlifeDressing.CREATURES.size(), "a MultiMesh per creature (%d)" % wild.mm_count)
+	var mobile_n := 0
+	for spec in GHWildlifeDressing.CREATURES:
+		if spec.id in GHWildlifeDressing.STILL:
+			ok(wild.get_node_or_null("Prop_" + String(spec.id)) != null, "sessile MultiMesh " + String(spec.id))
+		else:
+			mobile_n += spec.spots.size()
+	ok(wild.movers.size() == mobile_n, "one path node per mobile spot (%d / %d)" % [wild.movers.size(), mobile_n])
+	ok(wild.mm_count >= GHWildlifeDressing.STILL.size(), "MultiMesh only for sessile props (%d)" % wild.mm_count)
+	ok(wild.find_children("*", "GHPolyforkPathFollow", true, false).is_empty(), "wildlife does not reuse the town path-follow")
+	for m in wild.movers:
+		m.set_process(false)
+		ok(m is GHWildlifePathFollow, m.name + " uses the slim path helper")
+		ok(m.points.size() >= 2, m.name + " has a loop")
+		ok(m.points[0].distance_to(m.home) < 0.001, m.name + " home is the staged spot")
+		ok(m.find_children("*", "Label3D", true, false).is_empty(), m.name + " has no speech")
+		var cid := String(m.get_meta("creature"))
+		ok(GHWildlifeDressing.MOTION[cid].motion == m.motion, "%s motion %s" % [m.name, m.motion])
+		if cid == "crow":
+			ok(m.name == "LookoutCrow" and m.is_in_group("lookout_crow"), "lookout crow node is LookoutCrow in group lookout_crow")
+		_path_clear(m, cid)
+	var crows := get_nodes_in_group("lookout_crow")
+	ok(crows.size() == 1 and crows[0].name == "LookoutCrow", "group lookout_crow is only LookoutCrow")
+	var dress_src := FileAccess.get_file_as_string("res://game/layout/wildlife_dressing.gd")
+	var path_src := FileAccess.get_file_as_string("res://game/layout/wildlife_path_follow.gd")
+	ok(not dress_src.contains("func feed") and not path_src.contains("func feed") and not dress_src.contains("friendship") and not path_src.contains("kinship"), "no feeding or friendship system")
+	for p in wild.placed:
+		if p.name in GHWildlifeDressing.STILL:
+			ok(p.kind == "prop", p.name + " stays a static prop")
+		else:
+			ok(p.kind == "mover", p.name + " is a mover")
 	ok(wild.find_children("*", "GeometryInstance3D", true, false).all(func(g): return g.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF), "no shadows")
 	ok(w.find_children("GH_COL_*", "StaticBody3D", true, false).size() == cols_before, "landscape colliders not added or removed")
 	if land: ok(land.global_transform == land_xf, "GH_COL_Land transform unchanged")
@@ -84,6 +112,61 @@ func _run() -> void:
 	ok(lic.contains("No reselling") and lic.contains("shore-crab-base") and lic.contains("sea-urchin-base"), "LICENSES sits with the GLBs")
 	var notes := FileAccess.get_file_as_string("res://assets/props/polyfork_wildlife/NOTES.md")
 	ok(notes.contains("IMPORTED") and notes.contains("Archives"), "NOTES record the import and the Archives rule")
-	ok(wild.get_node_or_null("Prop_moon_jellyfish") != null and wild.find_children("*", "Label3D", true, false).is_empty(), "jellyfish have no explanatory label")
+	ok(wild.get_node_or_null("Move_moon_jellyfish_fog_east") != null and wild.find_children("*", "Label3D", true, false).is_empty(), "jellyfish have no explanatory label")
+	var still_sig := _mm_sig(wild)
+	var far := {}
+	var origin := {}
+	var stray := 0
+	for m in wild.movers:
+		origin[m.name] = m.global_position
+		far[m.name] = 0.0
+	for _step in 90:
+		for m in wild.movers:
+			m.advance(1.0 / 30.0)
+			far[m.name] = maxf(float(far[m.name]), m.global_position.distance_to(origin[m.name]))
+			var live := m.global_position
+			if GHWildlifeDressing.xz_why(String(m.get_meta("creature")), live.x, live.z) != "":
+				stray += 1
+				print("STRAY ", m.name, " ", live, " ", GHWildlifeDressing.xz_why(String(m.get_meta("creature")), live.x, live.z))
+	ok(stray == 0, "scrubbed positions stay clear (%d)" % stray)
+	for m in wild.movers:
+		ok(float(far[m.name]) > 0.08, "%s travels its loop (%.3f)" % [m.name, float(far[m.name])])
+	ok(still_sig == _mm_sig(wild), "sessile MultiMesh transforms do not move")
 	print("RESULT %s" % ("OK" if fails == 0 else "FAIL %d" % fails))
 	quit(fails)
+
+func _path_clear(m: GHWildlifePathFollow, id: String) -> void:
+	var pts: PackedVector3Array = m.points
+	for i in pts.size():
+		_xz(id, pts[i].x, pts[i].z, "%s pt %d" % [m.name, i])
+		if i == 0:
+			continue
+		for t in [0.25, 0.5, 0.75]:
+			var p: Vector3 = pts[i - 1].lerp(pts[i], t)
+			_xz(id, p.x, p.z, "%s seg %d" % [m.name, i])
+
+func _xz(id: String, x: float, z: float, label: String) -> void:
+	ok(not (x > GHWildlifeDressing.STAGE_MIN.x and x < GHWildlifeDressing.STAGE_MAX.x and z > GHWildlifeDressing.STAGE_MIN.y and z < GHWildlifeDressing.STAGE_MAX.y), label + " off the stage")
+	ok(GHPropDressing.in_keep_out(x, z) == "", "%s clear of keep-outs (%.2f, %.2f)" % [label, x, z])
+	ok(GHWildlifeDressing.xz_why(id, x, z) == "", "%s clear (%s)" % [label, GHWildlifeDressing.xz_why(id, x, z)])
+	if id == "crow":
+		ok(Vector2(x, z).distance_to(Vector2(GHLookout.KEEPER_POS.x, GHLookout.KEEPER_POS.z)) > 2.5, label + " clear of Vane's apron")
+		ok(Vector2(x, z).distance_to(Vector2(GHLookout.NEAR_SCOPE.x, GHLookout.NEAR_SCOPE.z)) > 2.5, label + " clear of Vane")
+	if id == "moon_jellyfish":
+		for at in GHPropDressing.PROPS["ocean_buoy"][1]:
+			ok(Vector2(x, z).distance_to(Vector2(float(at[0]), float(at[1]))) >= 4.0, label + " clear of buoy")
+		ok(Vector2(x, z).distance_to(Vector2(GHLayoutV4.BUOY4.x, GHLayoutV4.BUOY4.z)) >= 4.0, label + " clear of Sirena's buoy")
+	if id == "pigeon":
+		var bench := Vector2(GHLayoutV3.BENCH.x, GHLayoutV3.BENCH.z)
+		ok(x < 39.0 and z < GHLayoutV3.BENCH.z and Vector2(x, z).distance_to(bench) < 3.2, label + " stays in the bench nook")
+	if id == "octopus":
+		ok(Vector2(x, z).distance_to(Vector2(GHLayoutV4.LIBRARY.x, GHLayoutV4.LIBRARY.z)) > 2.2, label + " stays off the librarian")
+
+func _mm_sig(wild: GHWildlifeDressing) -> Array:
+	var sig: Array = []
+	for node in wild.find_children("*", "MultiMeshInstance3D", true, false):
+		var mm := (node as MultiMeshInstance3D).multimesh
+		for i in mm.instance_count:
+			var t := mm.get_instance_transform(i)
+			sig.append([node.name, i, t.origin, t.basis.x])
+	return sig
