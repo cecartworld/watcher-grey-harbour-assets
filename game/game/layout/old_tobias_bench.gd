@@ -5,12 +5,41 @@ extends Node3D
 ## Do NOT confuse with Tobias Wren (young Pier 1 fisherman, v34 townsfolk).
 ## Bench: feet on pier deck / bench collider via GHNpcPlacement; rest pose if T-pose (no idle clips).
 ## Branch cornelius-place-tobias — no merge/push without further CEC yes.
+## Brautigan sets Round 1 (CEC t356u / t357u / t359u via Inspira's 3 Dec packet, A2-PE26 / A1-PE8):
+##  * the ONE silver pail now stands on the deck BESIDE the Pier 3 end bench spot, landward of it (z > -40.5),
+##    toward the east rail, leaving a ~1.3 m walkway on the west side; clear of the lantern and the Watcher's post.
+##  * the pail is widened 1.17 -> 1.26 m outer (PAIL_SCALE x/z 3.7 -> 4.0); height (2.55) unchanged so his peek,
+##    the rim (~0.89 m) and the water (~0.82 m) stay where they were. Old Tobias himself is unchanged.
+##  * hidden until act >= 2 (t333u: neither he nor Finkman is in Act 1 space). Off switch for the move: GH_TOBIAS_PAIL_MOVE=0
+##    (old on-the-bench hint + 1.17 m pail; the act gate stays).
+##  * the player bends down to talk to him (canon): a short lean of the Revenant figure / the Act 3 Watcher crouch.
 
 const RIG := "res://scenes/characters_rig_v1/old_tobias_rig_v1.tscn"
 ## Pier 3 end (R1.02): near Watcher post (-0.35, 0, -43.6) but clear; seaward of mid-pier reading bench (1.15,0,-20).
 const BENCH_HINT := Vector3(1.6, 0.0, -40.5)
+## Round 1: pail centre landward of the bench spot (bench end ~z -39.6), toward the east rail (deck x +-1.39).
+## Rails: thin colliders at x +-1.42 (inner faces +-1.36). Pail half-width 0.63 m -> east edge x ~1.27, west walkway
+## x -1.36 .. ~0.01 (~1.37 m clear).
+const PAIL_HINT := Vector3(0.64, 0.0, -38.80)
+const PAIL_OUTER_M := 1.26
+const PLACE_RADIUS := 0.70        # 0.63 m half-width + a little (was 0.65 for the figure on the bench)
+const BEND_LEAN := 0.45           # rad: the player bends down to Old Tobias in his pail
+const BEND_DROP := 0.22           # m
+const BEND_S := 2.4               # s held while he answers
+const SHOW_FROM_ACT := 2
+## There is no bench mesh at the Pier 3 end on origin/main (only the BENCH_HINT spot in this script). Inspira's Round 1
+## ruling (3 Dec 2026): bench ON. The repo's own wooden-bench-02e2c8.glb (the Pier 3 mid-pier reading bench,
+## GHLibraryLoop; no new model) sits on the east rail at the bench spot, the pail landward of it and toward the east
+## rail, the walk on the west. GH_PIER3_END_BENCH=0 leaves the end bare (the pre-ruling state).
+const END_BENCH_SPOT := Vector3(1.12, 0.0, -40.5)   # spans z -41.4 .. -39.6, x ~0.86 .. 1.38 (east rail)
+var end_bench: Node3D
+
+static func end_bench_on() -> bool:
+	return OS.get_environment("GH_PIER3_END_BENCH") != "0"
 const YAW_DEG := 180.0  # face back toward harbour / approaching pier traffic
-const LOOK := "Old Tobias: only his head and ear trumpets poke from a water-filled pail on the Pier 3 end bench — the rest of him is the herring-aid bath. Not Tobias Wren of Pier 1. He watches the tide the way other men watch a clock."
+const LOOK := "Old Tobias: only his head and ear trumpets poke from a water-filled silver pail beside the Pier 3 end bench — the rest of him is the herring-aid bath. Not Tobias Wren of Pier 1. He watches the tide the way other men watch a clock."
+## Pre-Round-1 line (the pail stood on the bench). Kept for GH_TOBIAS_PAIL_MOVE=0.
+const LOOK_ON_BENCH := "Old Tobias: only his head and ear trumpets poke from a water-filled pail on the Pier 3 end bench — the rest of him is the herring-aid bath. Not Tobias Wren of Pier 1. He watches the tide the way other men watch a clock."
 const OVERHEARD := [
 	"Mmm. Tide's late. Or I am.",
 	"(A wet cough into an ear trumpet.) Fish don't write, lad.",
@@ -35,7 +64,9 @@ var vibe := 0.0
 var player_near := false
 var _t := 0.0
 
-const PAIL_SCALE := Vector3(3.7, 2.55, 3.7)
+## Round 1 widen (t359u): 1.26 m outer / 1.18 m inner / 0.82 m water. Width only; y stays 2.55.
+const PAIL_SCALE := Vector3(4.0, 2.55, 4.0)
+const PAIL_SCALE_OLD := Vector3(3.7, 2.55, 3.7)
 ## Zinc body rim of prop_tobias_pail_polish (pail-local y; the 0.486 AABB top is the handle arc).
 const PAIL_RIM_LOCAL := 0.35
 ## CEC 2026-11-10 3:54 PM PT: water a tiny bit below the rim (visible inner wall band), not flush.
@@ -51,6 +82,28 @@ const MODEL_SCALE := 0.95
 const NEAR_R := 3.5      # m (xz) — walk-past radius for the rattle
 const SHAKE_M := 0.012   # m peak offset — subtle
 const SHAKE_DEG := 1.4   # deg peak tilt
+
+static func moved() -> bool:
+	return OS.get_environment("GH_TOBIAS_PAIL_MOVE") != "0"
+
+func pail_scale() -> Vector3:
+	return PAIL_SCALE if moved() else PAIL_SCALE_OLD
+
+func hint() -> Vector3:
+	return PAIL_HINT if moved() else BENCH_HINT
+
+func look_text() -> String:
+	return LOOK if moved() else LOOK_ON_BENCH
+
+## Story act: world.act3 wins, then Globals.act, else 1 (same pattern as GHBureauTax / GHLens).
+func story_act() -> int:
+	if world != null and bool(world.get("act3")): return 3
+	var g := get_tree().root.get_node_or_null("Globals") if is_inside_tree() else null
+	return int(g.act) if g and g.get("act") != null else 1
+
+## A1-PE8: not in Act 1 space (t333u). Shown from Act 2.
+func shown() -> bool:
+	return story_act() >= SHOW_FROM_ACT
 
 static func attach(w: Node3D) -> GHOldTobiasBench:
 	var m: Node3D = w.main
@@ -77,22 +130,29 @@ func _build() -> void:
 	var watcher := Vector3(-0.35, 0.0, -43.6)
 	var pier_bench := Vector3(1.15, 0.0, -20.0)  # GHLibraryLoop mid-pier reading bench — not his seat
 	var lantern := Vector3(1.0, 0.0, -42.6)
-	placed = GHNpcPlacement.place_on_ground(world, BENCH_HINT, {
-		"radius": 0.65,
+	placed = GHNpcPlacement.place_on_ground(world, hint(), {
+		"radius": PLACE_RADIUS if moved() else 0.65,
 		"height": 1.55,
 		"prefer_y_max": 1.2,
 		"keep_out": [[watcher, 2.4], [lantern, 1.4], [pier_bench, 2.0]],
 	})
 	if placed.is_empty():
-		push_error("GHOldTobiasBench: no clear pier deck near %s" % BENCH_HINT)
-		global_position = BENCH_HINT
+		push_error("GHOldTobiasBench: no clear pier deck near %s" % hint())
+		global_position = hint()
 	else:
 		global_position = placed.position
 		print("[old_tobias_bench] at %s floor=%s nudged=%s (hint %s)" % [
-			placed.position, placed.floor, placed.nudged, BENCH_HINT])
+			placed.position, placed.floor, placed.nudged, hint()])
 	rotation_degrees.y = YAW_DEG
+	if end_bench_on() and ResourceLoader.exists(GHLibraryLoop.BENCH_GLB):
+		end_bench = (load(GHLibraryLoop.BENCH_GLB) as PackedScene).instantiate() as Node3D
+		end_bench.name = "Pier3EndBench"
+		main.add_child(end_bench)
+		end_bench.global_position = END_BENCH_SPOT
+		end_bench.rotation_degrees.y = GHLibraryLoop.PIER_BENCH_YAW
 	_hook()
 	call_deferred("_pose")
+	_sync_shown()
 
 
 func _seat_in_pail() -> void:
@@ -104,7 +164,7 @@ func _seat_in_pail() -> void:
 	# Pail body is ~0.35m tall (handle arc to 0.486) / ~0.31m wide at rest. Scale up so Tobias fits.
 	# Zinc rim ≈ PAIL_RIM_LOCAL * PAIL_SCALE.y ≈ 0.89m; water surface ≈ 0.82m.
 	pail.position = Vector3.ZERO
-	pail.scale = PAIL_SCALE
+	pail.scale = pail_scale()
 	pail.rotation_degrees = Vector3(0, 12.0, 0)
 	_fill_pail_water(pail)
 	if model:
@@ -173,7 +233,24 @@ func player_xz_distance() -> float:
 	var d: Vector3 = (pl as Node3D).global_position - global_position
 	return Vector2(d.x, d.z).length()
 
+## Act gate (A1-PE8): figure, pail and hotspot all off in Act 1.
+var _shown := true
+func _sync_shown() -> void:
+	var on := shown()
+	if on == _shown and body and body.visible == on: return
+	_shown = on
+	if body: body.visible = on
+	if hook: hook.collision_layer = (1 << (world.HOTSPOT_LAYER - 1)) if on and world else 0
+	if not on:
+		vibe = 0.0
+		player_near = false
+		if pail and pail.transform != pail_base:
+			pail.transform = pail_base
+			if model: model.transform = model_base
+
 func _process(dt: float) -> void:
+	_sync_shown()
+	if not _shown: return
 	if pail == null: return
 	var want := 1.0 if player_xz_distance() < NEAR_R else 0.0
 	player_near = want > 0.5
@@ -200,7 +277,7 @@ func _apply_vibe() -> void:
 
 func _hook() -> void:
 	hook = GHHotspot.new()
-	hook.setup("Old Tobias", Vector3.ZERO, Vector3(0.9, 1.7, 0.9), LOOK, "", false)
+	hook.setup("Old Tobias", Vector3.ZERO, Vector3(1.3, 1.7, 1.3) if moved() else Vector3(0.9, 1.7, 0.9), look_text(), "", false)
 	hook.name = "Hook_OldTobias"
 	hook.collision_layer = 1 << (world.HOTSPOT_LAYER - 1)
 	hook.collision_mask = 0
@@ -208,7 +285,8 @@ func _hook() -> void:
 	hook.look_only = false
 	add_child(hook)
 	hook.position = Vector3(0, 1.55, 0)
-	hook.walk_to = global_position + global_transform.basis.z * 1.7
+	# He faces landward (-basis.z); talk from in front of the pail, on the landward side.
+	hook.walk_to = global_position - global_transform.basis.z * 1.25 if moved() else global_position + global_transform.basis.z * 1.7
 	hook.set_meta("npc_id", "OldTobias")
 	hook.set_meta("npc_kind", "pier_elder")
 	hook.set_meta("talkable", true)
@@ -218,8 +296,10 @@ func _hook() -> void:
 
 func interact(kind: String, verb: String) -> Array:
 	if kind != "pier_elder" and kind != "OldTobias": return []
-	if verb == "look": return [LOOK]
+	if not _shown: return []
+	if verb == "look": return [look_text()]
 	if verb != "talk": return []
+	bend_down()
 	var act3 := world != null and bool(world.get("act3"))
 	var pool: Array = ACT3 if act3 else OVERHEARD
 	var line := String(pool[randi() % pool.size()])
@@ -231,4 +311,39 @@ func interact(kind: String, verb: String) -> Array:
 	]
 
 func look_line(_kind := "") -> String:
-	return LOOK
+	return look_text()
+
+# ------------------------------------------------------------ the player bends down to him
+## Canon: Old Tobias is in a pail, so the player bends down to talk. Acts 1-2: lean the Revenant figure forward a
+## little and lower it, then straighten. Act 3: the Watcher's own GHCrouch (force crouch, then auto).
+var bending := false
+func bend_target() -> Node3D:
+	var pl = world.get("player") if world else null
+	if not (pl is Node3D) or not is_instance_valid(pl): return null
+	var w3 := (pl as Node3D).get_node_or_null("Watcher") as Node3D
+	if w3: return w3
+	return (pl as Node3D).get_node_or_null("Figure") as Node3D
+
+func bend_down(hold := BEND_S) -> bool:
+	var t := bend_target()
+	if t == null or bending: return false
+	bending = true
+	var cr := t.get_node_or_null("Crouch")
+	if cr and "force" in cr:
+		cr.set("force", 1)
+		var tw3 := create_tween()
+		tw3.tween_interval(hold)
+		tw3.finished.connect(func():
+			if is_instance_valid(cr): cr.set("force", 0)
+			bending = false)
+		return true
+	var base_p := t.position
+	var base_r := t.rotation
+	var tw := create_tween()
+	tw.tween_property(t, "position", base_p + Vector3(0, -BEND_DROP, 0), 0.35)
+	tw.parallel().tween_property(t, "rotation", base_r + Vector3(BEND_LEAN, 0, 0), 0.35)
+	tw.tween_interval(hold)
+	tw.tween_property(t, "position", base_p, 0.4)
+	tw.parallel().tween_property(t, "rotation", base_r, 0.4)
+	tw.finished.connect(func(): bending = false)
+	return true
