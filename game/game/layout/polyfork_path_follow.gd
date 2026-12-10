@@ -2,7 +2,7 @@ class_name GHPolyforkPathFollow
 extends Node3D
 ## One reusable walker for every Polyfork background extra. No collider, no Popochiu dialogue:
 ## ping-pongs a polyline, and when it meets its partner at the shared index both stop, face each other,
-## and show one reversed (backwards) line. The Walk clip is driven manually so tests can scrub time.
+## and show one gibberish murmur (GHAmbientLife). The Walk clip is driven manually so tests can scrub time.
 const ARRIVE := 0.16
 const CHAT_S := 4.0
 const WAIT_S := 2.4
@@ -38,7 +38,7 @@ func setup(pts: PackedVector3Array, meet_i: int, partner: String, start_i: int, 
 	speed = spd
 	_dir = dir if dir != 0 else 1
 	_i = clampi(start_i, 0, maxi(points.size() - 1, 0))
-	murmur = reversed_line(line) if line != "" else ""
+	murmur = line
 	if points.size():
 		global_position = points[_i]
 	if label:
@@ -144,6 +144,7 @@ func _start_chat() -> void:
 	if label and murmur != "":
 		label.text = murmur
 		label.visible = true
+		GHAmbientLife.play(self, name)
 
 func _end_chat() -> void:
 	state = WALK

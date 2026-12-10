@@ -100,7 +100,7 @@ func _run() -> void:
 	var a := extras.get_node("fisherman_waders") as GHPolyforkPathFollow
 	var b := extras.get_node("hanga_roa") as GHPolyforkPathFollow
 	ok(a.did_chat and b.did_chat, "boardwalk pair stops to talk")
-	ok(a.murmur == GHPolyforkPathFollow.reversed_line("the tide") and a.murmur != "the tide", "murmur is the line backwards")
+	ok(GHAmbientLife.is_gibberish(a.murmur) and a.murmur != "the tide" and a.murmur != GHPolyforkPathFollow.reversed_line("the tide"), "murmur is gibberish, not the English line")
 	var paper_node := extras.get_node_or_null("Prop_newspaper")
 	ok(paper_node != null and paper_node.get_child_count() >= 1, "newspaper MultiMesh holder")
 	print("RESULT %s" % ("OK" if fails == 0 else "FAIL %d" % fails))

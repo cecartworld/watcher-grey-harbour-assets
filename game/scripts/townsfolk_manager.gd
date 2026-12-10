@@ -61,6 +61,17 @@ func _ready() -> void:
 		var id: String = cfg["name"]
 		if only.size() > 0 and not only.has(id):
 			continue
+		var route: Dictionary = routes[id]
+		var adj := GHAmbientLife.route_for_act(id, route, cfg.get("start", {}))
+		route = adj.route
+		cfg = cfg.duplicate(true)
+		cfg["start"] = adj.start
+		if GHAmbientLife.in_act1():
+			var meet_i := int(route.get("meet_index", -1))
+			var rpts: Array = route.get("points", [])
+			if meet_i >= 0 and meet_i < rpts.size():
+				var mp: Array = rpts[meet_i]
+				stands[id] = Vector3(float(mp[0]), float(mp[1]), float(mp[2]))
 		var ps := load(data_dir.path_join(cfg["glb"])) as PackedScene
 		if ps == null:
 			push_warning("townsfolk: missing " + cfg["glb"])
@@ -69,7 +80,7 @@ func _ready() -> void:
 		body.set_script(NPC_SCRIPT)
 		body.use_nav_avoidance = use_navigation_avoidance
 		add_child(body)
-		body.setup(cfg, routes[id], ps.instantiate() as Node3D, rules, self, rng_seed + k)
+		body.setup(cfg, route, ps.instantiate() as Node3D, rules, self, rng_seed + k)
 		body.arrived.connect(_on_arrived)
 		npcs[id] = body
 		reduce_clipping(body)
@@ -315,14 +326,15 @@ func _physics_process(delta: float) -> void:
 
 
 func _line(id: String, kind: String) -> String:
-	var c: Dictionary = personas.get(id, {})
-	var arr: Array = c.get("dialogue", {}).get(kind, [])
-	return "" if arr.is_empty() else String(arr[_rng.randi_range(0, arr.size() - 1)])
+	# Generic extras only. personalities.json stays on disk; these eight no longer speak it.
+	return GHAmbientLife.line(id, int(time * 2.0) + (0 if kind == "talk" else 3))
 
 
 func _say(n, text: String, partner_id := "") -> void:
 	if text != "":
 		npc_line.emit(n.npc_id, n.display_name, text, partner_id)
+		if GHAmbientLife.is_gibberish(text):
+			GHAmbientLife.play(n, n.npc_id)
 	var lb: Label3D = _subs.get(n.npc_id)
 	if lb:
 		lb.text = text
