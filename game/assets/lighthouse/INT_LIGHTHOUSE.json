@@ -1,0 +1,23 @@
+{
+  "interior": "INT_LIGHTHOUSE",
+  "place": "Keeper's quarters inside GH_LHTower. The room is the existing lighthouse_interior.glb, parked at a pocket. It is wider than the tower on purpose.",
+  "model": "godot-pier/assets/lighthouse/lighthouse_interior.glb",
+  "coordinates": "Room metres, Godot (x, y up, z). The model's door gap faces +Z. SpawnOut is overwritten at runtime with the outside door's world position (shop leave() reads it as world coordinates).",
+  "known_gaps": [
+    "No hatch cut in the lamp-room floor.",
+    "The bed is tucked behind the stair foot.",
+    "The logbook is moved onto the desktop at runtime (t362u). The GLB is unchanged.",
+    "The spiral stair is a look hotspot. It is not a walk."
+  ],
+  "empties": {
+    "INT_LIGHTHOUSE_SpawnIn": {
+      "godot": [0.8, 0.0, 1.35]
+    },
+    "INT_LIGHTHOUSE_DoorOut": {
+      "godot": [0.8, 0.0, 2.45]
+    },
+    "INT_LIGHTHOUSE_SpawnOut": {
+      "godot": [0.0, 0.0, 0.0]
+    }
+  }
+}
