@@ -384,10 +384,6 @@ func _run() -> void:
 			var dd := m.get_node_or_null(nm)
 			if dd and bool(dd.get("enabled")): ok_doors = false
 		ok(ok_doors and not tz.is_empty(), "the Times / Tavern / Arcade door triggers are switched off while the lane is the Act 1 edge")
-		# The dusk walk lets Ingrid reach the Times door, which sits in this box. Park her on the arcade front again.
-		var ingrid := m.get_node_or_null("IngridPlaza") as Node3D
-		if ingrid:
-			ingrid.global_position = Vector3(-15.2, ingrid.global_position.y, 22.5)
 		var kinds := {}
 		for a3 in m.find_children("*", "Area3D", true, false):
 			var ar := a3 as Area3D

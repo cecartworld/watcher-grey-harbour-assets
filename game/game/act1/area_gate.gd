@@ -44,7 +44,9 @@ const DENY := {
 const ACT2_CAST := ["Finkman", "OldTobias"]
 
 ## #29's areas, used only while the spine is switched off.
-const SET_OPEN := ["beach", "pier3_end", "bureau_lunch", "library"]
+## library_sand is the sand the boundary already allows. halt_hatch is the hatch on the pier3_end deck.
+## library_door stays out: that doorway still waits for high tide.
+const SET_OPEN := ["beach", "pier3_end", "bureau_lunch", "library", "library_sand", "halt_hatch"]
 
 static func open(area: String) -> bool:
 	if not GHAct1Chain.enabled():

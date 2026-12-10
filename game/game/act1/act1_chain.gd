@@ -348,8 +348,6 @@ static func _warn(path: String) -> void:
 static func use_card(form_id: String) -> Array:
 	make_card()
 	if form_id == "form12":
-		if not GHTideClock.reached("form12_card"):
-			GHTideClock.set_flag("form12_card")
 		return GHAct2Chain.sign_form12().lines
 	return sign_form().lines
 
