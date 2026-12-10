@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/inventory_items/polaroid_whale/inventory_item_polaroid_whale_state.gd" id="1_state"]
+
+[resource]
+resource_name = "PolaroidWhale"
+script = ExtResource("1_state")
+script_name = "PolaroidWhale"
+scene = "res://game/inventory_items/polaroid_whale/inventory_item_polaroid_whale.tscn"

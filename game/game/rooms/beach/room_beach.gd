@@ -30,6 +30,10 @@ func _setup_world() -> void:
 
 func _verb(hs, cmd: int) -> bool:
 	if hs.name == "Watchers_Journal" and cmd in [V.PICK_UP, V.USE, V.OPEN, V.PULL] and not state.journal_taken:
+		if GHAct1Chain.enabled():
+			var refused: Dictionary = GHAct1Chain.take_journal()
+			await C.player.say(String(refused.lines[0]))
+			return true
 		world.walk_to(hs.walk_to)
 		await world.arrived
 		state.journal_taken = true
@@ -39,6 +43,19 @@ func _verb(hs, cmd: int) -> bool:
 		await C.player.say(hs.use_text)
 		return true
 	if hs.name == "The_Watcher" and cmd == V.TALK_TO and Globals.act < 3:
+		if GHAct1Chain.enabled():
+			var beat: Dictionary = GHAct1Chain.talk_watcher()
+			if beat.ok:
+				if beat.get("walk", false):
+					await GHAct1Chain.play_fetch(world)
+					state.journal_taken = true
+					if journal: journal.queue_free(); journal = null
+					var lump: Node = world.main.get_node_or_null("Watchers_Journal")
+					if lump: lump.queue_free()
+				for l in beat.lines:
+					await C.player.say(String(l))
+				await GHAct1Chain.flush_pockets()
+				return true
 		world.walk_to(hs.walk_to + Vector3(0, 0, 2.5))   # out along the pier to him (give up after 20 s)
 		var t := get_tree().create_timer(20.0)
 		while world.target != Vector3.INF and t.time_left > 0.0: await get_tree().process_frame

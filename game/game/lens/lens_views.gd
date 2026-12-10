@@ -23,7 +23,7 @@ signal blimp_digit(i: int, digit: String)
 signal lamp_blink(on: bool)
 
 const VIEWS := ["blimp", "lighthouse"]
-const VIEW_NAMES := {"blimp": "The airship", "lighthouse": "The lighthouse"}
+const VIEW_NAMES := {"blimp": "The airship", "lighthouse": "The lighthouse", "bureau_lunch": "The Bureau lunch table"}
 ## Vane's coin telescope (top of the cliff stairs, beside GHLookout.KEEPER_POS); eye just past the rail.
 const TELESCOPE_EYE := Vector3(-9.0, 14.8, 48.2)   # coin telescope at the lookout rail, leaning out over the stairs
 const TELESCOPE_VIEWS := ["selkie_cave", "pages_stand", "blimp", "moon", "lighthouse_details", "sealab_rig", "bureau_shells", "sirena_buoy", GHCoinTelescope.COVERED_WHEEL_ID]
@@ -271,7 +271,7 @@ func choose() -> String:
 	var box := VBoxContainer.new(); box.set_anchors_preset(Control.PRESET_CENTER); box.add_theme_constant_override("separation", 12)
 	var picked := [""]
 	var done := [false]
-	for id in VIEWS + ["lower"]:
+	for id in offer_ids() + ["lower"]:
 		var b := Button.new(); b.text = VIEW_NAMES.get(id, "Lower the binoculars"); b.custom_minimum_size = Vector2(320, 48)
 		b.add_theme_font_size_override("font_size", 24)
 		b.pressed.connect(func(): picked[0] = "" if id == "lower" else id; done[0] = true)
@@ -299,10 +299,24 @@ func view(id: String) -> Dictionary:
 	elif id == "bureau_shells": r = await _scope_look(_node_pos("BureauBeach", Vector3.ZERO) + Vector3(0, 0.3, 0), 40.0, SCOPE_SHELLS, id, 2.2, 1.3)
 	elif id == "sirena_buoy": r = await _view_scope_sirena()
 	elif id == GHCoinTelescope.COVERED_WHEEL_ID: r = await _view_covered_wheel()
+	elif id == "bureau_lunch": r = await _view_lunch()
 	else: r = await _view_lighthouse()
 	viewing = ""
 	lens_lowered.emit()
 	return r
+
+## Ids offered in the binocular menu. bureau_lunch is the P1.04 self-advertisement (Arthur's plate comes later).
+func offer_ids() -> Array:
+	var ids: Array = []
+	for id in VIEWS:
+		ids.append(id)
+	if GHAct1Chain.enabled():
+		ids.append("bureau_lunch")
+	return ids
+
+func _view_lunch() -> Dictionary:
+	GHAct1Chain.note_lunch_seen()
+	return {"inked": [], "line": "The Bureau lunch table, from his lenses: clerks, a bare cloth, nobody talking. A sweet would open the hour."}
 
 func _pin(pos: Vector3, at: Vector3, fov: float) -> Array:
 	var cam: Camera3D = world.get("cam")

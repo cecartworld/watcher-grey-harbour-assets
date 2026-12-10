@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/inventory_items/psycorp_badge/inventory_item_psycorp_badge_state.gd" id="1_state"]
+
+[resource]
+resource_name = "PsycorpBadge"
+script = ExtResource("1_state")
+script_name = "PsycorpBadge"
+scene = "res://game/inventory_items/psycorp_badge/inventory_item_psycorp_badge.tscn"

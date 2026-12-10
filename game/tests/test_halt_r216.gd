@@ -44,7 +44,7 @@ func _run() -> void:
 	ok(h.interact("halt_window", "use") == [GHHaltDepot.SOUNDER_ANSWER] and h.interact("halt_window", "use") == [GHHaltDepot.SOUNDER_DONE], "sounder answers once with F_TELEGRAPH")
 	ok(h.interact("halt_ladder", "use") == [GHHaltDepot.UP] and not h.inside and not h.room.visible, "ladder exits")
 	await physics_frame
-	ok(w.player.global_position.distance_to(GHHaltDepot.DECK_SPAWN) < 0.5, "back on Pier 1 by the hatch")
+	ok(w.player.global_position.distance_to(GHHaltDepot.DECK_SPAWN) < 0.5, "back on Pier 3 by the hatch")
 	# P2.255 route 2
 	w.main.remove_meta("depot_hatch_found"); w.main.dialogue.flags.erase("depot_hatch_found"); h._sync()
 	h.find_hatch("pier_plan")

@@ -204,6 +204,9 @@ func _unhandled_input(ev: InputEvent) -> void:
 func _on_hotspot(hs, use: bool) -> void:
 	if use and not hs.look_only:
 		if hs.display_name == "Watcher's Journal" and not journal_taken:
+			if GHAct1Chain.enabled():
+				label.text = String(GHAct1Chain.take_journal().lines[0])
+				return
 			journal_taken = true
 			journal.visible = false
 			label.text = hs.use_text

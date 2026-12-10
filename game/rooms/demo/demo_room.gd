@@ -20,8 +20,21 @@ const GUI_SCRIPT := preload("res://game/gui/gui.gd")
 
 ## Default left-click action on a hotspot when the verb bar is hidden: talk to talkable NPCs (and Sirena), pick up /
 ## use things that aren't look-only (the Bureau shell note), otherwise walk there as before. Right-click always looks.
+static func hover_for(hs) -> String:
+	if hs == null: return ""
+	if hs.has_meta("rest_spot") and GHRestSpot.offered(String(hs.get_meta("rest_spot", ""))):
+		return GHRestSpot.HOVER
+	if GHAct1Chain.enabled():
+		if String(hs.name) == "Watchers_Journal": return GHAct1Chain.hover_journal()
+		if String(hs.name) == "The_Watcher": return GHAct1Chain.hover_watcher()
+	if GHAct2Chain.enabled() and GHAreaGate.story_act() >= 2:
+		return GHAct2Chain.hover_for(hs)
+	return ""
+
 static func default_command(hs) -> int:
 	if hs == null: return V.WALK_TO
+	if hs.has_meta("rest_spot") and GHRestSpot.offered(String(hs.get_meta("rest_spot", ""))):
+		return V.USE
 	if hs.has_meta("npc_kind"):
 		var k := String(hs.get_meta("npc_kind"))
 		if k == "shell_note": return V.PICK_UP
@@ -113,18 +126,44 @@ func _process(_dt: float) -> void:
 func _sv(p: Vector2) -> Vector2:
 	return p * Vector2(width, height) / Vector2(svc.size)
 
+func _chain_use(hs) -> Variant:
+	if hs == null or not GHAct1Chain.enabled(): return null
+	var inv = get_node_or_null("/root/I")
+	if inv == null: return null
+	var active = inv.get("active")
+	if active == null: return null
+	var kind := String(hs.get_meta("npc_kind", ""))
+	var item := String(active.script_name)
+	var used = GHAct1Chain.give_item(item, kind)
+	if used == null:
+		used = GHAct2Chain.give_item(item, kind)
+	return used
+
 func _on_bg_input(ev: InputEvent) -> void:
 	if world == null: return
 	if ev is InputEventMouseMotion:
 		var h: Dictionary = world.pick(_sv(ev.position))
 		var hs = h.get("hotspot")
-		G.show_hover_text("%s %s" % [E.get_current_command_name(), hs.display_name] if hs else E.get_current_command_name())
+		var custom := hover_for(hs)
+		if custom != "":
+			G.show_hover_text(custom)
+		else:
+			G.show_hover_text("%s %s" % [E.get_current_command_name(), hs.display_name] if hs else E.get_current_command_name())
 		return
 	if not (ev is InputEventMouseButton and ev.pressed) or _busy: return
 	svc.accept_event()
 	var hit: Dictionary = world.pick(_sv(ev.position))
 	if hit.is_empty(): return
 	var hs = hit.hotspot
+	var chain = _chain_use(hs)
+	if chain is Dictionary:
+		_busy = true
+		for l in chain.lines:
+			await C.player.say(String(l))
+		await GHAct1Chain.flush_pockets()
+		_busy = false
+		E.current_command = V.WALK_TO
+		return
 	var cmd: int = E.current_command
 	if ev.button_index == MOUSE_BUTTON_RIGHT:
 		cmd = V.LOOK_AT if hs else V.WALK_TO

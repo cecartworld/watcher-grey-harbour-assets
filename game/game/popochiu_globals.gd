@@ -14,6 +14,10 @@ func player_for_act(n: int) -> String:
 ## Usage from any script: Globals.set_act(3)
 func set_act(n: int) -> void:
 	act = n
+	if n >= 3:
+		var chain = load("res://game/act1/act3_chain.gd")
+		if chain and bool(chain.call("enabled")):
+			chain.call("lock_in")
 	var pc := C.get_character(player_for_act(n))
 	if pc and C.player != pc:
 		C.player = pc

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/inventory_items/shell_anklet/inventory_item_shell_anklet_state.gd" id="1_state"]
+
+[resource]
+resource_name = "ShellAnklet"
+script = ExtResource("1_state")
+script_name = "ShellAnklet"
+scene = "res://game/inventory_items/shell_anklet/inventory_item_shell_anklet.tscn"

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://game/inventory_items/fortune_ticket/inventory_item_fortune_ticket_state.gd" id="1_state"]
+
+[resource]
+resource_name = "FortuneTicket"
+script = ExtResource("1_state")
+script_name = "FortuneTicket"
+scene = "res://game/inventory_items/fortune_ticket/inventory_item_fortune_ticket.tscn"

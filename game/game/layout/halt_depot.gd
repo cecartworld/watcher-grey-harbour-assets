@@ -1,8 +1,8 @@
 class_name GHHaltDepot
 extends Node3D
-## v36 (CEC approved; docs commit 2603226): R2.16 Grey Harbour Halt, the buried depot waiting room under Pier 1.
+## v36 (CEC approved; docs commit 2603226): R2.16 Grey Harbour Halt, the buried depot waiting room under Pier 3.
 ## Beats, exactly as written in PUZZLES.md:
-##  P2.224  Pier 1 planks: rumours (old man / woman), sweep with Rummage's detector (P2.27) -> sand-choked iron hatch +
+##  P2.224  Pier 3 planks: rumours (old man / woman), sweep with Rummage's detector (P2.27) -> sand-choked iron hatch +
 ##          brass plate GREY HARBOUR HALT · WAITING ROOM · KEEP SHUT. Sets I.halt_plate + depot_hatch_found.
 ##          P2.255 second route: Thorne's I.pier_plan (1840s survey) finds the hatch with no detector.
 ##  P2.225  Rummage trades the canon brass key (I.depot_key) for the plate (dialogue :rummage_plate, DIALOGUE 1.55).
@@ -21,12 +21,12 @@ signal entered
 signal left_halt
 signal sounder_answered
 
-const HATCH_POS := Vector3(0.2, 0.0, -4.6)       # Pier 1 main deck, landward of the booth (deck y 0 measured)
+const HATCH_POS := Vector3(0.2, 0.0, -4.6)       # Pier 3 deck. Built position stands (CEC t301u).
 const ORIGIN := Vector3(0.0, -30.0, -4.6)        # the waiting room, buried straight below the hatch
 const ROOM := Vector3(9.0, 3.6, 6.0)             # inner size
 const NEAR_M := 3.0
 const INSIDE_SPAWN := Vector3(0.0, 0.05, 1.6)    # local to ORIGIN, at the foot of the ladder
-const DECK_SPAWN := Vector3(1.0, 0.05, -4.0)     # back up on Pier 1, beside the hatch
+const DECK_SPAWN := Vector3(1.0, 0.05, -4.0)     # back up on Pier 3, beside the hatch
 
 # murky palette
 const C_WALL := Color("#3b3a33"); const C_FLOOR := Color("#4a4236"); const C_WOOD := Color("#5a4a38")
@@ -51,7 +51,7 @@ const LOOKS := {
 	"halt_shelf": "Lost property. Three cases nobody came back for.",
 	"halt_drawer": "A drawer of third-class singles. Unpunched. No year on any of them.",
 	"halt_sand": "One fan of sand under the door. The only thing that got in.",
-	"halt_ladder": "The ladder back up to Pier 1.",
+	"halt_ladder": "The ladder back up to Pier 3.",
 }
 const SOUNDER_IDLE := "The sounder sits quiet."
 const SOUNDER_ANSWER := "The sounder clicks. Once. Short, long, short... then nothing."   # PLACEHOLDER: Morse content is a story gap
@@ -128,7 +128,7 @@ func _hook(world: Node3D, nm: String, kind: String, at: Vector3, size: Vector3, 
 	return hs
 
 func _build(world: Node3D) -> void:
-	# --- Pier 1: the hatch under the planks (hidden until found)
+	# --- Pier 3: the built hatch under the planks (hidden until found; position stands)
 	hatch = Node3D.new(); hatch.name = "HaltHatch"; add_child(hatch); hatch.global_position = HATCH_POS
 	_box(hatch, Vector3(1.0, 0.04, 1.0), Vector3(0, 0.01, 0), C_IRON)
 	hatch_lid = _box(hatch, Vector3(0.92, 0.05, 0.92), Vector3(0, 0.04, 0), C_IRON)
@@ -230,7 +230,7 @@ func interact(kind: String, verb: String) -> Array:
 	if kind == "halt_hatch":
 		if verb == "look": return [LOOK_HATCH if has("depot_hatch_found") else LOOK_PLANKS]
 		if not has("depot_hatch_found"): return ["Just planks. Something under them, maybe. I'd need to know where to look."]
-		if not near_hatch(): return ["The hatch is on Pier 1, under the planks."]
+		if not near_hatch(): return ["The hatch is on Pier 3, under the planks."]
 		if not is_watcher(): return [POINT_LINE, TOO_HEAVY]
 		if not has("I.depot_key"): return [LOCKED]
 		enter()

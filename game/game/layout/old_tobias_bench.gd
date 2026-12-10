@@ -151,8 +151,19 @@ func _build() -> void:
 		end_bench.global_position = END_BENCH_SPOT
 		end_bench.rotation_degrees.y = GHLibraryLoop.PIER_BENCH_YAW
 	_hook()
+	_apply_cast()
 	call_deferred("_pose")
 	_sync_shown()
+
+## A1-PE8: the pail is an Act 2 figure. Hidden in Act 1, including as a silent extra. Placement is unchanged.
+func _apply_cast() -> void:
+	var on := GHAreaGate.cast_visible("OldTobias", world)
+	visible = on
+	if hook == null:
+		return
+	if not hook.has_meta("_cast_layer"):
+		hook.set_meta("_cast_layer", hook.collision_layer)
+	hook.collision_layer = int(hook.get_meta("_cast_layer")) if on else 0
 
 
 func _seat_in_pail() -> void:
@@ -249,6 +260,7 @@ func _sync_shown() -> void:
 			if model: model.transform = model_base
 
 func _process(dt: float) -> void:
+	_apply_cast()
 	_sync_shown()
 	if not _shown: return
 	if pail == null: return

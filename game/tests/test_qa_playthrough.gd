@@ -145,6 +145,8 @@ func _run() -> void:
 		inv.add_item(inv.get_item_instance("Journal")); await process_frame
 		ok(lens.refuse() == "", "with the journal he raises them")
 		root.get_node("C").set("player", null)
+	# P1.02: the lenses rise only after "May I see what you see?" (F_LENSES). The journal still only gets him to consider it.
+	GHTideClock.set_flag("F_LENSES")
 	var raised := []
 	lens.lens_raised.connect(func(v): raised.append(v))
 	lens.blimp_phase = GHLens.BLIMP_CROSS + 20.0     # airship not in the sky
