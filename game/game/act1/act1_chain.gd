@@ -253,14 +253,14 @@ static func forgive_salvoltar() -> Dictionary:
 static func give_item(item: String, kind: String) -> Variant:
 	if not enabled() or item == "":
 		return null
-	if kind in ["lunch_table", "thomasina", "form_card"]:
+	if kind in ["lunch_table", "thomasina", "receptionist", "form_card"]:
 		if _find(null, LUNCH_HOOK) == null:
 			_warn(LUNCH_HOOK)
 	if item == "JellyJoy" and kind == "crab":
 		return offer_jelly()
-	if item == "TideTable" and kind in ["lunch_table", "thomasina", "crab", "form_card"]:
+	if item == "TideTable" and kind in ["lunch_table", "thomasina", "receptionist", "crab", "form_card"]:
 		return _with_journal_then_form()
-	if item == "Journal" and kind in ["lunch_table", "thomasina", "form_card"]:
+	if item == "Journal" and kind in ["lunch_table", "thomasina", "receptionist", "form_card"]:
 		if not GHTideClock.has_item("I.tide_table"):
 			return {"ok": false, "waiting": false, "lines": ["The journal alone isn't the form. The tide table first."]}
 		return _with_journal_then_form()
@@ -298,19 +298,15 @@ static func _spine() -> GHAct1Chain:
 		return null
 	return ml.root.find_child("Act1Spine", true, false) as GHAct1Chain
 
-## PR #29 node paths. On main these are absent: warn once and leave the flag step running.
+## PR #29 node paths. Missing: warn once and leave the flag step running.
 const LUNCH_HOOK := "BureauOfSand/LunchTable/Hook_lunch_table"
 const CARD_HOOKS := ["BureauOfSand/LunchTable/FormCard_form8", "BureauOfSand/LunchTable/FormCard_form12"]
 static var _missing_warned := {}
 
 func _bind_brautigan(w: Node3D) -> void:
-	var table := GHAct1Chain._find(w, LUNCH_HOOK)
-	if table == null:
+	# #29 owns the lunch hotspot (handler, kind, id). The spine does not rewrite that meta.
+	if GHAct1Chain._find(w, LUNCH_HOOK) == null:
 		GHAct1Chain._warn(LUNCH_HOOK)
-	else:
-		table.set_meta("handler", self)
-		table.set_meta("npc_kind", "lunch_table")
-		table.set_meta("npc_id", "lunch_table")
 	GHAct1Chain._bind_card(w)
 
 static func _bind_card(w = null) -> void:
@@ -322,9 +318,6 @@ static func _bind_card(w = null) -> void:
 		found = true
 		card.set_meta("npc_kind", "form_card")
 		card.set_meta("npc_id", path)
-		var spine := _spine()
-		if spine:
-			card.set_meta("handler", spine)
 	if not found:
 		_warn(CARD_HOOKS[0])
 
@@ -349,6 +342,16 @@ static func _warn(path: String) -> void:
 		return
 	_missing_warned[path] = true
 	push_warning("GHAct1Chain: %s is not in the tree. Hotspot bind is a no-op; the flag step still runs." % path)
+
+## The card is on the table (receptionist_play already handed it over). Using it opens the
+## close-up and signs: Form 8 through sign_form, Form 12 through the Act 2 stamp.
+static func use_card(form_id: String) -> Array:
+	make_card()
+	if form_id == "form12":
+		if not GHTideClock.reached("form12_card"):
+			GHTideClock.set_flag("form12_card")
+		return GHAct2Chain.sign_form12().lines
+	return sign_form().lines
 
 static func sign_form() -> Dictionary:
 	_bind_card()

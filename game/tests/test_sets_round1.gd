@@ -32,6 +32,26 @@ func walk_clear(p: Vector3, limit := 30.0) -> Vector3:
 func near(a: Vector3, b: Vector3, d := 0.7) -> bool:
 	return Vector2(a.x - b.x, a.z - b.z).length() < d
 
+## Process time, not a fixed frame count: the door re-checks every 0.5 s.
+func until(pred: Callable, limit := 2.0) -> bool:
+	var t := 0.0
+	var n := 0
+	while n < 500 and t < limit and not bool(pred.call()):
+		await process_frame
+		n += 1
+		var dt := root.get_process_delta_time()
+		t += dt if dt > 0.0 else 1.0 / 60.0
+	return bool(pred.call())
+
+func settle(seconds := 0.75) -> void:
+	var t := 0.0
+	var n := 0
+	while n < 500 and t < seconds:
+		await process_frame
+		n += 1
+		var dt := root.get_process_delta_time()
+		t += dt if dt > 0.0 else 1.0 / 60.0
+
 func _run() -> void:
 	OS.set_environment("GH_SHIP_DEPART", "0")
 	for env in ["GH_ACT1_BOUNDARY", "GH_BUREAU_LUNCH_TABLE", "GH_EMPORIUM_DOOR"]:
@@ -100,8 +120,10 @@ func _run() -> void:
 			ok(lt.crab.position.distance_to(sp) > 0.12, "clear of %s's lunch seat (%.2f local)" % [seat, lt.crab.position.distance_to(sp)])
 		var used := []
 		lt.card_used.connect(func(f): used.append(f))
-		lt.interact("lunch_table", "use")
+		var signed_lines: Array = lt.interact("lunch_table", "use")
 		ok(used == ["form8"], "Hand on the card -> card_used (A1-TH15 close-up hook)")
+		ok(GHTideClock.has_item("I.harbour_pass") and not signed_lines.is_empty(), "using the card signs Form 8")
+		GHTideClock.reset()
 		ok(lt.collect(), "collect() takes the card back")
 		t = 0.0
 		while back[0] == 0 and t < 40.0:
@@ -222,10 +244,13 @@ func _run() -> void:
 		while lt.state != "inside" and tt < 60.0:
 			await process_frame; tt += 1.0 / 60.0
 
+	# Using the lunch card signs it (dusk + pass). These checks start from Act 1 again.
+	GHTideClock.reset()
 	# ---------------------------------------------------------------- A1-PL5 Emporium door
 	var dr := m.find_child("EmporiumDoor", true, false) as GHEmporiumDoor
 	ok(dr != null, "EmporiumDoor in the 1.8 m front gap")
 	if dr:
+		await until(func(): return dr.locked)
 		ok(dr.locked and not (dr.body.get_child(0) as CollisionShape3D).disabled, "locked before P1.06, leaf collider on")
 		ok(dr.interact("emporium_door", "look") == [GHEmporiumDoor.LOOK_LOCKED], "plain Eye line")
 		ok(dr.interact("emporium_door", "use") == [GHEmporiumDoor.USE_LOCKED], "Hand: Locked.")
@@ -239,16 +264,16 @@ func _run() -> void:
 		var i2 := GHGordoEmporium.local_to_world(Vector3(0, 1.0, 1.0))
 		var h := sp.intersect_ray(PhysicsRayQueryParameters3D.create(o, i2, 1))
 		ok(not h.is_empty() and h.collider == dr.body, "the doorway is shut to walking")
-		GHHarbourPass.set_granted(true)
-		for i in 45: await process_frame
+		GHTideClock.set_flag("I.harbour_pass")
+		await until(func(): return not dr.locked and (dr.body.get_child(0) as CollisionShape3D).disabled)
 		ok(not dr.locked and (dr.body.get_child(0) as CollisionShape3D).disabled, "pass granted: unlocked, collider off")
 		ok(absf(dr.leaves[0].rotation_degrees.y + 100.0) < 0.1 and absf(dr.leaves[1].rotation_degrees.y - 100.0) < 0.1, "both leaves swing in")
 		ok(dr.hook.look_only and dr.hook.walk_to.z > GHGordoEmporium.ORIGIN_WORLD.z, "left-click now walks in")
 		await physics_frame
 		h = sp.intersect_ray(PhysicsRayQueryParameters3D.create(o, i2, 1))
 		ok(h.is_empty() or h.collider != dr.body, "doorway open to walking")
-		GHHarbourPass.set_granted(false)
-		for i in 45: await process_frame
+		GHTideClock.reset()
+		await until(func(): return dr.locked)
 		ok(dr.locked, "re-locks if the flag is cleared (tests / reload)")
 
 	# ---------------------------------------------------------------- A1-PL6 Act 1 boundary
@@ -293,8 +318,8 @@ func _run() -> void:
 		b0 = bd.blocks
 		var at4 := await walk(Vector3(0, 0, 30), 8.0)
 		ok(at4.z <= 23.41 and bd.blocks > b0, "plaza / town stays shut (z %.2f)" % at4.z)
-		GHHarbourPass.set_granted(true)
-		await physics_frame
+		GHTideClock.fire("T_DAY1_DUSK")
+		await until(func(): return not bd.active())
 		var at5 := await walk(Vector3(0, 0, 26), 10.0)
 		ok(near(at5, Vector3(0, 0, 26), 0.8), "with the pass the town opens (%s)" % at5)
 		doors_off = false
@@ -302,16 +327,15 @@ func _run() -> void:
 			var d := m.get_node_or_null(nm)
 			if d and bool(d.get("enabled")): doors_off = true
 		ok(doors_off, "interior doors restored")
-		GHHarbourPass.set_granted(false)
-		if g: g.act = 2
-		await physics_frame
 		ok(not bd.active(), "Act 2: boundary off")
+		GHTideClock.reset()
+		await until(func(): return bd.active())
 		if g: g.act = 1
 	# ---------------------------------------------------------------- Round 1b: Watcher's GHAreaGate owns the "when"
 	var fake_gate := GDScript.new()
 	fake_gate.source_code = "extends RefCounted\nstatic var shut := {\"library\": true, \"plaza\": true, \"market\": true}\nstatic var emp := true\nstatic func open(a):\n\treturn not shut.get(a, false)\nstatic func emporium_locked():\n\treturn emp\nstatic func try_enter(a):\n\treturn {\"ok\": not shut.get(a, false), \"area\": a, \"line\": \"gate line\" if shut.get(a, false) else \"\"}\n"
 	fake_gate.reload()
-	ok(not GHHarbourPass.has_gate(), "no GHAreaGate on main today: the adapter falls back")
+	ok(GHHarbourPass.has_gate(), "GHAreaGate is on main: the adapter follows the gate, not the old fallback")
 	GHHarbourPass.set_gate_override(fake_gate)
 	var bd2 := m.get_node_or_null("Act1Boundary") as GHAct1Boundary
 	var dr2 := m.find_child("EmporiumDoor", true, false) as GHEmporiumDoor
@@ -325,21 +349,21 @@ func _run() -> void:
 	ok(GHAct1Boundary.allowed_now(Vector3(13, -1.6, 7), w), "gate opens the library (high tide): the sand opens, no code of ours")
 	GHHarbourPass.set_granted(true)
 	if g: g.act = 2
-	for i in 45: await process_frame
+	await settle()
 	ok(bd2.active() and dr2.locked, "our flag / act no longer release anything while his gate says shut (no duplicate gate)")
 	fake_gate.set("shut", {})
 	fake_gate.set("emp", false)
-	for i in 45: await process_frame
+	await until(func(): return not bd2.active() and not dr2.locked)
 	ok(not bd2.active() and not dr2.locked, "his gate opens the town and unlocks the Emporium: our layers follow")
 	fake_gate.set("emp", true)
 	fake_gate.set("shut", {"plaza": true})
-	for i in 45: await process_frame
+	await until(func(): return dr2.locked and bd2.active())
 	ok(dr2.locked and bd2.active(), "and back to locked when his gate says so")
 	GHHarbourPass.set_gate_override(null)
 	GHHarbourPass.set_granted(false)
 	if g: g.act = 1
-	for i in 45: await process_frame
-	ok(not GHHarbourPass.has_gate() and dr2.locked and bd2.active(), "override cleared: fallback again")
+	await until(func(): return GHHarbourPass.has_gate() and dr2.locked and bd2.active())
+	ok(GHHarbourPass.has_gate() and dr2.locked and bd2.active(), "override cleared: the real gate is back and Act 1 stays shut")
 
 	# ---------------------------------------------------------------- Round 1b: nothing of Act 2 from the quay lane
 	if bd2:
@@ -360,6 +384,10 @@ func _run() -> void:
 			var dd := m.get_node_or_null(nm)
 			if dd and bool(dd.get("enabled")): ok_doors = false
 		ok(ok_doors and not tz.is_empty(), "the Times / Tavern / Arcade door triggers are switched off while the lane is the Act 1 edge")
+		# The dusk walk lets Ingrid reach the Times door, which sits in this box. Park her on the arcade front again.
+		var ingrid := m.get_node_or_null("IngridPlaza") as Node3D
+		if ingrid:
+			ingrid.global_position = Vector3(-15.2, ingrid.global_position.y, 22.5)
 		var kinds := {}
 		for a3 in m.find_children("*", "Area3D", true, false):
 			var ar := a3 as Area3D
