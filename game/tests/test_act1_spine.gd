@@ -102,6 +102,15 @@ func _chain() -> void:
 	ok(wait.waiting and held[0] and not GHTideClock.has_item("I.harbour_pass"), "Thomasina's builder owns the door-to-table beat")
 	var card := GHAct1Chain.card_delivered()
 	ok(card.ok and card.card.sign == "X" and card.card.text.contains("FORM 8"), "the notecard stub is left on the table")
+	var opened: Array = GHAct1Chain.use_card("form8")
+	ok(GHAct1Chain.card_open() and not opened.is_empty() and not GHTideClock.has_item("I.harbour_pass") and not GHTideClock.reached("T_DAY1_DUSK"), "using Form 8 opens the close-up and does not sign")
+	var closer := GHAct1Chain.card_host().find_child("CloseCard", true, false) as BaseButton
+	closer.pressed.emit()
+	ok(not GHAct1Chain.card_open() and not GHTideClock.has_item("I.harbour_pass") and not GHTideClock.reached("T_DAY1_DUSK"), "closing the card leaves Form 8 unsigned")
+	GHAct1Chain.use_card("form8")
+	var mark := GHAct1Chain.card_host().find_child("SignX", true, false) as BaseButton
+	mark.pressed.emit()
+	ok(GHTideClock.has_item("I.harbour_pass") and GHTideClock.current() == "T_DAY1_DUSK" and not GHAct1Chain.card_open(), "the X signs Form 8, fires dusk, and closes the card")
 	var signed := GHAct1Chain.sign_form()
 	ok(signed.ok and GHTideClock.has_item("I.harbour_pass") and GHTideClock.current() == "T_DAY1_DUSK" and not GHAreaGate.emporium_locked(), "signing stamps the pass, dusk, Act 2, Emporium unlock")
 	ok(signed.lines[0].contains("Pending"), "the stamp line keeps the pending gag")
@@ -111,11 +120,17 @@ func _chain() -> void:
 	var via_her: Variant = GHAct1Chain.give_item("Journal", "receptionist")
 	ok(via_her != null and via_her.waiting, "give_item accepts Thomasina's receptionist hotspot")
 	var early: Array = GHAct1Chain.use_card("form12")
-	ok(not GHTideClock.has_item("I.canoe_permit") and not GHTideClock.reached("form12_card"), "Form 12 cannot be signed before the card is delivered")
+	ok(not GHAct1Chain.card_open() and not GHTideClock.has_item("I.canoe_permit") and not GHTideClock.reached("form12_card"), "Form 12 cannot be opened before the card is delivered")
 	var delivered: Dictionary = GHAct2Chain.deliver_form12()
 	ok(delivered.ok and GHTideClock.reached("form12_card"), "Form 12 is delivered")
 	var lines12: Array = GHAct1Chain.use_card("form12")
-	ok(GHTideClock.has_item("I.canoe_permit") and not lines12.is_empty() and not early.is_empty(), "using the delivered Form 12 signs it")
+	ok(GHAct1Chain.card_open() and not GHTideClock.has_item("I.canoe_permit") and not lines12.is_empty(), "using Form 12 opens the close-up and does not sign")
+	GHAct1Chain.dismiss_card()
+	ok(not GHAct1Chain.card_open() and not GHTideClock.has_item("I.canoe_permit"), "closing Form 12 leaves it unsigned")
+	GHAct1Chain.use_card("form12")
+	var mark12 := GHAct1Chain.card_host().find_child("SignX", true, false) as BaseButton
+	mark12.pressed.emit()
+	ok(GHTideClock.has_item("I.canoe_permit") and not GHAct1Chain.card_open(), "the X signs the delivered Form 12 and closes the card")
 	GHAct1Chain.receptionist_play = Callable()
 
 func _jelly_and_hints() -> void:

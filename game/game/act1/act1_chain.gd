@@ -19,10 +19,12 @@ const ON_HER_WAY := "Thomasina Pâris is coming out the front door."
 const CARD_LEFT := "Thomasina Pâris leaves a notecard on the lunch table."
 const STAMP := "She takes the card, stamps it, and leaves the harbour pass on the table. \"Cause of death?\" \"Pending.\" \"Excellent.\""
 const FORM := "FORM 8 — Permit to Leave the Beach\nName: ________\nCause of death: Pending\nSign on the X."
+const FORM12 := "FORM 12 — Widowed, Regrettably\nName: ________\nSign on the X."
 const LUNCH_LOOK := "A crab-sized table outside the Bureau. Nobody goes in. The clerks eat here."
 
 static var receptionist_play: Callable = Callable()
 static var _pockets: Array = []
+static var _card_host: Control = null
 
 var world: Node3D
 
@@ -97,7 +99,7 @@ func interact(kind: String, verb: String) -> Array:
 		if verb == "look":
 			return [FORM]
 		if verb == "use":
-			return sign_form().lines
+			return use_card("form8")
 		return []
 	return []
 
@@ -343,13 +345,61 @@ static func _warn(path: String) -> void:
 	_missing_warned[path] = true
 	push_warning("GHAct1Chain: %s is not in the tree. Hotspot bind is a no-op; the flag step still runs." % path)
 
-## The card is on the table (receptionist_play already handed it over). Using it opens the
-## close-up and signs: Form 8 through sign_form, Form 12 through the Act 2 stamp.
+## The card is on the table. Using it opens the close-up (A1-TH15). The X signs; Close or Esc puts it down.
 static func use_card(form_id: String) -> Array:
-	make_card()
 	if form_id == "form12":
-		return GHAct2Chain.sign_form12().lines
-	return sign_form().lines
+		if not GHTideClock.reached("form12_card"):
+			return ["There's no second card on the table."]
+		_show_card("form12")
+		return [FORM12]
+	if not GHTideClock.reached("form8_card"):
+		return ["There's no card on the table."]
+	_show_card("form8")
+	return [FORM]
+
+static func card_open() -> bool:
+	return _card_host != null and is_instance_valid(_card_host)
+
+static func card_host() -> Control:
+	return _card_host if card_open() else null
+
+static func dismiss_card() -> void:
+	if not card_open():
+		_card_host = null
+		return
+	var host := _card_host
+	_card_host = null
+	var layer = host.get_meta("layer", null)
+	if is_instance_valid(host):
+		host.queue_free()
+	if layer != null and is_instance_valid(layer):
+		layer.queue_free()
+
+## The X on the close-up. Form 8 stamps the pass and fires dusk; Form 12 stamps the permit.
+static func press_sign(form_id: String = "") -> Dictionary:
+	var fid := form_id
+	if fid == "" and card_open():
+		fid = String(_card_host.get_meta("form_id", "form8"))
+	if fid == "":
+		fid = "form8"
+	var result: Dictionary = GHAct2Chain.sign_form12() if fid == "form12" else sign_form()
+	if bool(result.get("ok", false)):
+		dismiss_card()
+	return result
+
+static func _show_card(form_id: String) -> void:
+	dismiss_card()
+	var ml := Engine.get_main_loop()
+	if not (ml is SceneTree):
+		return
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	layer.name = "FormCardCloseup"
+	(ml as SceneTree).root.add_child(layer)
+	var card := make_card(form_id)
+	card.set_meta("layer", layer)
+	layer.add_child(card)
+	_card_host = card
 
 static func sign_form() -> Dictionary:
 	_bind_card()
@@ -361,22 +411,69 @@ static func sign_form() -> Dictionary:
 		GHTideClock.fire("T_DAY1_DUSK")
 	return {"ok": true, "lines": [STAMP]}
 
-static func make_card() -> Control:
+static func make_card(form_id: String = "form8") -> Control:
+	var fid := "form12" if form_id == "form12" else "form8"
+	var root := Control.new()
+	root.name = "FormCardCloseup"
+	var esc := GDScript.new()
+	esc.source_code = "extends Control\nfunc _unhandled_input(ev: InputEvent) -> void:\n\tif ev is InputEventKey and ev.pressed and not ev.echo and ev.keycode == KEY_ESCAPE:\n\t\tGHAct1Chain.dismiss_card()\n\t\tget_viewport().set_input_as_handled()\n"
+	esc.reload()
+	root.set_script(esc)
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.offset_right = 1280
+	root.offset_bottom = 720
+	root.mouse_filter = Control.MOUSE_FILTER_STOP
+	root.set_meta("form_id", fid)
+	var dim := ColorRect.new()
+	dim.color = Color(0.05, 0.06, 0.08, 0.72)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	root.add_child(dim)
 	var panel := Panel.new()
-	panel.custom_minimum_size = Vector2(460, 280)
-	panel.size = Vector2(460, 280)
+	panel.name = "CardSheet"
+	panel.position = Vector2(360, 170)
+	panel.size = Vector2(560, 380)
+	var paper := StyleBoxFlat.new()
+	paper.bg_color = Color("#efe4cc")
+	paper.set_corner_radius_all(6)
+	paper.content_margin_left = 28
+	paper.content_margin_right = 28
+	paper.content_margin_top = 24
+	paper.content_margin_bottom = 20
+	panel.add_theme_stylebox_override("panel", paper)
+	root.add_child(panel)
 	var label := Label.new()
-	label.text = FORM
+	label.name = "CardText"
+	label.text = FORM12 if fid == "form12" else FORM
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.position = Vector2(28, 28)
-	label.size = Vector2(400, 170)
+	label.position = Vector2(36, 32)
+	label.size = Vector2(488, 200)
+	label.add_theme_color_override("font_color", Color("#2a2219"))
+	label.add_theme_font_size_override("font_size", 26)
 	panel.add_child(label)
 	var mark := Button.new()
+	mark.name = "SignX"
 	mark.text = "X"
-	mark.position = Vector2(200, 210)
-	mark.pressed.connect(func(): sign_form())
+	mark.position = Vector2(36, 250)
+	mark.size = Vector2(88, 64)
+	mark.add_theme_font_size_override("font_size", 32)
+	mark.pressed.connect(func(): press_sign(fid))
 	panel.add_child(mark)
-	return panel
+	var hint := Label.new()
+	hint.text = "Sign on the X"
+	hint.position = Vector2(140, 268)
+	hint.size = Vector2(240, 36)
+	hint.add_theme_color_override("font_color", Color("#2a2219"))
+	hint.add_theme_font_size_override("font_size", 20)
+	panel.add_child(hint)
+	var shut := Button.new()
+	shut.name = "CloseCard"
+	shut.text = "Close"
+	shut.position = Vector2(400, 258)
+	shut.size = Vector2(120, 48)
+	shut.pressed.connect(func(): dismiss_card())
+	panel.add_child(shut)
+	return root
 
 static func queue_pocket(script_name: String) -> void:
 	if script_name not in _pockets:

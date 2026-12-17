@@ -122,7 +122,13 @@ func _run() -> void:
 		lt.card_used.connect(func(f): used.append(f))
 		var signed_lines: Array = lt.interact("lunch_table", "use")
 		ok(used == ["form8"], "Hand on the card -> card_used (A1-TH15 close-up hook)")
-		ok(GHTideClock.has_item("I.harbour_pass") and not signed_lines.is_empty(), "using the card signs Form 8")
+		ok(GHAct1Chain.card_open() and not GHTideClock.has_item("I.harbour_pass") and not signed_lines.is_empty(), "using the card opens the close-up without signing")
+		GHAct1Chain.dismiss_card()
+		ok(not GHAct1Chain.card_open() and not GHTideClock.has_item("I.harbour_pass"), "closing the card leaves Form 8 unsigned")
+		lt.interact("lunch_table", "use")
+		var mark := GHAct1Chain.card_host().find_child("SignX", true, false) as BaseButton
+		mark.pressed.emit()
+		ok(GHTideClock.has_item("I.harbour_pass") and GHTideClock.current() == "T_DAY1_DUSK" and not GHAct1Chain.card_open(), "the X signs Form 8, fires dusk, and closes the card")
 		GHTideClock.reset()
 		ok(lt.collect(), "collect() takes the card back")
 		t = 0.0
