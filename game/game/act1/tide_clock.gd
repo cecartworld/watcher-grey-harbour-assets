@@ -94,7 +94,10 @@ static func _dusk() -> Dictionary:
 	S().tide = "T_DAY1_DUSK"
 	set_flag("T_DAY1_DUSK")
 	_whale()
-	_open_act(2)
+	if GHAct1Chain.free_build_end():
+		GHAct1Chain.show_end_card()
+	else:
+		_open_act(2)
 	return {"ok": true, "already": false, "id": "T_DAY1_DUSK"}
 
 static func _open_act(n: int) -> void:

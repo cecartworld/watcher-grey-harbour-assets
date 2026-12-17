@@ -13,6 +13,7 @@ func _read(path: String) -> String:
 	return "" if f == null else f.get_as_text()
 
 func _run() -> void:
+	OS.set_environment("GH_FREE_BUILD_END", "0")
 	GHTideClock.reset()
 	OS.set_environment("GH_ROUND3_HOOKS", "")
 	# Surfers. Neutral ids. One help a night. They bolt, and the pan stays.

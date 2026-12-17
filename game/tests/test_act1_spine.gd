@@ -10,9 +10,11 @@ func ok(c: bool, m: String) -> void:
 func _init() -> void: _run.call_deferred()
 
 func _run() -> void:
+	OS.set_environment("GH_FREE_BUILD_END", "0")
 	_clock_and_gate()
 	_rest_and_watcher()
 	_chain()
+	await _gordo_and_endcard()
 	_jelly_and_hints()
 	_off_switch()
 	await _world_hooks()
@@ -92,7 +94,8 @@ func _chain() -> void:
 	ok(not shut.ok, "the library card waits for high tide")
 	GHTideClock.fire("T_DAY1_HIGH")
 	var paid := GHAct1Chain.forgive_salvoltar()
-	ok(paid.ok and GHTideClock.has_item("I.tide_table") and GHTideClock.has_item("I.groten_bookmark") and GHJournal.has_entry("slang_scuttlebutt"), "P1.05 gives the tide table, the bookmark, scuttlebutt")
+	ok(paid.ok and paid.lines.size() == 6 and GHTideClock.has_item("I.tide_table") and GHTideClock.has_item("I.groten_bookmark") and GHJournal.has_entry("slang_scuttlebutt"), "P1.05 gives the tide table, the bookmark, scuttlebutt")
+	ok(String(paid.lines[1]).contains("the thirtieth of July, 1822") and String(paid.lines[3]).contains("Scuttlebutt") and String(paid.lines[2]).contains("The Lamplighter's Dream Almanack"), "Rowena's six lines keep the approved wording")
 	var need: Variant = GHAct1Chain.give_item("TideTable", "lunch_table")
 	ok(need != null and not GHTideClock.reached("T_DAY1_DUSK") and need.lines[0] == GHAct1Chain.ASK_JOURNAL, "Form 8 asks for the journal")
 	GHTideClock.set_flag("I.journal")
@@ -102,10 +105,98 @@ func _chain() -> void:
 	ok(wait.waiting and held[0] and not GHTideClock.has_item("I.harbour_pass"), "Thomasina's builder owns the door-to-table beat")
 	var card := GHAct1Chain.card_delivered()
 	ok(card.ok and card.card.sign == "X" and card.card.text.contains("FORM 8"), "the notecard stub is left on the table")
+	var opened: Array = GHAct1Chain.use_card("form8")
+	ok(GHAct1Chain.card_open() and not opened.is_empty() and not GHTideClock.has_item("I.harbour_pass") and not GHTideClock.reached("T_DAY1_DUSK"), "using Form 8 opens the close-up and does not sign")
+	var closer := GHAct1Chain.card_host().find_child("CloseCard", true, false) as BaseButton
+	closer.pressed.emit()
+	ok(not GHAct1Chain.card_open() and not GHTideClock.has_item("I.harbour_pass") and not GHTideClock.reached("T_DAY1_DUSK"), "closing the card leaves Form 8 unsigned")
+	GHTideClock.set_flag("F_GORDO_RESCUED")
+	GHAct1Chain.use_card("form8")
+	var mark := GHAct1Chain.card_host().find_child("SignX", true, false) as BaseButton
+	mark.pressed.emit()
+	ok(GHTideClock.has_item("I.harbour_pass") and GHTideClock.current() == "T_DAY1_DUSK" and not GHAct1Chain.card_open(), "the X signs Form 8, fires dusk, and closes the card")
 	var signed := GHAct1Chain.sign_form()
 	ok(signed.ok and GHTideClock.has_item("I.harbour_pass") and GHTideClock.current() == "T_DAY1_DUSK" and not GHAreaGate.emporium_locked(), "signing stamps the pass, dusk, Act 2, Emporium unlock")
 	ok(signed.lines[0].contains("Pending"), "the stamp line keeps the pending gag")
+	GHTideClock.reset()
+	GHTideClock.set_flag("I.tide_table")
+	GHTideClock.set_flag("I.journal")
+	var via_her: Variant = GHAct1Chain.give_item("Journal", "receptionist")
+	ok(via_her != null and via_her.waiting, "give_item accepts Thomasina's receptionist hotspot")
+	var early: Array = GHAct1Chain.use_card("form12")
+	ok(not GHAct1Chain.card_open() and not GHTideClock.has_item("I.canoe_permit") and not GHTideClock.reached("form12_card"), "Form 12 cannot be opened before the card is delivered")
+	var delivered: Dictionary = GHAct2Chain.deliver_form12()
+	ok(delivered.ok and GHTideClock.reached("form12_card"), "Form 12 is delivered")
+	var lines12: Array = GHAct1Chain.use_card("form12")
+	ok(GHAct1Chain.card_open() and not GHTideClock.has_item("I.canoe_permit") and not lines12.is_empty(), "using Form 12 opens the close-up and does not sign")
+	GHAct1Chain.dismiss_card()
+	ok(not GHAct1Chain.card_open() and not GHTideClock.has_item("I.canoe_permit"), "closing Form 12 leaves it unsigned")
+	GHAct1Chain.use_card("form12")
+	var mark12 := GHAct1Chain.card_host().find_child("SignX", true, false) as BaseButton
+	mark12.pressed.emit()
+	ok(GHTideClock.has_item("I.canoe_permit") and not GHAct1Chain.card_open(), "the X signs the delivered Form 12 and closes the card")
 	GHAct1Chain.receptionist_play = Callable()
+
+func _gordo_and_endcard() -> void:
+	GHTideClock.reset()
+	GHJournal.reset()
+	GHAct1Chain.dismiss_card()
+	GHAct1Chain.dismiss_end_card()
+	GHAct1Chain.title_requested = false
+	ok(not GHAct1Chain.gordo_shouting(), "before P1.01 there is no shout")
+	GHAct1Chain.spot_journal()
+	var hand: Dictionary = GHAct1Chain.talk_watcher()
+	ok(hand.ok and GHTideClock.has_item("I.journal") and GHAct1Chain.gordo_shouting(), "after P1.01 the shout is active, and the pass is not out")
+	ok(not GHTideClock.has_item("I.harbour_pass"), "the shout does not grant the pass")
+	GHTideClock.fire("T_DAY1_HIGH")
+	GHAct1Chain.forgive_salvoltar()
+	GHTideClock.set_flag("I.journal")
+	GHAct1Chain.card_delivered()
+	var refused: Dictionary = GHAct1Chain.sign_form()
+	ok(not refused.ok and String(refused.lines[0]) == GHAct1Chain.QUIP_A and not GHTideClock.has_item("I.harbour_pass") and not GHAreaGate.harbour_pass_open(), "before the rescue Thomasina refuses with Quip A and no pass")
+	GHAct1Chain.use_card("form8")
+	var host := GHAct1Chain.card_host()
+	ok(host != null and String(host.get_meta("art_state", "")) in ["unsigned", "fallback"], "the close-up uses the unsigned card, or the text fallback")
+	var marked: Dictionary = GHAct1Chain.press_sign("form8")
+	ok(not marked.ok and GHAct1Chain.card_open() and String(marked.lines[0]) == GHAct1Chain.QUIP_A and not GHTideClock.has_item("I.harbour_pass"), "clicking the X before the rescue repeats Quip A and leaves the card")
+	var quip := GHAct1Chain.card_host().find_child("QuipLine", true, false) as Label
+	ok(quip != null and quip.visible and quip.text == GHAct1Chain.QUIP_A, "the close-up shows Quip A")
+	GHAct1Chain.dismiss_card()
+	ok(GHAct1Chain.talk_watcher().lines[0] == GHAct1Chain.KEEP_IT, "the keep-it line still comes before the rescue")
+	ok(GHAct1Chain.talk_watcher().ok and GHAct1Chain.lenses_ready(), "the lens ask still comes before the rescue")
+	var saved: Dictionary = GHAct1Chain.talk_watcher()
+	ok(saved.ok and GHTideClock.reached("F_GORDO_RESCUED") and not GHAct1Chain.gordo_shouting() and String(saved.lines[1]) == GHAct1Chain.YANK, "telling the Watcher yanks the lamprey free")
+	var signed: Dictionary = GHAct1Chain.sign_form()
+	ok(signed.ok and GHTideClock.has_item("I.harbour_pass") and GHTideClock.current() == "T_DAY1_DUSK" and GHAreaGate.harbour_pass_open() and not GHAreaGate.emporium_locked(), "after the rescue Form 8 signs and grants the pass")
+	GHTideClock.reset()
+	var g := root.get_node("Globals")
+	g.act = 1
+	OS.set_environment("GH_FREE_BUILD_END", "1")
+	GHTideClock.fire("T_DAY1_HIGH")
+	var dusk: Dictionary = GHTideClock.fire("T_DAY1_DUSK")
+	ok(dusk.ok and GHAct1Chain.end_card_open() and int(g.act) == 1, "with the free-build flag, dusk shows the card and does not open Act 2")
+	var card := GHAct1Chain._end_host
+	var title := card.find_child("EndTitle", true, false) as Label
+	var sub := card.find_child("EndSub", true, false) as Label
+	ok(title.text == "To be continued…" and sub.text == "The tide turns. Grey Harbour waits beyond the beach." and not sub.text.contains("TODO_LINE"), "the end card is the tide line, with no placeholder")
+	card.gui_input.emit(InputEventMouseButton.new())
+	var click := InputEventMouseButton.new()
+	click.pressed = true
+	click.button_index = MOUSE_BUTTON_LEFT
+	card.gui_input.emit(click)
+	ok(GHAct1Chain.title_requested and not GHAct1Chain.end_card_open(), "a click leaves the card for the title screen")
+	OS.set_environment("GH_FREE_BUILD_END", "0")
+	GHTideClock.reset()
+	g.act = 1
+	var title_ui: Control = load("res://game/ui/title_screen.gd").new()
+	root.add_child(title_ui)
+	await process_frame
+	var label := title_ui.find_child("TitleLabel", true, false) as Label
+	var cont := title_ui.find_child("Continue", true, false) as BaseButton
+	ok(label.text == "The Watcher of Grey Harbour" and title_ui.find_child("NewGame", true, false) != null and title_ui.find_child("Quit", true, false) != null and title_ui.find_child("CoatASlot", true, false) != null, "the title screen is centered copy, with a Coat A slot and no Watcher mesh")
+	ok(cont.visible == GHTitleScreen.has_save(), "Continue is shown only when a save exists")
+	ok(title_ui.find_children("*", "MeshInstance3D", true, false).is_empty(), "the title screen does not show a Watcher model")
+	title_ui.queue_free()
 
 func _jelly_and_hints() -> void:
 	GHTideClock.reset()
@@ -132,7 +223,8 @@ func _jelly_and_hints() -> void:
 func _off_switch() -> void:
 	GHTideClock.reset()
 	OS.set_environment("GH_ACT1_SPINE", "0")
-	ok(GHAreaGate.open("pier5") and GHAreaGate.cast_visible("Finkman") and not GHRestSpot.offered("beach_bench") and not GHAreaGate.emporium_locked(), "GH_ACT1_SPINE=0 leaves the old flow alone")
+	ok(GHAreaGate.open("beach") and not GHAreaGate.open("plaza") and not GHAreaGate.open("pier5") and GHAreaGate.emporium_locked() and GHAreaGate.cast_visible("Finkman") and not GHRestSpot.offered("beach_bench"), "GH_ACT1_SPINE=0 falls back to the set's Act 1 gate")
+	ok(GHAreaGate.open("library_sand") and GHAreaGate.open("halt_hatch") and not GHAreaGate.open("library_door"), "spine off keeps the Library sand and the Pier 3 hatch open")
 	OS.set_environment("GH_ACT1_SPINE", "")
 
 func _world_hooks() -> void:
@@ -158,10 +250,29 @@ func _world_hooks() -> void:
 	var card: Node = w.main.get_node_or_null("Hook_FormCard")
 	var drawer: Node = w.main.get_node_or_null("Hook_CardDrawer")
 	ok(lunch == null and card == null and drawer != null, "our lunch and form-card nodes are gone; the drawer hook remains")
-	ok(w.main.get_node_or_null("BureauOfSand/LunchTable/Hook_lunch_table") == null, "Brautigan's lunch hook is absent on this branch")
+	var brau: Node = w.main.get_node_or_null("BureauOfSand/LunchTable/Hook_lunch_table")
+	ok(brau != null and brau.get_meta("handler") is GHBureauLunchTable and String(brau.get_meta("npc_kind")) == "lunch_table", "Brautigan's lunch hook is the table, and the spine leaves it his")
 	if w.main.get_node_or_null("Lens"):
 		var lens = w.main.get_node("Lens")
 		ok("bureau_lunch" in lens.offer_ids(), "the lunch-table lens view is on offer after the ask path is enabled")
+		ok("lobster_ship" in lens.offer_ids() and "sea_lab" in lens.offer_ids(), "lobster ship and Sea Lab are look-only lens views")
+		var before: Array = GHTideClock.S().flags.keys()
+		var ship: Dictionary = await lens.view("lobster_ship")
+		var lab: Dictionary = await lens.view("sea_lab")
+		ok(ship.inked.is_empty() and lab.inked.is_empty() and String(ship.line).contains("lobster") and String(lab.line).contains("Sea Lab"), "the two new views stay look-only")
+		ok(GHTideClock.S().flags.keys().size() == before.size(), "looking does not set a flag")
+	var gordo: Node = w.main.get_node_or_null("Gordo_PLACEHOLDER")
+	var lam: Node = w.main.get_node_or_null("Gordo_PLACEHOLDER/Lamprey_PLACEHOLDER")
+	ok(gordo != null and lam != null and String(gordo.name).ends_with("_PLACEHOLDER"), "Gordo and the lamprey are primitive placeholders")
+	var shout: Label3D = null
+	if gordo:
+		shout = gordo.get_node_or_null("HelpShout") as Label3D
+	ok(shout != null and not shout.visible, "no Help! before the journal")
+	GHTideClock.set_flag("journal_handed")
+	for i in 3: await process_frame
+	ok(shout != null and shout.visible and shout.text == "Help!", "Help! plays once the journal is in hand")
+	var lib: Node = w.main.find_child("Hook_OctopusLibrarian", true, false)
+	ok(lib != null and lib.get_meta("handler") is GHAct1Chain and String(lib.get_meta("topic", "")) == "Overdue cards", "the Pier Library desk uses the Rowena exchange")
 	var room = load("res://rooms/demo/demo_room.gd")
 	ok(room.default_command(bench) == room.V.USE, "left-click the bench sits and waits")
 	ok(room.hover_for(bench) == "Sit and wait", "hover reads Sit and wait")

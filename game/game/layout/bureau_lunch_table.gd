@@ -412,6 +412,8 @@ func interact(kind: String, verb: String) -> Array:
 				return summon("table")
 			if card != null:
 				card_used.emit(form)
+				if GHAct1Chain.enabled():
+					return GHAct1Chain.use_card(form)
 				return [String(hook.look_text)]
 			return [USE_EMPTY]
 		return []

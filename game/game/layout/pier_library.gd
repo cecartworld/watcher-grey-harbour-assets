@@ -15,7 +15,7 @@ var floor_y := FLOOR_Y              # GHLayoutV4 sets the sand height under the 
 const LOOK := "Down among the stilts, on the sand: the Pier Library. Tiny shelves of tiny books, little desks with little crabs bent over them, and an octopus at the big desk turning three pages at once."
 const HOTSPOT_LAYER := 2
 const LIBRARIAN_LOOK := "The Octopus Librarian: three arms turning pages, two stamping cards, one pointing a little crab back to its seat."
-const LIBRARIAN_LINE := "Shh. Quiet voices under the pier, please. Returns go in the shell by the door."   # placeholder until written
+## P1.05 Mouth ("Overdue cards") is GHAct1Chain.forgive_salvoltar: Rowena's six approved lines. The spine sets handler.
 var librarian_hotspot: Area3D
 
 var player: Node3D
@@ -80,7 +80,7 @@ func build(p: Node3D) -> void:
 	lh.name = "Hook_OctopusLibrarian"; lh.reachable = false; lh.collision_mask = 0; lh.monitoring = false
 	desk.add_child(lh); lh.position = Vector3(0, 0.2, -0.1)
 	lh.set_meta("npc_id", "OctopusLibrarian"); lh.set_meta("npc_kind", "librarian"); lh.set_meta("talkable", true)
-	lh.set_meta("placeholder_line", LIBRARIAN_LINE)
+	lh.set_meta("topic", "Overdue cards")
 	librarian_hotspot = lh
 	for k in 6:
 		var t := MeshInstance3D.new(); var cm := CylinderMesh.new(); cm.top_radius = 0.018; cm.bottom_radius = 0.006; cm.height = 0.16
