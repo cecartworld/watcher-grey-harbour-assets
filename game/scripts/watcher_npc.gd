@@ -93,6 +93,8 @@ func _make_idle_pose() -> void:
 	_neck = _skel.find_bone("neck_01")
 	_spine3 = _skel.find_bone("spine_03")
 	_spine2 = _skel.find_bone("spine_02")
+	if _anim and not _anim.has_animation(idle_clip) and _anim.has_animation("Watcher_IdlePockets"):
+		idle_clip = "Watcher_IdlePockets"   # rerig v1 idle (hands in the coat). Watcher_Idle was the 53-bone clip.
 	if _anim and _anim.has_animation(idle_clip):
 		# real idle loop; advanced by hand in _process so the head turn can be layered after it
 		_anim.get_animation(idle_clip).loop_mode = Animation.LOOP_LINEAR

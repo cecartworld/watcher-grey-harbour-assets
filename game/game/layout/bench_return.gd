@@ -22,7 +22,8 @@ const TURN_S := 0.9
 const AVOID_R := 1.1
 const POST_NEAR_M := GHOldManCover.POST_NEAR_M
 const WALK_GLB := "res://assets/watcher/watcher-tripo-lod1.glb"   # CEC rule: Tripo Watcher only (its own in-place walk cycle)
-const WALK_NAME := "Watcher_WalkCycle_InPlace"
+const WALK_NAME := "Watcher_Walk"                 # rerig v1 in-place cycle (Watcher_WalkCycle_InPlace was the 53-bone clip)
+const WALK_NAME_LEGACY := "Watcher_WalkCycle_InPlace"
 const CYCLE_S := 0.0   # 0 = use the whole Tripo cycle
 
 var world: Node3D
@@ -38,6 +39,7 @@ var turn_wait := 10.0
 var turn_t := -1.0
 var turns := 0
 var _anim: AnimationPlayer
+var _walk_clip := WALK_NAME
 var _walk_native := 0.7
 var rng := RandomNumberGenerator.new()
 
@@ -91,7 +93,7 @@ func _build() -> void:
 
 ## CEC 24 Oct (t249u) black splotches on his coat when seated: the old multi-mesh rig (watcher-game.glb, used by
 ## GHReadingWatcher.MODEL) has separate dark trousers that poke through the coat skirt once the thighs swing forward.
-## CEC's call: the bench-return Watcher is the current Tripo Watcher (single-mesh fog-bone wool coat, same 53-bone rig),
+## CEC's call: the bench-return Watcher is the current Tripo Watcher (single-mesh wool coat, 47-bone coat rig),
 ## so the seated reader's Model is swapped on this copy only and re-posed with GHReadingWatcher.pose(); the walker uses
 ## the same Tripo LOD1 body and its own Watcher_WalkCycle_InPlace clip. watcher-tripo.glb (LOD0, 15k) is for
 ## close-up stills (use_model(TRIPO_LOD0)). GHReadingWatcher, watcher-game.glb and the pier Watcher are untouched.
@@ -138,9 +140,11 @@ func _setup_walk() -> void:
 	if _anim == null or not ResourceLoader.exists(WALK_GLB): return
 	var src: Node = load(WALK_GLB).instantiate()
 	var sap := src.find_child("AnimationPlayer", true, false) as AnimationPlayer
-	if sap == null or not sap.has_animation(WALK_NAME):
+	var clip := WALK_NAME if sap != null and sap.has_animation(WALK_NAME) else WALK_NAME_LEGACY
+	if sap == null or not sap.has_animation(clip):
 		src.free(); return
-	var a: Animation = sap.get_animation(WALK_NAME).duplicate(true); src.free()
+	var a: Animation = sap.get_animation(clip).duplicate(true); src.free()
+	var measured_drift := false
 	var t0 := a.length - CYCLE_S if CYCLE_S > 0.0 else 0.0
 	for tr in a.get_track_count():
 		for k in range(a.track_get_key_count(tr) - 1, -1, -1):
@@ -158,19 +162,24 @@ func _setup_walk() -> void:
 			var n := a.track_get_key_count(tr)
 			if n > 1:
 				var drift: Vector3 = a.track_get_key_value(tr, n - 1) - a.track_get_key_value(tr, 0); drift.z = 0.0
-				if parts[1] == "pelvis" and drift.length() > 0.05: _walk_native = drift.length() / maxf(a.length, 0.1)
+				if parts[1] == "pelvis" and drift.length() > 0.05:
+					_walk_native = drift.length() / maxf(a.length, 0.1)
+					measured_drift = true
 				for k in n:
 					var v: Vector3 = a.track_get_key_value(tr, k); var f := float(k) / float(n - 1)
 					a.track_set_key_value(tr, k, Vector3(v.x - drift.x * f, v.y - drift.y * f, v.z))
 	a.loop_mode = Animation.LOOP_LINEAR
 	var lib: AnimationLibrary = _anim.get_animation_library("")
 	if lib == null: lib = AnimationLibrary.new(); _anim.add_animation_library("", lib)
-	lib.add_animation(WALK_NAME, a)
+	if not measured_drift:
+		_walk_native = SPEED   # in-place cycle: play it at the authored rate while the node walks at SPEED
+	lib.add_animation(clip, a)
+	_walk_clip = clip
 
 func _anim_walk(on: bool) -> void:
 	if _anim == null: return
-	if on and _anim.has_animation(WALK_NAME):
-		if _anim.current_animation != WALK_NAME: _anim.play(WALK_NAME, 0.3)
+	if on and _anim.has_animation(_walk_clip):
+		if _anim.current_animation != _walk_clip: _anim.play(_walk_clip, 0.3)
 		_anim.speed_scale = clampf(SPEED / _walk_native, 0.6, 2.2)
 	elif not on:
 		var idle := ""

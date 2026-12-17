@@ -88,32 +88,166 @@ func _setup_walk(w: Node3D) -> void:
 	_anim = w.find_child("AnimationPlayer", true, false) as AnimationPlayer
 	if _anim == null or not ResourceLoader.exists(WALK_GLB): return
 	_idle = str(w.get("idle_clip")) if _anim.has_animation(str(w.get("idle_clip"))) else ""
+	if _idle == "":
+		for nm in _anim.get_animation_list():
+			if "idle" in nm.to_lower():
+				_idle = nm
+				break
+	var dst := w.find_child("Skeleton3D", true, false) as Skeleton3D
 	var src_scene: Node = load(WALK_GLB).instantiate()
 	var sap := src_scene.find_child("AnimationPlayer", true, false) as AnimationPlayer
-	if sap == null or not sap.has_animation(WALK_NAME):
+	if sap == null or not sap.has_animation(WALK_NAME) or dst == null:
 		src_scene.free(); return
-	var a: Animation = sap.get_animation(WALK_NAME).duplicate(true)
+	_measure_kimodo_speed(sap.get_animation(WALK_NAME))
+	# The coat rig is Y-up and its rest axes are not the old Z-up 53-bone rig, so Kimodo's local
+	# keys cannot be copied onto it. Sample the world-space swing and write it into the new rests.
+	var built: Animation = _retarget_kimodo(w, src_scene, sap, dst) if dst.find_bone("coat_0_0") >= 0 else _legacy_kimodo(sap.get_animation(WALK_NAME))
 	src_scene.free()
-	# glTF keeps the source frame times (cycle = frames 69-110 at 24 fps, ending at a.length) and Godot's importer
-	# pads a key at 0: drop the pre-cycle keys and shift the cycle to start at 0
+	if built == null:
+		return
+	var lib: AnimationLibrary = _anim.get_animation_library("")
+	if lib == null:
+		lib = AnimationLibrary.new(); _anim.add_animation_library("", lib)
+	if lib.has_animation(WALK_NAME):
+		lib.remove_animation(WALK_NAME)
+	lib.add_animation(WALK_NAME, built)
+	_walk = WALK_NAME
+
+func _measure_kimodo_speed(src: Animation) -> void:
+	var a: Animation = src.duplicate(true)
 	var t0 := a.length - CYCLE_S
 	for t in a.get_track_count():
 		for k in range(a.track_get_key_count(t) - 1, -1, -1):
-			if a.track_get_key_time(t, k) < t0 - 0.001: a.track_remove_key(t, k)
+			if a.track_get_key_time(t, k) < t0 - 0.001:
+				a.track_remove_key(t, k)
 		for k in a.track_get_key_count(t):
 			a.track_set_key_time(t, k, a.track_get_key_time(t, k) - t0)
 	a.length = CYCLE_S
-	# retarget track paths onto the Watcher's own skeleton path (same 53-bone rig, names match)
-	var skel_path := ""
-	var ref: Animation = _anim.get_animation(_idle) if _idle != "" else null
-	if ref and ref.get_track_count() > 0:
-		skel_path = str(ref.track_get_path(0)).split(":")[0]
 	for t in a.get_track_count():
 		var parts := str(a.track_get_path(t)).split(":")
+		if a.track_get_type(t) == Animation.TYPE_POSITION_3D and parts.size() > 1 and parts[1] == "pelvis":
+			var n := a.track_get_key_count(t)
+			if n > 1:
+				var drift: Vector3 = a.track_get_key_value(t, n - 1) - a.track_get_key_value(t, 0)
+				drift.z = 0.0
+				if drift.length() > 0.05:
+					walk_speed_native = drift.length() / maxf(a.length, 0.1)
+
+func _track_prefix() -> String:
+	var names: Array = [_idle] if _idle != "" else []
+	names.append_array(_anim.get_animation_list())
+	for nm in names:
+		if typeof(nm) != TYPE_STRING or not _anim.has_animation(nm):
+			continue
+		var ref := _anim.get_animation(nm)
+		for t in ref.get_track_count():
+			var s := str(ref.track_get_path(t))
+			if ":" in s:
+				return s.split(":")[0]
+	var skel := _anim.find_child("Skeleton3D", true, false) as Skeleton3D
+	var root := _anim.get_node(_anim.root_node) as Node
+	return str(root.get_path_to(skel)) if skel and root else "Skeleton3D"
+
+func _ortho(b: Basis) -> Basis:
+	var x := b.x.normalized()
+	var y := b.y.normalized()
+	var z := x.cross(y)
+	if z.length() < 1e-6:
+		return Basis.IDENTITY
+	z = z.normalized()
+	y = z.cross(x).normalized()
+	return Basis(x, y, z)
+
+## World-space delta from the Kimodo skeleton, applied onto the coat rig's own rest pose.
+func _retarget_kimodo(host: Node3D, src_scene: Node, sap: AnimationPlayer, dst: Skeleton3D) -> Animation:
+	var src := src_scene.find_child("Skeleton3D", true, false) as Skeleton3D
+	if src == null:
+		return null
+	host.add_child(src_scene)
+	src_scene.visible = false
+	var src_anim := sap.get_animation(WALK_NAME)
+	var t0 := src_anim.length - CYCLE_S
+	var frames := 21
+	var names: Array = []
+	for i in dst.get_bone_count():
+		var nm := dst.get_bone_name(i)
+		if nm.begins_with("coat"):
+			continue
+		if src.find_bone(nm) >= 0:
+			names.append(nm)
+	names.sort_custom(func(a, b): return _bone_depth(dst, dst.find_bone(a)) < _bone_depth(dst, dst.find_bone(b)))
+	var prefix := _track_prefix()
+	var anim := Animation.new()
+	anim.length = CYCLE_S
+	anim.loop_mode = Animation.LOOP_LINEAR
+	var rot_track := {}
+	var prev_q := {}
+	for nm in names:
+		var ti := anim.add_track(Animation.TYPE_ROTATION_3D)
+		anim.track_set_path(ti, NodePath(prefix + ":" + nm))
+		anim.track_set_interpolation_type(ti, Animation.INTERPOLATION_LINEAR)
+		rot_track[nm] = ti
+		prev_q[nm] = Quaternion.IDENTITY
+	sap.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+	sap.play(WALK_NAME)
+	var swing := 0.0
+	for f in frames:
+		var u := float(f) / float(frames - 1)
+		sap.seek(t0 + u * CYCLE_S, true)
+		src.force_update_all_bone_transforms()
+		for nm in names:
+			var si := src.find_bone(nm)
+			var di := dst.find_bone(nm)
+			var delta := _ortho(src.get_bone_global_pose(si).basis) * _ortho(src.get_bone_global_rest(si).basis).inverse()
+			var parent := dst.get_bone_parent(di)
+			var parent_b := Basis.IDENTITY
+			if parent >= 0:
+				parent_b = _ortho(dst.get_bone_global_pose(parent).basis)
+			var desired := _ortho(delta) * _ortho(dst.get_bone_global_rest(di).basis)
+			# Pose rotation in Godot 4.7 is the full local basis, which already includes rest.
+			var q := (parent_b.inverse() * desired).orthonormalized().get_rotation_quaternion()
+			var prev: Quaternion = prev_q[nm]
+			if prev.x * q.x + prev.y * q.y + prev.z * q.z + prev.w * q.w < 0.0:
+				q = -q
+			prev_q[nm] = q
+			dst.set_bone_pose_rotation(di, q)
+			dst.force_update_all_bone_transforms()
+			anim.rotation_track_insert_key(rot_track[nm], u * CYCLE_S, q)
+			if nm == "thigh_l":
+				var rq := dst.get_bone_rest(di).basis.get_rotation_quaternion()
+				var qd := absf(q.x * rq.x + q.y * rq.y + q.z * rq.z + q.w * rq.w)
+				swing = maxf(swing, 2.0 * acos(clampf(qd, 0.0, 1.0)))
+	dst.reset_bone_poses()
+	print("[act] kimodo retarget onto coat rig, thigh swing %.1f deg, stride %.2f m/s" % [rad_to_deg(swing), walk_speed_native])
+	return anim
+
+func _bone_depth(skel: Skeleton3D, bone: int) -> int:
+	var d := 0
+	var p := skel.get_bone_parent(bone)
+	while p >= 0:
+		d += 1
+		p = skel.get_bone_parent(p)
+	return d
+
+func _legacy_kimodo(src: Animation) -> Animation:
+	var a: Animation = src.duplicate(true)
+	var t0 := a.length - CYCLE_S
+	for t in a.get_track_count():
+		for k in range(a.track_get_key_count(t) - 1, -1, -1):
+			if a.track_get_key_time(t, k) < t0 - 0.001:
+				a.track_remove_key(t, k)
+		for k in a.track_get_key_count(t):
+			a.track_set_key_time(t, k, a.track_get_key_time(t, k) - t0)
+	a.length = CYCLE_S
+	var skel_path := _track_prefix()
+	for t in range(a.get_track_count() - 1, -1, -1):
+		var parts := str(a.track_get_path(t)).split(":")
 		if skel_path != "" and parts.size() > 1:
+			var skel := _anim.find_child("Skeleton3D", true, false) as Skeleton3D
+			if skel and skel.find_bone(parts[1]) < 0:
+				a.remove_track(t)
+				continue
 			a.track_set_path(t, NodePath(skel_path + ":" + parts[1]))
-		# in-place: remove the pelvis's ground-plane travel (root motion) so the body drives position.
-		# The rig's Root is Z-up (Blender), so in pelvis-parent space the ground plane is X/Y and Z is height.
 		if a.track_get_type(t) == Animation.TYPE_POSITION_3D and parts.size() > 1 and parts[1] in ["pelvis", "Root"]:
 			var n := a.track_get_key_count(t)
 			if n > 1:
@@ -121,18 +255,12 @@ func _setup_walk(w: Node3D) -> void:
 				var p1: Vector3 = a.track_get_key_value(t, n - 1)
 				var drift := p1 - p0
 				drift.z = 0.0
-				if parts[1] == "pelvis" and drift.length() > 0.05:
-					walk_speed_native = drift.length() / maxf(a.length, 0.1)
 				for k in n:
 					var f := float(k) / float(n - 1)
 					var v: Vector3 = a.track_get_key_value(t, k)
 					a.track_set_key_value(t, k, Vector3(v.x - drift.x * f, v.y - drift.y * f, v.z))
 	a.loop_mode = Animation.LOOP_LINEAR
-	var lib: AnimationLibrary = _anim.get_animation_library("")
-	if lib == null:
-		lib = AnimationLibrary.new(); _anim.add_animation_library("", lib)
-	lib.add_animation(WALK_NAME, a)
-	_walk = WALK_NAME
+	return a
 
 ## Called every physics frame in Act 3: walk while moving, idle while still (crossfaded), stride matched to speed.
 func _drive_walk() -> void:

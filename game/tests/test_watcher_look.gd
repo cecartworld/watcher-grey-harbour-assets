@@ -18,7 +18,7 @@ func _run() -> void:
 			if mi.get_surface_override_material(i) is ShaderMaterial: styled += 1
 	ok(styled >= (1 if w.find_child("WatcherTripo*", true, false) else 9), "inked grey materials on %d surfaces" % styled)
 	var sk: Skeleton3D = w.find_child("Skeleton3D", true, false)
-	ok(sk != null and sk.get_bone_count() == 53, "53-bone rig intact")
+	ok(sk != null and sk.get_bone_count() == 47 and sk.find_bone("coat_0_0") >= 0, "47-bone coat rig intact")
 	world.apply_act(3)
 	ok(world._anim.has_animation("Watcher_Walk_Kimodo") and w.has_meta("look_v2") and absf(GHWatcherLook.height_of(w) - 1.905) < 0.0005, "Act 3 body keeps look, height and Kimodo walk")
 	print("RESULT: %s (%d failures)" % ["PASS" if fails == 0 else "FAIL", fails])

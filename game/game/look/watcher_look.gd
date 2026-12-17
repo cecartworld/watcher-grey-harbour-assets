@@ -2,10 +2,12 @@ class_name GHWatcherLook
 extends RefCounted
 ## Watcher v2 look (CEC, 16 Oct 2026): grey knit beanie, white pupil-less eyes, gaunt grey face, grey temples,
 ## ribbed turtleneck, long grey overcoat (flap pockets are in the coat mesh), dark trousers, dark boots,
-## inked grey comic shading. Runtime only: the 53-bone rig, Kimodo walk and GLB are untouched.
-## Height: scaled so crown (beanie top) to soles = exactly 1.905 m (6'3").
+## inked grey comic shading. The Tripo body is the 47-bone coat rig (root, 22 body bones, 24 hem bones).
+## Height: scaled so crown (beanie top) to soles = exactly 1.905 m (6'3"). Tint/desat stay as they are
+## (coat A colour is a separate change). apply() also hangs the runtime coat simulation on the hem.
 
 const SHADER := preload("res://game/look/watcher_ink.gdshader")
+const COAT := preload("res://game/look/watcher_coat_physics.gd")
 const HEIGHT_M := 1.905
 # material name keyword -> [tint, desat, contrast, rib, rib_vertical, use original texture]
 const LOOK := {
@@ -43,7 +45,17 @@ static func apply(watcher: Node3D) -> void:
 	model.scale = Vector3.ONE * s
 	model.position.y = -NATIVE_SOLE * s          # soles exactly on the boards
 	_restyle(model)
+	_attach_coat(model)
 	watcher.set_meta("look_v2", true)
+
+static func _attach_coat(model: Node3D) -> void:
+	var skel := model.find_child("Skeleton3D", true, false) as Skeleton3D
+	if skel == null or skel.find_bone("coat_0_0") < 0 or skel.get_node_or_null("CoatPhysics") != null:
+		return
+	var p := COAT.new()
+	p.name = "CoatPhysics"
+	p.process_priority = 100
+	skel.add_child(p)
 
 static func _restyle(n: Node) -> void:
 	for c in n.get_children(): _restyle(c)
