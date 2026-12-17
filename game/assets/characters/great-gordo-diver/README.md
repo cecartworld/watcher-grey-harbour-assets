@@ -29,3 +29,10 @@ CEC: "Give him a tank on his back, so the hose connected to his head, is connect
 - **Boot soles:** the blocks under his feet were the thick rectangular lead soles in the boots mesh (not render plinths). They are now slim, rounded boot soles in leather colour.
 - **Lamprey:** moved to the front-left of the belly, in front of his left arm, sucker pressed to the front-side of the belly, body curling down and forward. Instance scale 0.55 (was 0.45), still on spine_02.
 - Source file: `/workspace/harbour-finish/act1-gordo-diver/gordo_diver_v4.glb` (v2 kept).
+
+## v5 (17 Dec 2026): shoreline-roll animation + corselet/belt clipping pass
+- gordo_diver.glb is now v5 (source `/workspace/harbour-finish/act1-gordo-diver/gordo_diver_v5.glb`). Same 12 meshes, 11,981 tris, 53-bone Human.rig_export.
+- New clips: **ShorelineRoll** (4.0 s, Gordo on his back in the sand, rolling side to side +/-62 deg, kicking, flailing, head shaking as if yelling muffled) and **Idle** (3.0 s, standing, subtle breathing).
+- Clipping fix: belt re-weighted to follow the suit (its sides no longer sink in), and the suit under the rigid corselet is weighted to spine_03 so it keeps its fit during spine twists.
+- gordo_diver_lamprey.tscn unchanged: the lamprey stays on the BoneAttachment3D on spine_02 and rides along with both clips. The scene loads headless in Godot 4.7 and lists Idle and ShorelineRoll on the diver's AnimationPlayer.
+- The clips import with loop mode off (glTF has no loop flag). Set them to loop in the AnimationPlayer or import settings when wiring the rescue. Nothing placed.
