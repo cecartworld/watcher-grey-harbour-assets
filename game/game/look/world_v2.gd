@@ -11,8 +11,8 @@ extends RefCounted
 
 const LH_BASE := Vector3(-12.5, 7.84, -47.0)     # GH_LHTower foot (AABB centre x/z, bottom y)
 const LAMP := Vector3(-13.6, 22.9, -48.1)        # GH_LHLampRoom centre
-const CRAB_SHELL := Color(0.72, 0.27, 0.13)
-const CRAB_SHELL_DARK := Color(0.50, 0.16, 0.08)
+const CRAB_SHELL := Color(0.64, 0.32, 0.18)       # muted brick, above the baked near-black
+const CRAB_SHELL_DARK := Color(0.44, 0.20, 0.11)
 
 static func enabled() -> bool:
 	return OS.get_environment("GH_WORLD_V2") != "0"
@@ -46,24 +46,40 @@ static func apply_bureau(bureau: Node3D) -> void:
 ## harbour-finish (CEC 16 Oct): warm fill so the sand castle + orange/red crabs read day and night.
 ## Layered only: one shadowless OmniLight3D on main that follows the Bureau (tracks layout_v3's move/scale); no geometry change.
 const FILL_COLOR := Color(1.0, 0.78, 0.55)
-const FILL_ENERGY := {"morning": 1.0, "noon": 0.7, "twilight": 3.5, "dark": 6.0}   # toon light() divides by PI
+const FILL_ENERGY := {"morning": 1.1, "noon": 0.75, "twilight": 3.8, "dark": 5.6}   # toon light() divides by PI
+const EAST_COLOR := Color(0.78, 0.82, 0.88)   # archive grey-blue, so the east wall is not a second lamp
+const EAST_ENERGY := {"morning": 1.0, "noon": 0.65, "twilight": 2.8, "dark": 4.6}
 static func add_bureau_fill(main: Node3D, bureau: Node3D) -> void:
-	if main.has_node("BureauFill"): return
-	# Light lives on main (unscaled) and follows the Bureau's position each frame, so layout_v3's move/scale of
-	# the Bureau is followed without shrinking the light's range.
-	var l := OmniLight3D.new(); l.name = "BureauFill"
-	l.light_color = FILL_COLOR; l.shadow_enabled = false; l.light_specular = 0.0
-	l.omni_range = 3.5; l.omni_attenuation = 1.2
-	main.add_child(l)
-	var follow := func() -> void:
-		if is_instance_valid(bureau) and is_instance_valid(l):
-			l.global_position = bureau.global_position + Vector3(0.3, 0.9, 0.9)
-	follow.call()
-	main.get_tree().process_frame.connect(follow)
+	if main.has_node("BureauFill") and main.has_node("BureauEastFill"): return
 	var dn = main.get("day_night")
-	var setp := func(per: String) -> void: l.light_energy = FILL_ENERGY.get(per, 0.6)
-	setp.call(String(dn.period) if dn else "twilight")
-	if dn and dn.has_signal("period_changed"): dn.period_changed.connect(setp)
+	# Light lives on main (unscaled) and follows the Bureau's position each frame, so layout_v3's move/scale of
+	# the Bureau is followed without shrinking the light's range. Offset sits toward the east wall.
+	if not main.has_node("BureauFill"):
+		var l := OmniLight3D.new(); l.name = "BureauFill"
+		l.light_color = FILL_COLOR; l.shadow_enabled = false; l.light_specular = 0.0
+		l.omni_range = 3.8; l.omni_attenuation = 1.15
+		main.add_child(l)
+		var follow := func() -> void:
+			if is_instance_valid(bureau) and is_instance_valid(l):
+				l.global_position = bureau.global_position + Vector3(0.85, 0.72, 0.35)
+		follow.call()
+		main.get_tree().process_frame.connect(follow)
+		var setp := func(per: String) -> void: l.light_energy = FILL_ENERGY.get(per, 0.7)
+		setp.call(String(dn.period) if dn else "twilight")
+		if dn and dn.has_signal("period_changed"): dn.period_changed.connect(setp)
+	if not main.has_node("BureauEastFill"):
+		var e := OmniLight3D.new(); e.name = "BureauEastFill"
+		e.light_color = EAST_COLOR; e.shadow_enabled = false; e.light_specular = 0.05
+		e.omni_range = 2.8; e.omni_attenuation = 1.1
+		main.add_child(e)
+		var follow_e := func() -> void:
+			if is_instance_valid(bureau) and is_instance_valid(e):
+				e.global_position = bureau.global_position + Vector3(1.25, 0.5, 0.02)
+		follow_e.call()
+		main.get_tree().process_frame.connect(follow_e)
+		var set_e := func(per: String) -> void: e.light_energy = EAST_ENERGY.get(per, 0.8)
+		set_e.call(String(dn.period) if dn else "twilight")
+		if dn and dn.has_signal("period_changed"): dn.period_changed.connect(set_e)
 
 static func apply_crabs(bureau: Node3D) -> void:
 	for k in bureau.crabs:
@@ -73,10 +89,15 @@ static func apply_crabs(bureau: Node3D) -> void:
 				var m: Material = mi.get_active_material(i)
 				if not (m is StandardMaterial3D): continue
 				var nm := String(m.resource_name)
-				if nm == "V5_CrabShell" or nm == "V5_CrabShellDark":
+				var shell := nm == "V5_CrabShell" or (nm.contains("CrabShell") and not nm.contains("Dark"))
+				var dark := nm == "V5_CrabShellDark" or nm.contains("ShellDark")
+				if shell or dark:
 					var c := (m as StandardMaterial3D).duplicate() as StandardMaterial3D
-					c.albedo_color = CRAB_SHELL if nm == "V5_CrabShell" else CRAB_SHELL_DARK
-					c.roughness = 0.7
+					c.albedo_color = CRAB_SHELL if shell else CRAB_SHELL_DARK
+					c.vertex_color_use_as_albedo = false
+					c.roughness = 0.78
+					c.metallic = 0.0
+					c.emission_enabled = false
 					mi.set_surface_override_material(i, c)
 
 static func build_peninsula(main: Node3D) -> void:

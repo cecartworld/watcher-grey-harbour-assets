@@ -4,9 +4,10 @@ extends GHDemoRoom
 
 const Data := preload('room_beach_state.gd')
 const BEACH_DEFS := preload("res://rooms/beach/beach_room.gd")   # HOTSPOTS list (look/use text, pier scope)
+const JOURNAL := preload("res://game/props/waterlogged_journal.gd")
 
 var state: Data = load("res://game/rooms/beach/room_beach.tres")
-var journal: MeshInstance3D
+var journal: Node3D
 
 func _setup_world() -> void:
 	world.set_camera(Vector3(33, 9, 47.5), Vector3(36.5, 0, 32))
@@ -19,14 +20,8 @@ func _setup_world() -> void:
 	if state.journal_taken:
 		list = list.filter(func(d): return d[0] != "Watcher's Journal")
 	world.add_hotspots(list)
-	if not state.journal_taken:   # the half-buried journal, layered onto the demo beach
-		journal = MeshInstance3D.new()
-		var bm := BoxMesh.new(); bm.size = Vector3(0.22, 0.05, 0.3)
-		var m := StandardMaterial3D.new(); m.albedo_color = Color("#4a3426"); bm.material = m
-		journal.mesh = bm
-		journal.position = Vector3(37.7, 0.03, 31.5)
-		journal.rotation_degrees = Vector3(18, 35, 0)
-		world.main.add_child(journal)
+	if not state.journal_taken:   # half-buried by the bench; world position stays put (Brautigan relocates it)
+		journal = JOURNAL.place(world.main, Vector3(37.7, 0.03, 31.5), Vector3(18, 35, 0))
 
 func _verb(hs, cmd: int) -> bool:
 	if hs.name == "Watchers_Journal" and cmd in [V.PICK_UP, V.USE, V.OPEN, V.PULL] and not state.journal_taken:

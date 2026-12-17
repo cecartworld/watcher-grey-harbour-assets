@@ -146,6 +146,8 @@ func _ready() -> void:
 				d.interior.set_period(per))
 	day_night.period_changed.connect(_on_period_meat_clown)
 	_start_meat_clown()
+	# P1.09: shoreline rescue dressing and the beach gull. Layer only; terrain is untouched.
+	preload("res://game/layout/shore_rescue.gd").attach(self)
 	if _user_args.has("v6tour"):
 		_v6_tour.call_deferred()
 	elif _user_args.has("v5tour"):
