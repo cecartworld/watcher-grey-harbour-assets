@@ -102,9 +102,35 @@ func _chain() -> void:
 	ok(wait.waiting and held[0] and not GHTideClock.has_item("I.harbour_pass"), "Thomasina's builder owns the door-to-table beat")
 	var card := GHAct1Chain.card_delivered()
 	ok(card.ok and card.card.sign == "X" and card.card.text.contains("FORM 8"), "the notecard stub is left on the table")
+	var opened: Array = GHAct1Chain.use_card("form8")
+	ok(GHAct1Chain.card_open() and not opened.is_empty() and not GHTideClock.has_item("I.harbour_pass") and not GHTideClock.reached("T_DAY1_DUSK"), "using Form 8 opens the close-up and does not sign")
+	var closer := GHAct1Chain.card_host().find_child("CloseCard", true, false) as BaseButton
+	closer.pressed.emit()
+	ok(not GHAct1Chain.card_open() and not GHTideClock.has_item("I.harbour_pass") and not GHTideClock.reached("T_DAY1_DUSK"), "closing the card leaves Form 8 unsigned")
+	GHAct1Chain.use_card("form8")
+	var mark := GHAct1Chain.card_host().find_child("SignX", true, false) as BaseButton
+	mark.pressed.emit()
+	ok(GHTideClock.has_item("I.harbour_pass") and GHTideClock.current() == "T_DAY1_DUSK" and not GHAct1Chain.card_open(), "the X signs Form 8, fires dusk, and closes the card")
 	var signed := GHAct1Chain.sign_form()
 	ok(signed.ok and GHTideClock.has_item("I.harbour_pass") and GHTideClock.current() == "T_DAY1_DUSK" and not GHAreaGate.emporium_locked(), "signing stamps the pass, dusk, Act 2, Emporium unlock")
 	ok(signed.lines[0].contains("Pending"), "the stamp line keeps the pending gag")
+	GHTideClock.reset()
+	GHTideClock.set_flag("I.tide_table")
+	GHTideClock.set_flag("I.journal")
+	var via_her: Variant = GHAct1Chain.give_item("Journal", "receptionist")
+	ok(via_her != null and via_her.waiting, "give_item accepts Thomasina's receptionist hotspot")
+	var early: Array = GHAct1Chain.use_card("form12")
+	ok(not GHAct1Chain.card_open() and not GHTideClock.has_item("I.canoe_permit") and not GHTideClock.reached("form12_card"), "Form 12 cannot be opened before the card is delivered")
+	var delivered: Dictionary = GHAct2Chain.deliver_form12()
+	ok(delivered.ok and GHTideClock.reached("form12_card"), "Form 12 is delivered")
+	var lines12: Array = GHAct1Chain.use_card("form12")
+	ok(GHAct1Chain.card_open() and not GHTideClock.has_item("I.canoe_permit") and not lines12.is_empty(), "using Form 12 opens the close-up and does not sign")
+	GHAct1Chain.dismiss_card()
+	ok(not GHAct1Chain.card_open() and not GHTideClock.has_item("I.canoe_permit"), "closing Form 12 leaves it unsigned")
+	GHAct1Chain.use_card("form12")
+	var mark12 := GHAct1Chain.card_host().find_child("SignX", true, false) as BaseButton
+	mark12.pressed.emit()
+	ok(GHTideClock.has_item("I.canoe_permit") and not GHAct1Chain.card_open(), "the X signs the delivered Form 12 and closes the card")
 	GHAct1Chain.receptionist_play = Callable()
 
 func _jelly_and_hints() -> void:
@@ -132,7 +158,8 @@ func _jelly_and_hints() -> void:
 func _off_switch() -> void:
 	GHTideClock.reset()
 	OS.set_environment("GH_ACT1_SPINE", "0")
-	ok(GHAreaGate.open("pier5") and GHAreaGate.cast_visible("Finkman") and not GHRestSpot.offered("beach_bench") and not GHAreaGate.emporium_locked(), "GH_ACT1_SPINE=0 leaves the old flow alone")
+	ok(GHAreaGate.open("beach") and not GHAreaGate.open("plaza") and not GHAreaGate.open("pier5") and GHAreaGate.emporium_locked() and GHAreaGate.cast_visible("Finkman") and not GHRestSpot.offered("beach_bench"), "GH_ACT1_SPINE=0 falls back to the set's Act 1 gate")
+	ok(GHAreaGate.open("library_sand") and GHAreaGate.open("halt_hatch") and not GHAreaGate.open("library_door"), "spine off keeps the Library sand and the Pier 3 hatch open")
 	OS.set_environment("GH_ACT1_SPINE", "")
 
 func _world_hooks() -> void:
@@ -158,7 +185,8 @@ func _world_hooks() -> void:
 	var card: Node = w.main.get_node_or_null("Hook_FormCard")
 	var drawer: Node = w.main.get_node_or_null("Hook_CardDrawer")
 	ok(lunch == null and card == null and drawer != null, "our lunch and form-card nodes are gone; the drawer hook remains")
-	ok(w.main.get_node_or_null("BureauOfSand/LunchTable/Hook_lunch_table") == null, "Brautigan's lunch hook is absent on this branch")
+	var brau: Node = w.main.get_node_or_null("BureauOfSand/LunchTable/Hook_lunch_table")
+	ok(brau != null and brau.get_meta("handler") is GHBureauLunchTable and String(brau.get_meta("npc_kind")) == "lunch_table", "Brautigan's lunch hook is the table, and the spine leaves it his")
 	if w.main.get_node_or_null("Lens"):
 		var lens = w.main.get_node("Lens")
 		ok("bureau_lunch" in lens.offer_ids(), "the lunch-table lens view is on offer after the ask path is enabled")

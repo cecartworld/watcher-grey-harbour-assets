@@ -43,13 +43,24 @@ const DENY := {
 }
 const ACT2_CAST := ["Finkman", "OldTobias"]
 
+## #29's areas, used only while the spine is switched off.
+## library_sand is the sand the boundary already allows. halt_hatch is the hatch on the pier3_end deck.
+## library_door stays out: that doorway still waits for high tide.
+const SET_OPEN := ["beach", "pier3_end", "bureau_lunch", "library", "library_sand", "halt_hatch"]
+
 static func open(area: String) -> bool:
 	if not GHAct1Chain.enabled():
-		return true
+		return _set_fallback(area)
 	var need := String(NEED.get(area, ""))
 	if need == "":
 		return false
 	return GHTideClock.reached(need)
+
+## Spine off: the set's own gate. Act 1 ground stays open. The rest waits for Act 2+ or the harbour_pass flag.
+static func _set_fallback(area: String) -> bool:
+	if area in SET_OPEN:
+		return true
+	return GHHarbourPass.granted()
 
 ## Hook for a boundary volume: true means stop the player and say try_enter().line.
 static func boundary_blocks(area: String) -> bool:
@@ -89,9 +100,12 @@ static func _warn(path: String) -> void:
 	_warned[path] = true
 	push_warning("GHAreaGate: %s is not in the tree. The gate step is a no-op until that node lands." % path)
 
-## Hook for the Emporium door. Locked until the harbour pass, and only while the spine is on.
+## Hook for the Emporium door.
+## Spine on: locked until I.harbour_pass. Spine off: #29's own rule (locked until Act 2+ or the harbour_pass flag).
 static func emporium_locked() -> bool:
-	return GHAct1Chain.enabled() and not GHTideClock.reached("I.harbour_pass")
+	if not GHAct1Chain.enabled():
+		return not GHHarbourPass.granted()
+	return not GHTideClock.reached("I.harbour_pass")
 
 static func story_act(world = null) -> int:
 	if world != null and bool(world.get("act3")):

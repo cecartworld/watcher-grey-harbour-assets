@@ -21,6 +21,11 @@ const WAYPOINTS := [
 ]
 const WANDER_DWELL_S := 9.0
 const WANDER_SPEED := 1.05
+## Act 1 lane / quay-lane census (GHAct1Boundary quay_lane, and test_sets_round1). P1.05: she is mentioned, not seen.
+const LANE_X0 := -1.45
+const LANE_X1 := 22.5
+const LANE_Z0 := 15.8
+const LANE_Z1 := 23.4
 const LOOK := "Ingrid the Florist: Swedish braids pinned in a crown, apron, sleeves rolled, a handful of marigolds. Newly arrived by ferry. She plants where the cold walks — Plaza, piers, doorways. \"Vibrant!\""
 const OVERHEARD := [
 	"Vibrant! The Plaza needs colour, ja?",
@@ -123,14 +128,81 @@ func _hook() -> void:
 	hook.set_meta("talkable", true)
 	hook.set_meta("handler", self)
 
+func _story_act() -> int:
+	var g := get_tree().root.get_node_or_null("Globals") if is_inside_tree() else null
+	if g and g.get("act") != null:
+		return int(g.act)
+	return 1
+
+func _in_act1_lane(p: Vector3) -> bool:
+	return p.x >= LANE_X0 and p.x <= LANE_X1 and p.z >= LANE_Z0 and p.z <= LANE_Z1
+
+## Liang-Barsky. True when the xz segment meets the Act 1 lane box.
+func _segment_hits_lane(a: Vector3, b: Vector3) -> bool:
+	var t0 := 0.0
+	var t1 := 1.0
+	var dx := b.x - a.x
+	var dz := b.z - a.z
+	var edges: Array = [[-dx, a.x - LANE_X0], [dx, LANE_X1 - a.x], [-dz, a.z - LANE_Z0], [dz, LANE_Z1 - a.z]]
+	for e in edges:
+		var p: float = e[0]
+		var q: float = e[1]
+		if absf(p) < 0.0000001:
+			if q < 0.0:
+				return false
+		else:
+			var r := q / p
+			if p < 0.0:
+				if r > t1:
+					return false
+				if r > t0:
+					t0 = r
+			else:
+				if r < t0:
+					return false
+				if r < t1:
+					t1 = r
+	return t0 <= t1
+
+func _snap_outside_lane() -> void:
+	for i in waypoints_world.size():
+		var p: Vector3 = waypoints_world[i]
+		if _in_act1_lane(p):
+			continue
+		global_position = p
+		wp_i = i
+		moving = false
+		dwell = 0.0
+		if hook:
+			hook.walk_to = global_position + global_transform.basis.z * 1.6
+		return
+
+## Act 1: skip the Times door and any other waypoint, or path, that enters the lane.
+func _aim_outside_lane() -> void:
+	var guard := 0
+	while guard < waypoints_world.size():
+		var dest: Vector3 = waypoints_world[wp_i]
+		if not _segment_hits_lane(global_position, dest):
+			return
+		wp_i = (wp_i + 1) % waypoints_world.size()
+		guard += 1
+	moving = false
+
 func _process(dt: float) -> void:
 	if waypoints_world.size() < 2: return
+	if _story_act() < 2:
+		if _in_act1_lane(global_position):
+			_snap_outside_lane()
+			return
+		_aim_outside_lane()
 	if not moving:
 		dwell += dt
 		if dwell < WANDER_DWELL_S: return
 		dwell = 0.0
 		wp_i = (wp_i + 1) % waypoints_world.size()
 		moving = true
+		if _story_act() < 2:
+			_aim_outside_lane()
 		# re-apply rest at each stop so arms don't T-pose after long move
 	var dest: Vector3 = waypoints_world[wp_i]
 	var pos := global_position
@@ -145,6 +217,10 @@ func _process(dt: float) -> void:
 		return
 	var step: Vector3 = delta.normalized() * minf(WANDER_SPEED * dt, dist)
 	var nxt := pos + step
+	if _story_act() < 2 and _in_act1_lane(nxt):
+		moving = false
+		_aim_outside_lane()
+		return
 	# Keep feet on floor while sliding
 	var gy := GHNpcPlacement.ground_y(world, nxt, nxt.y)
 	if not is_nan(gy):
