@@ -65,14 +65,8 @@ func _ready() -> void:
 	# Built bench GH_PF_BeachBench (36.5, 0.1, 30.6) is reused; it gets the hero ink outline.
 	var built_bench := world.find_child("GH_PF_BeachBench*", true, false)
 	if built_bench: GHCel.apply_hero(built_bench, Color("#3e3833"))
-	journal = MeshInstance3D.new()
-	var bm := BoxMesh.new(); bm.size = Vector3(0.22, 0.05, 0.3)
-	var mat := StandardMaterial3D.new(); mat.albedo_color = Color("#5a3b26")
-	bm.material = mat
-	journal.mesh = bm
-	journal.position = Vector3(37.7, 0.03, 31.5)
-	journal.rotation_degrees = Vector3(18, 35, 0)  # tilted, half in the sand
-	add_child(journal)
+	# Same world position as the old brown lump. The prop is the waterlogged journal.
+	journal = preload("res://game/props/waterlogged_journal.gd").place(self, Vector3(37.7, 0.03, 31.5), Vector3(18, 35, 0))
 	GHCel.apply_hero(journal, Color("#5a3b26"), 0.008)
 
 	_add_hotspots()

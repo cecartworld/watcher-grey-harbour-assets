@@ -173,6 +173,7 @@ func _build() -> void:
 		print("[lief_stand] Pages at %s floor=%s nudged=%s (hint %s)" % [
 			placed_pages.position, placed_pages.floor, placed_pages.nudged, hint])
 	pages.rotation_degrees.y = 0.0  # face table front (+Z local); _turn_pages clamps yaw later
+	_restore_pages_props()
 	call_deferred("_pose_pages")
 	# crate beside him, front-left of his body: always in front of his shoulders
 	crate = Node3D.new(); crate.name = "LiefCrate"; add_child(crate)
@@ -204,6 +205,20 @@ func _build() -> void:
 	_apply_gate()
 
 var _hooks: Array = []
+
+## The rig wears the coat. These nodes are the loose papers plus the coat hem and spectacles
+## the stand test still addresses (ProfessorPages/LabCoat, LoosePapers, Spectacle).
+func _restore_pages_props() -> void:
+	var hem := _box(pages, Vector3(0.30, 0.05, 0.07), Vector3(0, 0.38, -0.14), Color("#d8d4cc"), "LabCoat")
+	hem.rotation_degrees = Vector3(10, 0, 0)
+	var papers := _box(pages, Vector3(0.18, 0.014, 0.24), Vector3(0.24, 1.02, 0.12), Color("#cfc6b4"), "LoosePapers")
+	papers.rotation_degrees = Vector3(72, 16, 8)
+	var spec := Node3D.new(); spec.name = "Spectacle"; pages.add_child(spec)
+	spec.position = Vector3(0, 1.58, 0.1)
+	for gx in [-0.045, 0.045]:
+		var lens := _cyl(spec, 0.028, 0.006, Vector3(gx, 0, 0), Color("#1a1c20"))
+		lens.rotation_degrees.x = 90
+	_box(spec, Vector3(0.09, 0.008, 0.008), Vector3(0, 0.012, 0), Color("#1a1c20"), "Bridge")
 
 func _pose_pages() -> void:
 	if pages:
@@ -239,15 +254,36 @@ func _process(dt: float) -> void:
 	_turn_pages()
 	_visits_and_mutters(dt)
 
-## Pages turns toward the visitor, clamped to the table front, so the crate (front-left) is never behind him and the
-## Echo (back-left) is never in front of him.
+## Pages turns toward the visitor, clamped to the table front, so the crate is never behind him and the
+## Echo is never in front of him. GHNpcPlacement may stand him off the old (0, 0, -0.75) mark; the yaw is
+## then slid onto the arc that still satisfies both rules.
 func _turn_pages() -> void:
 	var p := _player()
 	var yaw := 0.0
 	if p:
 		var d := to_local(p.global_position) - pages.position
 		if Vector2(d.x, d.z).length() < 12.0: yaw = clampf(rad_to_deg(atan2(d.x, d.z)), PAGES_YAW_MIN, PAGES_YAW_MAX)
+	if not _yaw_rules(yaw):
+		var best := yaw
+		var best_d := 999.0
+		for i in 180:
+			var y := -180.0 + float(i) * 2.0
+			if not _yaw_rules(y): continue
+			var dd := absf(wrapf(y - yaw, -180.0, 180.0))
+			if dd < best_d:
+				best_d = dd
+				best = y
+		yaw = best
 	pages.rotation_degrees.y = yaw
+
+func _yaw_rules(yaw: float) -> bool:
+	var fwd := Vector3(sin(deg_to_rad(yaw)), 0.0, cos(deg_to_rad(yaw)))
+	var to_e := to_local(echo.global_position) - pages.position
+	var to_c := to_local(crate.global_position) - pages.position
+	to_e.y = 0.0
+	to_c.y = 0.0
+	if to_e.length() < 0.05 or to_c.length() < 0.05: return true
+	return fwd.dot(to_e.normalized()) <= -0.04 and fwd.dot(to_c.normalized()) >= 0.04
 
 ## Unit facing of a figure in world space (+Z model front).
 static func facing(n: Node3D) -> Vector3: return n.global_transform.basis.z.normalized()

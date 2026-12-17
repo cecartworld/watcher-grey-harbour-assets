@@ -22,11 +22,12 @@ const LOOKS := {
 		"fog_mul": 1.0, "sun": Color(0.72, 0.8, 0.93), "sun_e": 0.55, "sun_from": Vector3(-6, 14, -70),
 		"tint": Vector3(0.93, 0.97, 1.04), "lamps": 1.0, "water_deep": Color(0.025, 0.034, 0.042), "water_shallow": Color(0.075, 0.09, 0.10),
 		"desat": 0.35},
-	# harbour-finish (CEC 16 Oct): night was near-black; lift moon ambient + moonlight, keep the murky grey-blue.
-	"dark": {"bg": Color(0.16, 0.18, 0.23), "amb": Color(0.36, 0.41, 0.5), "amb_mul": 1.05, "fog": Color(0.2, 0.23, 0.28),
-		"fog_mul": 1.12, "sun": Color(0.62, 0.7, 0.88), "sun_e": 0.55, "sun_from": Vector3(-20, 24, -60),
-		"tint": Vector3(0.88, 0.94, 1.08), "lamps": 1.35, "water_deep": Color(0.012, 0.018, 0.026), "water_shallow": Color(0.04, 0.05, 0.065),
-		"desat": 0.42},
+	# harbour-finish (CEC 16 Oct) lifted night off near-black. Act 1 art pass: a stronger
+	# grey-blue moon on top of that, so the beach reads instead of crushing under the ink hatch.
+	"dark": {"bg": Color(0.24, 0.27, 0.34), "amb": Color(0.50, 0.56, 0.66), "amb_mul": 1.38, "fog": Color(0.30, 0.34, 0.40),
+		"fog_mul": 0.72, "sun": Color(0.74, 0.82, 0.96), "sun_e": 0.92, "sun_from": Vector3(-16, 32, -42),
+		"tint": Vector3(0.92, 0.96, 1.06), "lamps": 1.25, "water_deep": Color(0.035, 0.048, 0.064), "water_shallow": Color(0.09, 0.11, 0.13),
+		"desat": 0.32},
 }
 
 @export var period_seconds := 240.0
@@ -90,6 +91,8 @@ func _tell_audio() -> void:
 func _process(delta: float) -> void:
 	if _env == null:
 		return
+	if not _oil_hooked:
+		_sync_night_pass()
 	if period_seconds > 0.0:
 		_clock += delta
 		if _clock >= period_seconds:
@@ -109,6 +112,79 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 var _last := {}
+var _beach_fill: OmniLight3D
+var _oil_hooked := false
+var _oil_dark := false
+
+## Extra moon fill over the east beach, on top of the dark-period lift. Off outside "dark".
+func _sync_beach_fill() -> void:
+	var main := get_parent() as Node3D
+	if main == null:
+		return
+	if _beach_fill == null or not is_instance_valid(_beach_fill):
+		_beach_fill = main.get_node_or_null("NightBeachFill") as OmniLight3D
+	if _beach_fill == null:
+		_beach_fill = OmniLight3D.new()
+		_beach_fill.name = "NightBeachFill"
+		_beach_fill.light_color = Color(0.64, 0.72, 0.86)
+		_beach_fill.shadow_enabled = false
+		_beach_fill.light_specular = 0.08
+		_beach_fill.omni_range = 14.0
+		_beach_fill.omni_attenuation = 1.4
+		_beach_fill.position = Vector3(42.5, 3.4, 26.0)
+		main.add_child(_beach_fill)
+	_beach_fill.light_energy = 1.5 if period == "dark" else 0.0
+
+## FishermanOilskin reads pale/ghostly under the night grade. Shade his surfaces while the
+## period is "dark"; put the daytime materials back otherwise. Nothing is deleted.
+func _shade_oilskin(dark: bool) -> bool:
+	if dark == _oil_dark and _oil_hooked:
+		return true
+	var main := get_parent()
+	if main == null:
+		return false
+	var folk := main.get_node_or_null("Townsfolk")
+	if folk == null or not (folk.get("npcs") is Dictionary):
+		return false
+	var npcs: Dictionary = folk.get("npcs")
+	var body: Node = npcs.get("FishermanOilskin")
+	if body == null:
+		return false
+	for n in body.find_children("*", "MeshInstance3D", true, false):
+		var mesh := n as MeshInstance3D
+		if mesh.mesh == null:
+			continue
+		var prev: Array = mesh.get_meta("oilskin_prev", [])
+		if not mesh.has_meta("oilskin_prev"):
+			for i in mesh.mesh.get_surface_count():
+				prev.append(mesh.get_surface_override_material(i))
+			mesh.set_meta("oilskin_prev", prev)
+		if dark:
+			for i in mesh.mesh.get_surface_count():
+				var base: Material = mesh.get_active_material(i)
+				var c := StandardMaterial3D.new()
+				if base is StandardMaterial3D:
+					c = (base as StandardMaterial3D).duplicate() as StandardMaterial3D
+				var col := c.albedo_color
+				var night_col := col.lerp(Color(0.04, 0.045, 0.05), 0.74)
+				night_col.a = col.a
+				c.albedo_color = night_col
+				c.emission_enabled = false
+				c.emission_energy_multiplier = 0.0
+				c.roughness = maxf(c.roughness, 0.95)
+				c.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
+				mesh.set_surface_override_material(i, c)
+		else:
+			for i in mini(mesh.mesh.get_surface_count(), prev.size()):
+				mesh.set_surface_override_material(i, prev[i])
+	_oil_dark = dark
+	_oil_hooked = true
+	return true
+
+func _sync_night_pass() -> void:
+	_sync_beach_fill()
+	_shade_oilskin(period == "dark")
+
 func _current() -> Dictionary:
 	return _last if not _last.is_empty() else LOOKS[period]
 
@@ -139,3 +215,4 @@ func _apply(l: Dictionary) -> void:
 	if _water:
 		_water.set_shader_parameter("deep", l["water_deep"])
 		_water.set_shader_parameter("shallow", l["water_shallow"])
+	_sync_night_pass()
