@@ -22,8 +22,12 @@ signal lens_lowered
 signal blimp_digit(i: int, digit: String)
 signal lamp_blink(on: bool)
 
-const VIEWS := ["blimp", "lighthouse"]
-const VIEW_NAMES := {"blimp": "The airship", "lighthouse": "The lighthouse", "bureau_lunch": "The Bureau lunch table"}
+const VIEWS := ["blimp", "lighthouse", "lobster_ship", "sea_lab"]
+const VIEW_NAMES := {"blimp": "The airship", "lighthouse": "The lighthouse", "bureau_lunch": "The Bureau lunch table",
+	"lobster_ship": "The lobster ship", "sea_lab": "The Sea Lab"}
+## P1.02 look-only. Foreshadowing: no flag, no Act 2 unlock.
+const LOBSTER_LOOK := "A lobster ship on the grey water, pots stacked on the deck, riding the swell. It does not come in. I am only looking."
+const SEALAB_LOOK := "The PSY-CORP Sea Lab, out where the water goes dark: glass, a crane, one lit window. Nothing here opens it."
 ## Vane's coin telescope (top of the cliff stairs, beside GHLookout.KEEPER_POS); eye just past the rail.
 const TELESCOPE_EYE := Vector3(-9.0, 14.8, 48.2)   # coin telescope at the lookout rail, leaning out over the stairs
 const TELESCOPE_VIEWS := ["selkie_cave", "pages_stand", "blimp", "moon", "lighthouse_details", "sealab_rig", "bureau_shells", "sirena_buoy", GHCoinTelescope.COVERED_WHEEL_ID]
@@ -300,6 +304,8 @@ func view(id: String) -> Dictionary:
 	elif id == "sirena_buoy": r = await _view_scope_sirena()
 	elif id == GHCoinTelescope.COVERED_WHEEL_ID: r = await _view_covered_wheel()
 	elif id == "bureau_lunch": r = await _view_lunch()
+	elif id == "lobster_ship": r = _view_lobster_ship()
+	elif id == "sea_lab": r = _view_sea_lab()
 	else: r = await _view_lighthouse()
 	viewing = ""
 	lens_lowered.emit()
@@ -317,6 +323,12 @@ func offer_ids() -> Array:
 func _view_lunch() -> Dictionary:
 	GHAct1Chain.note_lunch_seen()
 	return {"inked": [], "line": "The Bureau lunch table, from his lenses: clerks, a bare cloth, nobody talking. A sweet would open the hour."}
+
+func _view_lobster_ship() -> Dictionary:
+	return {"inked": [], "line": LOBSTER_LOOK}
+
+func _view_sea_lab() -> Dictionary:
+	return {"inked": [], "line": SEALAB_LOOK}
 
 func _pin(pos: Vector3, at: Vector3, fov: float) -> Array:
 	var cam: Camera3D = world.get("cam")

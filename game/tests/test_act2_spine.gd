@@ -9,6 +9,7 @@ func ok(c: bool, m: String) -> void:
 func _init() -> void: _run.call_deferred()
 
 func _run() -> void:
+	OS.set_environment("GH_FREE_BUILD_END", "0")
 	GHTideClock.reset()
 	GHJournal.reset()
 	GHAct1Chain.set_holding_jelly(true)

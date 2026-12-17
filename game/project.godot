@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="The Watcher of Grey Harbour"
-run/main_scene="res://game/rooms/beach/room_beach.tscn"
+run/main_scene="res://game/ui/title_screen.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
@@ -46,6 +46,7 @@ enabled=PackedStringArray("res://addons/popochiu/editor/gizmos/plugin.cfg", "res
 
 show_verb_bar=false
 booth_helpline=true
+free_build_end=true
 
 [input]
 

@@ -51,6 +51,8 @@ const SET_OPEN := ["beach", "pier3_end", "bureau_lunch", "library", "library_san
 static func open(area: String) -> bool:
 	if not GHAct1Chain.enabled():
 		return _set_fallback(area)
+	if area == "emporium":
+		return harbour_pass_open()
 	var need := String(NEED.get(area, ""))
 	if need == "":
 		return false
@@ -101,11 +103,15 @@ static func _warn(path: String) -> void:
 	push_warning("GHAreaGate: %s is not in the tree. The gate step is a no-op until that node lands." % path)
 
 ## Hook for the Emporium door.
-## Spine on: locked until I.harbour_pass. Spine off: #29's own rule (locked until Act 2+ or the harbour_pass flag).
+## The pass and the Form 8 stamp both wait on the Gordo rescue (P1.09).
+static func harbour_pass_open() -> bool:
+	return GHTideClock.reached("I.harbour_pass") and GHTideClock.reached("F_GORDO_RESCUED")
+
+## Spine on: locked until the pass and the rescue. Spine off: #29's own rule (locked until Act 2+ or the harbour_pass flag).
 static func emporium_locked() -> bool:
 	if not GHAct1Chain.enabled():
 		return not GHHarbourPass.granted()
-	return not GHTideClock.reached("I.harbour_pass")
+	return not harbour_pass_open()
 
 static func story_act(world = null) -> int:
 	if world != null and bool(world.get("act3")):

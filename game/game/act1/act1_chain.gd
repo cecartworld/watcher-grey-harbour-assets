@@ -21,10 +21,39 @@ const STAMP := "She takes the card, stamps it, and leaves the harbour pass on th
 const FORM := "FORM 8 — Permit to Leave the Beach\nName: ________\nCause of death: Pending\nSign on the X."
 const FORM12 := "FORM 12 — Widowed, Regrettably\nName: ________\nSign on the X."
 const LUNCH_LOOK := "A crab-sized table outside the Bureau. Nobody goes in. The clerks eat here."
+## P1.05. CEC-approved Rowena exchange (PUZZLES A1.1). Exact wording.
+const ROWENA := [
+	"There's a card in the drawer with a machine's name on it. Forgive his debt.",
+	"Salvoltarr. Due the thirtieth of July, 1822. An automaton does not borrow books, dear. It has no pockets, and it is bolted to the floor of the Arcade.",
+	"A fan of his did. Miss Ingrid, the florist, one of 'Salvoltarr's Fan Club'. She took out The Lamplighter's Dream Almanack in his name, to read aloud beside his cabinet. Then she forgot it. Fans remember the fortune and forget the due date.",
+	"So the machine owes nothing, the florist owes a book, and the card owes an apology. Scuttlebutt, dear.",
+	"Somewhere past the beach there's an Arcade, a purple machine, and a florist who reads to it. I'd like to hear what it says.",
+	"The tide table, for the Bureau. And a bookmark, an old Groten. Old money still spends. Return what you borrow. Even the silence.",
+]
+## P1.09. Thomasina holds the stamp until the lamprey is off (PUZZLES A1.3, Quip A).
+const QUIP_A := "Form Eight is in perfect order, dear, but the Bureau does not stamp a departure while a citizen is in distress. The ink would never forgive me. See to the gentleman in the helmet, and I shall see to the paperwork."
+const TELL_GORDO := "A man in a helmet is shouting on the sand. Something long is stuck to him."
+const YANK := "The Watcher gets a hand under the lamprey and yanks it free. The gulls take it."
+const GORDO_HOVER := "A man in a helmet is shouting on the sand."
+const HELP_LINE := "Help!"
+const GORDO_POS := Vector3(28.4, 0.0, 35.2)
+const END_TITLE := "To be continued…"
+const END_SUB := "The tide turns. Grey Harbour waits beyond the beach."
+const TITLE_SCENE := "res://game/ui/title_screen.tscn"
+const FORM_ART := {
+	"unsigned": "res://assets/ui/forms/form8_unsigned_card.png",
+	"signed": "res://assets/ui/forms/form8_signed_card.png",
+	"stamped": "res://assets/ui/forms/form8_stamped_card.png",
+}
+## Hit box over the printed X on the 620×860 card (the glyph, not the rule beside it).
+const SIGN_BOX := Rect2(0.14, 0.71, 0.14, 0.13)
 
 static var receptionist_play: Callable = Callable()
 static var _pockets: Array = []
 static var _card_host: Control = null
+static var _end_host: Control = null
+static var title_requested := false
+static var _art_cache := {}
 
 var world: Node3D
 
@@ -55,6 +84,8 @@ func bind(w: Node3D) -> void:
 		bench.set_meta("handler", self)
 	_hotspot(w, "Hook_CardDrawer", "Card drawer", "card_drawer", GHLayoutV4.LIBRARY + Vector3(0.4, 0.6, 0.2), Vector3(0.5, 0.35, 0.3), DRAWER_LOOK)
 	_bind_brautigan(w)
+	_bind_librarian()
+	_ensure_gordo()
 
 func _lunch_pos(w: Node3D) -> Vector3:
 	var spot: Node3D = w.main.find_child("BUREAU_LunchSpot", true, false) as Node3D
@@ -95,6 +126,12 @@ func interact(kind: String, verb: String) -> Array:
 		if verb in ["use", "talk", "take"]:
 			return forgive_salvoltar().lines
 		return []
+	if kind == "librarian":
+		if verb == "look":
+			return ["Rowena, at the big desk. The drawer by her elbow keeps the overdue cards."]
+		if verb in ["use", "talk", "take"]:
+			return forgive_salvoltar().lines
+		return []
 	if kind == "form_card":
 		if verb == "look":
 			return [FORM]
@@ -116,6 +153,8 @@ static func hover_watcher() -> String:
 		return ""
 	if GHTideClock.reached("journal_handed") and GHTideClock.reached("journal_return_said") and not lenses_ready():
 		return ASK_LINE
+	if lenses_ready() and gordo_shouting():
+		return GORDO_HOVER
 	if GHTideClock.reached("journal_spotted") and not GHTideClock.reached("journal_handed"):
 		return "Your journal's by the ladder."
 	return ""
@@ -138,6 +177,8 @@ static func talk_watcher() -> Dictionary:
 	if not lenses_ready():
 		GHTideClock.set_flag("F_LENSES")
 		return {"ok": true, "lines": [ASK_OK]}
+	if gordo_shouting():
+		return rescue_gordo()
 	return {"ok": false, "handled": false, "lines": []}
 
 static func lenses_ready() -> bool:
@@ -250,7 +291,7 @@ static func forgive_salvoltar() -> Dictionary:
 	queue_pocket("TideTable")
 	queue_pocket("GrotenBookmark")
 	GHJournal.trigger("overheard:OctopusLibrarian", false)
-	return {"ok": true, "lines": ["She stamps the card closed. \"Scuttlebutt, dear. A machine can owe a library a lifetime.\""]}
+	return {"ok": true, "lines": ROWENA.duplicate()}
 
 static func give_item(item: String, kind: String) -> Variant:
 	if not enabled() or item == "":
@@ -384,7 +425,14 @@ static func press_sign(form_id: String = "") -> Dictionary:
 		fid = "form8"
 	var result: Dictionary = GHAct2Chain.sign_form12() if fid == "form12" else sign_form()
 	if bool(result.get("ok", false)):
+		if fid != "form12":
+			_set_card_art("stamped")
 		dismiss_card()
+	elif card_open() and not result.get("lines", []).is_empty():
+		var note := _card_host.find_child("QuipLine", true, false) as Label
+		if note:
+			note.text = String(result.lines[0])
+			note.visible = true
 	return result
 
 static func _show_card(form_id: String) -> void:
@@ -405,11 +453,59 @@ static func sign_form() -> Dictionary:
 	_bind_card()
 	if not GHTideClock.reached("form8_card"):
 		return {"ok": false, "lines": ["There's no card on the table."]}
+	if not GHTideClock.reached("F_GORDO_RESCUED"):
+		return {"ok": false, "quip": "A", "lines": [QUIP_A]}
 	if not GHTideClock.has_item("I.harbour_pass"):
+		GHTideClock.set_flag("form8_signed")
+		_set_card_art("signed")
 		GHTideClock.set_flag("I.harbour_pass")
 		queue_pocket("HarbourPass")
+		_set_card_art("stamped")
 		GHTideClock.fire("T_DAY1_DUSK")
 	return {"ok": true, "lines": [STAMP]}
+
+static func _center(node: Control, w: float, h: float, lift: float) -> void:
+	node.anchor_left = 0.5
+	node.anchor_right = 0.5
+	node.anchor_top = 0.5
+	node.anchor_bottom = 0.5
+	node.offset_left = -w * 0.5
+	node.offset_right = w * 0.5
+	node.offset_top = -h * 0.5 + lift
+	node.offset_bottom = h * 0.5 + lift
+
+static func form8_art_state() -> String:
+	if GHTideClock.has_item("I.harbour_pass"):
+		return "stamped"
+	if GHTideClock.reached("form8_signed"):
+		return "signed"
+	return "unsigned"
+
+static func form_art(which: String) -> Texture2D:
+	if _art_cache.has(which):
+		var cached = _art_cache[which]
+		return cached if cached is Texture2D else null
+	var path := String(FORM_ART.get(which, ""))
+	var tex: Texture2D = null
+	if path != "":
+		var img := Image.new()
+		if img.load(ProjectSettings.globalize_path(path)) == OK:
+			tex = ImageTexture.create_from_image(img)
+	_art_cache[which] = tex
+	return tex
+
+static func _set_card_art(which: String) -> void:
+	if not card_open():
+		return
+	if String(_card_host.get_meta("form_id", "")) != "form8":
+		return
+	_card_host.set_meta("art_state", which)
+	var art := _card_host.find_child("CardArt", true, false) as TextureRect
+	if art == null:
+		return
+	var tex := form_art(which)
+	if tex:
+		art.texture = tex
 
 static func make_card(form_id: String = "form8") -> Control:
 	var fid := "form12" if form_id == "form12" else "form8"
@@ -420,60 +516,358 @@ static func make_card(form_id: String = "form8") -> Control:
 	esc.reload()
 	root.set_script(esc)
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.offset_right = 1280
-	root.offset_bottom = 720
+	root.offset_left = 0
+	root.offset_top = 0
+	root.offset_right = 0
+	root.offset_bottom = 0
 	root.mouse_filter = Control.MOUSE_FILTER_STOP
 	root.set_meta("form_id", fid)
+	var state := form8_art_state() if fid == "form8" else ""
+	var tex: Texture2D = form_art(state) if fid == "form8" else null
+	root.set_meta("art_state", state if tex else "fallback")
 	var dim := ColorRect.new()
 	dim.color = Color(0.05, 0.06, 0.08, 0.72)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	root.add_child(dim)
-	var panel := Panel.new()
-	panel.name = "CardSheet"
-	panel.position = Vector2(360, 170)
-	panel.size = Vector2(560, 380)
-	var paper := StyleBoxFlat.new()
-	paper.bg_color = Color("#efe4cc")
-	paper.set_corner_radius_all(6)
-	paper.content_margin_left = 28
-	paper.content_margin_right = 28
-	paper.content_margin_top = 24
-	paper.content_margin_bottom = 20
-	panel.add_theme_stylebox_override("panel", paper)
-	root.add_child(panel)
-	var label := Label.new()
-	label.name = "CardText"
-	label.text = FORM12 if fid == "form12" else FORM
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.position = Vector2(36, 32)
-	label.size = Vector2(488, 200)
-	label.add_theme_color_override("font_color", Color("#2a2219"))
-	label.add_theme_font_size_override("font_size", 26)
-	panel.add_child(label)
-	var mark := Button.new()
-	mark.name = "SignX"
-	mark.text = "X"
-	mark.position = Vector2(36, 250)
-	mark.size = Vector2(88, 64)
-	mark.add_theme_font_size_override("font_size", 32)
-	mark.pressed.connect(func(): press_sign(fid))
-	panel.add_child(mark)
-	var hint := Label.new()
-	hint.text = "Sign on the X"
-	hint.position = Vector2(140, 268)
-	hint.size = Vector2(240, 36)
-	hint.add_theme_color_override("font_color", Color("#2a2219"))
-	hint.add_theme_font_size_override("font_size", 20)
-	panel.add_child(hint)
+	var sheet := Control.new()
+	sheet.name = "CardSheet"
+	root.add_child(sheet)
+	if tex:
+		var card_h := 540.0
+		var card_w := card_h * (float(tex.get_width()) / float(tex.get_height()))
+		_center(sheet, card_w, card_h, -28.0)
+		var art := TextureRect.new()
+		art.name = "CardArt"
+		art.texture = tex
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_SCALE
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		art.set_anchors_preset(Control.PRESET_FULL_RECT)
+		sheet.add_child(art)
+		var mark := Button.new()
+		mark.name = "SignX"
+		mark.text = ""
+		mark.focus_mode = Control.FOCUS_NONE
+		mark.position = Vector2(card_w * SIGN_BOX.position.x, card_h * SIGN_BOX.position.y)
+		mark.size = Vector2(card_w * SIGN_BOX.size.x, card_h * SIGN_BOX.size.y)
+		var empty := StyleBoxEmpty.new()
+		mark.add_theme_stylebox_override("normal", empty)
+		mark.add_theme_stylebox_override("hover", empty)
+		mark.add_theme_stylebox_override("pressed", empty)
+		mark.add_theme_stylebox_override("focus", empty)
+		mark.pressed.connect(func(): press_sign(fid))
+		sheet.add_child(mark)
+	else:
+		_center(sheet, 560, 380, 0.0)
+		var panel := Panel.new()
+		panel.name = "Paper"
+		panel.set_anchors_preset(Control.PRESET_FULL_RECT)
+		var paper := StyleBoxFlat.new()
+		paper.bg_color = Color("#efe4cc")
+		paper.set_corner_radius_all(6)
+		panel.add_theme_stylebox_override("panel", paper)
+		sheet.add_child(panel)
+		var label := Label.new()
+		label.name = "CardText"
+		label.text = FORM12 if fid == "form12" else FORM
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.position = Vector2(36, 32)
+		label.size = Vector2(488, 200)
+		label.add_theme_color_override("font_color", Color("#2a2219"))
+		label.add_theme_font_size_override("font_size", 26)
+		sheet.add_child(label)
+		var mark_fb := Button.new()
+		mark_fb.name = "SignX"
+		mark_fb.text = "X"
+		mark_fb.position = Vector2(36, 250)
+		mark_fb.size = Vector2(88, 64)
+		mark_fb.add_theme_font_size_override("font_size", 32)
+		mark_fb.pressed.connect(func(): press_sign(fid))
+		sheet.add_child(mark_fb)
+		var hint := Label.new()
+		hint.text = "Sign on the X"
+		hint.position = Vector2(140, 268)
+		hint.size = Vector2(240, 36)
+		hint.add_theme_color_override("font_color", Color("#2a2219"))
+		hint.add_theme_font_size_override("font_size", 20)
+		sheet.add_child(hint)
 	var shut := Button.new()
 	shut.name = "CloseCard"
 	shut.text = "Close"
-	shut.position = Vector2(400, 258)
-	shut.size = Vector2(120, 48)
+	shut.anchor_left = 0.5
+	shut.anchor_right = 0.5
+	shut.anchor_top = 1.0
+	shut.anchor_bottom = 1.0
+	shut.offset_left = -60
+	shut.offset_right = 60
+	shut.offset_top = -64
+	shut.offset_bottom = -20
 	shut.pressed.connect(func(): dismiss_card())
-	panel.add_child(shut)
+	root.add_child(shut)
+	var quip := Label.new()
+	quip.name = "QuipLine"
+	quip.visible = false
+	quip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	quip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	quip.anchor_left = 0.1
+	quip.anchor_right = 0.9
+	quip.anchor_top = 1.0
+	quip.anchor_bottom = 1.0
+	quip.offset_top = -150
+	quip.offset_bottom = -72
+	quip.add_theme_color_override("font_color", Color("#f0e6d0"))
+	quip.add_theme_font_size_override("font_size", 16)
+	root.add_child(quip)
 	return root
+
+## P1.09. The muffled shout starts only once the journal (P1.01) is in hand.
+static func gordo_shouting() -> bool:
+	return enabled() and GHTideClock.reached("journal_handed") and not GHTideClock.reached("F_GORDO_RESCUED")
+
+static func rescue_gordo() -> Dictionary:
+	if not GHTideClock.reached("journal_handed"):
+		return {"ok": false, "lines": ["The sand is quiet. Nobody is calling yet."]}
+	if GHTideClock.reached("F_GORDO_RESCUED"):
+		return {"ok": true, "already": true, "lines": ["The lamprey is gone. The gulls had the rest."]}
+	GHTideClock.set_flag("F_GORDO_RESCUED")
+	var spine := _spine()
+	if spine:
+		spine._sync_gordo()
+	return {"ok": true, "lines": [TELL_GORDO, YANK]}
+
+## Free Act 1 build stops on the dusk card. GH_FREE_BUILD_END=0 keeps the Act 2 hand-off.
+static func free_build_end() -> bool:
+	var env := OS.get_environment("GH_FREE_BUILD_END")
+	if env == "0":
+		return false
+	if env == "1":
+		return true
+	return bool(ProjectSettings.get_setting("grey_harbour/free_build_end", true))
+
+static func end_card_open() -> bool:
+	return _end_host != null and is_instance_valid(_end_host)
+
+static func show_end_card() -> void:
+	if end_card_open():
+		return
+	var ml := Engine.get_main_loop()
+	if not (ml is SceneTree):
+		return
+	var layer := CanvasLayer.new()
+	layer.layer = 120
+	layer.name = "Act1EndCardLayer"
+	(ml as SceneTree).root.add_child(layer)
+	var root := Control.new()
+	root.name = "Act1EndCard"
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_STOP
+	root.gui_input.connect(func(ev: InputEvent):
+		if ev is InputEventMouseButton and ev.pressed:
+			return_to_title()
+	)
+	layer.add_child(root)
+	var dim := ColorRect.new()
+	dim.color = Color(0.05, 0.07, 0.10, 1.0)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(dim)
+	var box := VBoxContainer.new()
+	box.set_anchors_preset(Control.PRESET_CENTER)
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_theme_constant_override("separation", 18)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(box)
+	var title := Label.new()
+	title.name = "EndTitle"
+	title.text = END_TITLE
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 64)
+	title.add_theme_color_override("font_color", Color("#e6e1d6"))
+	box.add_child(title)
+	var sub := Label.new()
+	sub.name = "EndSub"
+	sub.text = END_SUB
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sub.custom_minimum_size = Vector2(760, 0)
+	sub.add_theme_font_size_override("font_size", 24)
+	sub.add_theme_color_override("font_color", Color("#b7c3cc"))
+	box.add_child(sub)
+	var hint := Label.new()
+	hint.name = "EndHint"
+	hint.text = "Click"
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.add_theme_font_size_override("font_size", 16)
+	hint.add_theme_color_override("font_color", Color("#8a97a1"))
+	box.add_child(hint)
+	box.reset_size()
+	box.position -= box.get_combined_minimum_size() * 0.5
+	_end_host = root
+	root.set_meta("layer", layer)
+	if DisplayServer.get_name() == "headless":
+		root.modulate.a = 1.0
+	else:
+		root.modulate.a = 0.0
+		var tw := root.create_tween()
+		tw.tween_property(root, "modulate:a", 1.0, 0.9)
+
+static func dismiss_end_card() -> void:
+	if not end_card_open():
+		_end_host = null
+		return
+	var host := _end_host
+	_end_host = null
+	var layer = host.get_meta("layer", null)
+	if is_instance_valid(host):
+		host.queue_free()
+	if layer != null and is_instance_valid(layer):
+		layer.queue_free()
+
+static func return_to_title() -> void:
+	title_requested = true
+	dismiss_end_card()
+	var ml := Engine.get_main_loop()
+	if not (ml is SceneTree):
+		return
+	var tree := ml as SceneTree
+	if tree.current_scene == null:
+		return
+	tree.change_scene_to_file(TITLE_SCENE)
+
+func _process(_dt: float) -> void:
+	if enabled() and world != null:
+		_sync_gordo()
+
+func _bind_librarian() -> void:
+	var hs: Node = world.main.find_child("Hook_OctopusLibrarian", true, false)
+	if hs == null:
+		return
+	hs.set_meta("handler", self)
+	hs.set_meta("topic", "Overdue cards")
+
+func _ensure_gordo() -> void:
+	if world == null or world.main.has_node("Gordo_PLACEHOLDER"):
+		_sync_gordo()
+		return
+	var g := Node3D.new()
+	g.name = "Gordo_PLACEHOLDER"
+	world.main.add_child(g)
+	g.global_position = GORDO_POS
+	var suit := StandardMaterial3D.new()
+	suit.albedo_color = Color("#3a4550")
+	suit.roughness = 0.84
+	var body := MeshInstance3D.new()
+	var cap := CapsuleMesh.new()
+	cap.radius = 0.28
+	cap.height = 1.15
+	body.mesh = cap
+	body.position = Vector3(0, 0.72, 0)
+	body.material_override = suit
+	body.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	g.add_child(body)
+	var face_mat := StandardMaterial3D.new()
+	face_mat.albedo_color = Color("#c4a07a")
+	face_mat.roughness = 0.7
+	var face := MeshInstance3D.new()
+	var fs := SphereMesh.new()
+	fs.radius = 0.11
+	fs.height = 0.22
+	face.mesh = fs
+	face.position = Vector3(0, 1.38, 0.05)
+	face.material_override = face_mat
+	face.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	g.add_child(face)
+	var brass := StandardMaterial3D.new()
+	brass.albedo_color = Color(0.72, 0.55, 0.24, 0.42)
+	brass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	brass.roughness = 0.35
+	var helm := MeshInstance3D.new()
+	var hs := SphereMesh.new()
+	hs.radius = 0.2
+	hs.height = 0.4
+	helm.mesh = hs
+	helm.position = Vector3(0, 1.38, 0)
+	helm.material_override = brass
+	helm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	g.add_child(helm)
+	var shout := Label3D.new()
+	shout.name = "HelpShout"
+	shout.text = HELP_LINE
+	shout.position = Vector3(0, 1.9, 0)
+	shout.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	shout.font_size = 48
+	shout.modulate = Color("#e8dcc0")
+	shout.outline_size = 8
+	shout.visible = false
+	g.add_child(shout)
+	var voice := AudioStreamPlayer3D.new()
+	voice.name = "HelpVoice"
+	voice.stream = _muffled_help()
+	voice.unit_size = 10.0
+	voice.max_distance = 40.0
+	shout.add_child(voice)
+	var eel := StandardMaterial3D.new()
+	eel.albedo_color = Color("#241c22")
+	eel.roughness = 0.55
+	var lam := MeshInstance3D.new()
+	lam.name = "Lamprey_PLACEHOLDER"
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 0.035
+	cyl.bottom_radius = 0.07
+	cyl.height = 0.95
+	lam.mesh = cyl
+	lam.position = Vector3(0.34, 0.86, 0.06)
+	lam.rotation_degrees = Vector3(78, 10, 18)
+	lam.material_override = eel
+	lam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	g.add_child(lam)
+	_sync_gordo()
+
+func _sync_gordo() -> void:
+	if world == null:
+		return
+	var g := world.main.get_node_or_null("Gordo_PLACEHOLDER") as Node3D
+	if g == null:
+		return
+	var shout := g.get_node_or_null("HelpShout") as Label3D
+	var lam := g.get_node_or_null("Lamprey_PLACEHOLDER") as MeshInstance3D
+	var on := gordo_shouting()
+	if shout:
+		shout.visible = on
+		shout.text = HELP_LINE
+		if on and not GHTideClock.reached("gordo_help_played"):
+			GHTideClock.set_flag("gordo_help_played")
+			var voice := shout.get_node_or_null("HelpVoice") as AudioStreamPlayer3D
+			if voice and voice.stream:
+				voice.play()
+	if lam:
+		if GHTideClock.reached("F_GORDO_RESCUED"):
+			lam.position = Vector3(1.7, 0.12, 1.15)
+			lam.rotation_degrees = Vector3(8, 40, 80)
+		else:
+			lam.position = Vector3(0.34, 0.86, 0.06)
+			lam.rotation_degrees = Vector3(78, 10, 18)
+
+static func _muffled_help() -> AudioStreamWAV:
+	var rate := 8000
+	var n := int(rate * 0.32)
+	var data := PackedByteArray()
+	data.resize(n)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1822
+	for i in n:
+		var env := sin(PI * float(i) / float(n))
+		var tone := sin(TAU * 150.0 * float(i) / float(rate))
+		var noise := rng.randf_range(-1.0, 1.0)
+		var s := (tone * 0.25 + noise * 0.22) * env * 0.4
+		data[i] = int(clampf(s * 127.0 + 128.0, 0.0, 255.0))
+	var wav := AudioStreamWAV.new()
+	wav.format = AudioStreamWAV.FORMAT_8_BITS
+	wav.mix_rate = rate
+	wav.stereo = false
+	wav.data = data
+	return wav
 
 static func queue_pocket(script_name: String) -> void:
 	if script_name not in _pockets:

@@ -53,6 +53,7 @@ func settle(seconds := 0.75) -> void:
 		t += dt if dt > 0.0 else 1.0 / 60.0
 
 func _run() -> void:
+	OS.set_environment("GH_FREE_BUILD_END", "0")
 	OS.set_environment("GH_SHIP_DEPART", "0")
 	for env in ["GH_ACT1_BOUNDARY", "GH_BUREAU_LUNCH_TABLE", "GH_EMPORIUM_DOOR"]:
 		OS.set_environment(env, "0")
@@ -126,6 +127,7 @@ func _run() -> void:
 		GHAct1Chain.dismiss_card()
 		ok(not GHAct1Chain.card_open() and not GHTideClock.has_item("I.harbour_pass"), "closing the card leaves Form 8 unsigned")
 		lt.interact("lunch_table", "use")
+		GHTideClock.set_flag("F_GORDO_RESCUED")
 		var mark := GHAct1Chain.card_host().find_child("SignX", true, false) as BaseButton
 		mark.pressed.emit()
 		ok(GHTideClock.has_item("I.harbour_pass") and GHTideClock.current() == "T_DAY1_DUSK" and not GHAct1Chain.card_open(), "the X signs Form 8, fires dusk, and closes the card")
@@ -270,6 +272,7 @@ func _run() -> void:
 		var i2 := GHGordoEmporium.local_to_world(Vector3(0, 1.0, 1.0))
 		var h := sp.intersect_ray(PhysicsRayQueryParameters3D.create(o, i2, 1))
 		ok(not h.is_empty() and h.collider == dr.body, "the doorway is shut to walking")
+		GHTideClock.set_flag("F_GORDO_RESCUED")
 		GHTideClock.set_flag("I.harbour_pass")
 		await until(func(): return not dr.locked and (dr.body.get_child(0) as CollisionShape3D).disabled)
 		ok(not dr.locked and (dr.body.get_child(0) as CollisionShape3D).disabled, "pass granted: unlocked, collider off")
