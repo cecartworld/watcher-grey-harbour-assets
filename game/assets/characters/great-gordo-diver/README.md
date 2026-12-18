@@ -36,3 +36,10 @@ CEC: "Give him a tank on his back, so the hose connected to his head, is connect
 - Clipping fix: belt re-weighted to follow the suit (its sides no longer sink in), and the suit under the rigid corselet is weighted to spine_03 so it keeps its fit during spine twists.
 - gordo_diver_lamprey.tscn unchanged: the lamprey stays on the BoneAttachment3D on spine_02 and rides along with both clips. The scene loads headless in Godot 4.7 and lists Idle and ShorelineRoll on the diver's AnimationPlayer.
 - The clips import with loop mode off (glTF has no loop flag). Set them to loop in the AnimationPlayer or import settings when wiring the rescue. Nothing placed.
+
+## v6 (18 Dec 2026): faceplate match to render_v2_faceplate
+CEC: "This look specifically, is what I like," referring to render_v2_faceplate.png ("I can see his face/hat clearly through the helmet window!").
+- gordo_diver.glb is now v6 (source `/workspace/harbour-finish/act1-gordo-diver/gordo_diver_v6.glb`; v5 kept). 12 meshes, 11,971 tris, same 53-bone rig.
+- Faceplate only: Gordo's head and red top hat now use the v2 head/hat shape (from the v2 build that made render_v2_faceplate), so the hat sits on his head under the helmet and reads clearly through the front window. Nothing pokes out of the dome (checked in Idle and across ShorelineRoll).
+- The hat uses the brighter v2 `GordoHat` material; the front glass uses the v2 clear settings (alpha 0.02, base colour 0.9/0.97/0.97).
+- Unchanged from v5: suit, helmet, glass shape, tank, hose, belt, corselet, boots, gloves, bow tie, lamprey, and the Idle and ShorelineRoll clips (identical keyframes).
